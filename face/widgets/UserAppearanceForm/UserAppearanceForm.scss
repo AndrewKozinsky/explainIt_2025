@@ -1,20 +1,23 @@
 @use '@/styles/variables' as vars;
 
-.user-profile-form {
+.user-appearance-form {
 	display: flex;
 	flex-direction: column;
 	gap: 2.4rem;
 	width: 100%;
-	max-width: 64.8rem;
 	font-size: 1.6rem;
 	line-height: 2.2rem;
 }
 
-.user-profile-form__status {
+.user-appearance-form--profile {
+	max-width: 64.8rem;
+}
+
+.user-appearance-form__status {
 	min-height: 2.2rem;
 	color: vars.$grayColor-5;
 }
 
-.user-profile-form__status--error {
+.user-appearance-form__status--error {
 	color: vars.$dangerColor-1;
 }

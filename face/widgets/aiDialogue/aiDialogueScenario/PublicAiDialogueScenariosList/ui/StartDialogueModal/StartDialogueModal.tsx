@@ -68,6 +68,7 @@ export default function StartDialogueModal({ scenario, groupTitle, loading, onCl
 					label={settings.mode === 'exam' ? t('initialTextLevel') : undefined}
 					description={t(settings.mode === 'exam' ? 'initialTextLevelDescription' : 'textLevelDescription')}
 				/>
+				<p>Sex and avatar</p>
 				<IllustrationStyleSwitcher
 					styles={settings.illustrationStyles.styles}
 					selectedStyleId={settings.illustrationStyles.selectedStyleId}

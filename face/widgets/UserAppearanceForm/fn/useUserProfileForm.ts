@@ -7,7 +7,7 @@ import { useUserProfileMutation } from '@/entities/user/useUserProfileMutation'
 import { NotificationContext } from '@/shared/ui/Notification/fn/context'
 import { profileFormReducer } from './profileFormState'
 
-export function useUserProfileForm(user: UserModel) {
+export function useUserProfileForm(user: UserModel, showPresets: boolean) {
 	const t = useTranslations('mePage.profile')
 	const [state, dispatch] = useReducer(profileFormReducer, { status: 'idle' })
 	const saving = useRef(false)
@@ -20,6 +20,7 @@ export function useUserProfileForm(user: UserModel) {
 
 	const presets = useQuery({
 		...userQueries.getAvatarPresets(),
+		enabled: showPresets,
 		retry: 1,
 	})
 
@@ -42,6 +43,7 @@ export function useUserProfileForm(user: UserModel) {
 
 		try {
 			await updateMe(input)
+
 			if (active.current) {
 				dispatch({ type: 'success' })
 			}
@@ -60,8 +62,9 @@ export function useUserProfileForm(user: UserModel) {
 	function changeGender(gender: UserGender) {
 		if (gender === user.gender) return
 
-		const currentPreset = presets.data?.find((preset) => preset.id === user.avatarPresetId)
-		const defaultPreset = presets.data?.find((preset) => preset.gender === gender)
+		const catalog = showPresets ? presets.data : undefined
+		const currentPreset = catalog?.find((preset) => preset.id === user.avatarPresetId)
+		const defaultPreset = catalog?.find((preset) => preset.gender === gender)
 		const pendingPresetId = currentPreset && currentPreset.gender !== gender ? defaultPreset?.id : undefined
 
 		return save({ gender }, gender, pendingPresetId)

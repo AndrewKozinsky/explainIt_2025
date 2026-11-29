@@ -11,20 +11,30 @@ import { avatarUploadOptions, useUserAvatarField, type UserAvatarFieldOptions } 
 import type { UserModel } from '../../UserService'
 import './UserAvatarField.scss'
 
-function UserAvatarField(props: UserAvatarFieldOptions) {
+type UserAvatarFieldProps = UserAvatarFieldOptions & { variant?: 'profile' | 'photo-only' }
+
+function UserAvatarField(props: UserAvatarFieldProps) {
 	const user = useUser()
 	return user && <AvatarField key={user.id} user={user} {...props} />
 }
 
-function AvatarField({ user, ...options }: UserAvatarFieldOptions & { user: UserModel }) {
+function AvatarField({ user, variant = 'profile', ...options }: UserAvatarFieldProps & { user: UserModel }) {
 	const t = useTranslations('mePage.avatar')
 	const { photoUrl, selected, isDisabled, deleting, selectPhoto, deletePhoto, uploadPhoto } = useUserAvatarField(
 		user,
 		options,
 	)
+	const isProfile = variant === 'profile'
+	const preview = photoUrl && (
+		<span className='user-avatar-field__preview'>
+			<AvatarImage url={photoUrl} alt={isProfile ? '' : t('ownPhoto')} />
+		</span>
+	)
+
+	if (photoUrl && !isProfile) return <div className='user-avatar-field'>{preview}</div>
 
 	return (
-		<div className={cn('user-avatar-field', !photoUrl && 'user-avatar-field--empty')}>
+		<div className={cn('user-avatar-field', isProfile && !photoUrl && 'user-avatar-field--empty')}>
 			{photoUrl ? (
 				<>
 					<BaseButton
@@ -35,9 +45,7 @@ function AvatarField({ user, ...options }: UserAvatarFieldOptions & { user: User
 						disabled={isDisabled}
 						onClick={selectPhoto}
 					>
-						<span className='user-avatar-field__preview'>
-							<AvatarImage url={photoUrl} alt='' />
-						</span>
+						{preview}
 						<span className='user-avatar-field__caption'>{t('ownPhoto')}</span>
 					</BaseButton>
 					<BaseButton
@@ -59,14 +67,14 @@ function AvatarField({ user, ...options }: UserAvatarFieldOptions & { user: User
 				<>
 					<FileDropzone
 						{...avatarUploadOptions}
-						extraClass='user-avatar-field__dropzone'
+						extraClass={isProfile ? 'user-avatar-field__dropzone' : undefined}
 						visible
 						disabled={isDisabled}
 						tracksUploadProgress
 						processingMessage={t('processingPhoto')}
 						onUploadFile={uploadPhoto}
 					/>
-					<span className='user-avatar-field__caption'>{t('ownPhoto')}</span>
+					{isProfile && <span className='user-avatar-field__caption'>{t('ownPhoto')}</span>}
 				</>
 			)}
 		</div>
