@@ -46,3 +46,71 @@
 .start-dialogue-modal__summary {
 	color: vars.$grayColor-5;
 }
+
+.start-dialogue-modal__appearance {
+	display: flex;
+	flex-direction: column;
+	gap: 1.2rem;
+	padding: 1.2rem;
+	border-radius: vars.$radius-2;
+	background-color: vars.$grayColor-1;
+	font-size: 1.6rem;
+	line-height: 2.2rem;
+
+	> .user-appearance-form {
+		gap: 1.2rem;
+	}
+
+	.radio-group__control {
+		background-color: white;
+	}
+
+	.radio-group__radios {
+		column-gap: 2rem;
+	}
+
+	.radio-group__radio-label {
+		line-height: 2.5rem;
+	}
+}
+
+.start-dialogue-modal__appearance-title {
+	font-size: inherit;
+	line-height: 2.4rem;
+	font-weight: 700;
+}
+
+.start-dialogue-modal__appearance-photo {
+	display: flex;
+	flex-direction: column;
+	gap: 0.5rem;
+	line-height: 2.3rem;
+
+	.file-dropzone:not(:hover, :focus, .file-dropzone--dragging, .file-dropzone--uploading, .file-dropzone--error) {
+		border-color: vars.$grayColor-3;
+	}
+}
+
+.start-dialogue-modal__appearance-preview {
+	position: relative;
+	height: 10rem;
+	box-sizing: border-box;
+	border: 1px solid vars.$grayColor-3;
+	border-radius: vars.$radius-1;
+	background-color: white;
+
+	> .user-avatar-field__preview {
+		height: 100%;
+	}
+}
+
+.start-dialogue-modal__appearance-delete {
+	position: absolute;
+	top: 0.4rem;
+	right: 0.1rem;
+	display: grid;
+	place-items: center;
+	width: 3.8rem;
+	height: 3.7rem;
+	border-radius: vars.$radius-1;
+}

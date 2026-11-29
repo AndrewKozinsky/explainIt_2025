@@ -15,6 +15,7 @@ import { type StartDialogueOptions, useStartDialogueOptions } from '../../fn/use
 import ScenarioConversationIdeas from './ScenarioConversationIdeas'
 import ScenarioDescription from './ScenarioDescription'
 import ScenarioTrainedSkills from './ScenarioTrainedSkills'
+import StartDialogueAppearance from './StartDialogueAppearance'
 import type { ScenarioCardConfig } from '../../fn/getScenarioGroupsConfig'
 import './StartDialogueModal.scss'
 
@@ -68,7 +69,7 @@ export default function StartDialogueModal({ scenario, groupTitle, loading, onCl
 					label={settings.mode === 'exam' ? t('initialTextLevel') : undefined}
 					description={t(settings.mode === 'exam' ? 'initialTextLevelDescription' : 'textLevelDescription')}
 				/>
-				<p>Sex and avatar</p>
+				<StartDialogueAppearance disabled={loading} />
 				<IllustrationStyleSwitcher
 					styles={settings.illustrationStyles.styles}
 					selectedStyleId={settings.illustrationStyles.selectedStyleId}

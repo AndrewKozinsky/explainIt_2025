@@ -207,6 +207,7 @@ test('desktop groups preserve server order and have four equal columns, counts a
 	await expect(page.locator('.modal .label-with-field__description')).toHaveText('Можно изменить во время разговора')
 	await expect(page.getByRole('radio', { name: 'Реализм', exact: true })).toBeChecked()
 	await expect(page.getByRole('radio')).toHaveCount(3)
+	await expect(page.getByRole('region', { name: 'Ваш облик' })).toHaveCount(0)
 	const previews = page.locator('.illustration-style-switcher__preview')
 	for (const preview of await previews.all()) {
 		const box = (await preview.boundingBox())!
@@ -295,6 +296,7 @@ test('authenticated creation blocks duplicate clicks, recovers from errors and n
 	expect(await settingsButtons.count()).toBeGreaterThan(0)
 	for (const control of await settingsButtons.all()) await expect(control).toBeDisabled()
 	for (const radio of await page.getByRole('radio').all()) await expect(radio).toBeDisabled()
+	await expect(page.getByRole('button', { name: 'Выбрать файл', exact: true })).toBeDisabled()
 
 	await expect(page.getByRole('status', { name: 'Создаю диалог' })).toBeVisible()
 
@@ -321,6 +323,66 @@ test('authenticated creation blocks duplicate clicks, recovers from errors and n
 	expect(h.posts[1]).toEqual(h.posts[0])
 	h.finishCreation()
 	await expect(page).toHaveURL(/\/ru\/dialogues\/42$/)
+	expect(h.errors).toEqual([])
+})
+
+test('the appearance section saves gender and switches between upload and preview with photo deletion', async ({
+	page,
+}, testInfo) => {
+	const h = await setup(page, { authenticated: true })
+	const photo = Buffer.from(
+		'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR4nGNQilrwHwAD2gIcrgiWcgAAAABJRU5ErkJggg==',
+		'base64',
+	)
+	const profile = {
+		id: 7,
+		email: 'fixture@example.test',
+		isUserConfirmed: true,
+		balance: 100,
+		gender: 'FEMALE',
+		avatarPresetId: 'female-1',
+		avatarUrl: '/preset.jpg',
+		uploadedAvatarUrl: null,
+		preferences: {},
+	}
+	const updates: unknown[] = []
+	const photoRequests: string[] = []
+	await page.route('**/api/user/me', (route) => {
+		updates.push(route.request().postDataJSON())
+		return route.fulfill({ json: profile })
+	})
+	await page.route('**/api/user/me/avatar', (route) => {
+		const method = route.request().method()
+		photoRequests.push(method)
+		const uploadedAvatarUrl = method === 'POST' ? '/test-uploaded-avatar.png' : null
+		return route.fulfill({ json: { ...profile, uploadedAvatarUrl } })
+	})
+	await page.route('**/test-uploaded-avatar.png', (route) => route.fulfill({ body: photo, contentType: 'image/png' }))
+	await page.getByRole('button', { name: titles[0], exact: true }).click()
+	const appearance = page.getByRole('region', { name: 'Ваш облик' })
+	await expect(appearance.getByText('Персонажи будут учитывать выбранный пол в разговоре.')).toBeVisible()
+	await expect(appearance.getByText('Добавьте фото, чтобы увидеть себя уже на первой иллюстрации.')).toBeVisible()
+	await expect(appearance.getByRole('radio', { name: 'Мужской' })).toBeChecked()
+	await appearance.screenshot({ path: testInfo.outputPath('scenario-user-appearance.png') })
+	await appearance.getByRole('radio', { name: 'Женский' }).check()
+	await expect.poll(() => updates).toEqual([{ gender: 'FEMALE' }])
+	await expect(appearance.getByRole('radio', { name: 'Женский' })).toBeChecked()
+
+	const upload = appearance.getByRole('button', { name: 'Выбрать файл', exact: true })
+	await expect(upload).toBeEnabled()
+	await appearance
+		.locator('input[type="file"]')
+		.setInputFiles({ name: 'profile.png', mimeType: 'image/png', buffer: photo })
+	const preview = appearance.getByRole('img', { name: 'Своё фото' })
+	await expect(preview).toBeVisible()
+	await expect(preview).toHaveJSProperty('naturalWidth', 1)
+	await expect(upload).toHaveCount(0)
+	await appearance.screenshot({ path: testInfo.outputPath('scenario-user-appearance-with-photo.png') })
+	await appearance.getByRole('button', { name: 'Удалить своё фото' }).click()
+	await expect(upload).toBeEnabled()
+	await expect(preview).toHaveCount(0)
+	expect(photoRequests).toEqual(['POST', 'DELETE'])
+	expect(h.posts).toHaveLength(0)
 	expect(h.errors).toEqual([])
 })
 
@@ -383,7 +445,7 @@ test('style selection supports keyboard input, persists across reloads and sends
 	await card.click()
 	const realism = page.getByRole('radio', { name: 'Реализм', exact: true })
 	await expect(realism).toBeChecked()
-	await expect(page.getByRole('radio')).toHaveCount(4)
+	await expect(page.getByRole('radiogroup').getByRole('radio')).toHaveCount(4)
 	await realism.focus()
 	await page.keyboard.press('ArrowRight')
 	await expect(page.getByRole('radio', { name: 'Рисунок', exact: true })).toBeChecked()
@@ -439,7 +501,7 @@ test('an empty style catalog keeps creation disabled', async ({ page }) => {
 test('broken previews preserve their slots and allow choosing a style by its label', async ({ page }) => {
 	const h = await setup(page, { brokenStyle: true, authenticated: true })
 	await page.getByRole('button', { name: titles[0], exact: true }).click()
-	await expect(page.getByRole('radio')).toHaveCount(3)
+	await expect(page.getByRole('radiogroup').getByRole('radio')).toHaveCount(3)
 	await expect(page.locator('.illustration-style-switcher__preview img')).toHaveCount(0)
 	await page.getByText('Рисунок', { exact: true }).click()
 	await page.getByRole('button', { name: /Начать диалог$/ }).click()

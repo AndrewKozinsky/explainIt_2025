@@ -1,10 +1,10 @@
-import AiDialoguePage from '@/_pages/aiDialogue/AiDialoguePage/AiDialoguePage'
 import { type ReactNode, useState } from 'react'
 import { QueryClient, QueryClientProvider, useQuery } from '@tanstack/react-query'
 import { NextIntlClientProvider } from 'next-intl'
+import AiDialoguePage from '@/_pages/aiDialogue/AiDialoguePage/AiDialoguePage'
 import AiDialoguesPage from '@/_pages/aiDialogues/AiDialoguesPage/AiDialoguesPage'
-import type { UserModel } from '@/entities/user/UserService'
 import { userQueries } from '@/entities/user/UserQueryFacade'
+import type { UserModel } from '@/entities/user/UserService'
 import enAiDialogueMessages from '@/messages/en/aiDialogue.json'
 import enaiDialogueForm from '@/messages/en/aiDialogueForm.json'
 import enaiDialogueMessages from '@/messages/en/aiDialogueMessages.json'
@@ -15,6 +15,8 @@ import enaiDialoguesPage from '@/messages/en/aiDialoguesPage.json'
 import enauth from '@/messages/en/auth.json'
 import enbalanceExhaustedNotice from '@/messages/en/balanceExhaustedNotice.json'
 import endictionary from '@/messages/en/dictionary.json'
+import enfileDropzone from '@/messages/en/fileDropzone.json'
+import enmePage from '@/messages/en/mePage.json'
 import enpageUrls from '@/messages/en/pageUrls.json'
 import enuserAiDialogues from '@/messages/en/userAiDialogues.json'
 import ruAiDialogueMessages from '@/messages/ru/aiDialogue.json'
@@ -27,6 +29,8 @@ import ruaiDialoguesPage from '@/messages/ru/aiDialoguesPage.json'
 import ruauth from '@/messages/ru/auth.json'
 import rubalanceExhaustedNotice from '@/messages/ru/balanceExhaustedNotice.json'
 import rudictionary from '@/messages/ru/dictionary.json'
+import rufileDropzone from '@/messages/ru/fileDropzone.json'
+import rumePage from '@/messages/ru/mePage.json'
 import rupageUrls from '@/messages/ru/pageUrls.json'
 import ruuserAiDialogues from '@/messages/ru/userAiDialogues.json'
 import { UserProvider } from '@/shared/api/auth/UserProvider'
@@ -39,6 +43,8 @@ const enMessages = {
 	aiDialogueSettings: enaiDialogueSettings,
 	aiDialogueMessages: enaiDialogueMessages,
 	dictionary: endictionary,
+	fileDropzone: enfileDropzone,
+	mePage: enmePage,
 
 	aiDialogue: enAiDialogueMessages,
 	aiDialogueScenariosList: enaiDialogueScenariosList,
@@ -54,6 +60,8 @@ const ruMessages = {
 	aiDialogueSettings: ruaiDialogueSettings,
 	aiDialogueMessages: ruaiDialogueMessages,
 	dictionary: rudictionary,
+	fileDropzone: rufileDropzone,
+	mePage: rumePage,
 
 	aiDialogue: ruAiDialogueMessages,
 	aiDialogueScenariosList: ruaiDialogueScenariosList,

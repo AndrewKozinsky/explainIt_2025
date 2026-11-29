@@ -6,6 +6,11 @@
   "emptyScenarioName": "Başlıksız…",
   "creatingDialogue": "Sohbet oluşturuluyor",
   "startModal": {
+    "appearance": {
+      "title": "Görünümünüz",
+      "genderLabel": "Karakterler sohbet sırasında seçtiğiniz cinsiyeti dikkate alır.",
+      "photoHint": "Kendinizi ilk çizimde görmek için bir fotoğraf ekleyin."
+    },
     "practiceLanguage": "Pratik dili",
     "textLevelDescription": "Konuşma sırasında değiştirebilirsiniz",
     "userScenarioAmendment": "Sahne için istekler",

@@ -1,5 +1,6 @@
 'use client'
 
+import type { ReactNode } from 'react'
 import { useTranslations } from 'next-intl'
 import { useUserAvatarField } from '@/entities/user/ui/UserAvatarField/fn/useUserAvatarField'
 import UserAvatarField from '@/entities/user/ui/UserAvatarField/UserAvatarField'
@@ -12,10 +13,17 @@ import ProfileAvatarField from './ui/ProfileAvatarField'
 import UserGenderField from './ui/UserGenderField'
 import './UserAppearanceForm.scss'
 
+type PhotoFieldState = Pick<
+	ReturnType<typeof useUserAvatarField>,
+	'photoUrl' | 'isDisabled' | 'deleting' | 'deletePhoto'
+>
+
 type UserAppearanceFormProps = {
 	variant: 'profile' | 'photo-only'
 	genderLabel: string
 	ariaLabel?: string
+	disabled?: boolean
+	renderPhotoField?: (field: ReactNode, state: PhotoFieldState) => ReactNode
 }
 
 function UserAppearanceForm(props: UserAppearanceFormProps) {
@@ -25,12 +33,23 @@ function UserAppearanceForm(props: UserAppearanceFormProps) {
 	return <AppearanceFields key={user.id} user={user} {...props} />
 }
 
-function AppearanceFields({ user, variant, genderLabel, ariaLabel }: UserAppearanceFormProps & { user: UserModel }) {
+function AppearanceFields({
+	user,
+	variant,
+	genderLabel,
+	ariaLabel,
+	disabled,
+	renderPhotoField,
+}: UserAppearanceFormProps & { user: UserModel }) {
 	const t = useTranslations('mePage.profile')
 	const showPresets = variant === 'profile'
 	const { state, isSaving, presets, changeGender, selectPreset } = useUserProfileForm(user, showPresets)
 	const selectedId = state.pendingPresetId ?? user.avatarPresetId
-	const avatar = useUserAvatarField(user, { selected: selectedId === null, disabled: isSaving })
+	const isDisabled = disabled || isSaving
+	const avatar = useUserAvatarField(user, { selected: selectedId === null, disabled: isDisabled })
+	const photoField = (
+		<UserAvatarField photoUrl={avatar.photoUrl} disabled={avatar.isDisabled} onUploadFile={avatar.uploadPhoto} />
+	)
 
 	return (
 		<section
@@ -41,7 +60,7 @@ function AppearanceFields({ user, variant, genderLabel, ariaLabel }: UserAppeara
 			<UserGenderField
 				label={genderLabel}
 				gender={state.pendingGender ?? user.gender}
-				disabled={isSaving}
+				disabled={isDisabled}
 				onChange={changeGender}
 			/>
 			{showPresets ? (
@@ -50,7 +69,7 @@ function AppearanceFields({ user, variant, genderLabel, ariaLabel }: UserAppeara
 						user={user}
 						selectedId={selectedId}
 						presets={presets.data ?? []}
-						disabled={isSaving}
+						disabled={isDisabled}
 						loading={presets.isPending}
 						error={presets.isError}
 						refreshing={presets.isFetching}
@@ -68,11 +87,7 @@ function AppearanceFields({ user, variant, genderLabel, ariaLabel }: UserAppeara
 					</p>
 				</>
 			) : (
-				<UserAvatarField
-					photoUrl={avatar.photoUrl}
-					disabled={avatar.isDisabled}
-					onUploadFile={avatar.uploadPhoto}
-				/>
+				(renderPhotoField?.(photoField, avatar) ?? photoField)
 			)}
 		</section>
 	)

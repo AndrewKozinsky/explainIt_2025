@@ -6,6 +6,11 @@
   "emptyScenarioName": "Untitled…",
   "creatingDialogue": "Creating conversation",
   "startModal": {
+    "appearance": {
+      "title": "Your appearance",
+      "genderLabel": "The characters will take your selected gender into account during the conversation.",
+      "photoHint": "Add a photo to see yourself in the very first illustration."
+    },
     "practiceLanguage": "Practice language",
     "textLevelDescription": "You can change it during the conversation",
     "userScenarioAmendment": "Scene wishes",

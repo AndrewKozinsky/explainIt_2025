@@ -6,6 +6,11 @@
   "emptyScenarioName": "Sin título…",
   "creatingDialogue": "Creando la conversación",
   "startModal": {
+    "appearance": {
+      "title": "Tu aspecto",
+      "genderLabel": "Los personajes tendrán en cuenta el género que elijas durante la conversación.",
+      "photoHint": "Añade una foto para verte en la primera ilustración."
+    },
     "practiceLanguage": "Idioma de práctica",
     "textLevelDescription": "Puedes cambiarlo durante la conversación",
     "userScenarioAmendment": "Preferencias para la escena",
