@@ -8,7 +8,6 @@ import { MainConfigService } from 'infrastructure/mainConfig/mainConfig.service'
 import {
 	getAiDialogueIllustrationStyleCatalog,
 	getAiDialogueIllustrationStyleKey,
-	getAiDialogueIllustrationStylePreviewKey,
 } from '../illustrationStyles/aiDialogueIllustrationStyles'
 import { CheckAiDialogueImageAssets } from './CheckAiDialogueImageAssets.service'
 
@@ -30,18 +29,16 @@ export async function checkDialogueImageAssets(): Promise<void> {
 
 	try {
 		const mode = app.get(MainConfigService).get().mode
+		const { styles } = getAiDialogueIllustrationStyleCatalog()
 
 		const illustrationStyleReferenceKeys = Object.fromEntries(
-			getAiDialogueIllustrationStyleCatalog().styles.map((style) => [
-				style.id,
-				getAiDialogueIllustrationStyleKey(mode, style.file),
-			]),
+			styles.map((style, index) => [style.id, getAiDialogueIllustrationStyleKey(mode, index)]),
 		)
 
 		const illustrationStylePreviewKeys = Object.fromEntries(
-			getAiDialogueIllustrationStyleCatalog().styles.map((style) => [
+			styles.map((style, index) => [
 				`${style.id}.preview`,
-				getAiDialogueIllustrationStylePreviewKey(mode, style.file),
+				getAiDialogueIllustrationStyleKey(mode, index, 'preview'),
 			]),
 		)
 

@@ -18,7 +18,7 @@ export function ApiGetAiDialogueIllustrationStyles() {
 		ApiOperation({
 			summary: 'Get available AI dialogue illustration styles',
 			description:
-				'Public catalog with client translation keys for titles, square signed preview URLs and the default style ID. Does not generate images. URLs last at least six hours.',
+				'Public catalog with title translation keys, public CDN preview URLs and the default style ID.',
 		}),
 		ApiResponse({ status: 200, description: 'OK', type: AiDialogueIllustrationStylesOutModel }),
 	)

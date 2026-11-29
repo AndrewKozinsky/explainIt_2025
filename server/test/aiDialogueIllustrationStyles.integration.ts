@@ -7,7 +7,7 @@ import { DocumentBuilder, SwaggerModule } from '@nestjs/swagger'
 import { Test } from '@nestjs/testing'
 import { CreateAiDialogueHandler } from '../src/features/aiDialogue/CreateAiDialogue.command'
 import { GetAiDialogueIllustrationStylesHandler } from '../src/features/aiDialogue/illustrationStyles/GetAiDialogueIllustrationStyles.command'
-import { CloudflareS3Service } from '../src/infrastructure/cloudflareS3/cloudflareS3.service'
+import { UserBalanceService } from '../src/features/billing/UserBalance.service'
 import { GlobalExceptionFilter } from '../src/infrastructure/exceptions/global-exception.filter'
 import { CheckSessionCookieGuard } from '../src/infrastructure/guards/checkSessionCookie.guard'
 import { MainConfigService } from '../src/infrastructure/mainConfig/mainConfig.service'
@@ -26,12 +26,7 @@ async function main() {
 			GetAiDialogueIllustrationStylesHandler,
 			CreateAiDialogueHandler,
 			{ provide: MainConfigService, useValue: { get: () => ({ mode: 'localdev' }) } },
-			{
-				provide: CloudflareS3Service,
-				useValue: {
-					getFileUrl: async (key: string) => `https://signed.example/${key}`,
-				},
-			},
+			{ provide: UserBalanceService, useValue: { ensurePositiveBalanceOrThrow: async () => {} } },
 			{ provide: AiDialogueScenarioRepository, useValue: { getScenarioById: async () => ({ user_id: null }) } },
 			{
 				provide: AiDialogueRepository,
@@ -81,15 +76,27 @@ async function main() {
 			catalog.styles.map((style) => style.id),
 			['realism', 'drawing', 'watercolor'],
 		)
-		assert.ok(catalog.styles.every((style) => style.previewUrl.includes('/styles/localdev/')))
-		assert.ok(catalog.styles.every((style) => style.previewUrl.endsWith(`/${style.id}.preview.webp`)))
+		assert.deepEqual(
+			catalog.styles.map((style) => style.previewUrl),
+			[
+				'https://files.immersia.site/ai-dialogue-styles/localdev/style-1.preview.webp',
+				'https://files.immersia.site/ai-dialogue-styles/localdev/style-2.preview.webp',
+				'https://files.immersia.site/ai-dialogue-styles/localdev/style-3.preview.webp',
+			],
+		)
 		assert.ok(catalog.styles.every((style) => style.titleKey === `aiDialogue.illustrationStyles.${style.id}`))
 
 		async function create(extra: Record<string, unknown>, authenticated = true) {
 			return fetch(`${url}/api/ai-dialogue`, {
 				method: 'POST',
 				headers: { 'content-type': 'application/json', ...(authenticated ? { 'x-test-user': '7' } : {}) },
-				body: JSON.stringify({ scenarioId: 1, sourceLanguageCode: 'en', targetLanguageCode: 'ru', ...extra }),
+				body: JSON.stringify({
+					mode: 'practice',
+					scenarioId: 1,
+					sourceLanguageCode: 'en',
+					targetLanguageCode: 'ru',
+					...extra,
+				}),
 			})
 		}
 

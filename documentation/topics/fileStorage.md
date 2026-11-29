@@ -18,6 +18,7 @@ Cloudflare R2 предназначен для `immersia.site`. При работ
 `https://files.immersia.site/`. Её адреса собраны в `face/shared/utils/filesUrls.ts`.
 Медали сценариев также хранятся в `immersia-public`: `ai-dialogue-scenario-medals/<MODE>/<scenarioSlug>/<LEVEL>.webp`.
 Готовые портреты пользователей хранятся там же по ключам `user-avatars-shared/<MODE>/<файл>`.
+Файлы стилей иллюстраций хранятся там же как `ai-dialogue-styles/<MODE>/style-N.webp` и `style-N.preview.webp`.
 Сервер формирует постоянные ссылки через `getPublicFileUrl` в `infrastructure/cloudflareS3/publicFileUrl.ts`;
 подпись и запрос к S3 не требуются. Для каждого сценария предусмотрены отдельные пять файлов A1–C1.
 

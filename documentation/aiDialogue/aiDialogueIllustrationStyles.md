@@ -2,8 +2,7 @@
 
 Пользователь выбирает стиль в окне запуска сценария; он сохраняется в `AiDialogue.illustration_style_id`
 один раз при создании (PATCH его не принимает). Новые задания NPC и сцен получают эталон и промпт выбранного
-стиля; готовые изображения не перегенерируются. Сейчас три стиля: фотореализм, рисунок, акварель
-(квадратные эталоны 1254×1254 в R2).
+стиля; готовые изображения не перегенерируются. Сейчас три стиля в порядке каталога: фотореализм, рисунок и акварель.
 
 ## Источник каталога
 
@@ -13,7 +12,6 @@
 
 - id — стабильная строка до 64 символов, например realism;
 - titleKey — ключ next-intl, например aiDialogue.illustrationStyles.realism;
-- file — имя эталона (WebP); имя превью выводится из него постфиксом .preview;
 - stylePrompt — художественная инструкция генератора NPC и сцен.
 
 defaultStyleId задаёт первоначальный выбор; сейчас realism.
@@ -23,35 +21,20 @@ defaultStyleId задаёт первоначальный выбор; сейча�
 затем перезапуск сервера. Миграции, DTO и компоненты менять не нужно: клиент строит список из API
 и переводит названия через `useTranslations()` и `t(style.titleKey)`.
 
-Каталог проверяет уникальность id и наличие default,
-непустые промпты и titleKey, допустимость имён файлов.
+Каталог проверяет уникальность id, наличие default, непустые промпты и titleKey.
 Ошибка конфигурации — CustomError AI_DIALOGUE_INVALID_ILLUSTRATION_STYLE_CATALOG (500).
 
 ## R2
 
-Эталоны и превью хранятся в приватном бакете `immersia-private` ([правила хранения файлов](../topics/fileStorage.md)).
+Эталоны и превью хранятся в `immersia-public` и выдаются через `files.immersia.site`.
 
 ```text
-ai-dialogue-styles/<MODE>/<file>
+ai-dialogue-styles/<MODE>/style-N.webp
+ai-dialogue-styles/<MODE>/style-N.preview.webp
 ```
 
-Путь использует фактический `MODE` из `MainConfigService.get().mode`, например `ai-dialogue-styles/servermaster/realism.webp`.
-
-Для каждого стиля в R2 лежат два файла:
-
-- `<file>` — эталон для генератора сцен 2:1 и спрайтов 4:3, например `realism.webp`;
-- `<имя>.preview.<расширение>` — лёгкая версия только для переключателя в окне запуска, например
-  `realism.preview.webp`. Ключ строит getAiDialogueIllustrationStylePreviewKey из того же file и MODE.
-  Превью готовится вручную (ширина около 480 px), генератор его не читает, минимальных габаритов нет.
-
-При удалении диалога общие эталоны и превью сохраняются.
-
-Перед выкладкой загрузите эталоны и превью под `ai-dialogue-styles/<MODE>/` для каждого запускаемого окружения.
-
-Версии не хранятся: замена означает перезапись того же файла внутри нужного MODE.
-При замене эталона превью заменяется отдельно.
-Задания фиксируют ключ, а не байты эталона: ещё не обработанное задание прочитает
-новый файл после замены; готовые изображения сохраняются.
+`N` — позиция стиля в каталоге, начиная с 1. Первый файл читает генератор, второй показывает переключатель.
+Оба файла можно заменить под тем же ключом. Клиент может показывать прежнее превью до истечения кеша CDN или браузера.
 
 ## Публичный REST
 
@@ -70,26 +53,13 @@ GET /api/ai-dialogue/illustration-styles
     {
       "id": "realism",
       "titleKey": "aiDialogue.illustrationStyles.realism",
-      "previewUrl": "https://r2.example/realism.webp?signature=temporary"
+      "previewUrl": "https://files.immersia.site/ai-dialogue-styles/servermaster/style-1.preview.webp"
     }
   ]
 }
 ```
 
-Возвращаются все стили в порядке каталога; previewUrl ведёт на превью, а не на эталон;
-R2-ключи и промпты не выдаются.
-
-Ссылки подписывает CloudflareS3Service.getFileUrl с окном шесть часов, чтобы браузер кэшировал превью:
-
-- время подписи округляется вниз до начала окна, поэтому все запросы каталога внутри окна получают
-  одинаковые URL;
-- ссылка действует два окна (12 часов), то есть не меньше шести часов от любого момента;
-- в подписанный запрос входит response-cache-control `private, max-age=43200`, и R2 отдаёт этот заголовок;
-- замена превью в R2 становится видна не позже начала следующего окна, когда URL меняется.
-
-Чтение не проверяет наличие файлов в R2 и ничего не генерирует; ошибка подписания не превращается
-в частичный или пустой успешный каталог. Контроллер → GetAiDialogueIllustrationStylesCommand → handler
-с MainConfigService и CloudflareS3Service; БД не нужна.
+API возвращает стили в порядке каталога и формирует `previewUrl` через `getPublicFileUrl`.
 
 ## Создание и хранение
 
@@ -106,7 +76,7 @@ PATCH принимает только cefrLevel; illustrationStyleId откло�
 AiDialogueTurnRepository в транзакции хода читает illustration_style_id и профиль
 пользователя, затем getAiDialogueImageStyleSnapshot фиксирует id, stylePrompt
 и два назначения референса (styleAvatarReferenceS3Key / styleSceneReferenceS3Key) с одинаковым
-ключом `ai-dialogue-styles/<MODE>/<file>`. Один снимок используется всеми новыми заданиями NPC и сцен этого хода.
+ключом `ai-dialogue-styles/<MODE>/style-N.webp`. Один снимок используется всеми новыми заданиями NPC и сцен этого хода.
 Новый NPC без sceneUpdate также получает выбранный стиль; известный NPC переиспользует свой спрайт.
 
 ImageGenerationJob.input хранит снимок вместе с моделью, качеством, форматом и размером.
@@ -141,7 +111,7 @@ mapToAiDialogueIllustrationStyles проверяет каталог (isValidIllu
 
 Из server: `npm run test:ai-dialogue-illustration-styles` — HTTP-тест маршрутов с настоящими Nest/ValidationPipe/Swagger
 и подменёнными БД/R2. `npm run check:ai-dialogue-image-assets` (нужно полное окружение с REGION/MODE) — read-only
-проверка, что все эталоны каталога в R2 доступны и декодируются тем же декодером, что worker,
+проверка, что все эталоны каталога доступны через CDN и декодируются тем же декодером, что worker,
 а превью (`<id>.preview` в отчёте) доступны и декодируются без требований к габаритам.
 
 Из face: `node --import tsx --test tests/aiDialogue*.test.ts`; браузерные проверки окна —

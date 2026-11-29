@@ -1414,8 +1414,8 @@ export const bdConfig = {
 			illustrationStylePreviewUrl: {
 				type: 'string',
 				required: true,
-				description: 'Signed URL for the square illustration style preview.',
-				example: 'https://r2.example/realism.webp?signature=temporary',
+				description: 'Public CDN URL for the illustration style preview.',
+				example: 'https://files.immersia.site/ai-dialogue-styles/servermaster/style-1.preview.webp',
 			},
 			defaultIllustrationStyleId: {
 				type: 'string',

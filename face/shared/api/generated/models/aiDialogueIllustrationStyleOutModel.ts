@@ -15,6 +15,6 @@ export interface AiDialogueIllustrationStyleOutModel {
   id: string;
   /** Client translation key for the illustration style title. */
   titleKey: string;
-  /** Signed URL for the square illustration style preview. */
+  /** Public CDN URL for the illustration style preview. */
   previewUrl: string;
 }

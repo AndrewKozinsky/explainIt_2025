@@ -83,7 +83,7 @@ export const getAiDialogueControllerGetAiDialogueIllustrationStylesUrl = () => {
 }
 
 /**
- * Public catalog with client translation keys for titles, square signed preview URLs and the default style ID. Does not generate images. URLs last at least six hours.
+ * Public catalog with title translation keys, public CDN preview URLs and the default style ID.
  * @summary Get available AI dialogue illustration styles
  */
 export const aiDialogueControllerGetAiDialogueIllustrationStyles = async ( options?: Parameters<typeof customMutator>[1]): Promise<aiDialogueControllerGetAiDialogueIllustrationStylesResponse> => {
@@ -131,7 +131,7 @@ export type AiDialogueControllerGetAiDialogueIllustrationStylesQueryError = unkn
 
 
 /**
- * Public catalog with client translation keys for titles, square signed preview URLs and the default style ID. Does not generate images. URLs last at least six hours.
+ * Public catalog with title translation keys, public CDN preview URLs and the default style ID.
  * @summary Get available AI dialogue illustration styles
  */
 export function useAiDialogueControllerGetAiDialogueIllustrationStyles<TData = Awaited<ReturnType<typeof aiDialogueControllerGetAiDialogueIllustrationStyles>>, TError = unknown>(
@@ -145,7 +145,7 @@ export function useAiDialogueControllerGetAiDialogueIllustrationStyles<TData = A
  , queryClient?: QueryClient
   ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
 /**
- * Public catalog with client translation keys for titles, square signed preview URLs and the default style ID. Does not generate images. URLs last at least six hours.
+ * Public catalog with title translation keys, public CDN preview URLs and the default style ID.
  * @summary Get available AI dialogue illustration styles
  */
 export function useAiDialogueControllerGetAiDialogueIllustrationStyles<TData = Awaited<ReturnType<typeof aiDialogueControllerGetAiDialogueIllustrationStyles>>, TError = unknown>(
@@ -159,7 +159,7 @@ export function useAiDialogueControllerGetAiDialogueIllustrationStyles<TData = A
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
 /**
- * Public catalog with client translation keys for titles, square signed preview URLs and the default style ID. Does not generate images. URLs last at least six hours.
+ * Public catalog with title translation keys, public CDN preview URLs and the default style ID.
  * @summary Get available AI dialogue illustration styles
  */
 export function useAiDialogueControllerGetAiDialogueIllustrationStyles<TData = Awaited<ReturnType<typeof aiDialogueControllerGetAiDialogueIllustrationStyles>>, TError = unknown>(
@@ -167,7 +167,7 @@ export function useAiDialogueControllerGetAiDialogueIllustrationStyles<TData = A
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
 /**
- * Public catalog with client translation keys for titles, square signed preview URLs and the default style ID. Does not generate images. URLs last at least six hours.
+ * Public catalog with title translation keys, public CDN preview URLs and the default style ID.
  * @summary Get available AI dialogue illustration styles
  */
 export function useAiDialogueControllerGetAiDialogueIllustrationStyles<TData = Awaited<ReturnType<typeof aiDialogueControllerGetAiDialogueIllustrationStyles>>, TError = unknown>(

@@ -127,13 +127,20 @@ export class R2ImageGenerationAssets extends ImageGenerationAssets {
 		stored = false,
 	): Promise<void> {
 		const current = await this.repository.findJob(job.id)
-		if (!current || current.status === 'ready' || current.status === 'failed') return
-		if (current.status !== 'generating') throw new Error('Image generation job is not generating')
+		if (!current || current.status === 'ready' || current.status === 'failed') {
+			return
+		}
+		if (current.status !== 'generating') {
+			throw new Error('Image generation job is not generating')
+		}
+
 		const snapshot = parseImageGenerationSnapshot(current.type, current.input)
 		const metadata = await inspectDialogueImage(result.bytes, result.contentType)
 		assertDialogueImageRatio(metadata.width, metadata.height, snapshot.aspectRatio === '4:3' ? 4 / 3 : 2)
-		if (metadata.width !== snapshot.size.width || metadata.height !== snapshot.size.height)
+		if (metadata.width !== snapshot.size.width || metadata.height !== snapshot.size.height) {
 			throw new Error('Dialogue image pixel size mismatch')
+		}
+
 		const key = this.resultKey(current, snapshot)
 		if (!key.endsWith(`.${metadata.extension}`)) throw new Error('Dialogue image output format mismatch')
 		if (!stored) await this.storage.uploadFile(key, result.bytes, metadata.mime, 60_000)
@@ -149,12 +156,15 @@ export class R2ImageGenerationAssets extends ImageGenerationAssets {
 		} catch (error) {
 			// A lost commit acknowledgement does not prove rollback. Retain the file if DB cannot answer.
 			if (await this.repository.findImage(key)) return
+
 			await this.cleanupDeletedResult(current, key)
 			throw error
 		}
 		if (!(await this.repository.findImage(key))) {
 			await this.cleanupDeletedResult(current, key)
-			if (!committed) throw new Error('Image publication did not commit')
+			if (!committed) {
+				throw new Error('Image publication did not commit')
+			}
 		}
 	}
 
@@ -181,10 +191,10 @@ export class R2ImageGenerationAssets extends ImageGenerationAssets {
 
 	/**
 	 * Читает и проверяет референс из R2 без изменения его исходных байтов.
-	 * @param key Ключ объекта внутри настроенного бакета.
+	 * @param key Ключ объекта в публичном бакете.
 	 * @returns Data URI с фактическим MIME изображения.
 	 */
 	private async readReference(key: string): Promise<string> {
-		return dialogueImageReference(await this.storage.readFile(key))
+		return dialogueImageReference(await this.storage.readPublicFile(key))
 	}
 }

@@ -87,12 +87,13 @@ describe('R2ImageGenerationAssets', () => {
 		const { service, storage, job } = harness()
 		job.message_id = 3
 		storage.readFile.mockImplementation(async (key) => (key === 'npc.png' ? sprite : portrait))
+		storage.readPublicFile.mockResolvedValue(portrait)
 		const references = await service.prepareReferences(
 			job,
 			parseImageGenerationSnapshot('scene', JSON.stringify(scene)),
 		)
-		expect(storage.readFile.mock.calls).toEqual([['user.jpg'], ['npc.png'], ['style.png']])
-		expect(storage.readPublicFile).not.toHaveBeenCalled()
+		expect(storage.readFile.mock.calls).toEqual([['user.jpg'], ['npc.png']])
+		expect(storage.readPublicFile.mock.calls).toEqual([['style.png']])
 		expect(references).toHaveLength(3)
 		expect(references![0]).toBe(`data:image/jpeg;base64,${portrait.toString('base64')}`)
 		expect(references![1]).toMatch(/^data:image\/png;base64,/)
@@ -108,8 +109,8 @@ describe('R2ImageGenerationAssets', () => {
 
 		const references = await service.prepareReferences(job, snapshot)
 
-		expect(storage.readPublicFile.mock.calls).toEqual([[userAvatarS3Key]])
-		expect(storage.readFile.mock.calls).toEqual([['npc.png'], ['style.png']])
+		expect(storage.readPublicFile.mock.calls).toEqual([[userAvatarS3Key], ['style.png']])
+		expect(storage.readFile.mock.calls).toEqual([['npc.png']])
 		expect(references?.[0]).toBe(`data:image/jpeg;base64,${portrait.toString('base64')}`)
 	})
 
@@ -117,15 +118,14 @@ describe('R2ImageGenerationAssets', () => {
 		'accepts a square WebP style reference for %s with a different result ratio',
 		async (type) => {
 			const { service, storage, job } = harness()
-			const styleKey = 'ai-dialogue-styles/localdev/watercolor.webp'
+			const styleKey = 'ai-dialogue-styles/localdev/style-3.webp'
 			const styleBytes = await sharp({ create: { width: 512, height: 512, channels: 3, background: 'green' } })
 				.webp()
 				.toBuffer()
 
 			job.message_id = type === 'scene' ? 3 : null
-			storage.readFile.mockImplementation(async (key) =>
-				key === styleKey ? styleBytes : key === 'npc.png' ? sprite : portrait,
-			)
+			storage.readFile.mockImplementation(async (key) => (key === 'npc.png' ? sprite : portrait))
+			storage.readPublicFile.mockResolvedValue(styleBytes)
 
 			const snapshot = parseImageGenerationSnapshot(
 				type,
@@ -138,7 +138,7 @@ describe('R2ImageGenerationAssets', () => {
 
 			const references = await service.prepareReferences(job, snapshot)
 
-			expect(storage.readFile).toHaveBeenCalledWith(styleKey)
+			expect(storage.readPublicFile).toHaveBeenCalledWith(styleKey)
 			expect(references!.at(-1)).toBe(`data:image/webp;base64,${styleBytes.toString('base64')}`)
 			expect(references).toHaveLength(type === 'scene' ? 3 : 1)
 		},
@@ -204,13 +204,13 @@ describe('R2ImageGenerationAssets', () => {
 		await expect(
 			service.prepareReferences(job, parseImageGenerationSnapshot('emotionSheet', job.input)),
 		).resolves.toEqual([])
-		storage.readFile.mockResolvedValue(portrait)
+		storage.readPublicFile.mockResolvedValue(portrait)
 		const snapshot = parseImageGenerationSnapshot(
 			'emotionSheet',
 			JSON.stringify({ ...emotion, styleAvatarReferenceS3Key: 'avatar-style.jpg' }),
 		)
 		await expect(service.prepareReferences(job, snapshot)).resolves.toHaveLength(1)
-		expect(storage.readFile).toHaveBeenCalledWith('avatar-style.jpg')
+		expect(storage.readPublicFile).toHaveBeenCalledWith('avatar-style.jpg')
 	})
 	it('rejects too many references before reading R2', async () => {
 		const { service, storage, job } = harness()

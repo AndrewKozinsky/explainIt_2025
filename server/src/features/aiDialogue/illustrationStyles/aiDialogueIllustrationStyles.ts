@@ -5,7 +5,6 @@ import { ErrorStatusCode } from 'infrastructure/exceptions/errorStatusCode'
 import { aiDialogueIllustrationStyleCatalog, AiDialogueIllustrationStyleCatalog } from './catalog'
 
 const styleIdPattern = /^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$/
-const styleFilePattern = /^[a-z0-9]+(?:-[a-z0-9]+)*\.(?:webp|png|jpg|jpeg)$/
 
 /** Проверяет каталог без фиксированного списка id, enum БД или внешних запросов. */
 export function getAiDialogueIllustrationStyleCatalog(
@@ -17,7 +16,6 @@ export function getAiDialogueIllustrationStyleCatalog(
 		(style) =>
 			!styleIdPattern.test(style.id) ||
 			style.id.length > 64 ||
-			!styleFilePattern.test(style.file) ||
 			!style.stylePrompt.trim() ||
 			!style.titleKey.trim(),
 	)
@@ -44,25 +42,13 @@ export function getNewAiDialogueIllustrationStyle(id?: string | null) {
 	return style
 }
 
-export function getAiDialogueIllustrationStyleKey(mode: string | undefined, file: string): string {
-	if (!styleFilePattern.test(file)) {
-		throw new CustomError(
-			errorMessage.aiDialogue.invalidIllustrationStyleCatalog,
-			ErrorStatusCode.InternalServerError_500,
-		)
-	}
-
-	return `${getR2EnvironmentPrefix('ai-dialogue-styles', mode)}${file}`
-}
-
-/**
- * Ключ лёгкой версии эталона для переключателя стилей: тот же каталог MODE и постфикс .preview
- * перед расширением (realism.webp → realism.preview.webp). Генератор её не использует.
- * @param mode MODE текущего окружения.
- * @param file Имя эталона из каталога.
- */
-export function getAiDialogueIllustrationStylePreviewKey(mode: string | undefined, file: string): string {
-	return getAiDialogueIllustrationStyleKey(mode, file).replace(/\.([a-z]+)$/, '.preview.$1')
+export function getAiDialogueIllustrationStyleKey(
+	mode: string | undefined,
+	index: number,
+	kind: 'reference' | 'preview' = 'reference',
+): string {
+	const suffix = kind === 'preview' ? '.preview.webp' : '.webp'
+	return `${getR2EnvironmentPrefix('ai-dialogue-styles', mode)}style-${index + 1}${suffix}`
 }
 
 export type AiDialogueImageStyleSnapshot = {
@@ -77,7 +63,10 @@ export function getAiDialogueImageStyleSnapshot(
 	illustrationStyleId: string,
 	mode: string | undefined,
 ): AiDialogueImageStyleSnapshot {
-	const style = getAiDialogueIllustrationStyleCatalog().styles.find((item) => item.id === illustrationStyleId)
+	const { styles } = getAiDialogueIllustrationStyleCatalog()
+	const index = styles.findIndex((style) => style.id === illustrationStyleId)
+
+	const style = styles[index]
 	if (!style) {
 		throw new CustomError(
 			errorMessage.aiDialogue.invalidIllustrationStyleCatalog,
@@ -85,7 +74,7 @@ export function getAiDialogueImageStyleSnapshot(
 		)
 	}
 
-	const styleReferenceS3Key = getAiDialogueIllustrationStyleKey(mode, style.file)
+	const styleReferenceS3Key = getAiDialogueIllustrationStyleKey(mode, index)
 
 	return {
 		illustrationStyleId: style.id,

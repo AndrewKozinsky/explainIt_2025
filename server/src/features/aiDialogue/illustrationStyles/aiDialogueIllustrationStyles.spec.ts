@@ -1,7 +1,6 @@
 import {
 	getAiDialogueIllustrationStyleCatalog,
 	getAiDialogueIllustrationStyleKey,
-	getAiDialogueIllustrationStylePreviewKey,
 	getNewAiDialogueIllustrationStyle,
 	getAiDialogueImageStyleSnapshot,
 } from './aiDialogueIllustrationStyles'
@@ -9,12 +8,12 @@ import { aiDialogueIllustrationStyleCatalog } from './catalog'
 
 describe('AI dialogue illustration style catalog', () => {
 	it.each(['localdev', 'servermaster'])('captures the selected style and both reference roles for %s', (mode) => {
-		for (const style of aiDialogueIllustrationStyleCatalog.styles) {
+		for (const [index, style] of aiDialogueIllustrationStyleCatalog.styles.entries()) {
 			expect(getAiDialogueImageStyleSnapshot(style.id, mode)).toEqual({
 				illustrationStyleId: style.id,
 				stylePrompt: style.stylePrompt,
-				styleAvatarReferenceS3Key: `ai-dialogue-styles/${mode}/${style.file}`,
-				styleSceneReferenceS3Key: `ai-dialogue-styles/${mode}/${style.file}`,
+				styleAvatarReferenceS3Key: `ai-dialogue-styles/${mode}/style-${index + 1}.webp`,
+				styleSceneReferenceS3Key: `ai-dialogue-styles/${mode}/style-${index + 1}.webp`,
 			})
 		}
 	})
@@ -26,7 +25,7 @@ describe('AI dialogue illustration style catalog', () => {
 	})
 
 	it('allows another style and a new default without a database enum or resolver changes', () => {
-		const style = { ...aiDialogueIllustrationStyleCatalog.styles[0], id: 'new-style', file: 'new-style.webp' }
+		const style = { ...aiDialogueIllustrationStyleCatalog.styles[0], id: 'new-style' }
 		const extended = { defaultStyleId: style.id, styles: [...aiDialogueIllustrationStyleCatalog.styles, style] }
 		expect(getAiDialogueIllustrationStyleCatalog(extended)).toBe(extended)
 	})
@@ -51,35 +50,15 @@ describe('AI dialogue illustration style catalog', () => {
 	it.each(['localtest', 'localdev', 'localcheckserver', 'serverdevelop', 'servermaster', 'preview-2'])(
 		'uses the exact MODE %s',
 		(mode) => {
-			expect(getAiDialogueIllustrationStyleKey(mode, 'realism.webp')).toBe(
-				`ai-dialogue-styles/${mode}/realism.webp`,
+			expect(getAiDialogueIllustrationStyleKey(mode, 0)).toBe(`ai-dialogue-styles/${mode}/style-1.webp`)
+			expect(getAiDialogueIllustrationStyleKey(mode, 2, 'preview')).toBe(
+				`ai-dialogue-styles/${mode}/style-3.preview.webp`,
 			)
 		},
 	)
 
-	it.each([
-		{ file: 'realism.webp', previewKey: 'ai-dialogue-styles/localdev/realism.preview.webp' },
-		{ file: 'new-style.png', previewKey: 'ai-dialogue-styles/localdev/new-style.preview.png' },
-	])('places the light preview of $file next to the reference with the .preview postfix', ({ file, previewKey }) => {
-		expect(getAiDialogueIllustrationStylePreviewKey('localdev', file)).toBe(previewKey)
-	})
-
-	it('validates MODE and file name for the preview key like for the reference', () => {
-		expect(() => getAiDialogueIllustrationStylePreviewKey('localdev', '../realism.webp')).toThrow(
-			expect.objectContaining({ statusCode: 500 }),
-		)
-	})
-
-	it.each([
-		{ mode: undefined, file: 'realism.webp' },
-		{ mode: '', file: 'realism.webp' },
-		{ mode: '../localdev', file: 'realism.webp' },
-		{ mode: 'localdev', file: '../realism.webp' },
-		{ mode: 'localdev', file: 'https://example.com/realism.webp' },
-	])('rejects invalid storage configuration %j', ({ mode, file }) => {
-		expect(() => getAiDialogueIllustrationStyleKey(mode, file)).toThrow(
-			expect.objectContaining({ statusCode: 500 }),
-		)
+	it.each([undefined, '', '../localdev'])('rejects invalid MODE %j', (mode) => {
+		expect(() => getAiDialogueIllustrationStyleKey(mode, 0)).toThrow(expect.objectContaining({ statusCode: 500 }))
 	})
 
 	it.each([
@@ -92,10 +71,6 @@ describe('AI dialogue illustration style catalog', () => {
 		{
 			defaultStyleId: 'invalid style',
 			styles: [{ ...aiDialogueIllustrationStyleCatalog.styles[0], id: 'invalid style' }],
-		},
-		{
-			defaultStyleId: 'realism',
-			styles: [{ ...aiDialogueIllustrationStyleCatalog.styles[0], file: '../photo.webp' }],
 		},
 		{ defaultStyleId: 'realism', styles: [{ ...aiDialogueIllustrationStyleCatalog.styles[0], stylePrompt: ' ' }] },
 		{

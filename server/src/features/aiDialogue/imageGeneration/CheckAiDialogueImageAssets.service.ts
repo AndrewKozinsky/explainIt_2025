@@ -41,7 +41,6 @@ export class CheckAiDialogueImageAssets {
 		return { ready: assets.every((asset) => asset.status === 'ready'), assets }
 	}
 
-	/** Проверяет один объект переданным декодером: для эталонов — тем же, что применяет worker. */
 	private async checkSharedImage(
 		asset: keyof DialogueSharedImageKeys,
 		key: string | null,
@@ -52,7 +51,7 @@ export class CheckAiDialogueImageAssets {
 		let bytes: Buffer
 
 		try {
-			bytes = await this.storage.readFile(key)
+			bytes = await this.storage.readPublicFile(key)
 		} catch {
 			return { asset, key, status: 'unavailable' }
 		}

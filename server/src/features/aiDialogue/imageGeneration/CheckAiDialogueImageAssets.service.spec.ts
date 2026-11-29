@@ -16,7 +16,12 @@ describe('read-only dialogue image assets check', () => {
 	})
 
 	function harness() {
-		const storage = { readFile: jest.fn().mockResolvedValue(image), uploadFile: jest.fn(), deleteFile: jest.fn() }
+		const storage = {
+			readPublicFile: jest.fn().mockResolvedValue(image),
+			uploadFile: jest.fn(),
+			deleteFile: jest.fn(),
+		}
+
 		return { storage, check: new CheckAiDialogueImageAssets(storage as unknown as CloudflareS3Service) }
 	}
 
@@ -34,7 +39,7 @@ describe('read-only dialogue image assets check', () => {
 				mime: 'image/png',
 			})),
 		)
-		expect(storage.readFile.mock.calls).toEqual([['avatar.png'], ['scene.webp']])
+		expect(storage.readPublicFile.mock.calls).toEqual([['avatar.png'], ['scene.webp']])
 		expect(storage.uploadFile).not.toHaveBeenCalled()
 		expect(storage.deleteFile).not.toHaveBeenCalled()
 	})
@@ -49,7 +54,7 @@ describe('read-only dialogue image assets check', () => {
 				{ asset: 'sceneStyle', key: null, status: 'unconfigured' },
 			],
 		})
-		expect(storage.readFile).not.toHaveBeenCalled()
+		expect(storage.readPublicFile).not.toHaveBeenCalled()
 	})
 
 	it('checks every style in an extensible catalog without fixed asset names', async () => {
@@ -65,14 +70,14 @@ describe('read-only dialogue image assets check', () => {
 
 		expect(report.ready).toBe(true)
 		expect(report.assets.map((asset) => asset.asset)).toEqual(Object.keys(styles))
-		expect(storage.readFile.mock.calls).toEqual(Object.values(styles).map((key) => [key]))
+		expect(storage.readPublicFile.mock.calls).toEqual(Object.values(styles).map((key) => [key]))
 		expect(storage.uploadFile).not.toHaveBeenCalled()
 		expect(storage.deleteFile).not.toHaveBeenCalled()
 	})
 
 	it('continues after inaccessible objects and does not expose SDK error details', async () => {
 		const { storage, check } = harness()
-		storage.readFile.mockRejectedValueOnce(new Error('secret access key and signed URL'))
+		storage.readPublicFile.mockRejectedValueOnce(new Error('secret access key and signed URL'))
 		const report = await check.checkSharedImageAssets(keys)
 		expect(report.ready).toBe(false)
 		expect(report.assets[0]).toEqual({ asset: 'avatarStyle', key: 'avatar.png', status: 'unavailable' })
@@ -81,7 +86,7 @@ describe('read-only dialogue image assets check', () => {
 	})
 	it('rejects non-images but checks subsequent resources', async () => {
 		const { storage, check } = harness()
-		storage.readFile.mockResolvedValueOnce(Buffer.from('not an image'))
+		storage.readPublicFile.mockResolvedValueOnce(Buffer.from('not an image'))
 		const report = await check.checkSharedImageAssets(keys)
 		expect(report.assets[0].status).toBe('invalid')
 		expect(report.assets[1].status).toBe('ready')
@@ -89,7 +94,7 @@ describe('read-only dialogue image assets check', () => {
 	})
 	it('rejects references too small for the worker', async () => {
 		const { storage, check } = harness()
-		storage.readFile.mockResolvedValue(
+		storage.readPublicFile.mockResolvedValue(
 			await sharp({ create: { width: 120, height: 120, channels: 3, background: 'red' } })
 				.png()
 				.toBuffer(),
@@ -102,7 +107,7 @@ describe('read-only dialogue image assets check', () => {
 		const { storage, check } = harness()
 		const report = await check.checkSharedImageAssets({ avatarStyle: null, sceneStyle: ' ' })
 		expect(report.ready).toBe(false)
-		expect(storage.readFile).not.toHaveBeenCalled()
+		expect(storage.readPublicFile).not.toHaveBeenCalled()
 		expect(report.assets.every((asset) => asset.status === 'unconfigured')).toBe(true)
 	})
 
@@ -112,17 +117,18 @@ describe('read-only dialogue image assets check', () => {
 		const previewImage = await sharp({ create: { width: 480, height: 240, channels: 3, background: 'blue' } })
 			.webp()
 			.toBuffer()
-		storage.readFile.mockImplementation(async (key: string) => (key.includes('.preview.') ? previewImage : image))
+		storage.readPublicFile.mockResolvedValueOnce(image).mockResolvedValueOnce(previewImage)
 
 		const report = await check.checkSharedImageAssets(
 			{ realism: 'realism.webp' },
-			{ 'realism.preview': 'realism.preview.webp' },
+			{ 'realism.preview': 'style-1.preview.webp' },
 		)
 
 		expect(report.ready).toBe(true)
+		expect(storage.readPublicFile.mock.calls).toEqual([['realism.webp'], ['style-1.preview.webp']])
 		expect(report.assets[1]).toEqual({
 			asset: 'realism.preview',
-			key: 'realism.preview.webp',
+			key: 'style-1.preview.webp',
 			status: 'ready',
 			width: 480,
 			height: 240,
@@ -132,14 +138,11 @@ describe('read-only dialogue image assets check', () => {
 
 	it('reports a missing preview without failing the reference checks', async () => {
 		const { storage, check } = harness()
-		storage.readFile.mockImplementation(async (key: string) => {
-			if (key.includes('.preview.')) throw new Error('NoSuchKey')
-			return image
-		})
+		storage.readPublicFile.mockResolvedValueOnce(image).mockRejectedValueOnce(new Error('NoSuchKey'))
 
 		const report = await check.checkSharedImageAssets(
 			{ realism: 'realism.webp' },
-			{ 'realism.preview': 'realism.preview.webp' },
+			{ 'realism.preview': 'style-1.preview.webp' },
 		)
 
 		expect(report.ready).toBe(false)

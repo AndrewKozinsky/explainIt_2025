@@ -45,7 +45,6 @@ describe('image generation prompts', () => {
 	it('retains an already saved style snapshot when the catalog changes', () => {
 		const style = aiDialogueIllustrationStyleCatalog.styles[0]
 		const savedStylePrompt = style.stylePrompt
-		const savedStyleFile = style.file
 		const savedSnapshot = JSON.stringify({
 			...common,
 			...getAiDialogueImageStyleSnapshot(style.id, 'localdev'),
@@ -56,17 +55,15 @@ describe('image generation prompts', () => {
 
 		try {
 			style.stylePrompt = 'Changed catalog style'
-			style.file = 'changed.webp'
 
 			const snapshot = parseImageGenerationSnapshot('emotionSheet', savedSnapshot)
 			const { prompt } = buildImageGenerationInput(snapshot, ['data:image/png;base64,c3R5bGU='])
 
-			expect(snapshot.styleAvatarReferenceS3Key).toBe(`ai-dialogue-styles/localdev/${savedStyleFile}`)
+			expect(snapshot.styleAvatarReferenceS3Key).toBe('ai-dialogue-styles/localdev/style-1.webp')
 			expect(prompt).toContain(savedStylePrompt)
 			expect(prompt).not.toContain('Changed catalog style')
 		} finally {
 			style.stylePrompt = savedStylePrompt
-			style.file = savedStyleFile
 		}
 	})
 
