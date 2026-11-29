@@ -1,57 +1,5 @@
 @use '@/styles/variables' as vars;
 
-.user-avatar-field {
-	position: relative;
-	display: flex;
-	flex-direction: column;
-	width: 100%;
-	min-width: 0;
-	box-sizing: border-box;
-	border-radius: vars.$radius-1;
-	background: white;
-	font-size: 1.4rem;
-	line-height: 1.8rem;
-	text-align: center;
-}
-
-.user-avatar-field--empty {
-	border: 1px solid vars.$grayColor-2;
-}
-
-.file-dropzone.user-avatar-field__dropzone {
-	padding: 0.4rem;
-	border-width: 0;
-	border-radius: 0.5rem 0.5rem 0 0;
-	background-color: vars.$grayColor-1;
-
-	&.file-dropzone--dragging {
-		background-color: vars.$linkColor-1;
-	}
-
-	&.file-dropzone--error {
-		background-color: vars.$dangerColor-4;
-	}
-}
-
-.user-avatar-field__select {
-	position: relative;
-	width: 100%;
-	border-radius: inherit;
-	display: flex;
-	flex: 1;
-	flex-direction: column;
-	box-sizing: border-box;
-
-	&[aria-pressed='true'] {
-		border-color: vars.$linkColor-2;
-
-		.user-avatar-field__caption {
-			background: vars.$linkColor-2;
-			color: white;
-		}
-	}
-}
-
 .user-avatar-field__preview {
 	display: flex;
 	flex-direction: column;
@@ -60,7 +8,7 @@
 	width: 100%;
 	height: 10rem;
 	overflow: hidden;
-	border-radius: 0.5rem 0.5rem 0 0;
+	border-radius: vars.$radius-1;
 
 	img {
 		display: block;
@@ -68,38 +16,4 @@
 		height: 100%;
 		object-fit: contain;
 	}
-}
-
-.user-avatar-field__caption {
-	display: grid;
-	flex: 1;
-	place-items: center;
-	width: 100%;
-	min-height: 4.4rem;
-	box-sizing: border-box;
-	padding: 0.4rem;
-	border-radius: 0 0 0.5rem 0.5rem;
-}
-
-.user-avatar-field__delete {
-	position: absolute;
-	top: 0.4rem;
-	right: 0.4rem;
-	display: grid;
-	place-items: center;
-	width: 3.8rem;
-	height: 3.8rem;
-	box-sizing: border-box;
-	border-radius: vars.$radius-1;
-}
-
-.user-avatar-field__announcement {
-	position: absolute;
-	top: 0;
-	left: 0;
-	width: 1px;
-	height: 1px;
-	overflow: hidden;
-	clip-path: inset(50%);
-	white-space: nowrap;
 }

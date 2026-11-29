@@ -1,12 +1,14 @@
 'use client'
 
 import { useTranslations } from 'next-intl'
+import { useUserAvatarField } from '@/entities/user/ui/UserAvatarField/fn/useUserAvatarField'
 import UserAvatarField from '@/entities/user/ui/UserAvatarField/UserAvatarField'
 import type { UserModel } from '@/entities/user/UserService'
 import { useUser } from '@/shared/api/auth/UserProvider'
 import { getProfileErrorText } from './fn/profileFormState'
 import { useUserProfileForm } from './fn/useUserProfileForm'
 import AvatarPresetPicker from './ui/AvatarPresetPicker'
+import ProfileAvatarField from './ui/ProfileAvatarField'
 import UserGenderField from './ui/UserGenderField'
 import './UserAppearanceForm.scss'
 
@@ -28,7 +30,7 @@ function AppearanceFields({ user, variant, genderLabel, ariaLabel }: UserAppeara
 	const showPresets = variant === 'profile'
 	const { state, isSaving, presets, changeGender, selectPreset } = useUserProfileForm(user, showPresets)
 	const selectedId = state.pendingPresetId ?? user.avatarPresetId
-	const avatarField = <UserAvatarField variant={variant} selected={selectedId === null} disabled={isSaving} />
+	const avatar = useUserAvatarField(user, { selected: selectedId === null, disabled: isSaving })
 
 	return (
 		<section
@@ -55,7 +57,7 @@ function AppearanceFields({ user, variant, genderLabel, ariaLabel }: UserAppeara
 						onRetry={() => void presets.refetch()}
 						onSelect={selectPreset}
 					>
-						{avatarField}
+						<ProfileAvatarField {...avatar} />
 					</AvatarPresetPicker>
 					<p
 						className={`user-appearance-form__status${state.status === 'error' ? ' user-appearance-form__status--error' : ''}`}
@@ -66,7 +68,11 @@ function AppearanceFields({ user, variant, genderLabel, ariaLabel }: UserAppeara
 					</p>
 				</>
 			) : (
-				avatarField
+				<UserAvatarField
+					photoUrl={avatar.photoUrl}
+					disabled={avatar.isDisabled}
+					onUploadFile={avatar.uploadPhoto}
+				/>
 			)}
 		</section>
 	)
