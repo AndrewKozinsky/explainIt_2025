@@ -16,8 +16,8 @@ import type { StartDialogueOptions } from './useStartDialogueOptions'
 /**
  * Хук клика по карточке сценария диалога.
  *
- * Клик выбирает сценарий и открывает окно запуска. Кнопка запуска проверяет вход,
- * затем создаёт диалог и переадресовывает на него.
+ * Клик открывает окно входа для гостя или окно запуска для авторизованного пользователя.
+ * При запуске хук повторно проверяет вход, создаёт диалог и переходит к нему.
  */
 export function useAiDialogueScenarioClick() {
 	const router = useRouter()
@@ -35,12 +35,20 @@ export function useAiDialogueScenarioClick() {
 		setIsLoginModalOpen(false)
 	}, [])
 
-	const onScenarioClick = useCallback(function (scenarioId: number) {
-		if (isCreating.current) return
+	const onScenarioClick = useCallback(
+		function (scenarioId: number) {
+			if (isCreating.current) return
 
-		setSelectedScenarioId(scenarioId)
-		capturePosthogEvent({ name: 'scenario_opened', scenario_id: scenarioId })
-	}, [])
+			if (!user) {
+				setIsLoginModalOpen(true)
+				return
+			}
+
+			setSelectedScenarioId(scenarioId)
+			capturePosthogEvent({ name: 'scenario_opened', scenario_id: scenarioId })
+		},
+		[user],
+	)
 
 	const closeScenarioModal = useCallback(function () {
 		if (!isCreating.current) setSelectedScenarioId(null)

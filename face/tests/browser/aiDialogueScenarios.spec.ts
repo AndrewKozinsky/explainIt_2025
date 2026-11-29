@@ -178,7 +178,7 @@ async function setup(
 test('desktop groups preserve server order and have four equal columns, counts and 2:1 covers', async ({
 	page,
 }, testInfo) => {
-	const h = await setup(page)
+	const h = await setup(page, { authenticated: true })
 	await expect(page.locator('.public-scenario-card')).toHaveCount(6)
 	await expect(page.locator('.public-scenario-group__heading')).toHaveText(['Поездка за границу2', 'Еда и покупки4'])
 	await expect(page.locator('.public-scenario-group__description')).toHaveText(['Пригодится перед поездкой.'])
@@ -221,9 +221,9 @@ test('desktop groups preserve server order and have four equal columns, counts a
 		'Проверьте себя в этой ситуации: реплики только на слух, ответы без исправлений. Выбранный уровень нельзя менять.',
 	)
 	await expect(page.locator('.modal .label-with-field__description')).toHaveText('Можно изменить во время разговора')
-	await expect(page.getByRole('radio', { name: 'Реализм', exact: true })).toBeChecked()
-	await expect(page.getByRole('radio')).toHaveCount(3)
-	await expect(page.getByRole('region', { name: 'Ваш облик' })).toHaveCount(0)
+	const styles = page.getByRole('radiogroup', { name: 'Стиль иллюстраций' })
+	await expect(styles.getByRole('radio', { name: 'Реализм', exact: true })).toBeChecked()
+	await expect(styles.getByRole('radio')).toHaveCount(3)
 	const previews = page.locator('.illustration-style-switcher__preview')
 	for (const preview of await previews.all()) {
 		const box = (await preview.boundingBox())!
@@ -234,11 +234,6 @@ test('desktop groups preserve server order and have four equal columns, counts a
 		.screenshot({ path: testInfo.outputPath('scenario-start-modal-desktop.png') })
 
 	expect(h.posts).toHaveLength(0)
-	await page.getByRole('button', { name: /Начать диалог$/ }).click()
-	await expect(page.getByText('Войдите в учётную запись', { exact: true })).toBeVisible()
-	await expect(page.locator('.modal')).toHaveCount(1)
-
-	expect(h.posts).toHaveLength(0)
 	await page.locator('.modal__close-button').click()
 	await page.screenshot({ path: testInfo.outputPath('scenario-groups-desktop.png'), fullPage: true })
 
@@ -246,11 +241,31 @@ test('desktop groups preserve server order and have four equal columns, counts a
 	expect(h.errors).toEqual([])
 })
 
+test('a guest opens the sign-in prompt directly from a scenario card', async ({ page }) => {
+	const h = await setup(page)
+	const card = page.getByRole('button', { name: titles[0], exact: true })
+	await card.click()
+	await expect(page.getByRole('heading', { name: 'Войдите в учётную запись' })).toBeVisible()
+	await expect(page.getByRole('button', { name: 'Войти', exact: true })).toBeVisible()
+	await expect(page.getByRole('button', { name: 'Регистрация', exact: true })).toBeVisible()
+	await expect(page.locator('.start-dialogue-modal')).toHaveCount(0)
+	expect(h.styleRequests()).toBe(0)
+	expect(h.posts).toHaveLength(0)
+
+	await page.locator('.modal__close-button').click()
+	await expect(page.locator('.modal')).toHaveCount(0)
+	await expect(card).toBeEnabled()
+	await card.focus()
+	await page.keyboard.press('Enter')
+	await expect(page.getByRole('heading', { name: 'Войдите в учётную запись' })).toBeVisible()
+	expect(h.errors).toEqual([])
+})
+
 test('mobile cards stay within the viewport and keep their cover slot after image errors', async ({
 	page,
 }, testInfo) => {
 	await page.setViewportSize({ width: 390, height: 844 })
-	const h = await setup(page, { brokenCover: true })
+	const h = await setup(page, { authenticated: true, brokenCover: true })
 	await expect(page.locator('.public-scenario-card')).toHaveCount(6)
 	await expect.poll(() => h.coverRequests()).toBeGreaterThan(0)
 	const cards = page.locator('.public-scenario-card')
@@ -262,7 +277,7 @@ test('mobile cards stay within the viewport and keep their cover slot after imag
 	expect(cover.width / cover.height).toBeCloseTo(2)
 	await page.screenshot({ path: testInfo.outputPath('scenario-groups-mobile.png'), fullPage: true })
 	await cards.first().click()
-	await expect(page.getByRole('radio')).toHaveCount(3)
+	await expect(page.getByRole('radiogroup', { name: 'Стиль иллюстраций' }).getByRole('radio')).toHaveCount(3)
 	await expect(page.getByRole('button', { name: /Начать диалог$/ })).toBeVisible()
 	const modal = (await page.locator('.start-dialogue-modal').boundingBox())!
 	expect(modal.x).toBeGreaterThanOrEqual(0)
@@ -511,7 +526,7 @@ test('style selection supports keyboard input, persists across reloads and sends
 })
 
 test('an unavailable saved style falls back to the server default without overwriting storage', async ({ page }) => {
-	const h = await setup(page, { defaultStyleId: 'drawing' })
+	const h = await setup(page, { authenticated: true, defaultStyleId: 'drawing' })
 	await page.evaluate(() => localStorage.setItem('lastAiDialogueIllustrationStyle', 'removed-style'))
 	await page.getByRole('button', { name: titles[0], exact: true }).click()
 	await expect(page.getByRole('radio', { name: 'Рисунок', exact: true })).toBeChecked()
@@ -520,7 +535,7 @@ test('an unavailable saved style falls back to the server default without overwr
 })
 
 test('a failed catalog can be retried and creation waits for a valid style', async ({ page }) => {
-	const h = await setup(page, { failStyles: true })
+	const h = await setup(page, { authenticated: true, failStyles: true })
 	await page.getByRole('button', { name: titles[0], exact: true }).click()
 	await expect(page.getByText('Не удалось загрузить стили.', { exact: true })).toBeVisible()
 	const start = page.getByRole('button', { name: /Начать диалог$/ })
@@ -533,7 +548,7 @@ test('a failed catalog can be retried and creation waits for a valid style', asy
 })
 
 test('an empty style catalog keeps creation disabled', async ({ page }) => {
-	const h = await setup(page, { emptyStyles: true })
+	const h = await setup(page, { authenticated: true, emptyStyles: true })
 	await page.getByRole('button', { name: titles[0], exact: true }).click()
 	await expect(page.getByText('Нет доступных стилей.', { exact: true })).toBeVisible()
 	await expect(page.getByRole('button', { name: /Начать диалог$/ })).toBeDisabled()
@@ -557,9 +572,9 @@ test('broken previews preserve their slots and allow choosing a style by its lab
 test('an open selector does not automatically reload the catalog', async ({ page }) => {
 	const now = new Date()
 	await page.clock.install({ time: now })
-	const h = await setup(page)
+	const h = await setup(page, { authenticated: true })
 	await page.getByRole('button', { name: titles[0], exact: true }).click()
-	await expect(page.getByRole('radio')).toHaveCount(3)
+	await expect(page.getByRole('radiogroup', { name: 'Стиль иллюстраций' }).getByRole('radio')).toHaveCount(3)
 	await page.getByText('Акварель', { exact: true }).click()
 	await expect(page.locator('.illustration-style-switcher__preview img').first()).toHaveAttribute('src', /revision=1/)
 	await page.clock.fastForward(7 * 60 * 60_000)
@@ -571,10 +586,11 @@ test('an open selector does not automatically reload the catalog', async ({ page
 })
 
 test('style titles and the selector label are translated on the client', async ({ page }) => {
-	const h = await setup(page, { locale: 'en' })
+	const h = await setup(page, { authenticated: true, locale: 'en' })
 	await page.locator('.public-scenario-card').first().click()
-	await expect(page.getByRole('radiogroup', { name: 'Illustration style' })).toBeVisible()
-	await expect(page.getByRole('radio')).toHaveCount(3)
+	const styles = page.getByRole('radiogroup', { name: 'Illustration style' })
+	await expect(styles).toBeVisible()
+	await expect(styles.getByRole('radio')).toHaveCount(3)
 	await expect(page.getByRole('radio', { name: 'Realism', exact: true })).toBeChecked()
 	await expect(page.getByRole('radio', { name: 'Watercolor', exact: true })).toBeVisible()
 	expect(h.errors).toEqual([])
