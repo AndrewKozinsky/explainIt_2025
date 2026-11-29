@@ -1,9 +1,26 @@
 @use 'variables' as vars;
 @use 'mixins' as mix;
 @use 'sass:color';
+@use 'sass:map';
 
 // ОБЩИЕ СТИЛИ ДЛЯ РАЗЛИЧНЫХ КОМПОНЕНТОВ.
 // ОНИ БУДУТ ВКЛЮЧАТЬСЯ В КОНКРЕТНЫЕ КЛАССЫ
+
+@mixin focus-outline($tone: dark) {
+	$colors: (
+		'dark': rgba(black, .15),
+		'light': rgba(white, .3),
+		'accent': rgba(vars.$accentColor-2, .5),
+		'blue': rgba(vars.$linkColor-2, .3),
+	);
+	$outline-color: map.get($colors, '#{$tone}');
+
+	@if $outline-color == null {
+		@error 'Expected dark, light, accent or blue, got #{$tone}.';
+	}
+
+	outline: 4px solid $outline-color;
+}
 
 @mixin link() {
 	color: vars.$linkColor-2;
