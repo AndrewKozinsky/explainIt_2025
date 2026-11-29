@@ -17,7 +17,7 @@ function createHarness(illustrationStyleId = 'realism', mode = 'localdev') {
 		aiDialogue: {
 			findUniqueOrThrow: jest.fn().mockResolvedValue({
 				illustration_style_id: illustrationStyleId,
-				user: { avatar_preset_id: 'female-2', avatar_s3_key: 'retained.webp' },
+				user: { avatar_preset_id: 'female-1', avatar_s3_key: 'retained.webp' },
 			}),
 		},
 		aiDialogueCharacter: {
@@ -112,7 +112,7 @@ describe('AiDialogueTurnRepository', () => {
 					styleSceneReferenceS3Key: `ai-dialogue-styles/${mode}/${style.file}`,
 				})
 				if (job.data.type === 'scene') {
-					expect(snapshot).toHaveProperty('userAvatarS3Key', `user-avatars-shared/${mode}/female-2.jpg`)
+					expect(snapshot).toHaveProperty('userAvatarS3Key', `user-avatars-shared/${mode}/female-1.jpg`)
 				}
 			}
 			expect(tx.imageGenerationJob.create).toHaveBeenCalledTimes(2)
@@ -163,9 +163,9 @@ describe('AiDialogueTurnRepository', () => {
 
 	it.each([
 		{
-			avatar_preset_id: 'female-2',
+			avatar_preset_id: 'female-1',
 			avatar_s3_key: 'retained.webp',
-			expectedKey: 'user-avatars-shared/localdev/female-2.jpg',
+			expectedKey: 'user-avatars-shared/localdev/female-1.jpg',
 		},
 		{ avatar_preset_id: null, avatar_s3_key: 'uploaded.webp', expectedKey: 'uploaded.webp' },
 	])('persists scene metadata and the selected avatar $expectedKey in the same transaction', async (profile) => {

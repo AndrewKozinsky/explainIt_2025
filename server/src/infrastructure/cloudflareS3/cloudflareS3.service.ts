@@ -9,6 +9,26 @@ import {
 import { getSignedUrl } from '@aws-sdk/s3-request-presigner'
 import { Injectable } from '@nestjs/common'
 import { MainConfigService } from '../mainConfig/mainConfig.service'
+import { getPublicFileUrl } from './publicFileUrl'
+import type { ReadableStream } from 'node:stream/web'
+
+const maxReadBytes = 32 * 1024 * 1024
+
+async function readBody(body: AsyncIterable<Uint8Array>): Promise<Buffer> {
+	const chunks: Buffer[] = []
+
+	let size = 0
+
+	for await (const chunk of body) {
+		size += chunk.length
+		if (size > maxReadBytes) {
+			throw new Error('R2 image is too large')
+		}
+		chunks.push(Buffer.from(chunk))
+	}
+
+	return Buffer.concat(chunks)
+}
 
 /** Окно, внутри которого getFileUrl возвращает одну и ту же ссылку на файл. */
 export const signedFileUrlWindowSeconds = 6 * 60 * 60
@@ -104,21 +124,30 @@ export class CloudflareS3Service {
 			{ abortSignal: AbortSignal.timeout(60_000) },
 		)
 
-		const limit = 32 * 1024 * 1024
-		if (!response.Body || (response.ContentLength ?? 0) > limit) {
+		if (!response.Body || (response.ContentLength ?? 0) > maxReadBytes) {
 			if (response.Body instanceof Readable) response.Body.destroy()
 			throw new Error('R2 image missing or too large')
 		}
-		const chunks: Buffer[] = []
-		let size = 0
 
-		for await (const chunk of response.Body as AsyncIterable<Uint8Array>) {
-			size += chunk.length
-			if (size > limit) throw new Error('R2 image is too large')
-			chunks.push(Buffer.from(chunk))
+		return readBody(response.Body as AsyncIterable<Uint8Array>)
+	}
+
+	async readPublicFile(fileKey: string): Promise<Buffer> {
+		const response = await fetch(getPublicFileUrl(fileKey), {
+			redirect: 'error',
+			signal: AbortSignal.timeout(60_000),
+		})
+		if (!response.ok) {
+			await response.body?.cancel()
+			throw new Error(`Public R2 read failed with HTTP ${response.status}`)
 		}
 
-		return Buffer.concat(chunks)
+		if (!response.body || Number(response.headers.get('content-length')) > maxReadBytes) {
+			await response.body?.cancel()
+			throw new Error('R2 image missing or too large')
+		}
+
+		return readBody(Readable.fromWeb(response.body as ReadableStream<Uint8Array>))
 	}
 
 	/** Читает ограниченную страницу ключей и времени изменения; не загружает содержимое объектов. */

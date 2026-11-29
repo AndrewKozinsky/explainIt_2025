@@ -1,6 +1,7 @@
 import { randomUUID } from 'node:crypto'
 import { Injectable } from '@nestjs/common'
 import { ImageGenerationAssetsRepository } from 'repo/aiDialogue/imageGenerationAssets.repository'
+import { isAvatarPresetS3Key } from 'features/user/avatarPresets'
 import { CloudflareS3Service } from 'infrastructure/cloudflareS3/cloudflareS3.service'
 import { MainConfigService } from 'infrastructure/mainConfig/mainConfig.service'
 import { ImageGenerationJob } from 'prisma/generated/client'
@@ -58,7 +59,7 @@ export class R2ImageGenerationAssets extends ImageGenerationAssets {
 	}
 
 	/**
-	 * Читает приватные объекты R2 и готовит data URI для сохранённого снимка задания.
+	 * Читает объекты R2 и готовит data URI для сохранённого снимка задания.
 	 * Для сцены порядок: пользователь, нейтральные ячейки NPC, необязательный эталон стиля.
 	 * Проверяет владельца сцены и соответствие NPC; для спрайта загружает только эталон стиля.
 	 * @param job Задание с идентификатором сообщения-владельца сцены.
@@ -101,7 +102,11 @@ export class R2ImageGenerationAssets extends ImageGenerationAssets {
 			return null
 		}
 
-		const images = [await userAvatarReference(await this.storage.readFile(snapshot.userAvatarS3Key))]
+		const avatarKey = snapshot.userAvatarS3Key
+		const avatarBytes = isAvatarPresetS3Key(avatarKey)
+			? await this.storage.readPublicFile(avatarKey)
+			: await this.storage.readFile(avatarKey)
+		const images = [await userAvatarReference(avatarBytes)]
 		for (const key of sheets) images.push(await neutralNpcReference(await this.storage.readFile(key)))
 		if (snapshot.styleSceneReferenceS3Key) images.push(await this.readReference(snapshot.styleSceneReferenceS3Key))
 

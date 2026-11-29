@@ -20,7 +20,7 @@
     "loading": "Fertige Avatare werden geladen…",
     "loadError": "Fertige Avatare konnten nicht geladen werden.",
     "retry": "Erneut versuchen",
-    "presetLabel": "{gender, select, MALE {Männliches Porträt {number}} other {Weibliches Porträt {number}}}",
+    "presetLabel": "{gender, select, MALE {Männliches Porträt} other {Weibliches Porträt}}",
     "imageUnavailable": "Bild nicht verfügbar",
     "ownPhoto": "Eigenes Foto",
     "deleteOwnPhoto": "Eigenes Foto löschen",

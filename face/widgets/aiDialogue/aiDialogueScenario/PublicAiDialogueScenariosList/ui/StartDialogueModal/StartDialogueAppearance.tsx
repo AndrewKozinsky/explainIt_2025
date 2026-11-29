@@ -1,51 +1,30 @@
-import { useId } from 'react'
+import { useId, useState } from 'react'
 import { useTranslations } from 'next-intl'
 import { useUser } from '@/shared/api/auth/UserProvider'
-import BaseButton from '@/shared/ui/formRelated/buttons/BaseButton/BaseButton'
-import { TrashButtonIcon } from '@/shared/ui/icons/buttonIcons/standard/TrashButtonIcon'
 import UserAppearanceForm from '@/widgets/UserAppearanceForm/UserAppearanceForm'
 
-export default function StartDialogueAppearance({ disabled }: { disabled: boolean }) {
-	const t = useTranslations('aiDialogueScenariosList.startModal.appearance')
-	const tAvatar = useTranslations('mePage.avatar')
-	const user = useUser()
-	const titleId = useId()
+type Props = { disabled: boolean }
 
+export default function StartDialogueAppearance({ disabled }: Props) {
+	const user = useUser()
 	if (!user) return null
+
+	return <AppearanceForUser key={user.id} disabled={disabled} hasUploadedPhoto={user.uploadedAvatarUrl !== null} />
+}
+
+function AppearanceForUser({ disabled, hasUploadedPhoto }: Props & { hasUploadedPhoto: boolean }) {
+	const t = useTranslations('aiDialogueScenariosList.startModal.appearance')
+	const titleId = useId()
+	// Reevaluate on the next opening so a successful upload stays visible in the current modal.
+	const [showAppearance] = useState(() => !hasUploadedPhoto)
+	if (!showAppearance) return null
 
 	return (
 		<section className='start-dialogue-modal__appearance' aria-labelledby={titleId}>
 			<h3 id={titleId} className='start-dialogue-modal__appearance-title'>
 				{t('title')}
 			</h3>
-			<UserAppearanceForm
-				variant='photo-only'
-				genderLabel={t('genderLabel')}
-				disabled={disabled}
-				renderPhotoField={(field, avatar) => (
-					<div className='start-dialogue-modal__appearance-photo'>
-						<p>{t('photoHint')}</p>
-						{avatar.photoUrl ? (
-							<div className='start-dialogue-modal__appearance-preview' aria-busy={avatar.deleting}>
-								{field}
-								<BaseButton
-									type='button'
-									theme='regular'
-									extraClass='start-dialogue-modal__appearance-delete'
-									aria-label={tAvatar('deleteOwnPhoto')}
-									title={tAvatar(avatar.deleting ? 'deleting' : 'deleteOwnPhoto')}
-									disabled={avatar.isDisabled}
-									onClick={avatar.deletePhoto}
-								>
-									<TrashButtonIcon />
-								</BaseButton>
-							</div>
-						) : (
-							field
-						)}
-					</div>
-				)}
-			/>
+			<UserAppearanceForm genderLabel={t('genderLabel')} avatarLabel={t('photoHint')} disabled={disabled} />
 		</section>
 	)
 }

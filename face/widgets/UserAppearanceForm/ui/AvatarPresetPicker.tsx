@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react'
 import { useTranslations } from 'next-intl'
-import type { AvatarPresetId, AvatarPresetModel, UserModel } from '@/entities/user/UserService'
+import type { AvatarPresetId, AvatarPresetModel } from '@/entities/user/UserService'
 import BaseButton from '@/shared/ui/formRelated/buttons/BaseButton/BaseButton'
 import LabelWithField from '@/shared/ui/formRelated/LabelWithField/LabelWithField'
 import AvatarPresetCard from './AvatarPresetCard'
@@ -8,7 +8,7 @@ import './AvatarPresetPicker.scss'
 
 type AvatarPresetPickerProps = {
 	children: ReactNode
-	user: UserModel
+	label: string
 	selectedId: AvatarPresetId | null
 	presets: AvatarPresetModel[]
 	disabled: boolean
@@ -20,7 +20,7 @@ type AvatarPresetPickerProps = {
 }
 
 function AvatarPresetPicker(props: AvatarPresetPickerProps) {
-	const { children, user, selectedId, presets, disabled, loading, error, refreshing, onRetry, onSelect } = props
+	const { children, label, selectedId, presets, disabled, loading, error, refreshing, onRetry, onSelect } = props
 	const t = useTranslations('mePage.avatar')
 
 	function renderPreset(preset: AvatarPresetModel) {
@@ -28,7 +28,6 @@ function AvatarPresetPicker(props: AvatarPresetPickerProps) {
 			<AvatarPresetCard
 				key={preset.id}
 				preset={preset}
-				gender={user.gender}
 				selected={selectedId === preset.id}
 				disabled={disabled}
 				onSelect={() => onSelect(preset.id)}
@@ -37,7 +36,7 @@ function AvatarPresetPicker(props: AvatarPresetPickerProps) {
 	}
 
 	return (
-		<LabelWithField label={t('label')} block>
+		<LabelWithField label={label} block>
 			{loading && <p role='status'>{t('loading')}</p>}
 			{error && <CatalogError refreshing={refreshing} onRetry={onRetry} />}
 			<div className='avatar-preset-picker__cards'>

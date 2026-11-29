@@ -14,7 +14,7 @@ export interface AiDialogueVisualsOutModel {
      * @minimum 1
      */
   dialogueId: number;
-  /** Подписанная ссылка на общий нейтральный аватар пользователя. */
+  /** Ссылка на выбранный портрет пользователя. Публичная для готового портрета и временная для своего фото. */
   userAvatarUrl: string;
   /** NPC диалога и их спрайты */
   characters: AiDialogueCharacterVisualOutModel[];

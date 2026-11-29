@@ -14,7 +14,5 @@ export type AvatarPresetOutModelId = typeof AvatarPresetOutModelId[keyof typeof 
 
 export const AvatarPresetOutModelId = {
   'male-1': 'male-1',
-  'male-2': 'male-2',
   'female-1': 'female-1',
-  'female-2': 'female-2',
 } as const;

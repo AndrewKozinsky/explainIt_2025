@@ -1,20 +1,19 @@
 @use '@/styles/variables' as vars;
 
 .avatar-preset-picker__cards {
-	display: flex;
-	flex-wrap: wrap;
+	display: grid;
+	grid-template-columns: minmax(0, 2fr) repeat(2, minmax(0, 1fr));
+	max-width: 42.4rem;
 	gap: 1.2rem;
 }
 
 .avatar-preset-picker__own-photo {
 	display: flex;
-	flex: 0 1 20rem;
 	min-width: 0;
 }
 
 .avatar-preset-picker__preset {
 	display: flex;
-	flex: 0 1 10rem;
 	flex-direction: column;
 	min-width: 0;
 	box-sizing: border-box;
@@ -67,4 +66,14 @@
 	flex-direction: column;
 	align-items: flex-start;
 	gap: 1rem;
+}
+
+@media (max-width: 490px) {
+	.avatar-preset-picker__cards {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+
+	.avatar-preset-picker__own-photo {
+		grid-column: 1 / -1;
+	}
 }

@@ -2,6 +2,7 @@ import { CommandHandler, ICommand, ICommandHandler } from '@nestjs/cqrs'
 import { AiDialogueVisualsRepository } from 'repo/aiDialogue/aiDialogueVisuals.repository'
 import { getUserAvatarS3Key } from 'features/user/avatarPresets'
 import { CloudflareS3Service } from 'infrastructure/cloudflareS3/cloudflareS3.service'
+import { getPublicFileUrl } from 'infrastructure/cloudflareS3/publicFileUrl'
 import { CustomError } from 'infrastructure/exceptions/customErrors'
 import { errorMessage } from 'infrastructure/exceptions/errorMessage'
 import { ErrorStatusCode } from 'infrastructure/exceptions/errorStatusCode'
@@ -26,7 +27,7 @@ export class GetAiDialogueVisualsHandler implements ICommandHandler<
 		private readonly config: MainConfigService,
 	) {}
 
-	/** Проверяет владельца до подписания URL; выдаёт только публичные метаданные и временные ссылки. */
+	/** Проверяет владельца диалога перед формированием ссылок на изображения. */
 	async execute(command: GetAiDialogueVisualsCommand): Promise<AiDialogueVisualsOutModel> {
 		const dialogue = await this.repository.getDialogueVisuals(command.dialogueId)
 		if (!dialogue) throw new CustomError(errorMessage.aiDialogue.notFound, ErrorStatusCode.NotFound_404)
@@ -48,9 +49,15 @@ export class GetAiDialogueVisualsHandler implements ICommandHandler<
 					}
 				: null
 
+		const avatarKey = getUserAvatarS3Key(dialogue.user, this.config.get().mode)
+		const userAvatarUrl =
+			dialogue.user.avatar_preset_id === null
+				? await this.storage.getFileUrl(avatarKey)
+				: getPublicFileUrl(avatarKey)
+
 		return {
 			dialogueId: dialogue.id,
-			userAvatarUrl: await this.storage.getFileUrl(getUserAvatarS3Key(dialogue.user, this.config.get().mode)),
+			userAvatarUrl,
 			characters: await Promise.all(
 				dialogue.AiDialogueCharacter.map(async (character) => ({
 					id: character.id,

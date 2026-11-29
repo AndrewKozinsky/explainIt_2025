@@ -20,7 +20,7 @@
     "loading": "Hazır avatarlar yükleniyor…",
     "loadError": "Hazır avatarlar yüklenemedi.",
     "retry": "Tekrar dene",
-    "presetLabel": "{gender, select, MALE {Erkek portresi {number}} other {Kadın portresi {number}}}",
+    "presetLabel": "{gender, select, MALE {Erkek portresi} other {Kadın portresi}}",
     "imageUnavailable": "Görsel kullanılamıyor",
     "ownPhoto": "Kendi fotoğrafınız",
     "deleteOwnPhoto": "Kendi fotoğrafınızı silin",

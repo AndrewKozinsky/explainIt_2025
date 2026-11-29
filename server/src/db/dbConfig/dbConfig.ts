@@ -30,7 +30,7 @@ export const bdConfig = {
 			avatarUrl: {
 				type: 'string',
 				required: true,
-				description: 'Temporary URL of the current user avatar',
+				description: 'URL of the selected avatar. Public for a preset and temporary for a custom photo.',
 				example: 'https://storage.example.com/avatar.webp',
 			},
 			uploadedAvatarUrl: {
@@ -42,7 +42,7 @@ export const bdConfig = {
 			avatarPresetId: {
 				type: 'enum',
 				enumName: 'AvatarPresetId',
-				variants: ['male-1', 'male-2', 'female-1', 'female-2'],
+				variants: ['male-1', 'female-1'],
 				required: true,
 				description: 'ID of a prepared avatar; null selects the saved custom photo',
 				example: 'female-1',
@@ -1513,7 +1513,8 @@ export const bdConfig = {
 			userAvatarUrl: {
 				type: 'string',
 				required: true,
-				description: 'Подписанная ссылка на общий нейтральный аватар пользователя.',
+				description:
+					'Ссылка на выбранный портрет пользователя. Публичная для готового портрета и временная для своего фото.',
 				example: 'https://r2.example/avatar.jpg?signature=temporary',
 			},
 		},

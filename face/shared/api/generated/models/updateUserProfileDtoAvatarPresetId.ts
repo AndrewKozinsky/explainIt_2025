@@ -15,7 +15,5 @@ export type UpdateUserProfileDtoAvatarPresetId = typeof UpdateUserProfileDtoAvat
 
 export const UpdateUserProfileDtoAvatarPresetId = {
   'male-1': 'male-1',
-  'male-2': 'male-2',
   'female-1': 'female-1',
-  'female-2': 'female-2',
 } as const;

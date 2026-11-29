@@ -5,12 +5,9 @@
 	flex-direction: column;
 	gap: 2.4rem;
 	width: 100%;
+	max-width: 64.8rem;
 	font-size: 1.6rem;
 	line-height: 2.2rem;
-}
-
-.user-appearance-form--profile {
-	max-width: 64.8rem;
 }
 
 .user-appearance-form__status {

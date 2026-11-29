@@ -20,7 +20,7 @@
     "loading": "Loading ready-made avatars…",
     "loadError": "Could not load ready-made avatars.",
     "retry": "Retry",
-    "presetLabel": "{gender, select, MALE {Male portrait {number}} other {Female portrait {number}}}",
+    "presetLabel": "{gender, select, MALE {Male portrait} other {Female portrait}}",
     "imageUnavailable": "Image unavailable",
     "ownPhoto": "Your photo",
     "deleteOwnPhoto": "Delete your photo",

@@ -17,6 +17,7 @@ Cloudflare R2 предназначен для `immersia.site`. При работ
 Публичная статика `immersia.site` размещается отдельно в бакете `immersia-public` и доступна через
 `https://files.immersia.site/`. Её адреса собраны в `face/shared/utils/filesUrls.ts`.
 Медали сценариев также хранятся в `immersia-public`: `ai-dialogue-scenario-medals/<MODE>/<scenarioSlug>/<LEVEL>.webp`.
+Готовые портреты пользователей хранятся там же по ключам `user-avatars-shared/<MODE>/<файл>`.
 Сервер формирует постоянные ссылки через `getPublicFileUrl` в `infrastructure/cloudflareS3/publicFileUrl.ts`;
 подпись и запрос к S3 не требуются. Для каждого сценария предусмотрены отдельные пять файлов A1–C1.
 
@@ -27,12 +28,12 @@ Cloudflare R2 предназначен для `immersia.site`. При работ
 используется регион, он входит в путь категории перед `MODE`. Новые категории именуются строчными буквами
 с дефисами между словами.
 
-| Файл | Ключ внутри `immersia-private` |
-|---|---|
-| Готовый аватар для локальной разработки | `user-avatars-shared/localdev/male-1.jpg` |
-| Тот же аватар для опубликованной версии | `user-avatars-shared/servermaster/male-1.jpg` |
-| Пользовательская фотография | `user-avatars/uploads/<REGION>/<MODE>/<userId>/<uuid>.webp` |
-| Обложка публичной книги | `public-books-covers/<MODE>/<язык>/<имя файла>` |
+| Файл | Бакет | Ключ |
+|---|---|---|
+| Готовый аватар для локальной разработки | `immersia-public` | `user-avatars-shared/localdev/male-1.jpg` |
+| Тот же аватар для опубликованной версии | `immersia-public` | `user-avatars-shared/servermaster/male-1.jpg` |
+| Пользовательская фотография | `immersia-private` | `user-avatars/uploads/<REGION>/<MODE>/<userId>/<uuid>.webp` |
+| Обложка публичной книги | `immersia-private` | `public-books-covers/<MODE>/<язык>/<имя файла>` |
 
 Для построения префикса сервер использует `getR2EnvironmentPrefix` из
 `server/src/infrastructure/cloudflareS3/r2EnvironmentPrefix.ts`. Имя окружения начинается с латинской буквы

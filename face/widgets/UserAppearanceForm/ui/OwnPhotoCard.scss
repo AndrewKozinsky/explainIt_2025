@@ -1,6 +1,6 @@
 @use '@/styles/variables' as vars;
 
-.profile-avatar-field {
+.own-photo-card {
 	position: relative;
 	display: flex;
 	flex-direction: column;
@@ -14,11 +14,11 @@
 	text-align: center;
 }
 
-.profile-avatar-field--empty {
+.own-photo-card--empty {
 	border: 1px solid vars.$grayColor-2;
 }
 
-.file-dropzone.profile-avatar-field__media {
+.file-dropzone.own-photo-card__media {
 	padding: 0.4rem;
 	border-width: 0;
 	border-radius: 0.5rem 0.5rem 0 0;
@@ -33,7 +33,7 @@
 	}
 }
 
-.profile-avatar-field__select {
+.own-photo-card__select {
 	position: relative;
 	width: 100%;
 	border-radius: inherit;
@@ -42,21 +42,21 @@
 	flex-direction: column;
 	box-sizing: border-box;
 
-	.profile-avatar-field__media {
+	.own-photo-card__media {
 		border-radius: 0.5rem 0.5rem 0 0;
 	}
 
 	&[aria-pressed='true'] {
 		border-color: vars.$linkColor-2;
 
-		.profile-avatar-field__caption {
+		.own-photo-card__caption {
 			background: vars.$linkColor-2;
 			color: white;
 		}
 	}
 }
 
-.profile-avatar-field__caption {
+.own-photo-card__caption {
 	display: grid;
 	flex: 1;
 	place-items: center;
@@ -67,7 +67,7 @@
 	border-radius: 0 0 0.5rem 0.5rem;
 }
 
-.profile-avatar-field__delete {
+.own-photo-card__delete {
 	position: absolute;
 	top: 0.4rem;
 	right: 0.4rem;
@@ -79,7 +79,7 @@
 	border-radius: vars.$radius-1;
 }
 
-.profile-avatar-field__announcement {
+.own-photo-card__announcement {
 	position: absolute;
 	top: 0;
 	left: 0;

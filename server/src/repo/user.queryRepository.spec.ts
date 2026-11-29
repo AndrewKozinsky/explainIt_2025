@@ -10,14 +10,18 @@ import { UserQueryRepository } from './user.queryRepository'
 
 describe('user output mapping', () => {
 	it.each([
-		{ avatar_preset_id: 'male-1', avatar_s3_key: null, expected: 'user-avatars-shared/servermaster/male-1.jpg' },
-		{ avatar_preset_id: null, avatar_s3_key: 'custom-key', expected: 'custom-key' },
+		{
+			avatar_preset_id: 'male-1',
+			avatar_s3_key: null,
+			expected: 'https://files.immersia.site/user-avatars-shared/servermaster/male-1.jpg',
+		},
+		{ avatar_preset_id: null, avatar_s3_key: 'custom-key', expected: 'signed:custom-key' },
 		{
 			avatar_preset_id: 'female-1',
 			avatar_s3_key: 'custom-key',
-			expected: 'user-avatars-shared/servermaster/female-1.jpg',
+			expected: 'https://files.immersia.site/user-avatars-shared/servermaster/female-1.jpg',
 		},
-	])('signs the selected source without exposing private fields', async ({ expected, ...avatar }) => {
+	])('uses public preset URLs and signs only uploaded photos', async ({ expected, ...avatar }) => {
 		const user: User = {
 			id: 1,
 			email: 'test@example.com',
@@ -45,7 +49,7 @@ describe('user output mapping', () => {
 
 		const result = await repository.getUserById(1)
 
-		expect(storage.getFileUrl).toHaveBeenCalledWith(expected)
+		expect(storage.getFileUrl.mock.calls).toEqual(avatar.avatar_s3_key ? [[avatar.avatar_s3_key]] : [])
 		expect(result).toEqual({
 			id: 1,
 			email: 'test@example.com',
@@ -53,7 +57,7 @@ describe('user output mapping', () => {
 			balance: 100,
 			gender: 'FEMALE',
 			avatarPresetId: avatar.avatar_preset_id,
-			avatarUrl: `signed:${expected}`,
+			avatarUrl: expected,
 			uploadedAvatarUrl: avatar.avatar_s3_key ? `signed:${avatar.avatar_s3_key}` : null,
 			preferences: { [GENERATE_SCENE_IMAGE]: false },
 		})

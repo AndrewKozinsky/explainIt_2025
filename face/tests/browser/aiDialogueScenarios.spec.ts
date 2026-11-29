@@ -1,5 +1,6 @@
 import { resolve } from 'node:path'
 import { expect, type Page, test } from '@playwright/test'
+import type { UserModel } from '@/entities/user/UserService'
 import { EXAM_MIN_REPLIES } from '@/widgets/aiDialogue/aiDialogueExam/fn/examProgress'
 
 const titles = [
@@ -60,6 +61,21 @@ async function setup(
 	const errors: string[] = []
 
 	page.on('pageerror', (error) => errors.push(error.message))
+
+	await page.route('**/api/user/avatar-presets', (route) =>
+		route.fulfill({
+			json: [
+				{ id: 'male-1', gender: 'MALE', avatarUrl: '/test-portrait-male.svg' },
+				{ id: 'female-1', gender: 'FEMALE', avatarUrl: '/test-portrait-female.svg' },
+			],
+		}),
+	)
+	await page.route('**/test-portrait-*.svg', (route) =>
+		route.fulfill({
+			contentType: 'image/svg+xml',
+			body: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="50" cy="50" r="50" fill="#a6b7b4"/></svg>',
+		}),
+	)
 
 	await page.route('**/test-style-*.webp*', (route) => {
 		if (options.brokenStyle) return route.abort()
@@ -326,7 +342,7 @@ test('authenticated creation blocks duplicate clicks, recovers from errors and n
 	expect(h.errors).toEqual([])
 })
 
-test('the appearance section saves gender and switches between upload and preview with photo deletion', async ({
+test('the appearance section saves gender and portraits and supports uploading and deleting a photo', async ({
 	page,
 }, testInfo) => {
 	const h = await setup(page, { authenticated: true })
@@ -334,13 +350,13 @@ test('the appearance section saves gender and switches between upload and previe
 		'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR4nGNQilrwHwAD2gIcrgiWcgAAAABJRU5ErkJggg==',
 		'base64',
 	)
-	const profile = {
+	const profile: UserModel = {
 		id: 7,
 		email: 'fixture@example.test',
 		isUserConfirmed: true,
 		balance: 100,
-		gender: 'FEMALE',
-		avatarPresetId: 'female-1',
+		gender: 'MALE',
+		avatarPresetId: 'male-1',
 		avatarUrl: '/preset.jpg',
 		uploadedAvatarUrl: null,
 		preferences: {},
@@ -348,14 +364,17 @@ test('the appearance section saves gender and switches between upload and previe
 	const updates: unknown[] = []
 	const photoRequests: string[] = []
 	await page.route('**/api/user/me', (route) => {
-		updates.push(route.request().postDataJSON())
+		const update = route.request().postDataJSON()
+		updates.push(update)
+		profile.gender = update.gender ?? (update.avatarPresetId === 'male-1' ? 'MALE' : 'FEMALE')
+		profile.avatarPresetId = profile.gender === 'MALE' ? 'male-1' : 'female-1'
 		return route.fulfill({ json: profile })
 	})
 	await page.route('**/api/user/me/avatar', (route) => {
 		const method = route.request().method()
 		photoRequests.push(method)
-		const uploadedAvatarUrl = method === 'POST' ? '/test-uploaded-avatar.png' : null
-		return route.fulfill({ json: { ...profile, uploadedAvatarUrl } })
+		profile.uploadedAvatarUrl = method === 'POST' ? '/test-uploaded-avatar.png' : null
+		return route.fulfill({ json: profile })
 	})
 	await page.route('**/test-uploaded-avatar.png', (route) => route.fulfill({ body: photo, contentType: 'image/png' }))
 	await page.getByRole('button', { name: titles[0], exact: true }).click()
@@ -363,17 +382,22 @@ test('the appearance section saves gender and switches between upload and previe
 	await expect(appearance.getByText('Персонажи будут учитывать выбранный пол в разговоре.')).toBeVisible()
 	await expect(appearance.getByText('Добавьте фото, чтобы увидеть себя уже на первой иллюстрации.')).toBeVisible()
 	await expect(appearance.getByRole('radio', { name: 'Мужской' })).toBeChecked()
+	const malePortrait = appearance.getByRole('button', { name: 'Мужской портрет', exact: true })
+	const femalePortrait = appearance.getByRole('button', { name: 'Женский портрет', exact: true })
+	await expect(appearance.locator('.avatar-preset-picker__preset')).toHaveCount(2)
+	await expect(malePortrait).toHaveAttribute('aria-pressed', 'true')
 	await appearance.screenshot({ path: testInfo.outputPath('scenario-user-appearance.png') })
 	await appearance.getByRole('radio', { name: 'Женский' }).check()
 	await expect.poll(() => updates).toEqual([{ gender: 'FEMALE' }])
 	await expect(appearance.getByRole('radio', { name: 'Женский' })).toBeChecked()
+	await expect(femalePortrait).toHaveAttribute('aria-pressed', 'true')
 
 	const upload = appearance.getByRole('button', { name: 'Выбрать файл', exact: true })
 	await expect(upload).toBeEnabled()
 	await appearance
 		.locator('input[type="file"]')
 		.setInputFiles({ name: 'profile.png', mimeType: 'image/png', buffer: photo })
-	const preview = appearance.getByRole('img', { name: 'Своё фото' })
+	const preview = appearance.getByRole('button', { name: 'Своё фото', exact: true }).locator('img')
 	await expect(preview).toBeVisible()
 	await expect(preview).toHaveJSProperty('naturalWidth', 1)
 	await expect(upload).toHaveCount(0)
@@ -381,7 +405,25 @@ test('the appearance section saves gender and switches between upload and previe
 	await appearance.getByRole('button', { name: 'Удалить своё фото' }).click()
 	await expect(upload).toBeEnabled()
 	await expect(preview).toHaveCount(0)
-	expect(photoRequests).toEqual(['POST', 'DELETE'])
+	await malePortrait.click()
+	await expect.poll(() => updates.at(-1)).toEqual({ avatarPresetId: 'male-1' })
+	await expect(malePortrait).toHaveAttribute('aria-pressed', 'true')
+	await expect(appearance.getByRole('radio', { name: 'Мужской' })).toBeChecked()
+
+	await page.locator('.modal__close-button').click()
+	await page.getByRole('button', { name: titles[0], exact: true }).click()
+	await expect(upload).toBeEnabled()
+	await appearance
+		.locator('input[type="file"]')
+		.setInputFiles({ name: 'profile.png', mimeType: 'image/png', buffer: photo })
+	await expect(preview).toBeVisible()
+	await expect(malePortrait).toHaveAttribute('aria-pressed', 'true')
+	await page.locator('.modal__close-button').click()
+	await page.getByRole('button', { name: titles[0], exact: true }).click()
+	await expect(page.locator('.start-dialogue-modal')).toBeVisible()
+	await expect(appearance).toHaveCount(0)
+	await expect(page.getByRole('button', { name: /Начать диалог$/ })).toBeEnabled()
+	expect(photoRequests).toEqual(['POST', 'DELETE', 'POST'])
 	expect(h.posts).toHaveLength(0)
 	expect(h.errors).toEqual([])
 })

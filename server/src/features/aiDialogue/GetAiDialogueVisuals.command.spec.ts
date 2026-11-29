@@ -62,7 +62,7 @@ describe('GetAiDialogueVisuals', () => {
 			{ messageId: 3, generationStatus: 'waitingDependencies', image: null },
 			{ messageId: 4, generationStatus: null, image: null },
 		])
-		expect(storage.getFileUrl).toHaveBeenCalledTimes(2)
+		expect(storage.getFileUrl.mock.calls).toEqual([['private.png']])
 		expect(result).not.toHaveProperty('user_id')
 		expect(result.characters[0].emotionSheet).not.toHaveProperty('s3_key')
 	})
@@ -82,7 +82,7 @@ describe('GetAiDialogueVisuals', () => {
 		dialogue.AiDialogueMessage = []
 		const result = await service.execute(new GetAiDialogueVisualsCommand(7, 1))
 		expect(result).toMatchObject({
-			userAvatarUrl: 'signed:user-avatars-shared/localdev/male-1.jpg',
+			userAvatarUrl: 'https://files.immersia.site/user-avatars-shared/localdev/male-1.jpg',
 			characters: [],
 			scenes: [],
 		})

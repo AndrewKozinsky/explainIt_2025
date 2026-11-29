@@ -27,7 +27,7 @@ export interface UserOutModel {
      * @nullable
      */
   avatarPresetId?: string | null;
-  /** Temporary URL of the current user avatar */
+  /** URL of the selected avatar. Public for a preset and temporary for a custom photo. */
   avatarUrl: string;
   /**
      * Temporary URL of the saved custom photo, including when a preset is selected

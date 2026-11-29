@@ -10,6 +10,10 @@ export class AvatarPresetOutModel {
 	@ApiProperty(getApiPropertyOptions(bdConfig.User.dbFields.gender))
 	gender: UserGender
 
-	@ApiProperty(getApiPropertyOptions(bdConfig.User.dtoProps.avatarUrl))
+	@ApiProperty({
+		...getApiPropertyOptions(bdConfig.User.dtoProps.avatarUrl),
+		description: 'Public URL of the avatar preset',
+		example: 'https://files.immersia.site/user-avatars-shared/servermaster/male-1.jpg',
+	})
 	avatarUrl: string
 }

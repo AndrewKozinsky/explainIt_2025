@@ -128,8 +128,8 @@ describe('user profile changes', () => {
 	})
 
 	it.each([
-		['MALE', 'female-2', 'FEMALE'],
-		['FEMALE', 'male-2', 'MALE'],
+		['MALE', 'female-1', 'FEMALE'],
+		['FEMALE', 'male-1', 'MALE'],
 	] as const)('sets the gender of %s to match the selected %s preset', async (gender, presetId, presetGender) => {
 		const h = harness()
 		h.user.avatar_s3_key = 'old-photo'
@@ -152,9 +152,9 @@ describe('user profile changes', () => {
 	})
 
 	it.each([
-		['FEMALE', 'male-2', 'female-1'],
-		['MALE', 'female-2', 'male-1'],
-		['FEMALE', 'female-2', undefined],
+		['FEMALE', 'male-1', 'female-1'],
+		['MALE', 'female-1', 'male-1'],
+		['FEMALE', 'female-1', undefined],
 		['FEMALE', null, undefined],
 		['MALE', null, undefined],
 	] as const)(
@@ -189,42 +189,47 @@ describe('user profile changes', () => {
 		},
 	)
 
-	it.each([{}, { gender: null }, { avatarPresetId: 3 }, { gender: 'OTHER' }, { avatarPresetId: 'unknown' }])(
-		'rejects invalid or empty input %j before touching the database',
-		async (input) => {
-			const h = harness()
-			await expect(h.update.execute(new UpdateUserProfileCommand(1, input as never))).rejects.toThrow()
-			expect(h.repository.updateProfile).not.toHaveBeenCalled()
-		},
-	)
+	it.each([
+		{},
+		{ gender: null },
+		{ avatarPresetId: 3 },
+		{ gender: 'OTHER' },
+		{ avatarPresetId: 'unknown' },
+		{ avatarPresetId: 'male-2' },
+		{ avatarPresetId: 'female-2' },
+	])('rejects invalid or empty input %j before touching the database', async (input) => {
+		const h = harness()
+		await expect(h.update.execute(new UpdateUserProfileCommand(1, input as never))).rejects.toThrow()
+		expect(h.repository.updateProfile).not.toHaveBeenCalled()
+	})
 
 	it('does not clean old photos after a failed update or missing user', async () => {
 		const h = harness()
 		h.repository.updateProfile.mockRejectedValueOnce(new Error('DB unavailable'))
-		await expect(h.update.execute(new UpdateUserProfileCommand(1, { avatarPresetId: 'male-2' }))).rejects.toThrow()
+		await expect(h.update.execute(new UpdateUserProfileCommand(1, { avatarPresetId: 'male-1' }))).rejects.toThrow()
 		h.repository.updateProfile.mockResolvedValueOnce(null as never)
-		await expect(h.update.execute(new UpdateUserProfileCommand(1, { avatarPresetId: 'male-2' }))).rejects.toThrow()
+		await expect(h.update.execute(new UpdateUserProfileCommand(1, { avatarPresetId: 'male-1' }))).rejects.toThrow()
 		expect(h.cleanup.cleanupReplacedPhoto).not.toHaveBeenCalled()
 	})
 
 	it.each(['localtest', 'localdev', 'localcheckserver', 'serverdevelop', 'servermaster', 'preview-2'])(
-		'returns the four shared presets for %s',
+		'returns the two shared presets for %s',
 		async (mode) => {
-			const h = harness()
 			const config = { get: () => ({ mode }) } as unknown as MainConfigService
-			const handler = new GetAvatarPresetsHandler(h.storage as unknown as CloudflareS3Service, config)
+			const handler = new GetAvatarPresetsHandler(config)
 			const presets = await handler.execute()
-			expect(presets.map((preset) => [preset.id, preset.gender])).toEqual([
-				['male-1', 'MALE'],
-				['male-2', 'MALE'],
-				['female-1', 'FEMALE'],
-				['female-2', 'FEMALE'],
+			expect(presets).toEqual([
+				{
+					id: 'male-1',
+					gender: 'MALE',
+					avatarUrl: `https://files.immersia.site/user-avatars-shared/${mode}/male-1.jpg`,
+				},
+				{
+					id: 'female-1',
+					gender: 'FEMALE',
+					avatarUrl: `https://files.immersia.site/user-avatars-shared/${mode}/female-1.jpg`,
+				},
 			])
-			expect(presets[0]).toEqual({
-				id: 'male-1',
-				gender: 'MALE',
-				avatarUrl: `signed:user-avatars-shared/${mode}/male-1.jpg`,
-			})
 		},
 	)
 })
@@ -254,7 +259,7 @@ describe('avatar photo processing and upload', () => {
 		},
 	)
 
-	it.each(['female-2', null])('preserves the active selection %s when saving a photo', async (presetId) => {
+	it.each(['female-1', null])('preserves the active selection %s when saving a photo', async (presetId) => {
 		const h = harness()
 		h.user.avatar_preset_id = presetId
 		const result = await h.upload.execute(new UploadUserAvatarCommand(1, { buffer: await photo(600, 800) }))
@@ -354,7 +359,7 @@ describe('deleting a user photo', () => {
 	it.each([
 		['MALE', null, 'male-1'],
 		['FEMALE', null, 'female-1'],
-		['FEMALE', 'female-2', undefined],
+		['FEMALE', 'female-1', undefined],
 	])('uses the locked profile to select a preset for %s and previous selection %s', async (gender, preset, next) => {
 		const previous = { gender, avatar_preset_id: preset, avatar_s3_key: 'old-photo' }
 		const tx = {

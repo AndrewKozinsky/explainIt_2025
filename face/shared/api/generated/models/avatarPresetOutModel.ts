@@ -13,6 +13,6 @@ export interface AvatarPresetOutModel {
   id: AvatarPresetOutModelId;
   /** User gender; selecting an avatar preset also sets its gender */
   gender: AvatarPresetOutModelGender;
-  /** Temporary URL of the current user avatar */
+  /** Public URL of the avatar preset */
   avatarUrl: string;
 }

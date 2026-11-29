@@ -20,7 +20,7 @@ export function mapToAvatarPreset(raw: AvatarPresetOutModel): AvatarPresetModel 
 }
 
 function mapAvatarPresetId(id: string | null | undefined): AvatarPresetId | null {
-	if (id === 'male-1' || id === 'male-2' || id === 'female-1' || id === 'female-2') return id
+	if (id === 'male-1' || id === 'female-1') return id
 
 	return null
 }

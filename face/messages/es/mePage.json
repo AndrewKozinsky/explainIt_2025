@@ -20,7 +20,7 @@
     "loading": "Cargando avatares predefinidos…",
     "loadError": "No se pudieron cargar los avatares predefinidos.",
     "retry": "Reintentar",
-    "presetLabel": "{gender, select, MALE {Retrato masculino {number}} other {Retrato femenino {number}}}",
+    "presetLabel": "{gender, select, MALE {Retrato masculino} other {Retrato femenino}}",
     "imageUnavailable": "Imagen no disponible",
     "ownPhoto": "Tu foto",
     "deleteOwnPhoto": "Eliminar tu foto",

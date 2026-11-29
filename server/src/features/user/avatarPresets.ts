@@ -1,12 +1,12 @@
-import { getR2EnvironmentPrefix } from 'infrastructure/cloudflareS3/r2EnvironmentPrefix'
+import { getR2EnvironmentPrefix, isR2EnvironmentSegment } from 'infrastructure/cloudflareS3/r2EnvironmentPrefix'
 import type { UserGender } from 'prisma/generated/client'
+
+const avatarPresetCategory = 'user-avatars-shared'
 
 /** Shared assets are uploaded separately; profile changes must never delete them. */
 export const avatarPresets = [
 	{ id: 'male-1', gender: 'MALE', file: 'male-1.jpg' },
-	{ id: 'male-2', gender: 'MALE', file: 'male-2.jpg' },
 	{ id: 'female-1', gender: 'FEMALE', file: 'female-1.jpg' },
-	{ id: 'female-2', gender: 'FEMALE', file: 'female-2.jpg' },
 ] as const satisfies ReadonlyArray<{ id: string; gender: UserGender; file: string }>
 
 export function getAvatarPreset(id: string) {
@@ -18,7 +18,18 @@ export function getDefaultAvatarPresetId(gender: UserGender): (typeof avatarPres
 }
 
 export function getAvatarPresetS3Key(preset: (typeof avatarPresets)[number], mode: string | undefined): string {
-	return `${getR2EnvironmentPrefix('user-avatars-shared', mode)}${preset.file}`
+	return `${getR2EnvironmentPrefix(avatarPresetCategory, mode)}${preset.file}`
+}
+
+export function isAvatarPresetS3Key(key: string): boolean {
+	const [category, mode, file, extra] = key.split('/')
+
+	return (
+		category === avatarPresetCategory &&
+		isR2EnvironmentSegment(mode) &&
+		extra === undefined &&
+		avatarPresets.some((preset) => preset.file === file)
+	)
 }
 
 /** Resolves the selected profile avatar; a preset takes precedence over a retained upload. */

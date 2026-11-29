@@ -79,7 +79,7 @@ const user: UserModel = {
 	isUserConfirmed: true,
 	balance: 100,
 	gender: 'MALE',
-	avatarPresetId: null,
+	avatarPresetId: 'male-1',
 	avatarUrl: '',
 	uploadedAvatarUrl: null,
 	preferences: {},

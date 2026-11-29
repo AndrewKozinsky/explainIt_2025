@@ -4,11 +4,11 @@ import type { useUserAvatarField } from '@/entities/user/ui/UserAvatarField/fn/u
 import UserAvatarField from '@/entities/user/ui/UserAvatarField/UserAvatarField'
 import BaseButton from '@/shared/ui/formRelated/buttons/BaseButton/BaseButton'
 import { TrashButtonIcon } from '@/shared/ui/icons/buttonIcons/standard/TrashButtonIcon'
-import './ProfileAvatarField.scss'
+import './OwnPhotoCard.scss'
 
-type ProfileAvatarFieldProps = ReturnType<typeof useUserAvatarField>
+type OwnPhotoCardProps = ReturnType<typeof useUserAvatarField>
 
-function ProfileAvatarField(props: ProfileAvatarFieldProps) {
+function OwnPhotoCard(props: OwnPhotoCardProps) {
 	const { photoUrl, selected, isDisabled, deleting, selectPhoto, deletePhoto, uploadPhoto } = props
 	const t = useTranslations('mePage.avatar')
 
@@ -17,21 +17,21 @@ function ProfileAvatarField(props: ProfileAvatarFieldProps) {
 			photoUrl={photoUrl}
 			photoAlt=''
 			disabled={isDisabled}
-			extraClass='profile-avatar-field__media'
+			extraClass='own-photo-card__media'
 			onUploadFile={uploadPhoto}
 		/>
 	)
 
-	const caption = <span className='profile-avatar-field__caption'>{t('ownPhoto')}</span>
+	const caption = <span className='own-photo-card__caption'>{t('ownPhoto')}</span>
 
 	return (
-		<div className={cn('profile-avatar-field', !photoUrl && 'profile-avatar-field--empty')}>
+		<div className={cn('own-photo-card', !photoUrl && 'own-photo-card--empty')}>
 			{photoUrl ? (
 				<>
 					<BaseButton
 						type='button'
 						theme='outline'
-						extraClass='profile-avatar-field__select'
+						extraClass='own-photo-card__select'
 						aria-pressed={selected}
 						disabled={isDisabled}
 						onClick={selectPhoto}
@@ -42,7 +42,7 @@ function ProfileAvatarField(props: ProfileAvatarFieldProps) {
 					<BaseButton
 						type='button'
 						theme='regular'
-						extraClass='profile-avatar-field__delete'
+						extraClass='own-photo-card__delete'
 						aria-label={t('deleteOwnPhoto')}
 						title={t('deleteOwnPhoto')}
 						disabled={isDisabled}
@@ -50,7 +50,7 @@ function ProfileAvatarField(props: ProfileAvatarFieldProps) {
 					>
 						<TrashButtonIcon />
 					</BaseButton>
-					<span className='profile-avatar-field__announcement' role='status'>
+					<span className='own-photo-card__announcement' role='status'>
 						{deleting && t('deleting')}
 					</span>
 				</>
@@ -64,4 +64,4 @@ function ProfileAvatarField(props: ProfileAvatarFieldProps) {
 	)
 }
 
-export default ProfileAvatarField
+export default OwnPhotoCard

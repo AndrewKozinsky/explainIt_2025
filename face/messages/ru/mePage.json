@@ -20,7 +20,7 @@
     "loading": "Загружаем готовые аватары…",
     "loadError": "Не удалось загрузить готовые аватары.",
     "retry": "Повторить",
-    "presetLabel": "{gender, select, MALE {Мужской портрет {number}} other {Женский портрет {number}}}",
+    "presetLabel": "{gender, select, MALE {Мужской портрет} other {Женский портрет}}",
     "imageUnavailable": "Изображение недоступно",
     "ownPhoto": "Своё фото",
     "deleteOwnPhoto": "Удалить своё фото",

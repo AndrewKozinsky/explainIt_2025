@@ -2,7 +2,7 @@ import type { UploadProgressCallbacks } from '@/shared/api/uploadWithProgress'
 import type { ApiResult } from '@/shared/utils/fetchData/executeApiCall'
 
 export type UserGender = 'MALE' | 'FEMALE'
-export type AvatarPresetId = 'male-1' | 'male-2' | 'female-1' | 'female-2'
+export type AvatarPresetId = 'male-1' | 'female-1'
 
 export const GENERATE_SCENE_IMAGE = 'ai-dialogue-generate-scene-image'
 

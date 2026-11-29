@@ -7,6 +7,8 @@ import { MainConfigService } from '../mainConfig/mainConfig.service'
 import { CloudflareS3Service } from './cloudflareS3.service'
 
 describe('bounded R2 reads', () => {
+	afterEach(() => jest.restoreAllMocks())
+
 	function harness() {
 		const config = {
 			get: () => ({
@@ -69,6 +71,30 @@ describe('bounded R2 reads', () => {
 		send.mockResolvedValue({ Body: Readable.from([Buffer.alloc(33 * 1024 * 1024)]) } as never)
 
 		await expect(service.readFile('large.png')).rejects.toThrow('large')
+	})
+
+	it('reads public objects through the CDN without using S3 credentials', async () => {
+		const { service, send } = harness()
+		const fetch = jest.spyOn(globalThis, 'fetch').mockResolvedValue(new Response('public bytes'))
+
+		await expect(service.readPublicFile('user-avatars-shared/localdev/male-1.jpg')).resolves.toEqual(
+			Buffer.from('public bytes'),
+		)
+		expect(fetch).toHaveBeenCalledWith('https://files.immersia.site/user-avatars-shared/localdev/male-1.jpg', {
+			redirect: 'error',
+			signal: expect.any(AbortSignal),
+		})
+		expect(send).not.toHaveBeenCalled()
+	})
+
+	it('rejects HTTP errors and oversized public objects', async () => {
+		const { service } = harness()
+		jest.spyOn(globalThis, 'fetch')
+			.mockResolvedValueOnce(new Response(null, { status: 404 }))
+			.mockResolvedValueOnce(new Response('bytes', { headers: { 'content-length': String(33 * 1024 * 1024) } }))
+
+		await expect(service.readPublicFile('missing.jpg')).rejects.toThrow('HTTP 404')
+		await expect(service.readPublicFile('large.jpg')).rejects.toThrow('large')
 	})
 
 	describe('windowed signed URLs', () => {

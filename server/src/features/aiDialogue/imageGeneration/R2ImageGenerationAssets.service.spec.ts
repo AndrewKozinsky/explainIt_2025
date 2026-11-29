@@ -61,7 +61,9 @@ function harness() {
 		]),
 		saveImageAndMarkJobReady: jest.fn().mockResolvedValue(true),
 	}
-	const storage = { readFile: jest.fn(), uploadFile: jest.fn(), deleteFile: jest.fn() }
+
+	const storage = { readFile: jest.fn(), readPublicFile: jest.fn(), uploadFile: jest.fn(), deleteFile: jest.fn() }
+
 	const service = new R2ImageGenerationAssets(
 		repository as unknown as ImageGenerationAssetsRepository,
 		storage as unknown as CloudflareS3Service,
@@ -90,9 +92,25 @@ describe('R2ImageGenerationAssets', () => {
 			parseImageGenerationSnapshot('scene', JSON.stringify(scene)),
 		)
 		expect(storage.readFile.mock.calls).toEqual([['user.jpg'], ['npc.png'], ['style.png']])
+		expect(storage.readPublicFile).not.toHaveBeenCalled()
 		expect(references).toHaveLength(3)
 		expect(references![0]).toBe(`data:image/jpeg;base64,${portrait.toString('base64')}`)
 		expect(references![1]).toMatch(/^data:image\/png;base64,/)
+	})
+
+	it('uses the saved public portrait key as a reference for a scene', async () => {
+		const { service, storage, job } = harness()
+		job.message_id = 3
+		const userAvatarS3Key = 'user-avatars-shared/servermaster/female-1.jpg'
+		storage.readPublicFile.mockResolvedValue(portrait)
+		storage.readFile.mockImplementation(async (key) => (key === 'npc.png' ? sprite : portrait))
+		const snapshot = parseImageGenerationSnapshot('scene', JSON.stringify({ ...scene, userAvatarS3Key }))
+
+		const references = await service.prepareReferences(job, snapshot)
+
+		expect(storage.readPublicFile.mock.calls).toEqual([[userAvatarS3Key]])
+		expect(storage.readFile.mock.calls).toEqual([['npc.png'], ['style.png']])
+		expect(references?.[0]).toBe(`data:image/jpeg;base64,${portrait.toString('base64')}`)
 	})
 
 	it.each(['emotionSheet', 'scene'])(
