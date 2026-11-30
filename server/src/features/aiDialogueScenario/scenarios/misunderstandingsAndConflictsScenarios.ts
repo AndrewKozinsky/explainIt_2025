@@ -32,29 +32,41 @@ export const misunderstandingsAndConflictsScenarios: AiDialogueScenarioSeedData[
 			ru: 'Например: поклонница начинает цитировать реплику из сериала и просит её закончить',
 		}),
 		conversationGoals: localizedList({
-			en: ['Explain that she has the wrong person', 'Play along and sign an autograph', 'Ask who you look like'],
+			en: [
+				'Explain that the fan has mistaken you for someone else. Introduce yourself as Sasha and ask in a separate turn what about your appearance reminded her of the actor.',
+				'Find out what the fan likes about the show. Ask about her favourite character without spoilers and, separately, which episode she recommends starting with.',
+				'Play along with the fan and find out what made your character memorable to her. Jokingly thank her for recognising you and ask in a separate turn which scene with your character she remembers best.',
+			],
 			es: [
-				'Explicar que te confunde con otra persona',
-				'Seguirle el juego y firmar un autógrafo',
-				'Preguntar a quién te pareces',
+				'Explicar que la fan te ha confundido con otra persona. Presentarte como Sasha y preguntar por separado qué rasgo de tu aspecto le recordó al actor.',
+				'Averiguar qué le gusta a la fan de la serie. Preguntar cuál es su personaje favorito sin que te cuente la trama y, por separado, con qué episodio te recomienda empezar.',
+				'Seguirle el juego a la fan y averiguar por qué recuerda a tu personaje. Darle las gracias en broma por reconocerte y preguntar por separado qué escena con tu personaje recuerda mejor.',
 			],
 			fr: [
-				'Expliquer qu’elle se trompe de personne',
-				'Jouer le jeu et signer un autographe',
-				'Demander à qui vous ressemblez',
+				'Expliquer à la fan qu’elle vous a pris pour quelqu’un d’autre. Vous présenter sous le prénom de Sasha et demander séparément quel détail de votre apparence lui a rappelé le comédien.',
+				'Découvrir ce qui plaît à la fan dans la série. Lui demander quel est son personnage préféré, sans spoilers, puis lui demander séparément par quel épisode commencer.',
+				'Jouer le jeu avec la fan et découvrir ce qui l’a marquée chez votre personnage. Lui dire en plaisantant que son attention vous fait plaisir et demander séparément quelle scène avec votre personnage elle retient le mieux.',
 			],
 			de: [
-				'Erklären, dass sie Sie verwechselt',
-				'Mitspielen und ein Autogramm geben',
-				'Fragen, wem Sie ähnlich sehen',
+				'Der Zuschauerin erklären, dass sie Sie mit jemand anderem verwechselt. Sich als Sasha vorstellen und gesondert fragen, was an Ihrem Aussehen sie an den Schauspieler erinnert hat.',
+				'Herausfinden, was der Zuschauerin an der Serie gefällt. Ohne Spoiler nach ihrer Lieblingsfigur fragen und gesondert nach der Folge, mit der Sie am besten anfangen.',
+				'Bei der Zuschauerin mitspielen und herausfinden, was ihr an Ihrer Figur in Erinnerung geblieben ist. Sich scherzhaft dafür bedanken, dass sie Sie erkannt hat, und gesondert fragen, an welche Szene mit Ihrer Figur sie sich am besten erinnert.',
 			],
 			it: [
-				'Spiegare che si sta sbagliando persona',
-				'Stare al gioco e firmare un autografo',
-				'Chiedere a chi assomigli',
+				'Spiegare alla fan che ti ha scambiato per un’altra persona. Presentarti come Sasha e chiedere a parte quale dettaglio del tuo aspetto le ha ricordato l’attore.',
+				'Scoprire che cosa piace alla fan della serie. Chiederle del suo personaggio preferito senza spoiler e, a parte, da quale episodio consiglia di cominciare.',
+				'Stare al gioco con la fan e scoprire che cosa le è rimasto impresso del tuo personaggio. Ringraziarla per averti riconosciuto, scherzando, e chiederle a parte quale scena con il tuo personaggio ricorda meglio.',
 			],
-			tr: ['Sizi başkasıyla karıştırdığını açıklamak', 'Oyuna uyup imza vermek', 'Kime benzediğinizi sormak'],
-			ru: ['Объяснить, что вас перепутали', 'Подыграть и дать автограф', 'Расспросить, на кого вы похожи'],
+			tr: [
+				'Hayrana sizi başka biriyle karıştırdığını açıklamak. Kendinizi Saşa olarak tanıtmak ve görünüşünüzün hangi özelliğinin ona oyuncuyu hatırlattığını ayrı bir soruda sormak.',
+				'Hayranın dizide neyi sevdiğini öğrenmek. Hikâyeyi açık etmeden en sevdiği karakteri sormak ve hangi bölümden başlamanızı önerdiğini ayrıca öğrenmek.',
+				'Hayrana ayak uydurup karakterinizin onda nasıl bir iz bıraktığını öğrenmek. Sizi tanıdığı için şakayla teşekkür etmek ve karakterinizin hangi sahnesini en iyi hatırladığını ayrıca sormak.',
+			],
+			ru: [
+				'Объяснить поклоннице, что она приняла вас за другого человека. Представиться Сашей и отдельной репликой спросить, что в вашей внешности напомнило ей актёра.',
+				'Узнать, чем поклоннице нравится сериал. Спросить о её любимом персонаже без спойлеров, а отдельной репликой — с какой серии она советует начать.',
+				'Подыграть поклоннице и узнать, чем ей запомнился ваш персонаж. В шутку поблагодарить её за то, что она вас узнала, и отдельной репликой спросить, какую сцену с вашим персонажем она помнит лучше всего.',
+			],
 		}),
 		trainedSkills: localized({
 			en: 'Disagree politely, clear up a misunderstanding and joke about it',
@@ -99,13 +111,34 @@ export const misunderstandingsAndConflictsScenarios: AiDialogueScenarioSeedData[
 			ru: 'Например: у пирамид гид уверяет, что официальный вход закрыт',
 		}),
 		conversationGoals: localizedList({
-			en: ['Firmly say no and walk away', 'Agree on the price in advance', 'Haggle'],
-			es: ['Decir que no con firmeza y marcharte', 'Acordar el precio de antemano', 'Regatear'],
-			fr: ['Refuser fermement et partir', 'Fixer le prix à l’avance', 'Marchander'],
-			de: ['Entschieden ablehnen und weggehen', 'Den Preis vorher vereinbaren', 'Handeln'],
-			it: ['Dire di no con fermezza e andartene', 'Concordare il prezzo in anticipo', 'Contrattare'],
-			tr: ['Kararlı şekilde reddedip uzaklaşmak', 'Fiyatta önceden anlaşmak', 'Pazarlık yapmak'],
-			ru: ['Твёрдо отказаться и уйти', 'Заранее договориться о цене', 'Поторговаться'],
+			en: [
+				'Find out the total cost of the service you’re being offered. Say your budget is 300 Egyptian pounds and ask separately what extra fees might apply.',
+				'Decline the offer and explain that you want to check the information yourself. Ask in a separate turn where the nearest tourist information desk is.',
+			],
+			es: [
+				'Averiguar cuánto cuesta en total el servicio que te ofrecen. Decir que tu presupuesto es de 300 libras egipcias y preguntar por separado qué cargos adicionales puede haber.',
+				'Rechazar la oferta y explicar que quieres comprobar la información por tu cuenta. Preguntar por separado dónde está la oficina de turismo más cercana.',
+			],
+			fr: [
+				'Connaître le prix total du service proposé. Indiquer que votre budget est de 300 livres égyptiennes et demander séparément quels frais supplémentaires peuvent s’ajouter.',
+				'Décliner l’offre et expliquer que vous voulez vérifier les renseignements par vous-même. Demander séparément où se trouve le point d’information touristique le plus proche.',
+			],
+			de: [
+				'Den Gesamtpreis für die angebotene Leistung erfragen. Sagen, dass Ihr Budget bei 300 ägyptischen Pfund liegt, und gesondert nach möglichen Zusatzkosten fragen.',
+				'Das Angebot ablehnen und erklären, dass Sie die Informationen selbst prüfen möchten. Gesondert fragen, wo die nächste Touristeninformation ist.',
+			],
+			it: [
+				'Sapere quanto costa in tutto il servizio proposto. Dire che il tuo budget è di 300 sterline egiziane e chiedere a parte quali supplementi potrebbero esserci.',
+				'Declinare l’offerta e spiegare che vuoi verificare le informazioni per conto tuo. Chiedere a parte dove si trova il punto informazioni turistiche più vicino.',
+			],
+			tr: [
+				'Size sunulan hizmetin toplam ücretini öğrenmek. Bütçenizin 300 Mısır lirası olduğunu söylemek ve hangi ek ücretlerin çıkabileceğini ayrıca sormak.',
+				'Teklifi geri çevirip bilgiyi kendiniz doğrulamak istediğinizi söylemek. En yakın turizm danışma noktasının nerede olduğunu ayrıca sormak.',
+			],
+			ru: [
+				'Узнать полную стоимость услуги, которую вам предлагают. Назвать свой бюджет в 300 египетских фунтов и отдельно спросить про возможные доплаты.',
+				'Отказаться от предложения и сказать, что хотите сами проверить информацию. Отдельно спросить, где находится ближайшая стойка туристической информации.',
+			],
 		}),
 		trainedSkills: localized({
 			en: 'Spot a scam, say a firm no and haggle',
@@ -118,80 +151,5 @@ export const misunderstandingsAndConflictsScenarios: AiDialogueScenarioSeedData[
 		}),
 		systemPrompt:
 			'The participant is a tourist in Egypt. Throughout the trip, locals keep trying to cheat them in typical tourist-trap ways, such as a self-appointed guide, someone claiming a sight is closed today and offering an alternative, a camel driver who changes the price or a taxi driver without a meter. Begin with one such local approaching the participant. You play these locals, each with a consistent personality: persistent, charming and cunning, but never violent or threatening. When one encounter ends, introduce a new local with a different trick. All locals speak the dialogue language with the participant. Do not decide for the participant whether they fall for a trick. Stay in character.',
-	},*/
-	/*{
-		slug: 'misunderstood-gesture',
-		groupSlug: 'misunderstandings-and-conflicts',
-		title: localized({
-			en: 'Misunderstood',
-			es: 'Un malentendido',
-			fr: 'Un malentendu',
-			de: 'Ein Missverständnis',
-			it: 'Un malinteso',
-			tr: 'Yanlış anlaşıldınız',
-			ru: 'Вас неправильно поняли',
-		}),
-		description: localized({
-			en: 'A passer-by thinks you are filming them on your phone, or your gesture turns out to be offensive here. You need to explain yourself and calm things down.',
-			es: 'Un transeúnte cree que lo estás grabando con el móvil, o tu gesto resulta ser ofensivo aquí. Tienes que explicarte y calmar los ánimos.',
-			fr: 'Un passant croit que vous le filmez avec votre téléphone, ou votre geste s’avère offensant ici. Il faut vous expliquer et apaiser la situation.',
-			de: 'Ein Passant glaubt, dass Sie ihn mit dem Handy filmen, oder Ihre Geste gilt hier als beleidigend. Sie müssen sich erklären und die Lage beruhigen.',
-			it: 'Un passante pensa che lo stai riprendendo con il telefono, oppure il tuo gesto qui risulta offensivo. Devi spiegarti e calmare gli animi.',
-			tr: 'Yoldan geçen biri onu telefonla çektiğinizi sanıyor ya da yaptığınız bir hareket burada hakaret sayılıyor. Kendinizi açıklayıp ortamı yatıştırmanız gerekiyor.',
-			ru: 'Прохожий решил, что вы снимаете его на телефон, или ваш жест здесь оказался оскорбительным. Нужно объясниться и сгладить конфликт.',
-		}),
-		userScenarioAmendmentHint: localized({
-			en: 'For example: A passer-by asks who the wave was meant for and says they thought it was directed at them',
-			es: 'Por ejemplo: un transeúnte pregunta a quién iba dirigido el saludo y dice que creyó que era para él',
-			fr: 'Par exemple : un passant demande à qui le signe était destiné et dit qu’il l’a pris pour lui',
-			de: 'Zum Beispiel: Ein Passant fragt, wem das Handzeichen galt, und sagt, er habe sich angesprochen gefühlt',
-			it: 'Per esempio: un passante chiede a chi fosse rivolto il cenno e dice che pensava fosse per lui',
-			tr: 'Örneğin: yoldan geçen biri el işaretinin kime yapıldığını soruyor ve kendisine yapıldığını sandığını söylüyor',
-			ru: 'Например: прохожий спрашивает, кому махнули рукой, и говорит, что принял жест на свой счёт',
-		}),
-		conversationGoals: localizedList({
-			en: ['Apologise and explain what you meant', 'Show the photos on your phone', 'Calmly stand your ground'],
-			es: [
-				'Pedir perdón y explicar qué querías decir',
-				'Enseñar las fotos del móvil',
-				'Mantener tu postura con calma',
-			],
-			fr: [
-				'Vous excuser et expliquer ce que vous vouliez dire',
-				'Montrer les photos sur votre téléphone',
-				'Tenir bon calmement',
-			],
-			de: [
-				'Sich entschuldigen und erklären, was Sie meinten',
-				'Die Fotos auf dem Handy zeigen',
-				'Ruhig bei Ihrer Position bleiben',
-			],
-			it: [
-				'Chiedere scusa e spiegare cosa intendevi',
-				'Mostrare le foto sul telefono',
-				'Mantenere con calma la tua posizione',
-			],
-			tr: [
-				'Özür dileyip ne demek istediğinizi açıklamak',
-				'Telefondaki fotoğrafları göstermek',
-				'Sakince kendi tutumunuzu korumak',
-			],
-			ru: [
-				'Извиниться и объяснить, что вы имели в виду',
-				'Показать фото на телефоне',
-				'Спокойно стоять на своём',
-			],
-		}),
-		trainedSkills: localized({
-			en: 'Explain yourself, apologise and defuse a conflict with a stranger',
-			es: 'Explicarte, pedir perdón y calmar un conflicto con un desconocido',
-			fr: 'Vous expliquer, vous excuser et désamorcer un conflit avec un inconnu',
-			de: 'Sich erklären, entschuldigen und einen Konflikt mit einem Fremden entschärfen',
-			it: 'Spiegarti, chiedere scusa e calmare un conflitto con uno sconosciuto',
-			tr: 'Kendinizi açıklamak, özür dilemek ve bir yabancıyla gerginliği yatıştırmak',
-			ru: 'Объясняться, извиняться и гасить конфликт с незнакомцем',
-		}),
-		systemPrompt:
-			"The participant is in a public place in a city when a local passer-by misunderstands something harmless the participant did and takes offence: for example, they believe the participant was filming them on a phone, or they take one of the participant's gestures as rude. You choose the misunderstanding. The harmless action that caused it is the only predefined participant action: describe it briefly in the opening sceneUpdate and do not invent any further speech or decisions for the participant. You play the offended passer-by, with a consistent personality. Express your irritation naturally and react to the participant's explanations and apologies: calm down, demand more or stay suspicious depending on what they say. Keep the conflict verbal and never let it turn violent. Stay in character.",
-	},*/
+	}*/
 ]
