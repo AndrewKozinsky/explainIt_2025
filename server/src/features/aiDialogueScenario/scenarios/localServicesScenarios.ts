@@ -3,6 +3,13 @@ import { AiDialogueScenarioSeedData } from '../common'
 export const localServicesScenarios: AiDialogueScenarioSeedData[] = [
 	/*{
 		slug: 'at-the-hairdresser',
+		medals: {
+			A1: 'at-the-hairdresser/A1.webp',
+			A2: 'at-the-hairdresser/A2.webp',
+			B1: 'at-the-hairdresser/B1.webp',
+			B2: 'at-the-hairdresser/B2.webp',
+			C1: 'at-the-hairdresser/C1.webp',
+		},
 		groupSlug: 'local-services',
 		title: localized({
 			en: 'At the Hairdresser’s',
@@ -75,6 +82,13 @@ export const localServicesScenarios: AiDialogueScenarioSeedData[] = [
 	},*/
 	/*{
 		slug: 'shoe-repair',
+		medals: {
+			A1: 'shoe-repair/A1.webp',
+			A2: 'shoe-repair/A2.webp',
+			B1: 'shoe-repair/B1.webp',
+			B2: 'shoe-repair/B2.webp',
+			C1: 'shoe-repair/C1.webp',
+		},
 		groupSlug: 'local-services',
 		title: localized({
 			en: 'At the Cobbler’s',
@@ -147,6 +161,13 @@ export const localServicesScenarios: AiDialogueScenarioSeedData[] = [
 	},*/
 	/*{
 		slug: 'dry-cleaning',
+		medals: {
+			A1: 'dry-cleaning/A1.webp',
+			A2: 'dry-cleaning/A2.webp',
+			B1: 'dry-cleaning/B1.webp',
+			B2: 'dry-cleaning/B2.webp',
+			C1: 'dry-cleaning/C1.webp',
+		},
 		groupSlug: 'local-services',
 		title: localized({
 			en: 'At the Dry Cleaner’s',
@@ -219,6 +240,13 @@ export const localServicesScenarios: AiDialogueScenarioSeedData[] = [
 	},*/
 	/*{
 		slug: 'car-wash',
+		medals: {
+			A1: 'car-wash/A1.webp',
+			A2: 'car-wash/A2.webp',
+			B1: 'car-wash/B1.webp',
+			B2: 'car-wash/B2.webp',
+			C1: 'car-wash/C1.webp',
+		},
 		groupSlug: 'local-services',
 		title: localized({
 			en: 'At the Car Wash',
@@ -291,6 +319,13 @@ export const localServicesScenarios: AiDialogueScenarioSeedData[] = [
 	},*/
 	/*{
 		slug: 'id-photo',
+		medals: {
+			A1: 'id-photo/A1.webp',
+			A2: 'id-photo/A2.webp',
+			B1: 'id-photo/B1.webp',
+			B2: 'id-photo/B2.webp',
+			C1: 'id-photo/C1.webp',
+		},
 		groupSlug: 'local-services',
 		title: localized({
 			en: 'ID Photos',

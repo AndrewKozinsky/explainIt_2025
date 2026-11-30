@@ -3,6 +3,13 @@ import { AiDialogueScenarioSeedData } from '../common'
 export const sportsLeisureScenarios: AiDialogueScenarioSeedData[] = [
 	/*{
 		slug: 'gym-trainer',
+		medals: {
+			A1: 'gym-trainer/A1.webp',
+			A2: 'gym-trainer/A2.webp',
+			B1: 'gym-trainer/B1.webp',
+			B2: 'gym-trainer/B2.webp',
+			C1: 'gym-trainer/C1.webp',
+		},
 		groupSlug: 'sports-leisure',
 		title: localized({
 			en: 'First Visit to the Gym',
@@ -75,6 +82,13 @@ export const sportsLeisureScenarios: AiDialogueScenarioSeedData[] = [
 	},*/
 	/*{
 		slug: 'sports-injury',
+		medals: {
+			A1: 'sports-injury/A1.webp',
+			A2: 'sports-injury/A2.webp',
+			B1: 'sports-injury/B1.webp',
+			B2: 'sports-injury/B2.webp',
+			C1: 'sports-injury/C1.webp',
+		},
 		groupSlug: 'sports-leisure',
 		title: localized({
 			en: 'Injured during Training',
@@ -147,6 +161,13 @@ export const sportsLeisureScenarios: AiDialogueScenarioSeedData[] = [
 	},*/
 	/*{
 		slug: 'theater-tickets',
+		medals: {
+			A1: 'theater-tickets/A1.webp',
+			A2: 'theater-tickets/A2.webp',
+			B1: 'theater-tickets/B1.webp',
+			B2: 'theater-tickets/B2.webp',
+			C1: 'theater-tickets/C1.webp',
+		},
 		groupSlug: 'sports-leisure',
 		title: localized({
 			en: 'Two Tickets for Tonight',

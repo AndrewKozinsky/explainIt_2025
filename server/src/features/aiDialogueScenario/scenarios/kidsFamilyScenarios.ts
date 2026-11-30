@@ -3,6 +3,13 @@ import { AiDialogueScenarioSeedData, localized, localizedList } from '../common'
 export const kidsFamilyScenarios: AiDialogueScenarioSeedData[] = [
 	/*{
 		slug: 'teacher-meeting',
+		medals: {
+			A1: 'teacher-meeting/A1.webp',
+			A2: 'teacher-meeting/A2.webp',
+			B1: 'teacher-meeting/B1.webp',
+			B2: 'teacher-meeting/B2.webp',
+			C1: 'teacher-meeting/C1.webp',
+		},
 		groupSlug: 'kids-family',
 		title: localized({
 			en: 'Called In by the Teacher',
@@ -75,6 +82,13 @@ export const kidsFamilyScenarios: AiDialogueScenarioSeedData[] = [
 	},*/
 	/*{
 		slug: 'nanny-interview',
+		medals: {
+			A1: 'nanny-interview/A1.webp',
+			A2: 'nanny-interview/A2.webp',
+			B1: 'nanny-interview/B1.webp',
+			B2: 'nanny-interview/B2.webp',
+			C1: 'nanny-interview/C1.webp',
+		},
 		groupSlug: 'kids-family',
 		title: localized({
 			en: 'Interviewing a Nanny',
@@ -147,6 +161,13 @@ export const kidsFamilyScenarios: AiDialogueScenarioSeedData[] = [
 	},*/
 	/*{
 		slug: 'babysitter-first-day',
+		medals: {
+			A1: 'babysitter-first-day/A1.webp',
+			A2: 'babysitter-first-day/A2.webp',
+			B1: 'babysitter-first-day/B1.webp',
+			B2: 'babysitter-first-day/B2.webp',
+			C1: 'babysitter-first-day/C1.webp',
+		},
 		groupSlug: 'kids-family',
 		title: localized({
 			en: 'The Babysitter’s First Day',
@@ -219,6 +240,13 @@ export const kidsFamilyScenarios: AiDialogueScenarioSeedData[] = [
 	},*/
 	/*{
 		slug: 'gift-for-nephew',
+		medals: {
+			A1: 'gift-for-nephew/A1.webp',
+			A2: 'gift-for-nephew/A2.webp',
+			B1: 'gift-for-nephew/B1.webp',
+			B2: 'gift-for-nephew/B2.webp',
+			C1: 'gift-for-nephew/C1.webp',
+		},
 		groupSlug: 'kids-family',
 		title: localized({
 			en: 'A Present for Your Nephew',
@@ -298,6 +326,13 @@ export const kidsFamilyScenarios: AiDialogueScenarioSeedData[] = [
 	},*/
 	{
 		slug: 'family-dinner',
+		medals: {
+			A1: 'family-dinner/A1.webp',
+			A2: 'family-dinner/A2.webp',
+			B1: 'family-dinner/B1.webp',
+			B2: 'family-dinner/B2.webp',
+			C1: 'family-dinner/C1.webp',
+		},
 		groupSlug: 'kids-family',
 		title: localized({
 			en: 'Family Dinner',
@@ -377,6 +412,13 @@ export const kidsFamilyScenarios: AiDialogueScenarioSeedData[] = [
 	},
 	/*{
 		slug: 'lost-child-mall',
+		medals: {
+			A1: 'lost-child-mall/A1.webp',
+			A2: 'lost-child-mall/A2.webp',
+			B1: 'lost-child-mall/B1.webp',
+			B2: 'lost-child-mall/B2.webp',
+			C1: 'lost-child-mall/C1.webp',
+		},
 		groupSlug: 'kids-family',
 		title: localized({
 			en: 'A Lost Child',

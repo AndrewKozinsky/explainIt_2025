@@ -3,6 +3,13 @@ import { AiDialogueScenarioSeedData } from '../common'
 export const studyScenarios: AiDialogueScenarioSeedData[] = [
 	/*{
 		slug: 'placement-interview',
+		medals: {
+			A1: 'placement-interview/A1.webp',
+			A2: 'placement-interview/A2.webp',
+			B1: 'placement-interview/B1.webp',
+			B2: 'placement-interview/B2.webp',
+			C1: 'placement-interview/C1.webp',
+		},
 		groupSlug: 'study',
 		title: localized({
 			en: 'Language Placement Interview',
@@ -75,6 +82,13 @@ export const studyScenarios: AiDialogueScenarioSeedData[] = [
 	},*/
 	/*{
 		slug: 'missed-class',
+		medals: {
+			A1: 'missed-class/A1.webp',
+			A2: 'missed-class/A2.webp',
+			B1: 'missed-class/B1.webp',
+			B2: 'missed-class/B2.webp',
+			C1: 'missed-class/C1.webp',
+		},
 		groupSlug: 'study',
 		title: localized({
 			en: 'Missed Classes',
@@ -147,6 +161,13 @@ export const studyScenarios: AiDialogueScenarioSeedData[] = [
 	},*/
 	/*{
 		slug: 'tutor-first-lesson',
+		medals: {
+			A1: 'tutor-first-lesson/A1.webp',
+			A2: 'tutor-first-lesson/A2.webp',
+			B1: 'tutor-first-lesson/B1.webp',
+			B2: 'tutor-first-lesson/B2.webp',
+			C1: 'tutor-first-lesson/C1.webp',
+		},
 		groupSlug: 'study',
 		title: localized({
 			en: 'First Lesson with a Tutor',

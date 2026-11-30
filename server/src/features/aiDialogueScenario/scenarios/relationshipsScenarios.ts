@@ -11,6 +11,13 @@ function withRomanticPartnerRule(scenarioPrompt: string): string {
 export const relationshipsScenarios: AiDialogueScenarioSeedData[] = [
 	/*{
 		slug: 'street-acquaintance',
+		medals: {
+			A1: 'street-acquaintance/A1.webp',
+			A2: 'street-acquaintance/A2.webp',
+			B1: 'street-acquaintance/B1.webp',
+			B2: 'street-acquaintance/B2.webp',
+			C1: 'street-acquaintance/C1.webp',
+		},
 		groupSlug: 'relationships',
 		title: localized({
 			en: 'Meeting Someone in the Street',
@@ -84,6 +91,13 @@ export const relationshipsScenarios: AiDialogueScenarioSeedData[] = [
 	},*/
 	/*{
 		slug: 'first-date',
+		medals: {
+			A1: 'first-date/A1.webp',
+			A2: 'first-date/A2.webp',
+			B1: 'first-date/B1.webp',
+			B2: 'first-date/B2.webp',
+			C1: 'first-date/C1.webp',
+		},
 		groupSlug: 'relationships',
 		title: localized({
 			en: 'First Date',
@@ -157,6 +171,13 @@ export const relationshipsScenarios: AiDialogueScenarioSeedData[] = [
 	},*/
 	/*{
 		slug: 'morning-after',
+		medals: {
+			A1: 'morning-after/A1.webp',
+			A2: 'morning-after/A2.webp',
+			B1: 'morning-after/B1.webp',
+			B2: 'morning-after/B2.webp',
+			C1: 'morning-after/C1.webp',
+		},
 		groupSlug: 'relationships',
 		title: localized({
 			en: 'The Morning After',
@@ -223,6 +244,13 @@ export const relationshipsScenarios: AiDialogueScenarioSeedData[] = [
 	},*/
 	/*{
 		slug: 'anniversary-dinner',
+		medals: {
+			A1: 'anniversary-dinner/A1.webp',
+			A2: 'anniversary-dinner/A2.webp',
+			B1: 'anniversary-dinner/B1.webp',
+			B2: 'anniversary-dinner/B2.webp',
+			C1: 'anniversary-dinner/C1.webp',
+		},
 		groupSlug: 'relationships',
 		title: localized({
 			en: 'Anniversary Dinner',
@@ -296,6 +324,13 @@ export const relationshipsScenarios: AiDialogueScenarioSeedData[] = [
 	},*/
 	/*{
 		slug: 'forgotten-anniversary',
+		medals: {
+			A1: 'forgotten-anniversary/A1.webp',
+			A2: 'forgotten-anniversary/A2.webp',
+			B1: 'forgotten-anniversary/B1.webp',
+			B2: 'forgotten-anniversary/B2.webp',
+			C1: 'forgotten-anniversary/C1.webp',
+		},
 		groupSlug: 'relationships',
 		title: localized({
 			en: 'Forgotten Anniversary',
@@ -369,6 +404,13 @@ export const relationshipsScenarios: AiDialogueScenarioSeedData[] = [
 	},*/
 	/*{
 		slug: 'chores-argument',
+		medals: {
+			A1: 'chores-argument/A1.webp',
+			A2: 'chores-argument/A2.webp',
+			B1: 'chores-argument/B1.webp',
+			B2: 'chores-argument/B2.webp',
+			C1: 'chores-argument/C1.webp',
+		},
 		groupSlug: 'relationships',
 		title: localized({
 			en: 'Arguing over Chores',
@@ -442,6 +484,13 @@ export const relationshipsScenarios: AiDialogueScenarioSeedData[] = [
 	},*/
 	/*{
 		slug: 'jealousy',
+		medals: {
+			A1: 'jealousy/A1.webp',
+			A2: 'jealousy/A2.webp',
+			B1: 'jealousy/B1.webp',
+			B2: 'jealousy/B2.webp',
+			C1: 'jealousy/C1.webp',
+		},
 		groupSlug: 'relationships',
 		title: localized({
 			en: 'Jealousy',
@@ -515,6 +564,13 @@ export const relationshipsScenarios: AiDialogueScenarioSeedData[] = [
 	},*/
 	/*{
 		slug: 'meeting-partners-parents',
+		medals: {
+			A1: 'meeting-partners-parents/A1.webp',
+			A2: 'meeting-partners-parents/A2.webp',
+			B1: 'meeting-partners-parents/B1.webp',
+			B2: 'meeting-partners-parents/B2.webp',
+			C1: 'meeting-partners-parents/C1.webp',
+		},
 		groupSlug: 'relationships',
 		title: localized({
 			en: 'Meeting the Parents',
@@ -588,6 +644,13 @@ export const relationshipsScenarios: AiDialogueScenarioSeedData[] = [
 	},*/
 	/*{
 		slug: 'planning-a-vacation',
+		medals: {
+			A1: 'planning-a-vacation/A1.webp',
+			A2: 'planning-a-vacation/A2.webp',
+			B1: 'planning-a-vacation/B1.webp',
+			B2: 'planning-a-vacation/B2.webp',
+			C1: 'planning-a-vacation/C1.webp',
+		},
 		groupSlug: 'relationships',
 		title: localized({
 			en: 'Planning a Holiday',
@@ -661,6 +724,13 @@ export const relationshipsScenarios: AiDialogueScenarioSeedData[] = [
 	},*/
 	/*{
 		slug: 'moving-in-together',
+		medals: {
+			A1: 'moving-in-together/A1.webp',
+			A2: 'moving-in-together/A2.webp',
+			B1: 'moving-in-together/B1.webp',
+			B2: 'moving-in-together/B2.webp',
+			C1: 'moving-in-together/C1.webp',
+		},
 		groupSlug: 'relationships',
 		title: localized({
 			en: 'Moving In Together',
@@ -734,6 +804,13 @@ export const relationshipsScenarios: AiDialogueScenarioSeedData[] = [
 	},*/
 	/*{
 		slug: 'job-offer-abroad',
+		medals: {
+			A1: 'job-offer-abroad/A1.webp',
+			A2: 'job-offer-abroad/A2.webp',
+			B1: 'job-offer-abroad/B1.webp',
+			B2: 'job-offer-abroad/B2.webp',
+			C1: 'job-offer-abroad/C1.webp',
+		},
 		groupSlug: 'relationships',
 		title: localized({
 			en: 'A Job Offer Abroad',
@@ -807,6 +884,13 @@ export const relationshipsScenarios: AiDialogueScenarioSeedData[] = [
 	},*/
 	/*{
 		slug: 'partner-is-sick',
+		medals: {
+			A1: 'partner-is-sick/A1.webp',
+			A2: 'partner-is-sick/A2.webp',
+			B1: 'partner-is-sick/B1.webp',
+			B2: 'partner-is-sick/B2.webp',
+			C1: 'partner-is-sick/C1.webp',
+		},
 		groupSlug: 'relationships',
 		title: localized({
 			en: 'Your Partner Is Ill',
@@ -880,6 +964,13 @@ export const relationshipsScenarios: AiDialogueScenarioSeedData[] = [
 	},*/
 	/*{
 		slug: 'partner-wants-dog',
+		medals: {
+			A1: 'partner-wants-dog/A1.webp',
+			A2: 'partner-wants-dog/A2.webp',
+			B1: 'partner-wants-dog/B1.webp',
+			B2: 'partner-wants-dog/B2.webp',
+			C1: 'partner-wants-dog/C1.webp',
+		},
 		groupSlug: 'relationships',
 		title: localized({
 			en: 'Your Partner Wants a Dog',
@@ -960,6 +1051,13 @@ export const relationshipsScenarios: AiDialogueScenarioSeedData[] = [
 	},*/
 	/*{
 		slug: 'ex-in-supermarket',
+		medals: {
+			A1: 'ex-in-supermarket/A1.webp',
+			A2: 'ex-in-supermarket/A2.webp',
+			B1: 'ex-in-supermarket/B1.webp',
+			B2: 'ex-in-supermarket/B2.webp',
+			C1: 'ex-in-supermarket/C1.webp',
+		},
 		groupSlug: 'relationships',
 		title: localized({
 			en: 'Running into an Ex',
@@ -1033,6 +1131,13 @@ export const relationshipsScenarios: AiDialogueScenarioSeedData[] = [
 	},*/
 	/*{
 		slug: 'friend-asks-loan',
+		medals: {
+			A1: 'friend-asks-loan/A1.webp',
+			A2: 'friend-asks-loan/A2.webp',
+			B1: 'friend-asks-loan/B1.webp',
+			B2: 'friend-asks-loan/B2.webp',
+			C1: 'friend-asks-loan/C1.webp',
+		},
 		groupSlug: 'relationships',
 		title: localized({
 			en: 'A Friend Asks for a Loan',

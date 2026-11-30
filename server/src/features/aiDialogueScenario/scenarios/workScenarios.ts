@@ -3,6 +3,13 @@ import { AiDialogueScenarioSeedData } from '../common'
 export const workScenarios: AiDialogueScenarioSeedData[] = [
 	/*{
 		slug: 'client-at-work',
+		medals: {
+			A1: 'client-at-work/A1.webp',
+			A2: 'client-at-work/A2.webp',
+			B1: 'client-at-work/B1.webp',
+			B2: 'client-at-work/B2.webp',
+			C1: 'client-at-work/C1.webp',
+		},
 		groupSlug: 'work',
 		title: localized({
 			en: 'A Client at Work',
@@ -68,6 +75,13 @@ export const workScenarios: AiDialogueScenarioSeedData[] = [
 	},*/
 	/*{
 		slug: 'job-offer-meeting',
+		medals: {
+			A1: 'job-offer-meeting/A1.webp',
+			A2: 'job-offer-meeting/A2.webp',
+			B1: 'job-offer-meeting/B1.webp',
+			B2: 'job-offer-meeting/B2.webp',
+			C1: 'job-offer-meeting/C1.webp',
+		},
 		groupSlug: 'work',
 		title: localized({
 			en: 'A Job Offer',
@@ -140,6 +154,13 @@ export const workScenarios: AiDialogueScenarioSeedData[] = [
 	},*/
 	/*{
 		slug: 'ask-day-off',
+		medals: {
+			A1: 'ask-day-off/A1.webp',
+			A2: 'ask-day-off/A2.webp',
+			B1: 'ask-day-off/B1.webp',
+			B2: 'ask-day-off/B2.webp',
+			C1: 'ask-day-off/C1.webp',
+		},
 		groupSlug: 'work',
 		title: localized({
 			en: 'Asking for a Day Off',
@@ -203,6 +224,13 @@ export const workScenarios: AiDialogueScenarioSeedData[] = [
 	},*/
 	/*{
 		slug: 'salary-negotiation',
+		medals: {
+			A1: 'salary-negotiation/A1.webp',
+			A2: 'salary-negotiation/A2.webp',
+			B1: 'salary-negotiation/B1.webp',
+			B2: 'salary-negotiation/B2.webp',
+			C1: 'salary-negotiation/C1.webp',
+		},
 		groupSlug: 'work',
 		title: localized({
 			en: 'Talking about Your Salary',
@@ -275,6 +303,13 @@ export const workScenarios: AiDialogueScenarioSeedData[] = [
 	},*/
 	/*{
 		slug: 'performance-review',
+		medals: {
+			A1: 'performance-review/A1.webp',
+			A2: 'performance-review/A2.webp',
+			B1: 'performance-review/B1.webp',
+			B2: 'performance-review/B2.webp',
+			C1: 'performance-review/C1.webp',
+		},
 		groupSlug: 'work',
 		title: localized({
 			en: 'Performance Review',
@@ -347,6 +382,13 @@ export const workScenarios: AiDialogueScenarioSeedData[] = [
 	},*/
 	/*{
 		slug: 'office-party',
+		medals: {
+			A1: 'office-party/A1.webp',
+			A2: 'office-party/A2.webp',
+			B1: 'office-party/B1.webp',
+			B2: 'office-party/B2.webp',
+			C1: 'office-party/C1.webp',
+		},
 		groupSlug: 'work',
 		title: localized({
 			en: 'The Office Party',
@@ -426,6 +468,13 @@ export const workScenarios: AiDialogueScenarioSeedData[] = [
 	},*/
 	/*{
 		slug: 'payroll-error',
+		medals: {
+			A1: 'payroll-error/A1.webp',
+			A2: 'payroll-error/A2.webp',
+			B1: 'payroll-error/B1.webp',
+			B2: 'payroll-error/B2.webp',
+			C1: 'payroll-error/C1.webp',
+		},
 		groupSlug: 'work',
 		title: localized({
 			en: 'A Mistake in Your Pay',
@@ -491,6 +540,13 @@ export const workScenarios: AiDialogueScenarioSeedData[] = [
 	},*/
 	/*{
 		slug: 'colleague-quits',
+		medals: {
+			A1: 'colleague-quits/A1.webp',
+			A2: 'colleague-quits/A2.webp',
+			B1: 'colleague-quits/B1.webp',
+			B2: 'colleague-quits/B2.webp',
+			C1: 'colleague-quits/C1.webp',
+		},
 		groupSlug: 'work',
 		title: localized({
 			en: 'Your Best Colleague Is Leaving',

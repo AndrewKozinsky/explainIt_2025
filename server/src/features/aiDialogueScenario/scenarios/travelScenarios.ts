@@ -89,6 +89,13 @@ export const travelScenarios: AiDialogueScenarioSeedData[] = [
 	},
 	/*{
 		slug: 'lost-luggage',
+		medals: {
+			A1: 'lost-luggage/A1.webp',
+			A2: 'lost-luggage/A2.webp',
+			B1: 'lost-luggage/B1.webp',
+			B2: 'lost-luggage/B2.webp',
+			C1: 'lost-luggage/C1.webp',
+		},
 		groupSlug: 'travel-abroad',
 		title: localized({
 			en: 'Lost luggage',
@@ -161,6 +168,13 @@ export const travelScenarios: AiDialogueScenarioSeedData[] = [
 	},*/
 	/*{
 		slug: 'hotel-check-in',
+		medals: {
+			A1: 'hotel-check-in/A1.webp',
+			A2: 'hotel-check-in/A2.webp',
+			B1: 'hotel-check-in/B1.webp',
+			B2: 'hotel-check-in/B2.webp',
+			C1: 'hotel-check-in/C1.webp',
+		},
 		groupSlug: 'travel-abroad',
 		title: localized({
 			en: 'Hotel check-in',
@@ -233,6 +247,13 @@ export const travelScenarios: AiDialogueScenarioSeedData[] = [
 	},*/
 	/*{
 		slug: 'hotel-room-problem',
+		medals: {
+			A1: 'hotel-room-problem/A1.webp',
+			A2: 'hotel-room-problem/A2.webp',
+			B1: 'hotel-room-problem/B1.webp',
+			B2: 'hotel-room-problem/B2.webp',
+			C1: 'hotel-room-problem/C1.webp',
+		},
 		groupSlug: 'travel-abroad',
 		title: localized({
 			en: 'A problem with your room',
@@ -305,6 +326,13 @@ export const travelScenarios: AiDialogueScenarioSeedData[] = [
 	},*/
 	/*{
 		slug: 'chatty-taxi-driver',
+		medals: {
+			A1: 'chatty-taxi-driver/A1.webp',
+			A2: 'chatty-taxi-driver/A2.webp',
+			B1: 'chatty-taxi-driver/B1.webp',
+			B2: 'chatty-taxi-driver/B2.webp',
+			C1: 'chatty-taxi-driver/C1.webp',
+		},
 		groupSlug: 'travel-abroad',
 		title: localized({
 			en: 'A Chatty Taxi Driver',
@@ -377,6 +405,13 @@ export const travelScenarios: AiDialogueScenarioSeedData[] = [
 	},*/
 	/*{
 		slug: 'overbooked-flight',
+		medals: {
+			A1: 'overbooked-flight/A1.webp',
+			A2: 'overbooked-flight/A2.webp',
+			B1: 'overbooked-flight/B1.webp',
+			B2: 'overbooked-flight/B2.webp',
+			C1: 'overbooked-flight/C1.webp',
+		},
 		groupSlug: 'travel-abroad',
 		title: localized({
 			en: 'An Overbooked Flight',
@@ -449,6 +484,13 @@ export const travelScenarios: AiDialogueScenarioSeedData[] = [
 	},*/
 	/*{
 		slug: 'lost-with-map',
+		medals: {
+			A1: 'lost-with-map/A1.webp',
+			A2: 'lost-with-map/A2.webp',
+			B1: 'lost-with-map/B1.webp',
+			B2: 'lost-with-map/B2.webp',
+			C1: 'lost-with-map/C1.webp',
+		},
 		groupSlug: 'travel-abroad',
 		title: localized({
 			en: 'Lost in the City',
@@ -521,6 +563,13 @@ export const travelScenarios: AiDialogueScenarioSeedData[] = [
 	},*/
 	/*{
 		slug: 'airbnb-host',
+		medals: {
+			A1: 'airbnb-host/A1.webp',
+			A2: 'airbnb-host/A2.webp',
+			B1: 'airbnb-host/B1.webp',
+			B2: 'airbnb-host/B2.webp',
+			C1: 'airbnb-host/C1.webp',
+		},
 		groupSlug: 'travel-abroad',
 		title: localized({
 			en: 'Meeting Your Host',
@@ -593,6 +642,13 @@ export const travelScenarios: AiDialogueScenarioSeedData[] = [
 	},*/
 	/*{
 		slug: 'travel-agency',
+		medals: {
+			A1: 'travel-agency/A1.webp',
+			A2: 'travel-agency/A2.webp',
+			B1: 'travel-agency/B1.webp',
+			B2: 'travel-agency/B2.webp',
+			C1: 'travel-agency/C1.webp',
+		},
 		groupSlug: 'travel-abroad',
 		title: localized({
 			en: 'At the Travel Agency',
@@ -665,6 +721,13 @@ export const travelScenarios: AiDialogueScenarioSeedData[] = [
 	},*/
 	/*{
 		slug: 'bus-tour',
+		medals: {
+			A1: 'bus-tour/A1.webp',
+			A2: 'bus-tour/A2.webp',
+			B1: 'bus-tour/B1.webp',
+			B2: 'bus-tour/B2.webp',
+			C1: 'bus-tour/C1.webp',
+		},
 		groupSlug: 'travel-abroad',
 		title: localized({
 			en: 'A Bus Tour',

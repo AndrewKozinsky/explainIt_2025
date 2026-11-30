@@ -3,6 +3,13 @@ import { AiDialogueScenarioSeedData } from '../common'
 export const moneyBankingScenarios: AiDialogueScenarioSeedData[] = [
 	/*{
 		slug: 'wrong-transfer',
+		medals: {
+			A1: 'wrong-transfer/A1.webp',
+			A2: 'wrong-transfer/A2.webp',
+			B1: 'wrong-transfer/B1.webp',
+			B2: 'wrong-transfer/B2.webp',
+			C1: 'wrong-transfer/C1.webp',
+		},
 		groupSlug: 'money-banking',
 		title: localized({
 			en: 'Money Sent to the Wrong Account',
@@ -75,6 +82,13 @@ export const moneyBankingScenarios: AiDialogueScenarioSeedData[] = [
 	},*/
 	/*{
 		slug: 'loan-application',
+		medals: {
+			A1: 'loan-application/A1.webp',
+			A2: 'loan-application/A2.webp',
+			B1: 'loan-application/B1.webp',
+			B2: 'loan-application/B2.webp',
+			C1: 'loan-application/C1.webp',
+		},
 		groupSlug: 'money-banking',
 		title: localized({
 			en: 'Applying for a Loan',
@@ -147,6 +161,13 @@ export const moneyBankingScenarios: AiDialogueScenarioSeedData[] = [
 	},*/
 	/*{
 		slug: 'currency-exchange',
+		medals: {
+			A1: 'currency-exchange/A1.webp',
+			A2: 'currency-exchange/A2.webp',
+			B1: 'currency-exchange/B1.webp',
+			B2: 'currency-exchange/B2.webp',
+			C1: 'currency-exchange/C1.webp',
+		},
 		groupSlug: 'money-banking',
 		title: localized({
 			en: 'At the Currency Exchange',
@@ -219,6 +240,13 @@ export const moneyBankingScenarios: AiDialogueScenarioSeedData[] = [
 	},*/
 	/*{
 		slug: 'missed-payment',
+		medals: {
+			A1: 'missed-payment/A1.webp',
+			A2: 'missed-payment/A2.webp',
+			B1: 'missed-payment/B1.webp',
+			B2: 'missed-payment/B2.webp',
+			C1: 'missed-payment/C1.webp',
+		},
 		groupSlug: 'money-banking',
 		title: localized({
 			en: 'A Missed Loan Payment',
@@ -291,6 +319,13 @@ export const moneyBankingScenarios: AiDialogueScenarioSeedData[] = [
 	},*/
 	/*{
 		slug: 'pawn-shop',
+		medals: {
+			A1: 'pawn-shop/A1.webp',
+			A2: 'pawn-shop/A2.webp',
+			B1: 'pawn-shop/B1.webp',
+			B2: 'pawn-shop/B2.webp',
+			C1: 'pawn-shop/C1.webp',
+		},
 		groupSlug: 'money-banking',
 		title: localized({
 			en: 'At the Pawn Shop',
@@ -363,6 +398,13 @@ export const moneyBankingScenarios: AiDialogueScenarioSeedData[] = [
 	},*/
 	/*{
 		slug: 'split-the-bill',
+		medals: {
+			A1: 'split-the-bill/A1.webp',
+			A2: 'split-the-bill/A2.webp',
+			B1: 'split-the-bill/B1.webp',
+			B2: 'split-the-bill/B2.webp',
+			C1: 'split-the-bill/C1.webp',
+		},
 		groupSlug: 'money-banking',
 		title: localized({
 			en: 'Splitting the Bill',

@@ -3,6 +3,13 @@ import { AiDialogueScenarioSeedData } from '../common'
 export const misunderstandingsAndConflictsScenarios: AiDialogueScenarioSeedData[] = [
 	/*{
 		slug: 'celebrity-lookalike',
+		medals: {
+			A1: 'celebrity-lookalike/A1.webp',
+			A2: 'celebrity-lookalike/A2.webp',
+			B1: 'celebrity-lookalike/B1.webp',
+			B2: 'celebrity-lookalike/B2.webp',
+			C1: 'celebrity-lookalike/C1.webp',
+		},
 		groupSlug: 'misunderstandings-and-conflicts',
 		title: localized({
 			en: 'Celebrity Lookalike',
@@ -82,6 +89,13 @@ export const misunderstandingsAndConflictsScenarios: AiDialogueScenarioSeedData[
 	},*/
 	/*{
 		slug: 'tourist-trap',
+		medals: {
+			A1: 'tourist-trap/A1.webp',
+			A2: 'tourist-trap/A2.webp',
+			B1: 'tourist-trap/B1.webp',
+			B2: 'tourist-trap/B2.webp',
+			C1: 'tourist-trap/C1.webp',
+		},
 		groupSlug: 'misunderstandings-and-conflicts',
 		title: localized({
 			en: 'Tourist Trap',

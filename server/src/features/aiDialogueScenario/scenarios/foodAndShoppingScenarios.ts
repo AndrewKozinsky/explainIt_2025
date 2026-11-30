@@ -3,6 +3,13 @@ import { AiDialogueScenarioSeedData, localized, localizedList } from '../common'
 export const foodAndShoppingScenarios: AiDialogueScenarioSeedData[] = [
 	{
 		slug: 'ordering-at-a-cafe',
+		medals: {
+			A1: 'ordering-at-a-cafe/A1.webp',
+			A2: 'ordering-at-a-cafe/A2.webp',
+			B1: 'ordering-at-a-cafe/B1.webp',
+			B2: 'ordering-at-a-cafe/B2.webp',
+			C1: 'ordering-at-a-cafe/C1.webp',
+		},
 		groupSlug: 'food-and-shopping',
 		title: localized({
 			en: 'Ordering at a café',
@@ -75,6 +82,13 @@ export const foodAndShoppingScenarios: AiDialogueScenarioSeedData[] = [
 	},
 	/*{
 		slug: 'dish-ingredients',
+		medals: {
+			A1: 'dish-ingredients/A1.webp',
+			A2: 'dish-ingredients/A2.webp',
+			B1: 'dish-ingredients/B1.webp',
+			B2: 'dish-ingredients/B2.webp',
+			C1: 'dish-ingredients/C1.webp',
+		},
 		groupSlug: 'food-and-shopping',
 		title: localized({
 			en: 'Asking about ingredients',
@@ -141,6 +155,13 @@ export const foodAndShoppingScenarios: AiDialogueScenarioSeedData[] = [
 	},
 	{
 		slug: 'buying-clothes',
+		medals: {
+			A1: 'buying-clothes/A1.webp',
+			A2: 'buying-clothes/A2.webp',
+			B1: 'buying-clothes/B1.webp',
+			B2: 'buying-clothes/B2.webp',
+			C1: 'buying-clothes/C1.webp',
+		},
 		groupSlug: 'food-and-shopping',
 		title: localized({
 			en: 'Buying clothes',
@@ -213,6 +234,13 @@ export const foodAndShoppingScenarios: AiDialogueScenarioSeedData[] = [
 	},*/
 	/*{
 		slug: 'returning-an-item',
+		medals: {
+			A1: 'returning-an-item/A1.webp',
+			A2: 'returning-an-item/A2.webp',
+			B1: 'returning-an-item/B1.webp',
+			B2: 'returning-an-item/B2.webp',
+			C1: 'returning-an-item/C1.webp',
+		},
 		groupSlug: 'food-and-shopping',
 		title: localized({
 			en: 'Returning an item',
@@ -285,6 +313,13 @@ export const foodAndShoppingScenarios: AiDialogueScenarioSeedData[] = [
 	},*/
 	{
 		slug: 'shopping-at-a-market',
+		medals: {
+			A1: 'shopping-at-a-market/A1.webp',
+			A2: 'shopping-at-a-market/A2.webp',
+			B1: 'shopping-at-a-market/B1.webp',
+			B2: 'shopping-at-a-market/B2.webp',
+			C1: 'shopping-at-a-market/C1.webp',
+		},
 		groupSlug: 'food-and-shopping',
 		title: localized({
 			en: 'Shopping at a market',
@@ -364,6 +399,13 @@ export const foodAndShoppingScenarios: AiDialogueScenarioSeedData[] = [
 	},
 	/*{
 		slug: 'flea-market',
+		medals: {
+			A1: 'flea-market/A1.webp',
+			A2: 'flea-market/A2.webp',
+			B1: 'flea-market/B1.webp',
+			B2: 'flea-market/B2.webp',
+			C1: 'flea-market/C1.webp',
+		},
 		groupSlug: 'food-and-shopping',
 		title: localized({
 			en: 'At the Flea Market',
@@ -436,6 +478,13 @@ export const foodAndShoppingScenarios: AiDialogueScenarioSeedData[] = [
 	},*/
 	/*{
 		slug: 'at-the-restaurant',
+		medals: {
+			A1: 'at-the-restaurant/A1.webp',
+			A2: 'at-the-restaurant/A2.webp',
+			B1: 'at-the-restaurant/B1.webp',
+			B2: 'at-the-restaurant/B2.webp',
+			C1: 'at-the-restaurant/C1.webp',
+		},
 		groupSlug: 'food-and-shopping',
 		title: localized({
 			en: 'At the Restaurant',
@@ -508,6 +557,13 @@ export const foodAndShoppingScenarios: AiDialogueScenarioSeedData[] = [
 	},*/
 	/*{
 		slug: 'music-store',
+		medals: {
+			A1: 'music-store/A1.webp',
+			A2: 'music-store/A2.webp',
+			B1: 'music-store/B1.webp',
+			B2: 'music-store/B2.webp',
+			C1: 'music-store/C1.webp',
+		},
 		groupSlug: 'food-and-shopping',
 		title: localized({
 			en: 'At the Music Shop',
@@ -587,6 +643,13 @@ export const foodAndShoppingScenarios: AiDialogueScenarioSeedData[] = [
 	},*/
 	/*{
 		slug: 'wine-shop',
+		medals: {
+			A1: 'wine-shop/A1.webp',
+			A2: 'wine-shop/A2.webp',
+			B1: 'wine-shop/B1.webp',
+			B2: 'wine-shop/B2.webp',
+			C1: 'wine-shop/C1.webp',
+		},
 		groupSlug: 'food-and-shopping',
 		title: localized({
 			en: 'At the Wine Shop',

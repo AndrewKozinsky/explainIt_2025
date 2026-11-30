@@ -35,7 +35,7 @@ export type AiDialogueScenarioSeedData = {
 	description: string
 	systemPrompt: string
 	/** Пути пяти медалей A1–C1 относительно ai-dialogue-scenario-medals/{MODE}/; сид добавляет префикс окружения. */
-	medals?: AiDialogueScenarioMedals
+	medals: AiDialogueScenarioMedals
 	/** Локализованный пример пожеланий к сцене для плейсхолдера окна запуска (localized). */
 	userScenarioAmendmentHint?: string
 	/**

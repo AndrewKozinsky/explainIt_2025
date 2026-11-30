@@ -3,6 +3,13 @@ import { AiDialogueScenarioSeedData } from '../common'
 export const cityAndServicesScenarios: AiDialogueScenarioSeedData[] = [
 	/*{
 		slug: 'at-the-dentist',
+		medals: {
+			A1: 'at-the-dentist/A1.webp',
+			A2: 'at-the-dentist/A2.webp',
+			B1: 'at-the-dentist/B1.webp',
+			B2: 'at-the-dentist/B2.webp',
+			C1: 'at-the-dentist/C1.webp',
+		},
 		groupSlug: 'city-and-services',
 		title: localized({
 			en: 'At the Dentist',
@@ -75,6 +82,13 @@ export const cityAndServicesScenarios: AiDialogueScenarioSeedData[] = [
 	},*/
 	/*{
 		slug: 'pool-membership',
+		medals: {
+			A1: 'pool-membership/A1.webp',
+			A2: 'pool-membership/A2.webp',
+			B1: 'pool-membership/B1.webp',
+			B2: 'pool-membership/B2.webp',
+			C1: 'pool-membership/C1.webp',
+		},
 		groupSlug: 'city-and-services',
 		title: localized({
 			en: 'At the Pool',
@@ -147,6 +161,13 @@ export const cityAndServicesScenarios: AiDialogueScenarioSeedData[] = [
 	},*/
 	/*{
 		slug: 'post-office',
+		medals: {
+			A1: 'post-office/A1.webp',
+			A2: 'post-office/A2.webp',
+			B1: 'post-office/B1.webp',
+			B2: 'post-office/B2.webp',
+			C1: 'post-office/C1.webp',
+		},
 		groupSlug: 'city-and-services',
 		title: localized({
 			en: 'At the Post Office',

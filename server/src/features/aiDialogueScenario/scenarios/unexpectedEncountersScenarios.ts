@@ -3,6 +3,13 @@ import { AiDialogueScenarioSeedData, localized, localizedList } from '../common'
 export const unexpectedEncountersScenarios: AiDialogueScenarioSeedData[] = [
 	/*{
 		slug: 'stuck-in-elevator',
+		medals: {
+			A1: 'stuck-in-elevator/A1.webp',
+			A2: 'stuck-in-elevator/A2.webp',
+			B1: 'stuck-in-elevator/B1.webp',
+			B2: 'stuck-in-elevator/B2.webp',
+			C1: 'stuck-in-elevator/C1.webp',
+		},
 		groupSlug: 'unexpected-encounters',
 		title: localized({
 			en: 'Stuck in a Lift',
@@ -75,6 +82,13 @@ export const unexpectedEncountersScenarios: AiDialogueScenarioSeedData[] = [
 	},*/
 	/*{
 		slug: 'last-bus-gone',
+		medals: {
+			A1: 'last-bus-gone/A1.webp',
+			A2: 'last-bus-gone/A2.webp',
+			B1: 'last-bus-gone/B1.webp',
+			B2: 'last-bus-gone/B2.webp',
+			C1: 'last-bus-gone/C1.webp',
+		},
 		groupSlug: 'unexpected-encounters',
 		title: localized({
 			en: 'The Last Bus Has Gone',
@@ -147,6 +161,13 @@ export const unexpectedEncountersScenarios: AiDialogueScenarioSeedData[] = [
 	},*/
 	{
 		slug: 'nervous-flyer',
+		medals: {
+			A1: 'nervous-flyer/A1.webp',
+			A2: 'nervous-flyer/A2.webp',
+			B1: 'nervous-flyer/B1.webp',
+			B2: 'nervous-flyer/B2.webp',
+			C1: 'nervous-flyer/C1.webp',
+		},
 		groupSlug: 'unexpected-encounters',
 		title: localized({
 			en: 'A Nervous Flyer',
@@ -219,6 +240,13 @@ export const unexpectedEncountersScenarios: AiDialogueScenarioSeedData[] = [
 	},
 	{
 		slug: 'street-interview',
+		medals: {
+			A1: 'street-interview/A1.webp',
+			A2: 'street-interview/A2.webp',
+			B1: 'street-interview/B1.webp',
+			B2: 'street-interview/B2.webp',
+			C1: 'street-interview/C1.webp',
+		},
 		groupSlug: 'unexpected-encounters',
 		title: localized({
 			en: 'A Street Interview',
@@ -291,6 +319,13 @@ export const unexpectedEncountersScenarios: AiDialogueScenarioSeedData[] = [
 	},
 	/*{
 		slug: 'on-the-bus',
+		medals: {
+			A1: 'on-the-bus/A1.webp',
+			A2: 'on-the-bus/A2.webp',
+			B1: 'on-the-bus/B1.webp',
+			B2: 'on-the-bus/B2.webp',
+			C1: 'on-the-bus/C1.webp',
+		},
 		groupSlug: 'unexpected-encounters',
 		title: localized({
 			en: 'On the Bus',
@@ -348,6 +383,13 @@ export const unexpectedEncountersScenarios: AiDialogueScenarioSeedData[] = [
 	},*/
 	/*{
 		slug: 'shared-umbrella',
+		medals: {
+			A1: 'shared-umbrella/A1.webp',
+			A2: 'shared-umbrella/A2.webp',
+			B1: 'shared-umbrella/B1.webp',
+			B2: 'shared-umbrella/B2.webp',
+			C1: 'shared-umbrella/C1.webp',
+		},
 		groupSlug: 'unexpected-encounters',
 		title: localized({
 			en: 'A Shared Umbrella',

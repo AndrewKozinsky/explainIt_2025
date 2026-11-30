@@ -11,6 +11,13 @@ function withDoorOpening(visitorPrompt: string): string {
 export const doorKnocksScenarios: AiDialogueScenarioSeedData[] = [
 	{
 		slug: 'knock-at-the-door',
+		medals: {
+			A1: 'knock-at-the-door/A1.webp',
+			A2: 'knock-at-the-door/A2.webp',
+			B1: 'knock-at-the-door/B1.webp',
+			B2: 'knock-at-the-door/B2.webp',
+			C1: 'knock-at-the-door/C1.webp',
+		},
 		groupSlug: 'door-knocks',
 		title: localized({
 			en: 'A Knock at the Door',
@@ -83,6 +90,13 @@ export const doorKnocksScenarios: AiDialogueScenarioSeedData[] = [
 	},
 	/*{
 		slug: 'plumber-visit',
+		medals: {
+			A1: 'plumber-visit/A1.webp',
+			A2: 'plumber-visit/A2.webp',
+			B1: 'plumber-visit/B1.webp',
+			B2: 'plumber-visit/B2.webp',
+			C1: 'plumber-visit/C1.webp',
+		},
 		groupSlug: 'door-knocks',
 		title: localized({
 			en: 'The Plumber Is Here',
@@ -156,6 +170,13 @@ export const doorKnocksScenarios: AiDialogueScenarioSeedData[] = [
 	},*/
 	/*{
 		slug: 'neighbors-cat-on-balcony',
+		medals: {
+			A1: 'neighbors-cat-on-balcony/A1.webp',
+			A2: 'neighbors-cat-on-balcony/A2.webp',
+			B1: 'neighbors-cat-on-balcony/B1.webp',
+			B2: 'neighbors-cat-on-balcony/B2.webp',
+			C1: 'neighbors-cat-on-balcony/C1.webp',
+		},
 		groupSlug: 'door-knocks',
 		title: localized({
 			en: 'A Cat on Your Balcony',
@@ -208,6 +229,13 @@ export const doorKnocksScenarios: AiDialogueScenarioSeedData[] = [
 	},*/
 	/*{
 		slug: 'leak-from-upstairs',
+		medals: {
+			A1: 'leak-from-upstairs/A1.webp',
+			A2: 'leak-from-upstairs/A2.webp',
+			B1: 'leak-from-upstairs/B1.webp',
+			B2: 'leak-from-upstairs/B2.webp',
+			C1: 'leak-from-upstairs/C1.webp',
+		},
 		groupSlug: 'door-knocks',
 		title: localized({
 			en: 'A Leak from Upstairs',
@@ -280,6 +308,13 @@ export const doorKnocksScenarios: AiDialogueScenarioSeedData[] = [
 	},*/
 	/*{
 		slug: 'noise-complaint',
+		medals: {
+			A1: 'noise-complaint/A1.webp',
+			A2: 'noise-complaint/A2.webp',
+			B1: 'noise-complaint/B1.webp',
+			B2: 'noise-complaint/B2.webp',
+			C1: 'noise-complaint/C1.webp',
+		},
 		groupSlug: 'door-knocks',
 		title: localized({
 			en: 'A Noise Complaint',
@@ -353,6 +388,13 @@ export const doorKnocksScenarios: AiDialogueScenarioSeedData[] = [
 	},*/
 	/*{
 		slug: 'police-looking-for-witnesses',
+		medals: {
+			A1: 'police-looking-for-witnesses/A1.webp',
+			A2: 'police-looking-for-witnesses/A2.webp',
+			B1: 'police-looking-for-witnesses/B1.webp',
+			B2: 'police-looking-for-witnesses/B2.webp',
+			C1: 'police-looking-for-witnesses/C1.webp',
+		},
 		groupSlug: 'door-knocks',
 		title: localized({
 			en: 'The Police Are Looking for Witnesses',

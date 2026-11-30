@@ -3,6 +3,13 @@ import { AiDialogueScenarioSeedData } from '../common'
 export const transportCarScenarios: AiDialogueScenarioSeedData[] = [
 	/*{
 		slug: 'car-rental-upsell',
+		medals: {
+			A1: 'car-rental-upsell/A1.webp',
+			A2: 'car-rental-upsell/A2.webp',
+			B1: 'car-rental-upsell/B1.webp',
+			B2: 'car-rental-upsell/B2.webp',
+			C1: 'car-rental-upsell/C1.webp',
+		},
 		groupSlug: 'transport-car',
 		title: localized({
 			en: 'Renting a Car',
@@ -75,6 +82,13 @@ export const transportCarScenarios: AiDialogueScenarioSeedData[] = [
 	},*/
 	/*{
 		slug: 'rental-car-check',
+		medals: {
+			A1: 'rental-car-check/A1.webp',
+			A2: 'rental-car-check/A2.webp',
+			B1: 'rental-car-check/B1.webp',
+			B2: 'rental-car-check/B2.webp',
+			C1: 'rental-car-check/C1.webp',
+		},
 		groupSlug: 'transport-car',
 		title: localized({
 			en: 'Checking the Rental Car',
@@ -147,6 +161,13 @@ export const transportCarScenarios: AiDialogueScenarioSeedData[] = [
 	},*/
 	/*{
 		slug: 'car-towed',
+		medals: {
+			A1: 'car-towed/A1.webp',
+			A2: 'car-towed/A2.webp',
+			B1: 'car-towed/B1.webp',
+			B2: 'car-towed/B2.webp',
+			C1: 'car-towed/C1.webp',
+		},
 		groupSlug: 'transport-car',
 		title: localized({
 			en: 'Your Car Has Been Towed',
@@ -219,6 +240,13 @@ export const transportCarScenarios: AiDialogueScenarioSeedData[] = [
 	},*/
 	/*{
 		slug: 'traffic-stop',
+		medals: {
+			A1: 'traffic-stop/A1.webp',
+			A2: 'traffic-stop/A2.webp',
+			B1: 'traffic-stop/B1.webp',
+			B2: 'traffic-stop/B2.webp',
+			C1: 'traffic-stop/C1.webp',
+		},
 		groupSlug: 'transport-car',
 		title: localized({
 			en: 'Pulled Over by the Police',
@@ -291,6 +319,13 @@ export const transportCarScenarios: AiDialogueScenarioSeedData[] = [
 	},*/
 	/*{
 		slug: 'bike-rental',
+		medals: {
+			A1: 'bike-rental/A1.webp',
+			A2: 'bike-rental/A2.webp',
+			B1: 'bike-rental/B1.webp',
+			B2: 'bike-rental/B2.webp',
+			C1: 'bike-rental/C1.webp',
+		},
 		groupSlug: 'transport-car',
 		title: localized({
 			en: 'Renting a Bike',
@@ -363,6 +398,13 @@ export const transportCarScenarios: AiDialogueScenarioSeedData[] = [
 	},*/
 	/*{
 		slug: 'flat-tire',
+		medals: {
+			A1: 'flat-tire/A1.webp',
+			A2: 'flat-tire/A2.webp',
+			B1: 'flat-tire/B1.webp',
+			B2: 'flat-tire/B2.webp',
+			C1: 'flat-tire/C1.webp',
+		},
 		groupSlug: 'transport-car',
 		title: localized({
 			en: 'A Flat Tyre',
@@ -435,6 +477,13 @@ export const transportCarScenarios: AiDialogueScenarioSeedData[] = [
 	},*/
 	/*{
 		slug: 'public-transport-delay',
+		medals: {
+			A1: 'public-transport-delay/A1.webp',
+			A2: 'public-transport-delay/A2.webp',
+			B1: 'public-transport-delay/B1.webp',
+			B2: 'public-transport-delay/B2.webp',
+			C1: 'public-transport-delay/C1.webp',
+		},
 		groupSlug: 'transport-car',
 		title: localized({
 			en: 'The Bus Is Late',
@@ -500,6 +549,13 @@ export const transportCarScenarios: AiDialogueScenarioSeedData[] = [
 	},*/
 	/*{
 		slug: 'parking-scratch',
+		medals: {
+			A1: 'parking-scratch/A1.webp',
+			A2: 'parking-scratch/A2.webp',
+			B1: 'parking-scratch/B1.webp',
+			B2: 'parking-scratch/B2.webp',
+			C1: 'parking-scratch/C1.webp',
+		},
 		groupSlug: 'transport-car',
 		title: localized({
 			en: 'A Scratch in the Car Park',

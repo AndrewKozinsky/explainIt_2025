@@ -4,6 +4,13 @@ import { AiDialogueScenarioSeedData, localized, localizedList } from '../common'
 export const homeAndEverydayLifeScenarios: AiDialogueScenarioSeedData[] = [
 	/*{
 		slug: 'landlord-repair',
+		medals: {
+			A1: 'landlord-repair/A1.webp',
+			A2: 'landlord-repair/A2.webp',
+			B1: 'landlord-repair/B1.webp',
+			B2: 'landlord-repair/B2.webp',
+			C1: 'landlord-repair/C1.webp',
+		},
 		groupSlug: 'home-and-everyday-life',
 		title: localized({
 			en: 'The Landlady Comes to Fix It',
@@ -76,6 +83,13 @@ export const homeAndEverydayLifeScenarios: AiDialogueScenarioSeedData[] = [
 	},*/
 	/*{
 		slug: 'move-out-inspection',
+		medals: {
+			A1: 'move-out-inspection/A1.webp',
+			A2: 'move-out-inspection/A2.webp',
+			B1: 'move-out-inspection/B1.webp',
+			B2: 'move-out-inspection/B2.webp',
+			C1: 'move-out-inspection/C1.webp',
+		},
 		groupSlug: 'home-and-everyday-life',
 		title: localized({
 			en: 'Moving Out and the Deposit',
@@ -148,6 +162,13 @@ export const homeAndEverydayLifeScenarios: AiDialogueScenarioSeedData[] = [
 	},*/
 	{
 		slug: 'roommate-candidate',
+		medals: {
+			A1: 'roommate-candidate/A1.webp',
+			A2: 'roommate-candidate/A2.webp',
+			B1: 'roommate-candidate/B1.webp',
+			B2: 'roommate-candidate/B2.webp',
+			C1: 'roommate-candidate/C1.webp',
+		},
 		groupSlug: 'home-and-everyday-life',
 		title: localized({
 			en: 'Looking for a Flatmate',
@@ -220,6 +241,13 @@ export const homeAndEverydayLifeScenarios: AiDialogueScenarioSeedData[] = [
 	},
 	/*{
 		slug: 'dorm-roommate-rules',
+		medals: {
+			A1: 'dorm-roommate-rules/A1.webp',
+			A2: 'dorm-roommate-rules/A2.webp',
+			B1: 'dorm-roommate-rules/B1.webp',
+			B2: 'dorm-roommate-rules/B2.webp',
+			C1: 'dorm-roommate-rules/C1.webp',
+		},
 		groupSlug: 'home-and-everyday-life',
 		title: localized({
 			en: 'A Dorm Roommate',

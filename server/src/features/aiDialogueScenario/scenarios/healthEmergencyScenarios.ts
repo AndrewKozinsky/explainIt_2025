@@ -3,6 +3,13 @@ import { AiDialogueScenarioSeedData } from '../common'
 export const healthEmergencyScenarios: AiDialogueScenarioSeedData[] = [
 	/*{
 		slug: 'pharmacy-symptoms',
+		medals: {
+			A1: 'pharmacy-symptoms/A1.webp',
+			A2: 'pharmacy-symptoms/A2.webp',
+			B1: 'pharmacy-symptoms/B1.webp',
+			B2: 'pharmacy-symptoms/B2.webp',
+			C1: 'pharmacy-symptoms/C1.webp',
+		},
 		groupSlug: 'health-emergency',
 		title: localized({
 			en: 'At the Pharmacy without a Prescription',
@@ -75,6 +82,13 @@ export const healthEmergencyScenarios: AiDialogueScenarioSeedData[] = [
 	},*/
 	/*{
 		slug: 'pharmacy-prescription',
+		medals: {
+			A1: 'pharmacy-prescription/A1.webp',
+			A2: 'pharmacy-prescription/A2.webp',
+			B1: 'pharmacy-prescription/B1.webp',
+			B2: 'pharmacy-prescription/B2.webp',
+			C1: 'pharmacy-prescription/C1.webp',
+		},
 		groupSlug: 'health-emergency',
 		title: localized({
 			en: 'At the Pharmacy with a Prescription',
@@ -147,6 +161,13 @@ export const healthEmergencyScenarios: AiDialogueScenarioSeedData[] = [
 	},*/
 	/*{
 		slug: 'allergy-reaction',
+		medals: {
+			A1: 'allergy-reaction/A1.webp',
+			A2: 'allergy-reaction/A2.webp',
+			B1: 'allergy-reaction/B1.webp',
+			B2: 'allergy-reaction/B2.webp',
+			C1: 'allergy-reaction/C1.webp',
+		},
 		groupSlug: 'health-emergency',
 		title: localized({
 			en: 'An Allergic Reaction',
@@ -202,6 +223,13 @@ export const healthEmergencyScenarios: AiDialogueScenarioSeedData[] = [
 	},*/
 	/*{
 		slug: 'car-accident-witness',
+		medals: {
+			A1: 'car-accident-witness/A1.webp',
+			A2: 'car-accident-witness/A2.webp',
+			B1: 'car-accident-witness/B1.webp',
+			B2: 'car-accident-witness/B2.webp',
+			C1: 'car-accident-witness/C1.webp',
+		},
 		groupSlug: 'health-emergency',
 		title: localized({
 			en: 'Witness to an Accident',
@@ -274,6 +302,13 @@ export const healthEmergencyScenarios: AiDialogueScenarioSeedData[] = [
 	},*/
 	/*{
 		slug: 'er-triage',
+		medals: {
+			A1: 'er-triage/A1.webp',
+			A2: 'er-triage/A2.webp',
+			B1: 'er-triage/B1.webp',
+			B2: 'er-triage/B2.webp',
+			C1: 'er-triage/C1.webp',
+		},
 		groupSlug: 'health-emergency',
 		title: localized({
 			en: 'At the Emergency Department',
@@ -346,6 +381,13 @@ export const healthEmergencyScenarios: AiDialogueScenarioSeedData[] = [
 	},*/
 	/*{
 		slug: 'insurance-claim',
+		medals: {
+			A1: 'insurance-claim/A1.webp',
+			A2: 'insurance-claim/A2.webp',
+			B1: 'insurance-claim/B1.webp',
+			B2: 'insurance-claim/B2.webp',
+			C1: 'insurance-claim/C1.webp',
+		},
 		groupSlug: 'health-emergency',
 		title: localized({
 			en: 'An Insurance Claim',
@@ -418,6 +460,13 @@ export const healthEmergencyScenarios: AiDialogueScenarioSeedData[] = [
 	},*/
 	/*{
 		slug: 'blood-donor',
+		medals: {
+			A1: 'blood-donor/A1.webp',
+			A2: 'blood-donor/A2.webp',
+			B1: 'blood-donor/B1.webp',
+			B2: 'blood-donor/B2.webp',
+			C1: 'blood-donor/C1.webp',
+		},
 		groupSlug: 'health-emergency',
 		title: localized({
 			en: 'Giving Blood',
@@ -490,6 +539,13 @@ export const healthEmergencyScenarios: AiDialogueScenarioSeedData[] = [
 	},*/
 	/*{
 		slug: 'phone-stolen-police',
+		medals: {
+			A1: 'phone-stolen-police/A1.webp',
+			A2: 'phone-stolen-police/A2.webp',
+			B1: 'phone-stolen-police/B1.webp',
+			B2: 'phone-stolen-police/B2.webp',
+			C1: 'phone-stolen-police/C1.webp',
+		},
 		groupSlug: 'health-emergency',
 		title: localized({
 			en: 'Your Phone Was Stolen',

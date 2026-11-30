@@ -11,6 +11,13 @@ function withImmigrationCountryRule(scenarioPrompt: string): string {
 export const immigrationScenarios: AiDialogueScenarioSeedData[] = [
 	{
 		slug: 'visa-interview',
+		medals: {
+			A1: 'visa-interview/A1.webp',
+			A2: 'visa-interview/A2.webp',
+			B1: 'visa-interview/B1.webp',
+			B2: 'visa-interview/B2.webp',
+			C1: 'visa-interview/C1.webp',
+		},
 		groupSlug: 'immigration',
 		title: localized({
 			en: 'Visa Interview at the Embassy',
@@ -84,6 +91,13 @@ export const immigrationScenarios: AiDialogueScenarioSeedData[] = [
 	},
 	/*{
 		slug: 'airport-check-in',
+		medals: {
+			A1: 'airport-check-in/A1.webp',
+			A2: 'airport-check-in/A2.webp',
+			B1: 'airport-check-in/B1.webp',
+			B2: 'airport-check-in/B2.webp',
+			C1: 'airport-check-in/C1.webp',
+		},
 		groupSlug: 'immigration',
 		title: localized({
 			en: 'Checking In for the Flight',
@@ -157,6 +171,13 @@ export const immigrationScenarios: AiDialogueScenarioSeedData[] = [
 	},*/
 	/*{
 		slug: 'departure-passport-control',
+		medals: {
+			A1: 'departure-passport-control/A1.webp',
+			A2: 'departure-passport-control/A2.webp',
+			B1: 'departure-passport-control/B1.webp',
+			B2: 'departure-passport-control/B2.webp',
+			C1: 'departure-passport-control/C1.webp',
+		},
 		groupSlug: 'immigration',
 		title: localized({
 			en: 'Passport Control on Departure',
@@ -215,6 +236,13 @@ export const immigrationScenarios: AiDialogueScenarioSeedData[] = [
 	},*/
 	/*{
 		slug: 'plane-seatmate-emigration',
+		medals: {
+			A1: 'plane-seatmate-emigration/A1.webp',
+			A2: 'plane-seatmate-emigration/A2.webp',
+			B1: 'plane-seatmate-emigration/B1.webp',
+			B2: 'plane-seatmate-emigration/B2.webp',
+			C1: 'plane-seatmate-emigration/C1.webp',
+		},
 		groupSlug: 'immigration',
 		title: localized({
 			en: 'Seatmate on the Plane',
@@ -288,6 +316,13 @@ export const immigrationScenarios: AiDialogueScenarioSeedData[] = [
 	},*/
 	/*{
 		slug: 'arrival-passport-control',
+		medals: {
+			A1: 'arrival-passport-control/A1.webp',
+			A2: 'arrival-passport-control/A2.webp',
+			B1: 'arrival-passport-control/B1.webp',
+			B2: 'arrival-passport-control/B2.webp',
+			C1: 'arrival-passport-control/C1.webp',
+		},
 		groupSlug: 'immigration',
 		title: localized({
 			en: 'Passport Control on Arrival',
@@ -361,6 +396,13 @@ export const immigrationScenarios: AiDialogueScenarioSeedData[] = [
 	},*/
 	/*{
 		slug: 'airport-taxi-to-city',
+		medals: {
+			A1: 'airport-taxi-to-city/A1.webp',
+			A2: 'airport-taxi-to-city/A2.webp',
+			B1: 'airport-taxi-to-city/B1.webp',
+			B2: 'airport-taxi-to-city/B2.webp',
+			C1: 'airport-taxi-to-city/C1.webp',
+		},
 		groupSlug: 'immigration',
 		title: localized({
 			en: 'Taxi from the Airport',
@@ -434,6 +476,13 @@ export const immigrationScenarios: AiDialogueScenarioSeedData[] = [
 	},*/
 	/*{
 		slug: 'immigration-hotel-check-in',
+		medals: {
+			A1: 'immigration-hotel-check-in/A1.webp',
+			A2: 'immigration-hotel-check-in/A2.webp',
+			B1: 'immigration-hotel-check-in/B1.webp',
+			B2: 'immigration-hotel-check-in/B2.webp',
+			C1: 'immigration-hotel-check-in/C1.webp',
+		},
 		groupSlug: 'immigration',
 		title: localized({
 			en: 'A Hotel for the First Nights',
@@ -514,6 +563,13 @@ export const immigrationScenarios: AiDialogueScenarioSeedData[] = [
 	},*/
 	/*{
 		slug: 'buying-a-sim-card',
+		medals: {
+			A1: 'buying-a-sim-card/A1.webp',
+			A2: 'buying-a-sim-card/A2.webp',
+			B1: 'buying-a-sim-card/B1.webp',
+			B2: 'buying-a-sim-card/B2.webp',
+			C1: 'buying-a-sim-card/C1.webp',
+		},
 		groupSlug: 'immigration',
 		title: localized({
 			en: 'SIM Card and Phone Plan',
@@ -594,6 +650,13 @@ export const immigrationScenarios: AiDialogueScenarioSeedData[] = [
 	},*/
 	{
 		slug: 'opening-a-bank-account',
+		medals: {
+			A1: 'opening-a-bank-account/A1.webp',
+			A2: 'opening-a-bank-account/A2.webp',
+			B1: 'opening-a-bank-account/B1.webp',
+			B2: 'opening-a-bank-account/B2.webp',
+			C1: 'opening-a-bank-account/C1.webp',
+		},
 		groupSlug: 'immigration',
 		title: localized({
 			en: 'Opening a Bank Account',
@@ -667,6 +730,13 @@ export const immigrationScenarios: AiDialogueScenarioSeedData[] = [
 	},
 	{
 		slug: 'apartment-viewing',
+		medals: {
+			A1: 'apartment-viewing/A1.webp',
+			A2: 'apartment-viewing/A2.webp',
+			B1: 'apartment-viewing/B1.webp',
+			B2: 'apartment-viewing/B2.webp',
+			C1: 'apartment-viewing/C1.webp',
+		},
 		groupSlug: 'immigration',
 		title: localized({
 			en: 'Apartment Viewing',
@@ -747,6 +817,13 @@ export const immigrationScenarios: AiDialogueScenarioSeedData[] = [
 	},
 	/*{
 		slug: 'government-office',
+		medals: {
+			A1: 'government-office/A1.webp',
+			A2: 'government-office/A2.webp',
+			B1: 'government-office/B1.webp',
+			B2: 'government-office/B2.webp',
+			C1: 'government-office/C1.webp',
+		},
 		groupSlug: 'immigration',
 		title: localized({
 			en: 'At a Government Office',
@@ -820,6 +897,13 @@ export const immigrationScenarios: AiDialogueScenarioSeedData[] = [
 	},*/
 	/*{
 		slug: 'enrolling-child-in-school',
+		medals: {
+			A1: 'enrolling-child-in-school/A1.webp',
+			A2: 'enrolling-child-in-school/A2.webp',
+			B1: 'enrolling-child-in-school/B1.webp',
+			B2: 'enrolling-child-in-school/B2.webp',
+			C1: 'enrolling-child-in-school/C1.webp',
+		},
 		groupSlug: 'immigration',
 		title: localized({
 			en: 'Enrolling Your Child at School',
@@ -893,6 +977,13 @@ export const immigrationScenarios: AiDialogueScenarioSeedData[] = [
 	},*/
 	{
 		slug: 'fast-food-job-interview',
+		medals: {
+			A1: 'fast-food-job-interview/A1.webp',
+			A2: 'fast-food-job-interview/A2.webp',
+			B1: 'fast-food-job-interview/B1.webp',
+			B2: 'fast-food-job-interview/B2.webp',
+			C1: 'fast-food-job-interview/C1.webp',
+		},
 		groupSlug: 'immigration',
 		title: localized({
 			en: 'Job Interview at McDonald’s',
@@ -966,6 +1057,13 @@ export const immigrationScenarios: AiDialogueScenarioSeedData[] = [
 	},
 	/*{
 		slug: 'doctor-appointment',
+		medals: {
+			A1: 'doctor-appointment/A1.webp',
+			A2: 'doctor-appointment/A2.webp',
+			B1: 'doctor-appointment/B1.webp',
+			B2: 'doctor-appointment/B2.webp',
+			C1: 'doctor-appointment/C1.webp',
+		},
 		groupSlug: 'immigration',
 		title: localized({
 			en: 'Seeing a Doctor',
@@ -1046,6 +1144,13 @@ export const immigrationScenarios: AiDialogueScenarioSeedData[] = [
 	},*/
 	/*{
 		slug: 'meeting-the-neighbors',
+		medals: {
+			A1: 'meeting-the-neighbors/A1.webp',
+			A2: 'meeting-the-neighbors/A2.webp',
+			B1: 'meeting-the-neighbors/B1.webp',
+			B2: 'meeting-the-neighbors/B2.webp',
+			C1: 'meeting-the-neighbors/C1.webp',
+		},
 		groupSlug: 'immigration',
 		title: localized({
 			en: 'Meeting the Neighbours',
@@ -1126,6 +1231,13 @@ export const immigrationScenarios: AiDialogueScenarioSeedData[] = [
 	},*/
 	/*{
 		slug: 'first-day-at-new-job',
+		medals: {
+			A1: 'first-day-at-new-job/A1.webp',
+			A2: 'first-day-at-new-job/A2.webp',
+			B1: 'first-day-at-new-job/B1.webp',
+			B2: 'first-day-at-new-job/B2.webp',
+			C1: 'first-day-at-new-job/C1.webp',
+		},
 		groupSlug: 'immigration',
 		title: localized({
 			en: 'First Day at a New Job',

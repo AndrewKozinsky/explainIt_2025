@@ -3,6 +3,13 @@ import { AiDialogueScenarioSeedData } from '../common'
 export const techServicesScenarios: AiDialogueScenarioSeedData[] = [
 	/*{
 		slug: 'phone-repair',
+		medals: {
+			A1: 'phone-repair/A1.webp',
+			A2: 'phone-repair/A2.webp',
+			B1: 'phone-repair/B1.webp',
+			B2: 'phone-repair/B2.webp',
+			C1: 'phone-repair/C1.webp',
+		},
 		groupSlug: 'tech-services',
 		title: localized({
 			en: 'Phone Repair',
@@ -75,6 +82,13 @@ export const techServicesScenarios: AiDialogueScenarioSeedData[] = [
 	},*/
 	/*{
 		slug: 'damaged-delivery',
+		medals: {
+			A1: 'damaged-delivery/A1.webp',
+			A2: 'damaged-delivery/A2.webp',
+			B1: 'damaged-delivery/B1.webp',
+			B2: 'damaged-delivery/B2.webp',
+			C1: 'damaged-delivery/C1.webp',
+		},
 		groupSlug: 'tech-services',
 		title: localized({
 			en: 'A Damaged Parcel',
@@ -147,6 +161,13 @@ export const techServicesScenarios: AiDialogueScenarioSeedData[] = [
 	},*/
 	/*{
 		slug: 'courier-lost',
+		medals: {
+			A1: 'courier-lost/A1.webp',
+			A2: 'courier-lost/A2.webp',
+			B1: 'courier-lost/B1.webp',
+			B2: 'courier-lost/B2.webp',
+			C1: 'courier-lost/C1.webp',
+		},
 		groupSlug: 'tech-services',
 		title: localized({
 			en: 'A Lost Courier',
