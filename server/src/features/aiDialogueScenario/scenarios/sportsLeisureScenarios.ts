@@ -33,35 +33,32 @@ export const sportsLeisureScenarios: AiDialogueScenarioSeedData[] = [
 		}),
 		conversationGoals: localizedList({
 			en: [
-				'Talk about your goals',
-				'Ask them to show you how a machine works',
-				'Turn down expensive personal training',
+				'Find a beginner programme to help you get less tired on the stairs, with two 40-minute gym sessions a week.',
+				'Find out what help beginners get with a standard membership so you can decide whether personal training is worth paying for.',
 			],
 			es: [
-				'Hablar de tus objetivos',
-				'Pedir que te enseñe cómo funciona una máquina',
-				'Rechazar los entrenamientos personales caros',
+				'Encontrar un programa para principiantes que te ayude a cansarte menos al subir escaleras, con dos sesiones de 40 minutos a la semana.',
+				'Averiguar qué ayuda para principiantes incluye el abono normal para decidir si te compensa pagar por el entrenamiento personal.',
 			],
 			fr: [
-				'Parler de vos objectifs',
-				'Demander qu’on vous montre comment marche une machine',
-				'Refuser les séances de coaching coûteuses',
+				'Trouver un programme de débutant pour monter les escaliers avec moins d’effort, à raison de deux séances de 40 minutes par semaine.',
+				'Savoir quelle aide est comprise dans l’abonnement standard pour les débutants afin de décider si des séances individuelles valent le coût.',
 			],
-			de: ['Über Ihre Ziele sprechen', 'Sich ein Gerät erklären lassen', 'Teures Personal Training ablehnen'],
+			de: [
+				'Ein Einsteigerprogramm finden, um beim Treppensteigen weniger schnell müde zu werden, mit zwei Trainingseinheiten von je 40 Minuten pro Woche.',
+				'Klären, welche Unterstützung für Anfänger im Standardabo enthalten ist, um zu entscheiden, ob sich Personal Training für Sie lohnt.',
+			],
 			it: [
-				'Parlare dei tuoi obiettivi',
-				'Chiedere di mostrarti come funziona una macchina',
-				'Rifiutare gli allenamenti personali costosi',
+				'Trovare un programma per principianti per affaticarti meno quando sali le scale, con due allenamenti da 40 minuti alla settimana.',
+				'Capire quale aiuto per principianti è compreso nell’abbonamento standard per decidere se vale la pena pagare per lezioni individuali.',
 			],
 			tr: [
-				'Hedeflerinizi anlatmak',
-				'Bir aletin nasıl çalıştığını göstermesini istemek',
-				'Pahalı kişisel antrenmanları reddetmek',
+				'Merdiven çıkarken daha az yorulmak için haftada iki kez 40 dakika ayırabileceğiniz bir başlangıç programı seçmek.',
+				'Standart üyeliğin yeni başlayanlara hangi desteği sunduğunu öğrenerek bire bir antrenmana para vermeye değip değmeyeceğine karar vermek.',
 			],
 			ru: [
-				'Рассказать о своих целях',
-				'Попросить показать, как работает тренажёр',
-				'Отказаться от дорогих персональных тренировок',
+				'Подобрать программу для новичка с двумя занятиями по 40 минут в неделю, чтобы меньше уставать при подъёме по лестнице.',
+				'Узнать, какая помощь новичкам входит в обычный абонемент, чтобы решить, стоит ли отдельно платить за персональные занятия.',
 			],
 		}),
 		trainedSkills: localized({
@@ -107,13 +104,34 @@ export const sportsLeisureScenarios: AiDialogueScenarioSeedData[] = [
 			ru: 'Например: тренировка на улице, и тренер просит кого-нибудь принести аптечку',
 		}),
 		conversationGoals: localizedList({
-			en: ['Carefully carry on', 'Ask for help', 'Ask when you can return to training'],
-			es: ['Seguir con cuidado', 'Pedir ayuda', 'Preguntar cuándo podrás volver a entrenar'],
-			fr: ['Continuer prudemment', 'Demander de l’aide', 'Demander quand vous pourrez reprendre l’entraînement'],
-			de: ['Vorsichtig weitermachen', 'Um Hilfe bitten', 'Fragen, wann Sie wieder trainieren können'],
-			it: ['Continuare con cautela', 'Chiedere aiuto', 'Chiedere quando potrai tornare ad allenarti'],
-			tr: ['Dikkatlice devam etmek', 'Yardım istemek', 'Antrenmana ne zaman dönebileceğinizi sormak'],
-			ru: ['Осторожно продолжить', 'Попросить помощи', 'Спросить, когда можно вернуться к тренировкам'],
+			en: [
+				'Explain to the coach that your right knee hurts even at rest after the fall and that you want to stop training for today.',
+				'Find out how to let the coach know you may miss your paid session on Thursday and whether you can reschedule it.',
+			],
+			es: [
+				'Explicar al entrenador que, tras la caída, te duele la rodilla derecha incluso en reposo y que prefieres terminar el entrenamiento por hoy.',
+				'Averiguar cómo avisar de que podrías faltar a la sesión del jueves que ya has pagado y si puedes cambiarla de día.',
+			],
+			fr: [
+				'Expliquer à la personne qui vous entraîne que, depuis votre chute, votre genou droit vous fait mal même au repos et que vous souhaitez arrêter la séance pour aujourd’hui.',
+				'Savoir comment signaler que vous risquez de manquer la séance de jeudi déjà payée et si vous pouvez la reporter.',
+			],
+			de: [
+				'Erklären, dass Ihr rechtes Knie nach dem Sturz auch in Ruhe wehtut und Sie das Training für heute beenden wollen.',
+				'Klären, wie Sie Bescheid geben können, falls Sie die bereits bezahlte Einheit am Donnerstag verpassen, und ob sich der Termin verschieben lässt.',
+			],
+			it: [
+				'Spiegare che dopo la caduta il ginocchio destro fa male anche a riposo e che per oggi vuoi interrompere l’allenamento.',
+				'Capire come avvisare che potresti saltare l’allenamento di giovedì già pagato e se puoi spostarlo a un altro giorno.',
+			],
+			tr: [
+				'Düştükten sonra sağ dizinizin dinlenirken bile ağrıdığını ve bugünkü antrenmanı bitirmek istediğinizi antrenöre anlatmak.',
+				'Ücretini ödediğiniz perşembe antrenmanına gelemeyebileceğinizi nasıl bildireceğinizi ve dersi başka güne alıp alamayacağınızı öğrenmek.',
+			],
+			ru: [
+				'Объяснить тренеру, что после падения правое колено болит даже в покое и вы хотите закончить тренировку на сегодня.',
+				'Выяснить, как предупредить о возможном пропуске оплаченной тренировки в четверг и можно ли перенести её на другой день.',
+			],
 		}),
 		trainedSkills: localized({
 			en: 'Describe how you feel and the pain and make decisions about your health',
@@ -159,39 +177,32 @@ export const sportsLeisureScenarios: AiDialogueScenarioSeedData[] = [
 		}),
 		conversationGoals: localizedList({
 			en: [
-				'Choose from what is left',
-				'Ask about refunds if plans change',
-				'Ask about discounts and season tickets',
+				'Find out whether there are two balcony seats together for tonight at up to €60 for the pair, and how well you can see the stage from them.',
+				'Find out the exchange and refund terms for tomorrow’s tickets, since the other person works until seven and might miss the start.',
 			],
 			es: [
-				'Elegir entre lo que queda',
-				'Preguntar por la devolución si cambian los planes',
-				'Preguntar por descuentos y abonos',
+				'Averiguar si quedan dos asientos juntos en el balcón para esta noche por 60 euros como máximo en total y si desde allí se ve bien el escenario.',
+				'Averiguar las condiciones de cambio y devolución de las entradas de mañana, ya que la otra persona trabaja hasta las siete y puede perderse el comienzo.',
 			],
 			fr: [
-				'Choisir parmi ce qui reste',
-				'Se renseigner sur le remboursement si vos plans changent',
-				'Se renseigner sur les réductions et les abonnements',
+				'Savoir s’il reste deux places côte à côte au balcon pour ce soir, à 60 euros maximum pour les deux, et si la scène est bien visible de ces places.',
+				'Connaître les conditions d’échange et de remboursement des billets pour demain, puisque l’autre personne travaille jusqu’à 19 h et pourrait manquer le début.',
 			],
 			de: [
-				'Aus dem Rest auswählen',
-				'Nach Erstattung fragen, falls sich Pläne ändern',
-				'Nach Ermäßigungen und Abos fragen',
+				'Klären, ob es für heute Abend zwei Plätze nebeneinander auf dem Balkon für insgesamt höchstens 60 Euro gibt und wie gut von dort die Bühne zu sehen ist.',
+				'Die Umtausch- und Erstattungsbedingungen für die Karten für morgen erfragen, da die andere Person bis 19 Uhr arbeitet und den Anfang verpassen könnte.',
 			],
 			it: [
-				'Scegliere tra ciò che resta',
-				'Chiedere del rimborso se cambiano i piani',
-				'Chiedere di sconti e abbonamenti',
+				'Sapere se per stasera ci sono due posti vicini in balconata per un totale di non più di 60 euro e se da lì si vede bene il palco.',
+				'Informarti sulle condizioni di cambio e rimborso dei biglietti per domani, visto che l’altra persona lavora fino alle sette e potrebbe perdere l’inizio.',
 			],
 			tr: [
-				'Kalan seçenekler arasından seçmek',
-				'Planlar değişirse iadeyi sormak',
-				'İndirimleri ve abonelikleri sormak',
+				'Bu akşam için balkonda toplam en fazla 60 avroya yan yana iki koltuk olup olmadığını ve sahnenin oradan ne kadar iyi göründüğünü öğrenmek.',
+				'Diğer kişi akşam yediye kadar çalıştığı ve gösterinin başını kaçırabileceği için yarının biletlerinin değişim ve iade koşullarını öğrenmek.',
 			],
 			ru: [
-				'Выбрать из оставшихся вариантов',
-				'Спросить о возврате, если планы изменятся',
-				'Узнать про льготы и абонементы',
+				'Выяснить, есть ли на сегодня два соседних места на балконе в пределах 60 евро за пару билетов и хорошо ли оттуда видно сцену.',
+				'Узнать условия обмена и возврата билетов на завтра, если второй зритель работает до семи вечера и может опоздать к началу спектакля.',
 			],
 		}),
 		trainedSkills: localized({
