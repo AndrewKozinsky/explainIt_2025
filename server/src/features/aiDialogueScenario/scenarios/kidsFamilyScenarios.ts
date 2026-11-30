@@ -1,4 +1,4 @@
-import { AiDialogueScenarioSeedData, localized, localizedList } from '../common'
+import { AiDialogueScenarioSeedData } from '../common'
 
 export const kidsFamilyScenarios: AiDialogueScenarioSeedData[] = [
 	/*{
@@ -324,7 +324,7 @@ export const kidsFamilyScenarios: AiDialogueScenarioSeedData[] = [
 		systemPrompt:
 			"The participant is in the toy department of a shop, looking for a present for their nephew. You play the sales assistant, with a consistent personality. Offer to help and ask how old the child is and what he likes. Suggest a few believable toys with prices, explain them when asked, and discuss the budget, gift wrapping and returns. The participant decides the child's age and interests; do not invent them. Do not decide for the participant what they buy. Stay in character.",
 	},*/
-	{
+	/*{
 		slug: 'family-dinner',
 		medals: {
 			A1: 'family-dinner/A1.webp',
@@ -409,7 +409,7 @@ export const kidsFamilyScenarios: AiDialogueScenarioSeedData[] = [
 		}),
 		systemPrompt:
 			"The participant is at a family dinner with relatives they have not seen for a long time. You play the relatives at the table, each with a consistent personality; one of them starts by asking how the participant is doing with work and housing and what their plans are. Ask natural family questions, share family news and react to the participant's answers. Some relatives may be nosy or give unwanted advice. The participant decides what they share; do not invent their life details. Stay in character.",
-	},
+	},*/
 	/*{
 		slug: 'lost-child-mall',
 		medals: {

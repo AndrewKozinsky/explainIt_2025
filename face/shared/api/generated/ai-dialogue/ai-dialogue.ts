@@ -27,6 +27,7 @@ import type {
 import type {
   AiDialogueAudioOutModel,
   AiDialogueControllerGetAiDialoguesParams,
+  AiDialogueControllerStream200,
   AiDialogueIllustrationStylesOutModel,
   AiDialogueMessageOutModel,
   AiDialogueOutModel,
@@ -1308,7 +1309,7 @@ export function useAiDialogueControllerGetAiDialogueVisuals<TData = Awaited<Retu
 
 
 export type aiDialogueControllerStreamResponse200 = {
-  data: void
+  data: AiDialogueControllerStream200
   status: 200
 }
 

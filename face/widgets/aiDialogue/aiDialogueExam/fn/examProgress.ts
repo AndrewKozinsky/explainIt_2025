@@ -3,7 +3,7 @@ import type {
 	ExamResultEvent,
 } from '@/widgets/aiDialogue/aiDialogueMessages/types/aiDialogueMessage'
 
-export const EXAM_MIN_REPLIES = 2
+export const EXAM_MIN_REPLIES = 10
 
 export function getExamProgress(messages: DialogueServerMessage[]) {
 	const replies = messages.filter(

@@ -31,14 +31,12 @@ export class CreateAiDialogueScenariosHandler implements ICommandHandler<CreateA
 		const scenarios = this.getScenariosData().map((scenario) => ({
 			...scenario,
 			coverS3Key: getPublicScenarioCoverKey(mode, scenario.slug),
-			medals: scenario.medals
-				? (Object.fromEntries(
-					Object.entries(scenario.medals).map(([level, key]) => [
-						level,
-						`${getR2EnvironmentPrefix('ai-dialogue-scenario-medals', mode)}${key}`,
-					]),
-				) as AiDialogueScenarioMedals)
-				: undefined,
+			medals: Object.fromEntries(
+				Object.entries(scenario.medals).map(([level, key]) => [
+					level,
+					`${getR2EnvironmentPrefix('ai-dialogue-scenario-medals', mode)}${key}`,
+				]),
+			) as AiDialogueScenarioMedals,
 		}))
 
 		await this.aiDialogueScenarioRepository.synchronizePublicScenarios(this.getGroupsData(), scenarios)

@@ -27,6 +27,7 @@ import type {
 import type {
   AvatarPresetOutModel,
   UpdateUserProfileDto,
+  UserControllerEvents200,
   UserControllerUploadAvatarBody,
   UserOutModel
 } from '../models';
@@ -266,7 +267,119 @@ export const useUserControllerUpdateMe = <TError = unknown,
       > => {
       return useMutation(getUserControllerUpdateMeMutationOptions(options), queryClient);
     }
-    export type userControllerGetAvatarPresetsResponse200 = {
+    export type userControllerEventsResponse200 = {
+  data: UserControllerEvents200
+  status: 200
+}
+
+export type userControllerEventsResponseSuccess = (userControllerEventsResponse200) & {
+  headers: Headers;
+};
+;
+
+export type userControllerEventsResponse = (userControllerEventsResponseSuccess)
+
+export const getUserControllerEventsUrl = () => {
+
+
+
+
+  return `/api/user/events`
+}
+
+/**
+ * @summary Личный SSE-поток пользователя: текущий баланс сразу и после каждого изменения (`UserStreamEvent`).
+ */
+export const userControllerEvents = async ( options?: Parameters<typeof customMutator>[1]): Promise<userControllerEventsResponse> => {
+
+  return customMutator<userControllerEventsResponse>(getUserControllerEventsUrl(),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getUserControllerEventsQueryKey = () => {
+    return [
+    `/api/user/events`
+    ] as const;
+    }
+
+
+export const getUserControllerEventsQueryOptions = <TData = Awaited<ReturnType<typeof userControllerEvents>>, TError = unknown>( options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof userControllerEvents>>, TError, TData>>, request?: SecondParameter<typeof customMutator>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getUserControllerEventsQueryKey();
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof userControllerEvents>>> = ({ signal }) => userControllerEvents({ signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof userControllerEvents>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type UserControllerEventsQueryResult = NonNullable<Awaited<ReturnType<typeof userControllerEvents>>>
+export type UserControllerEventsQueryError = unknown
+
+
+/** @summary Личный SSE-поток пользователя: текущий баланс сразу и после каждого изменения (`UserStreamEvent`). */
+export function useUserControllerEvents<TData = Awaited<ReturnType<typeof userControllerEvents>>, TError = unknown>(
+  options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof userControllerEvents>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof userControllerEvents>>,
+          TError,
+          Awaited<ReturnType<typeof userControllerEvents>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof customMutator>}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary Личный SSE-поток пользователя: текущий баланс сразу и после каждого изменения (`UserStreamEvent`). */
+export function useUserControllerEvents<TData = Awaited<ReturnType<typeof userControllerEvents>>, TError = unknown>(
+  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof userControllerEvents>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof userControllerEvents>>,
+          TError,
+          Awaited<ReturnType<typeof userControllerEvents>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof customMutator>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary Личный SSE-поток пользователя: текущий баланс сразу и после каждого изменения (`UserStreamEvent`). */
+export function useUserControllerEvents<TData = Awaited<ReturnType<typeof userControllerEvents>>, TError = unknown>(
+  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof userControllerEvents>>, TError, TData>>, request?: SecondParameter<typeof customMutator>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary Личный SSE-поток пользователя: текущий баланс сразу и после каждого изменения (`UserStreamEvent`). */
+export function useUserControllerEvents<TData = Awaited<ReturnType<typeof userControllerEvents>>, TError = unknown>(
+  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof userControllerEvents>>, TError, TData>>, request?: SecondParameter<typeof customMutator>}
+ , queryClient?: QueryClient
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getUserControllerEventsQueryOptions(options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
+export type userControllerGetAvatarPresetsResponse200 = {
   data: AvatarPresetOutModel[]
   status: 200
 }

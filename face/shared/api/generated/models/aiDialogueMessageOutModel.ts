@@ -18,7 +18,7 @@ export interface AiDialogueMessageOutModel {
      * @minimum 1
      */
   dialogueId: number;
-  /** Event payload discriminated by type. For practice userActions, textReview follows the order of actions; exam replies have no review. */
+  /** Event payload discriminated by type. For practice userActions, textReview follows the order of actions; exam replies have no review. examResult includes medalUrl, a public medal URL or null. */
   payload: AiDialogueMessageOutModelPayload;
   createdAt: string;
 }

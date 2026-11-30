@@ -64,17 +64,17 @@ export class CreatePublicBooksHandler implements ICommandHandler<CreatePublicBoo
 		const booksData = this.getBooksData()
 		const createdBooks = []
 
-		for (const data of booksData) {
+		/*for (const data of booksData) {
 			const bookId = await this.getOrCreateBook(data.book)
 			createdBooks.push({
 				bookId,
 				chapters: data.chapters,
 			})
-		}
+		}*/
 
-		for (const createdBook of createdBooks) {
+		/*for (const createdBook of createdBooks) {
 			await this.createBookChaptersOfNotExists(createdBook.bookId, createdBook.chapters)
-		}
+		}*/
 	}
 
 	getBooksData() {

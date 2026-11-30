@@ -13,4 +13,6 @@ export interface CreateAiDialogueMessageInput {
   type: CreateAiDialogueMessageInputType;
   /** Действия и реплики пользователя (только для типа userActions) */
   actions?: AiDialogueActionItemInput[];
+  /** Use the same ID when retrying the same message. */
+  requestId?: string;
 }

@@ -35,10 +35,13 @@ CREATE TYPE "SentenceChatMessageRole" AS ENUM ('user', 'assistant');
 CREATE TYPE "SentenceChatMessageStatus" AS ENUM ('streaming', 'completed', 'canceled', 'failed');
 
 -- CreateEnum
-CREATE TYPE "CefrSimplificationLevel" AS ENUM ('A1', 'A2', 'B1', 'B2');
+CREATE TYPE "AiDialogueMode" AS ENUM ('practice', 'exam');
 
 -- CreateEnum
-CREATE TYPE "AiDialogueMessageType" AS ENUM ('sceneUpdate', 'help', 'npcActions', 'userActions', 'userAvoidsNPC', 'worldEvent');
+CREATE TYPE "AiDialogueCefrLevel" AS ENUM ('A1', 'A2', 'B1', 'B2', 'C1');
+
+-- CreateEnum
+CREATE TYPE "AiDialogueMessageType" AS ENUM ('sceneUpdate', 'help', 'npcActions', 'userActions', 'userAvoidsNPC', 'worldEvent', 'examResult');
 
 -- CreateEnum
 CREATE TYPE "AiDialogueImageType" AS ENUM ('emotionSheet', 'angleSheet', 'scene');
@@ -68,6 +71,7 @@ CREATE TABLE "User" (
     "gender" "UserGender" NOT NULL DEFAULT 'MALE',
     "avatar_preset_id" TEXT DEFAULT 'male-1',
     "avatar_s3_key" TEXT,
+    "preferences" JSONB NOT NULL DEFAULT '{}',
     "created_at" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
 
     CONSTRAINT "User_pkey" PRIMARY KEY ("id")
@@ -314,7 +318,8 @@ CREATE TABLE "AiDialogueScenario" (
     "description" TEXT NOT NULL,
     "system_prompt" TEXT NOT NULL,
     "user_scenario_amendment_hint" TEXT,
-    "conversation_ideas" TEXT,
+    "conversation_goals" TEXT,
+    "medal_s3_keys" TEXT,
     "trained_skills" TEXT,
     "position" INTEGER NOT NULL DEFAULT 0,
     "group_id" INTEGER,
@@ -329,7 +334,8 @@ CREATE TABLE "AiDialogueScenario" (
 CREATE TABLE "AiDialogue" (
     "illustration_style_id" TEXT NOT NULL DEFAULT 'realism',
     "user_scenario_amendment" TEXT,
-    "max_cefr_level" "CefrSimplificationLevel",
+    "mode" "AiDialogueMode" NOT NULL DEFAULT 'practice',
+    "cefr_level" "AiDialogueCefrLevel",
     "id" SERIAL NOT NULL,
     "scenario_id" INTEGER NOT NULL,
     "user_id" INTEGER NOT NULL,
@@ -350,6 +356,7 @@ CREATE TABLE "AiDialogueMessage" (
     "character_id" INTEGER,
     "type" "AiDialogueMessageType" NOT NULL,
     "payload" TEXT NOT NULL,
+    "request_id" TEXT,
     "created_at" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
 
     CONSTRAINT "AiDialogueMessage_pkey" PRIMARY KEY ("id")
@@ -538,6 +545,9 @@ CREATE INDEX "AiDialogueMessage_dialogue_id_id_idx" ON "AiDialogueMessage"("dial
 
 -- CreateIndex
 CREATE INDEX "AiDialogueMessage_dialogue_id_type_id_idx" ON "AiDialogueMessage"("dialogue_id", "type", "id");
+
+-- CreateIndex
+CREATE UNIQUE INDEX "AiDialogueMessage_dialogue_id_request_id_key" ON "AiDialogueMessage"("dialogue_id", "request_id");
 
 -- CreateIndex
 CREATE UNIQUE INDEX "AiDialogueCharacter_dialogue_id_npc_id_key" ON "AiDialogueCharacter"("dialogue_id", "npc_id");

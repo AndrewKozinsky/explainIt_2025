@@ -7,6 +7,6 @@
  */
 
 /**
- * Event payload (discriminated by its type field)
+ * Event payload discriminated by type. For practice userActions, textReview follows the order of actions; exam replies have no review. examResult includes medalUrl, a public medal URL or null.
  */
 export type AiDialogueMessageOutModelPayload = { [key: string]: unknown };
