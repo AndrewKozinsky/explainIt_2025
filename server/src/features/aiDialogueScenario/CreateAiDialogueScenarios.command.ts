@@ -6,7 +6,13 @@ import { MainConfigService } from 'infrastructure/mainConfig/mainConfig.service'
 import { AiDialogueScenarioGroupSeedData, AiDialogueScenarioSeedData } from './common'
 import { aiDialogueScenarioGroups } from './groups'
 import { getPublicScenarioCoverKey } from './publicScenarioCoverKey'
+import { doorKnocksScenarios } from './scenarios/doorKnocksScenarios'
+import { foodAndShoppingScenarios } from './scenarios/foodAndShoppingScenarios'
+import { homeAndEverydayLifeScenarios } from './scenarios/homeAndEverydayLifeScenarios'
+import { immigrationScenarios } from './scenarios/immigrationScenarios'
+import { kidsFamilyScenarios } from './scenarios/kidsFamilyScenarios'
 import { travelScenarios } from './scenarios/travelScenarios'
+import { unexpectedEncountersScenarios } from './scenarios/unexpectedEncountersScenarios'
 
 export class CreateAiDialogueScenariosCommand implements ICommand {
 	constructor() {}
@@ -27,11 +33,11 @@ export class CreateAiDialogueScenariosHandler implements ICommandHandler<CreateA
 			coverS3Key: getPublicScenarioCoverKey(mode, scenario.slug),
 			medals: scenario.medals
 				? (Object.fromEntries(
-						Object.entries(scenario.medals).map(([level, key]) => [
-							level,
-							`${getR2EnvironmentPrefix('ai-dialogue-scenario-medals', mode)}${key}`,
-						]),
-					) as AiDialogueScenarioMedals)
+					Object.entries(scenario.medals).map(([level, key]) => [
+						level,
+						`${getR2EnvironmentPrefix('ai-dialogue-scenario-medals', mode)}${key}`,
+					]),
+				) as AiDialogueScenarioMedals)
 				: undefined,
 		}))
 
@@ -58,20 +64,20 @@ export class CreateAiDialogueScenariosHandler implements ICommandHandler<CreateA
 	getScenariosData(): AiDialogueScenarioSeedData[] {
 		return [
 			...travelScenarios,
-			// ...foodAndShoppingScenarios,
+			...foodAndShoppingScenarios,
 			// ...cityAndServicesScenarios,
-			// ...homeAndEverydayLifeScenarios,
-			// ...doorKnocksScenarios,
-			// ...immigrationScenarios,
+			...homeAndEverydayLifeScenarios,
+			...doorKnocksScenarios,
+			...immigrationScenarios,
 			// ...relationshipsScenarios,
 			// ...misunderstandingsAndConflictsScenarios,
-			// ...unexpectedEncountersScenarios,
+			...unexpectedEncountersScenarios,
 			// ...workScenarios,
 			// ...healthEmergencyScenarios,
 			// ...transportCarScenarios,
 			// ...moneyBankingScenarios,
 			// ...studyScenarios,
-			// ...kidsFamilyScenarios,
+			...kidsFamilyScenarios,
 			// ...techServicesScenarios,
 			// ...localServicesScenarios,
 			// ...sportsLeisureScenarios,

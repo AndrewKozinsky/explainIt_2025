@@ -7,5 +7,5 @@ export const pricingConfig = {
 	subscriptionLimitMultiplier: 10,
 	subscriptionDurationInDays: 30,
 	/** Цена подписки международной версии. */
-	subscriptionPriceInDollars: 15,
+	subscriptionPriceInDollars: 10,
 }

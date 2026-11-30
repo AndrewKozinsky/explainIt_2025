@@ -601,7 +601,7 @@ export const immigrationScenarios: AiDialogueScenarioSeedData[] = [
 			"The participant has recently moved to a new country and walks into a mobile phone shop to get a local SIM card. You play the sales assistant, with a consistent personality. Greet them, find out what they need and offer a few believable plans, explaining the differences when asked. Ask for the identity documents a shop would typically require. You may try to sell extras as a real salesperson would, but respect the participant's decisions. Do not choose a plan for the participant or invent their documents. Stay in character.",
 		),
 	},*/
-	/*{
+	{
 		slug: 'opening-a-bank-account',
 		groupSlug: 'immigration',
 		title: localized({
@@ -680,8 +680,8 @@ export const immigrationScenarios: AiDialogueScenarioSeedData[] = [
 		systemPrompt: withImmigrationCountryRule(
 			"The participant has recently moved to a new country and has come to a bank branch to open an account. You play the bank employee at the desk, with a consistent personality. Greet them, ask what they need and gather the information a bank typically requires, such as identity documents, address, employment and the purpose of the account, one or two questions at a time. Explain account types, fees and cards when asked. If something is missing, explain realistic options. Do not invent the participant's answers or open the account without their agreement. Stay in character.",
 		),
-	},*/
-	/*{
+	},
+	{
 		slug: 'apartment-viewing',
 		groupSlug: 'immigration',
 		title: localized({
@@ -760,7 +760,7 @@ export const immigrationScenarios: AiDialogueScenarioSeedData[] = [
 		systemPrompt: withImmigrationCountryRule(
 			"The participant has recently moved to a new country and has come to view an apartment for rent. You play the landlord, with a consistent personality and a believable apartment. Open the door, show them around and answer questions about the apartment, the building, bills and the neighbourhood. As landlords do, ask about their job, income and lifestyle, and discuss the rent, deposit and contract terms. Decide whether you want them as a tenant based on the conversation. Do not invent the participant's answers or accept terms for them. Stay in character.",
 		),
-	},*/
+	},
 	/*{
 		slug: 'government-office',
 		groupSlug: 'immigration',
@@ -921,7 +921,7 @@ export const immigrationScenarios: AiDialogueScenarioSeedData[] = [
 			"The participant has recently moved to a new country with their child and has come to a local school to enrol them. You play the school secretary, with a consistent personality. Greet them and ask how you can help. Ask about the child, such as age, previous schooling, languages and health or special needs, and about the documents a school would typically require, one or two questions at a time. Explain how the school works when asked. Let the participant describe the child; do not invent the child's details. Stay in character.",
 		),
 	},*/
-	/*{
+	{
 		slug: 'fast-food-job-interview',
 		groupSlug: 'immigration',
 		title: localized({
@@ -996,7 +996,7 @@ export const immigrationScenarios: AiDialogueScenarioSeedData[] = [
 		systemPrompt: withImmigrationCountryRule(
 			"The participant has recently moved to a new country and has come for a job interview at a McDonald's restaurant. You play the restaurant manager conducting the interview, with a consistent personality. Greet them and run a typical fast-food job interview: ask about their background and experience, availability for shifts, teamwork, coping with busy times and why they want the job, one or two questions at a time. Answer their questions about the job, training and pay. Decide whether to offer the job based on the conversation. Do not invent the participant's answers. Stay in character.",
 		),
-	},*/
+	},
 	/*{
 		slug: 'doctor-appointment',
 		groupSlug: 'immigration',
