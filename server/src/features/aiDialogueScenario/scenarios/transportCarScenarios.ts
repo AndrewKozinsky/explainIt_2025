@@ -32,32 +32,33 @@ export const transportCarScenarios: AiDialogueScenarioSeedData[] = [
 			ru: 'Например: в прокате закончились маленькие машины, и сотрудник предлагает машину классом выше',
 		}),
 		conversationGoals: localizedList({
-			en: ['Accept or refuse the insurance', 'Haggle over the price', 'Check the deposit and return terms'],
+			en: [
+				'Compare what you would pay for a scratch with and without full insurance to decide whether it is worth the extra cost.',
+				'Find out whether you can get a car for three people and two large suitcases for up to 30 euros extra for the three days.',
+			],
 			es: [
-				'Aceptar o rechazar el seguro',
-				'Regatear el precio',
-				'Aclarar las condiciones de la fianza y la devolución',
+				'Comparar cuánto pagarías por un arañazo con y sin el seguro a todo riesgo para decidir si compensa contratarlo.',
+				'Averiguar si puedes alquilar un coche para tres personas y dos maletas grandes por un máximo de 30 euros extra por los tres días.',
 			],
 			fr: [
-				'Accepter ou refuser l’assurance',
-				'Négocier le prix',
-				'Vérifier les conditions de caution et de restitution',
+				'Comparer ce que vous coûterait une rayure avec et sans l’assurance tous risques pour décider si le supplément en vaut la peine.',
+				'Savoir s’il est possible de louer une voiture pour trois personnes et deux grandes valises avec un supplément de 30 euros maximum pour les trois jours.',
 			],
-			de: ['Die Versicherung annehmen oder ablehnen', 'Über den Preis verhandeln', 'Kaution und Rückgabe klären'],
+			de: [
+				'Vergleichen, was Sie ein Kratzer mit und ohne Vollkasko kosten würde, um zu entscheiden, ob sich der Aufpreis lohnt.',
+				'Herausfinden, ob Sie für höchstens 30 Euro Aufpreis für die drei Tage ein Auto für drei Personen und zwei große Koffer bekommen können.',
+			],
 			it: [
-				'Accettare o rifiutare l’assicurazione',
-				'Trattare sul prezzo',
-				'Chiarire le condizioni di deposito e riconsegna',
+				'Confrontare quanto pagheresti per un graffio con e senza l’assicurazione completa per decidere se vale la spesa.',
+				'Scoprire se puoi noleggiare un’auto per tre persone e due valigie grandi pagando al massimo 30 euro in più per i tre giorni.',
 			],
 			tr: [
-				'Sigortayı kabul etmek ya da reddetmek',
-				'Fiyat için pazarlık yapmak',
-				'Depozito ve iade koşullarını netleştirmek',
+				'Tam kaskonun ek ücrete değip değmeyeceğine karar vermek için bir çizik durumunda kaskolu ve kaskosuz ne kadar ödeyeceğinizi karşılaştırmak.',
+				'Üç gün için en fazla 30 avro ek ücretle üç kişiyi ve iki büyük valizi alabilecek bir araç kiralayıp kiralayamayacağınızı öğrenmek.',
 			],
 			ru: [
-				'Согласиться на страховку или отказаться',
-				'Поторговаться о цене',
-				'Уточнить условия залога и возврата',
+				'Выяснить, стоит ли доплачивать за полную страховку, сравнив, сколько придётся заплатить за царапину с ней и без неё.',
+				'Узнать, есть ли машина на троих с местом для двух больших чемоданов и доплатой до 30 евро за три дня.',
 			],
 		}),
 		trainedSkills: localized({
@@ -104,39 +105,32 @@ export const transportCarScenarios: AiDialogueScenarioSeedData[] = [
 		}),
 		conversationGoals: localizedList({
 			en: [
-				'Inspect carefully and mark every scratch',
-				'Refuse to sign until the dent is noted',
-				'Check the insurance terms',
+				'Find out how to document the car’s condition at pickup so you are not held responsible for existing damage when you return it.',
+				'Find out whether you can return the car before the rental office opens and how its condition would be recorded in that case.',
 			],
 			es: [
-				'Revisar bien y marcar todos los arañazos',
-				'No firmar hasta que anoten la abolladura',
-				'Aclarar las condiciones del seguro',
+				'Averiguar cómo dejar constancia del estado del coche al recogerlo para que no te atribuyan daños previos al devolverlo.',
+				'Averiguar si puedes devolver el coche antes de que abra la oficina y cómo quedaría registrado su estado en ese caso.',
 			],
 			fr: [
-				'Inspecter attentivement et noter chaque rayure',
-				'Refuser de signer tant que la bosse n’est pas notée',
-				'Vérifier les conditions de l’assurance',
+				'Savoir comment consigner l’état de la voiture à la prise en charge pour éviter qu’on vous attribue des dégâts déjà présents lors de la restitution.',
+				'Savoir si vous pouvez rendre la voiture avant l’ouverture de l’agence et comment son état serait constaté dans ce cas.',
 			],
 			de: [
-				'Genau prüfen und jeden Kratzer markieren',
-				'Nicht unterschreiben, bevor die Delle eingetragen ist',
-				'Die Versicherungsbedingungen klären',
+				'Herausfinden, wie Sie den Zustand des Autos bei der Abholung festhalten können, damit Ihnen bei der Rückgabe keine Vorschäden angelastet werden.',
+				'Herausfinden, ob Sie das Auto vor Öffnung der Mietstation zurückgeben können und wie der Zustand dann dokumentiert wird.',
 			],
 			it: [
-				'Controllare bene e segnare ogni graffio',
-				'Non firmare finché non annotano l’ammaccatura',
-				'Chiarire le condizioni dell’assicurazione',
+				'Capire come documentare lo stato dell’auto al ritiro per evitare che alla riconsegna ti vengano attribuiti danni preesistenti.',
+				'Scoprire se puoi riconsegnare l’auto prima che apra l’ufficio e come verrebbe registrato il suo stato in quel caso.',
 			],
 			tr: [
-				'Dikkatlice inceleyip her çiziği işaretlemek',
-				'Göçük yazılana kadar imzalamamak',
-				'Sigorta koşullarını netleştirmek',
+				'Aracı iade ederken önceki hasarlardan sorumlu tutulmamak için teslim alırken aracın durumunu nasıl kayıt altına alacağınızı öğrenmek.',
+				'Kiralama ofisi açılmadan aracı iade edip edemeyeceğinizi ve bu durumda aracın durumunun nasıl kayda geçeceğini öğrenmek.',
 			],
 			ru: [
-				'Внимательно осмотреть и отметить все царапины',
-				'Не подписывать, пока не отметят вмятину',
-				'Уточнить условия страховки',
+				'Узнать, как зафиксировать состояние машины при получении, чтобы при возврате вам не приписали чужие повреждения.',
+				'Узнать, можно ли вернуть машину до открытия проката и как в этом случае зафиксируют её состояние.',
 			],
 		}),
 		trainedSkills: localized({
@@ -183,39 +177,32 @@ export const transportCarScenarios: AiDialogueScenarioSeedData[] = [
 		}),
 		conversationGoals: localizedList({
 			en: [
-				'Ask the passer-by where the car was taken',
-				'Find out at the impound lot how to get it back',
-				'Dispute the towing because the sign was hard to see',
+				'Find out where the car was taken and what you need to get it back today.',
+				'Work out why the car was towed by checking with the passer-by where you parked and which part of the street the sign applies to.',
 			],
 			es: [
-				'Preguntar al transeúnte adónde se lo han llevado',
-				'Averiguar en el depósito cómo recuperarlo',
-				'Recurrir la retirada porque la señal no se veía bien',
+				'Averiguar adónde se llevaron el coche y qué necesitas para recuperarlo hoy.',
+				'Entender por qué la grúa se llevó el coche aclarando con el transeúnte dónde aparcaste y a qué tramo de la calle se aplica la señal.',
 			],
 			fr: [
-				'Demander au passant où la voiture a été emmenée',
-				'Savoir à la fourrière comment la récupérer',
-				'Contester l’enlèvement car le panneau était peu visible',
+				'Savoir où la voiture a été emmenée et ce qu’il vous faut pour la récupérer aujourd’hui.',
+				'Comprendre pourquoi la voiture a été enlevée en vérifiant avec le passant où vous l’aviez garée et quelle portion de rue est concernée par le panneau.',
 			],
 			de: [
-				'Den Passanten fragen, wohin das Auto gebracht wurde',
-				'Auf dem Abschlepphof erfahren, wie man es zurückbekommt',
-				'Das Abschleppen anfechten, weil das Schild schlecht zu sehen war',
+				'Herausfinden, wohin das Auto gebracht wurde und was Sie brauchen, um es noch heute abzuholen.',
+				'Klären, warum das Auto abgeschleppt wurde, indem Sie mit dem Passanten durchgehen, wo Sie geparkt hatten und für welchen Straßenabschnitt das Schild gilt.',
 			],
 			it: [
-				'Chiedere al passante dove l’hanno portata',
-				'Capire al deposito come riaverla',
-				'Contestare la rimozione perché il cartello si vedeva male',
+				'Scoprire dove hanno portato l’auto e cosa ti serve per recuperarla oggi.',
+				'Capire perché l’auto è stata rimossa verificando con il passante dove avevi parcheggiato e a quale tratto di strada si riferisce il cartello.',
 			],
 			tr: [
-				'Yoldan geçene arabanın nereye götürüldüğünü sormak',
-				'Otoparkta arabayı nasıl geri alacağınızı öğrenmek',
-				'Tabela zor göründüğü için çekilmeye itiraz etmek',
+				'Aracın nereye çekildiğini ve bugün geri almak için ne gerektiğini öğrenmek.',
+				'Aracı nereye park ettiğinizi ve tabelanın sokağın hangi bölümü için geçerli olduğunu yoldan geçen kişiyle netleştirerek aracın neden çekildiğini anlamak.',
 			],
 			ru: [
-				'Расспросить прохожего, куда увезли машину',
-				'Выяснить на штрафстоянке, как её забрать',
-				'Оспорить эвакуацию из-за плохо видного знака',
+				'Выяснить, куда увезли машину и что нужно, чтобы забрать её сегодня.',
+				'Понять, почему машину эвакуировали, сверив с прохожим, где вы её оставили и на какой участок улицы распространяется запрет.',
 			],
 		}),
 		trainedSkills: localized({
@@ -261,13 +248,34 @@ export const transportCarScenarios: AiDialogueScenarioSeedData[] = [
 			ru: 'Например: полицейский говорит, что дальше перекрыта полоса, и объясняет, где свернуть',
 		}),
 		conversationGoals: localizedList({
-			en: ['Explain yourself politely', 'Disagree with the fine', 'Say where you are coming from and going to'],
-			es: ['Explicarte con educación', 'No estar de acuerdo con la multa', 'Contar de dónde vienes y adónde vas'],
-			fr: ['Vous expliquer poliment', 'Contester l’amende', 'Dire d’où vous venez et où vous allez'],
-			de: ['Sich höflich erklären', 'Dem Bußgeld widersprechen', 'Sagen, woher Sie kommen und wohin Sie fahren'],
-			it: ['Spiegarti con garbo', 'Non essere d’accordo con la multa', 'Dire da dove vieni e dove vai'],
-			tr: ['Kibarca açıklama yapmak', 'Cezaya itiraz etmek', 'Nereden gelip nereye gittiğinizi anlatmak'],
-			ru: ['Вежливо объясниться', 'Не согласиться со штрафом', 'Рассказать, откуда и куда едете'],
+			en: [
+				'Find out why the officer pulled you over and whether they have any concerns about how you were driving.',
+				'Explain that the car is a rental and find out which documents from the rental company the officer needs to see.',
+			],
+			es: [
+				'Averiguar por qué te ha parado el agente y si ha visto algún problema con tu forma de conducir.',
+				'Explicar que el coche es de alquiler y averiguar qué documentos de la empresa de alquiler necesita ver el agente.',
+			],
+			fr: [
+				'Comprendre pourquoi le policier vous a arrêté et s’il a relevé un problème dans votre façon de conduire.',
+				'Expliquer que la voiture est une location et savoir quels documents fournis par l’agence le policier doit voir.',
+			],
+			de: [
+				'Herausfinden, warum der Polizist Sie angehalten hat und ob ihm an Ihrer Fahrweise etwas aufgefallen ist.',
+				'Erklären, dass es sich um einen Mietwagen handelt, und klären, welche Unterlagen der Vermietung der Polizist sehen muss.',
+			],
+			it: [
+				'Capire perché il poliziotto ti ha fermato e se ha notato qualche problema nel tuo modo di guidare.',
+				'Spiegare che l’auto è a noleggio e capire quali documenti forniti dall’autonoleggio deve vedere il poliziotto.',
+			],
+			tr: [
+				'Polisin sizi neden durdurduğunu ve sürüşünüzle ilgili bir sorun görüp görmediğini öğrenmek.',
+				'Aracın kiralık olduğunu açıklamak ve polisin kiralama şirketinin verdiği belgelerden hangilerini görmek istediğini öğrenmek.',
+			],
+			ru: [
+				'Выяснить, почему вас остановили и есть ли у полицейского замечания к тому, как вы ехали.',
+				'Объяснить, что машина арендованная, и выяснить, какие документы из выданных в прокате нужны для проверки.',
+			],
 		}),
 		trainedSkills: localized({
 			en: 'Talk to the police calmly and politely and stand your ground',
@@ -312,17 +320,34 @@ export const transportCarScenarios: AiDialogueScenarioSeedData[] = [
 			ru: 'Например: в прокате предлагают электровелосипед, а велодорожка закрыта на ремонт',
 		}),
 		conversationGoals: localizedList({
-			en: ['Choose a bike and take it', 'Ask about routes', 'Check the return rules'],
-			es: ['Elegir una bici y llevártela', 'Preguntar por las rutas', 'Aclarar las normas de devolución'],
-			fr: [
-				'Choisir un vélo et le prendre',
-				'Se renseigner sur les itinéraires',
-				'Vérifier les règles de restitution',
+			en: [
+				'Get a recommendation for a relaxed one-hour bike ride that avoids busy streets.',
+				'Find out how much will be held on your card as a deposit and when you will have access to the money again after returning the bike.',
 			],
-			de: ['Ein Fahrrad auswählen und mitnehmen', 'Nach Routen fragen', 'Die Rückgaberegeln klären'],
-			it: ['Scegliere una bici e prenderla', 'Chiedere dei percorsi', 'Chiarire le regole di riconsegna'],
-			tr: ['Bir bisiklet seçip almak', 'Rotaları sormak', 'İade kurallarını netleştirmek'],
-			ru: ['Выбрать велосипед и взять его', 'Спросить про маршруты', 'Уточнить правила возврата'],
+			es: [
+				'Encontrar una ruta tranquila de una hora en bicicleta que evite las calles con mucho tráfico.',
+				'Averiguar cuánto dinero te bloquearán en la tarjeta como fianza y cuándo volverá a estar disponible después de devolver la bicicleta.',
+			],
+			fr: [
+				'Trouver un itinéraire pour une balade tranquille d’une heure à vélo en évitant les rues très fréquentées.',
+				'Savoir quel montant sera bloqué sur votre carte au titre de la caution et quand il sera de nouveau disponible après avoir rendu le vélo.',
+			],
+			de: [
+				'Eine Route für eine entspannte einstündige Radtour finden, die stark befahrene Straßen meidet.',
+				'Herausfinden, wie viel Kaution auf Ihrer Karte blockiert wird und wann der Betrag nach der Rückgabe des Fahrrads wieder verfügbar ist.',
+			],
+			it: [
+				'Trovare un percorso per pedalare tranquillamente per un’ora evitando le strade più trafficate.',
+				'Sapere quanto verrà bloccato sulla carta come deposito e quando la somma tornerà disponibile dopo aver restituito la bici.',
+			],
+			tr: [
+				'Yoğun trafiğe çıkmadan bir saat rahatça bisiklet sürebileceğiniz bir rota bulmak.',
+				'Depozito için kartınıza ne kadar bloke konacağını ve bisikleti iade ettikten sonra bu tutarı ne zaman yeniden kullanabileceğinizi öğrenmek.',
+			],
+			ru: [
+				'Подобрать маршрут на час, по которому можно спокойно покататься без выезда на оживлённые улицы.',
+				'Узнать, какую сумму заблокируют на карте в качестве залога и когда деньги снова будут доступны после возврата велосипеда.',
+			],
 		}),
 		trainedSkills: localized({
 			en: 'Rent something, check the rules and ask for advice',
@@ -367,25 +392,34 @@ export const transportCarScenarios: AiDialogueScenarioSeedData[] = [
 			ru: 'Например: начинается дождь, а у остановившегося водителя кроме домкрата есть фонарик',
 		}),
 		conversationGoals: localizedList({
-			en: ['Accept the help', 'Ask them to show you how to change a tyre', 'Politely refuse the help'],
-			es: ['Aceptar la ayuda', 'Pedir que te enseñe a cambiar una rueda', 'Rechazar la ayuda con educación'],
-			fr: ['Accepter l’aide', 'Demander qu’on vous montre comment changer une roue', 'Refuser poliment l’aide'],
+			en: [
+				'Find out from the driver whether you can deal with the flat tyre there using what you both have on hand.',
+				'Explain that you would rather call roadside assistance and ask the driver what landmark you can give so they can find you.',
+			],
+			es: [
+				'Averiguar con el conductor si podéis solucionar el pinchazo allí mismo con lo que tenéis a mano.',
+				'Explicar que prefieres llamar a la asistencia en carretera y preguntar al conductor qué punto de referencia puedes dar para que te encuentren.',
+			],
+			fr: [
+				'Voir avec l’automobiliste si vous pouvez vous débrouiller sur place avec ce que vous avez tous les deux sous la main.',
+				'Expliquer que vous préférez appeler l’assistance et demander à l’automobiliste quel point de repère indiquer pour qu’on puisse vous retrouver.',
+			],
 			de: [
-				'Die Hilfe annehmen',
-				'Sich zeigen lassen, wie man einen Reifen wechselt',
-				'Die Hilfe höflich ablehnen',
+				'Mit dem Fahrer klären, ob Sie mit dem, was Sie beide dabeihaben, vor Ort mit der Reifenpanne zurechtkommen.',
+				'Erklären, dass Sie lieber den Pannendienst rufen möchten, und den Fahrer nach einem Orientierungspunkt fragen, damit man Sie findet.',
 			],
 			it: [
-				'Accettare l’aiuto',
-				'Chiedere di mostrarti come cambiare una gomma',
-				'Rifiutare l’aiuto con gentilezza',
+				'Capire con l’automobilista se potete risolvere la foratura sul posto con quello che avete a disposizione.',
+				'Spiegare che preferisci chiamare il soccorso stradale e chiedere all’automobilista quale punto di riferimento puoi indicare per farti trovare.',
 			],
 			tr: [
-				'Yardımı kabul etmek',
-				'Lastiğin nasıl değiştirildiğini göstermesini istemek',
-				'Yardımı kibarca reddetmek',
+				'Sürücüyle konuşup elinizdeki malzemelerle lastik sorununu orada çözmenin mümkün olup olmadığını öğrenmek.',
+				'Yol yardımını aramayı tercih ettiğinizi açıklamak ve yerinizi tarif etmek için yakındaki hangi noktayı söyleyebileceğinizi sürücüye sormak.',
 			],
-			ru: ['Принять помощь', 'Попросить показать, как менять колесо', 'Вежливо отказаться от помощи'],
+			ru: [
+				'Выяснить у водителя, получится ли справиться с проколом на месте с тем, что есть у вас обоих под рукой.',
+				'Объяснить водителю, что вы предпочитаете вызвать техпомощь, и узнать, какой ориентир назвать, чтобы вас нашли.',
+			],
 		}),
 		trainedSkills: localized({
 			en: 'Accept help, follow explanations and say thank you',
@@ -430,25 +464,27 @@ export const transportCarScenarios: AiDialogueScenarioSeedData[] = [
 			ru: 'Например: табло гаснет, и другой пассажир предлагает добраться на трамвае',
 		}),
 		conversationGoals: localizedList({
-			en: ['Share information about the delay', 'Suggest sharing a taxi', 'Just wait and chat'],
-			es: [
-				'Compartir información sobre el retraso',
-				'Proponer compartir un taxi',
-				'Simplemente esperar y charlar',
+			en: [
+				'Ask the other passenger what other transport you can take to the station when your train leaves in half an hour.',
 			],
-			fr: ['Échanger des infos sur le retard', 'Proposer de partager un taxi', 'Simplement attendre et bavarder'],
+			es: [
+				'Averiguar con el otro pasajero qué otro transporte puedes tomar para llegar a la estación si tu tren sale en media hora.',
+			],
+			fr: [
+				'Demander à l’autre passager quel autre moyen de transport vous pouvez prendre pour rejoindre la gare alors que votre train part dans une demi-heure.',
+			],
 			de: [
-				'Infos zur Verspätung austauschen',
-				'Vorschlagen, sich ein Taxi zu teilen',
-				'Einfach warten und plaudern',
+				'Den anderen Fahrgast fragen, wie Sie sonst noch zum Bahnhof kommen können, wenn Ihr Zug in einer halben Stunde abfährt.',
 			],
 			it: [
-				'Scambiarsi informazioni sul ritardo',
-				'Proporre di prendere un taxi insieme',
-				'Aspettare e chiacchierare',
+				'Chiedere all’altro passeggero con quale altro mezzo puoi raggiungere la stazione se il tuo treno parte tra mezz’ora.',
 			],
-			tr: ['Gecikme hakkında bilgi paylaşmak', 'Birlikte taksi tutmayı önermek', 'Sadece bekleyip sohbet etmek'],
-			ru: ['Обменяться информацией о задержке', 'Предложить вместе взять такси', 'Просто подождать и поболтать'],
+			tr: [
+				'Treniniz yarım saat sonra kalkacağı için istasyona başka hangi araçla ulaşabileceğinizi diğer yolcuya sormak.',
+			],
+			ru: [
+				'Узнать у другого пассажира, каким ещё транспортом можно добраться до вокзала, если до отправления вашего поезда осталось полчаса.',
+			],
 		}),
 		trainedSkills: localized({
 			en: 'Start a conversation with a stranger and make plans together',
@@ -494,39 +530,32 @@ export const transportCarScenarios: AiDialogueScenarioSeedData[] = [
 		}),
 		conversationGoals: localizedList({
 			en: [
-				'Admit it and exchange insurance details',
-				'Suggest checking the camera footage',
-				'Settle it on the spot',
+				'Find out why the driver thinks you scratched the car and suggest checking whether parking lot footage could show what happened.',
+				'Explain that you hit the car while pulling out and find out what information you need to exchange to contact the insurer.',
 			],
 			es: [
-				'Reconocer la culpa e intercambiar los datos del seguro',
-				'Proponer revisar las cámaras',
-				'Arreglarlo en el momento',
+				'Averiguar por qué el conductor cree que arañaste su coche y proponer comprobar si alguna grabación del aparcamiento muestra lo que pasó.',
+				'Explicar que rozaste el coche al salir de tu plaza y averiguar qué datos necesitáis intercambiar para contactar con la aseguradora.',
 			],
 			fr: [
-				'Reconnaître la faute et échanger les infos d’assurance',
-				'Proposer de regarder les caméras',
-				'Régler ça sur place',
+				'Comprendre pourquoi l’automobiliste pense que vous avez rayé sa voiture et proposer de vérifier si les images du parking peuvent éclaircir ce qui s’est passé.',
+				'Expliquer que vous avez accroché la voiture en sortant de votre place et savoir quelles informations échanger pour contacter l’assurance.',
 			],
 			de: [
-				'Den Schaden zugeben und Versicherungsdaten austauschen',
-				'Vorschlagen, die Kameraaufnahmen anzusehen',
-				'Es an Ort und Stelle regeln',
+				'Klären, warum der Fahrer glaubt, dass Sie sein Auto zerkratzt haben, und vorschlagen zu prüfen, ob Aufnahmen vom Parkplatz zeigen, was passiert ist.',
+				'Erklären, dass Sie das Auto beim Ausparken gestreift haben, und klären, welche Daten Sie für die Meldung bei der Versicherung austauschen müssen.',
 			],
 			it: [
-				'Ammettere la colpa e scambiarsi i dati dell’assicurazione',
-				'Proporre di guardare le telecamere',
-				'Risolvere sul posto',
+				'Capire perché il conducente pensa che tu abbia graffiato l’auto e proporre di verificare se le riprese del parcheggio mostrano cosa è successo.',
+				'Spiegare che hai urtato l’auto uscendo dal parcheggio e capire quali dati dovete scambiarvi per contattare l’assicurazione.',
 			],
 			tr: [
-				'Hatayı kabul edip sigorta bilgilerini paylaşmak',
-				'Kamera kayıtlarına bakmayı önermek',
-				'Meseleyi yerinde çözmek',
+				'Sürücünün aracı sizin çizdiğinizi neden düşündüğünü öğrenmek ve otopark görüntülerinden ne olduğunun anlaşılıp anlaşılamayacağını kontrol etmeyi önermek.',
+				'Park yerinden çıkarken araca sürttüğünüzü açıklamak ve sigorta şirketine başvurmak için hangi bilgileri paylaşmanız gerektiğini öğrenmek.',
 			],
 			ru: [
-				'Признать вину и обменяться данными страховки',
-				'Предложить посмотреть записи камер',
-				'Договориться на месте',
+				'Выяснить, почему водитель подозревает, что вы задели его машину, и предложить проверить, можно ли по записи с парковки понять, что произошло.',
+				'Объяснить, что вы задели машину при выезде, и выяснить, какими данными нужно обменяться, чтобы обратиться в страховую.',
 			],
 		}),
 		trainedSkills: localized({
