@@ -178,31 +178,31 @@ export const kidsFamilyScenarios: AiDialogueScenarioSeedData[] = [
 		conversationGoals: localizedList({
 			en: [
 				'Agree with the babysitter that your five-year-old will have dinner at 7 p.m. and go to bed at 8:30 p.m.',
-				'Make sure the babysitter understands that, because of a peanut allergy, your child should only eat the food you left in the fridge.',
+				'Tell the babysitter that your child is allergic to peanuts and should only eat the food you left in the fridge. Ask her to repeat the rule in her own words and explain why it matters.',
 			],
 			es: [
 				'Acordar con la niñera que tu hijo o hija de cinco años cenará a las siete y se acostará a las ocho y media de la noche.',
-				'Asegurarte de que la niñera entienda que, por la alergia a los cacahuetes, tu hijo o hija solo puede comer lo que dejaste en la nevera.',
+				'Decirle a la niñera que tu hijo o hija tiene alergia a los cacahuetes y solo puede comer lo que dejaste en la nevera. Pedirle que repita la regla con sus propias palabras y explique por qué es importante.',
 			],
 			fr: [
 				'Convenir avec la baby-sitter que votre enfant de cinq ans dînera à 19 h et se couchera à 20 h 30.',
-				'Vérifier que la baby-sitter a compris que, par précaution liée à l’allergie aux cacahuètes, votre enfant doit manger uniquement ce que vous avez laissé au réfrigérateur.',
+				'Dire à la baby-sitter que votre enfant est allergique aux cacahuètes et doit manger uniquement ce que vous avez laissé au réfrigérateur. Lui demander de reformuler la consigne et d’expliquer pourquoi elle est importante.',
 			],
 			de: [
 				'Mit der Babysitterin vereinbaren, dass Ihr fünfjähriges Kind um 19 Uhr zu Abend isst und um 20:30 Uhr ins Bett geht.',
-				'Sicherstellen, dass die Babysitterin weiß, dass Ihr Kind wegen einer Erdnussallergie nur das Essen aus dem Kühlschrank bekommen soll, das Sie bereitgestellt haben.',
+				'Der Babysitterin sagen, dass Ihr Kind eine Erdnussallergie hat und nur das Essen bekommen soll, das Sie im Kühlschrank bereitgestellt haben. Sie bitten, die Regel und den Grund dafür in eigenen Worten zu wiederholen.',
 			],
 			it: [
 				'Concordare con la babysitter che tuo figlio o tua figlia di cinque anni cenerà alle sette e andrà a letto alle otto e mezza di sera.',
-				'Assicurarti che la babysitter abbia capito che, per via dell’allergia alle arachidi, tuo figlio o tua figlia deve mangiare solo quello che hai lasciato in frigo.',
+				'Dire alla babysitter che tuo figlio o tua figlia ha un’allergia alle arachidi e deve mangiare solo il cibo che hai lasciato in frigo. Chiederle di ripetere la regola con parole sue e spiegare perché è importante.',
 			],
 			tr: [
 				'Bakıcıyla beş yaşındaki çocuğunuzun akşam yedide yemek yemesi ve sekiz buçukta yatması konusunda anlaşmak.',
-				'Yer fıstığı alerjisi nedeniyle çocuğunuzun sadece buzdolabına bıraktığınız yiyecekleri yemesi gerektiğini bakıcının anladığından emin olmak.',
+				'Bakıcıya çocuğunuzun yer fıstığına alerjisi olduğunu ve sadece buzdolabına bıraktığınız yiyecekleri yiyebileceğini söylemek. Kuralı kendi sözleriyle tekrar etmesini ve neden önemli olduğunu açıklamasını istemek.',
 			],
 			ru: [
 				'Договориться с няней, что пятилетний ребёнок поужинает в семь вечера и ляжет спать в половине девятого.',
-				'Убедиться, что няня поняла правило о еде. Из-за аллергии на арахис ребёнку можно только то, что вы оставили в холодильнике.',
+				'Сказать няне, что у ребёнка аллергия на арахис и ему можно давать только еду, которую вы оставили в холодильнике. Попросить её своими словами повторить правило и объяснить причину.',
 			],
 		}),
 		trainedSkills: localized({
@@ -249,37 +249,37 @@ export const kidsFamilyScenarios: AiDialogueScenarioSeedData[] = [
 		}),
 		conversationGoals: localizedList({
 			en: [
-				'Choose a dinosaur building kit for your seven-year-old nephew for €30 or less.',
+				'Choose a toy train set with snap-together tracks for your seven-year-old nephew for €30 or less.',
 				'Get a gift receipt for a board game for your nine-year-old nephew so he can exchange it if he already has it.',
 				'Ask which toys are popular with nine-year-olds and buy one of them.',
 			],
 			es: [
-				'Elegir un kit para montar un dinosaurio para tu sobrino de siete años por 30 euros como máximo.',
+				'Elegir un tren de juguete con vías para montar para tu sobrino de siete años por 30 euros como máximo.',
 				'Conseguir un tique regalo para un juego de mesa para que tu sobrino de nueve años pueda cambiarlo si ya lo tiene.',
 				'Preguntar qué juguetes son populares entre los niños de nueve años y comprar uno de ellos.',
 			],
 			fr: [
-				'Choisir un kit de dinosaure à assembler pour votre neveu de sept ans, avec un budget de 30 euros maximum.',
+				'Choisir pour votre neveu de sept ans un coffret de train avec des rails à assembler, à 30 euros maximum.',
 				'Obtenir un ticket cadeau pour un jeu de société afin que votre neveu de neuf ans puisse l’échanger s’il l’a déjà.',
 				'Demander quels jouets plaisent le plus aux enfants de neuf ans et en acheter un.',
 			],
 			de: [
-				'Einen Dinosaurier-Bausatz für Ihren siebenjährigen Neffen für höchstens 30 Euro aussuchen.',
+				'Für Ihren siebenjährigen Neffen eine Spielzeugeisenbahn mit zusammensteckbaren Schienen für höchstens 30 Euro aussuchen.',
 				'Einen Geschenkbeleg für ein Brettspiel bekommen, damit Ihr neunjähriger Neffe es umtauschen kann, falls er es schon hat.',
 				'Fragen, welche Spielzeuge bei Neunjährigen beliebt sind, und eines davon kaufen.',
 			],
 			it: [
-				'Scegliere un kit per costruire un dinosauro per tuo nipote di sette anni spendendo al massimo 30 euro.',
+				'Scegliere un trenino giocattolo con binari da montare per tuo nipote di sette anni, spendendo al massimo 30 euro.',
 				'Ottenere uno scontrino regalo per un gioco da tavolo, così tuo nipote di nove anni può cambiarlo se ce l’ha già.',
 				'Chiedere quali giocattoli piacciono di più ai bambini di nove anni e comprarne uno.',
 			],
 			tr: [
-				'Yedi yaşındaki yeğeninize en fazla 30 avroya bir dinozor yapım seti seçmek.',
+				'Yedi yaşındaki yeğeninize en fazla 30 avroya, rayları birleştirilebilen bir oyuncak tren seti seçmek.',
 				'Dokuz yaşındaki yeğeniniz aynı kutu oyununa sahipse değiştirebilmesi için hediye değişim fişi almak.',
 				'Dokuz yaşındaki çocuklar arasında hangi oyuncakların popüler olduğunu sorup birini satın almak.',
 			],
 			ru: [
-				'Выбрать набор для сборки динозавра семилетнему племяннику и уложиться в 30 евро.',
+				'Выбрать семилетнему племяннику игрушечную железную дорогу со сборными рельсами за 30 евро или дешевле.',
 				'Получить подарочный чек на настольную игру для девятилетнего племянника, чтобы он мог обменять её, если такая у него уже есть.',
 				'Спросить продавца, какие игрушки чаще покупают для девятилетних, и купить одну из них.',
 			],
@@ -329,37 +329,37 @@ export const kidsFamilyScenarios: AiDialogueScenarioSeedData[] = [
 		conversationGoals: localizedList({
 			en: [
 				'Tell your family you’re starting a new job in customer support for a food delivery app on Monday.',
-				'Tell your family you’d prefer to keep your salary private.',
+				'Ask your family for the recipe for the apple pie your grandmother used to bake for birthdays.',
 				'Show your family an old photo from a family picnic and ask who’s in it.',
 			],
 			es: [
 				'Contarle a tu familia que el lunes empiezas a trabajar en atención al cliente para una aplicación de reparto de comida.',
-				'Decirle a tu familia que prefieres guardarte para ti cuánto cobras.',
+				'Pedirle a tu familia la receta de la tarta de manzana que hacía tu abuela para los cumpleaños.',
 				'Enseñar a tu familia una foto antigua de un pícnic familiar y preguntar quién sale en ella.',
 			],
 			fr: [
 				'Annoncer à votre famille que vous commencez lundi à travailler au service client d’une application de livraison de repas.',
-				'Dire à votre famille que vous préférez garder le montant de votre salaire pour vous.',
+				'Demander à vos proches la recette de la tarte aux pommes que votre grand-mère préparait pour les anniversaires.',
 				'Montrer à vos proches une vieille photo de pique-nique familial et leur demander qui y figure.',
 			],
 			de: [
 				'Der Familie erzählen, dass Sie am Montag im Kundenservice einer App für Essenslieferungen anfangen.',
-				'Der Familie sagen, dass Sie die Höhe Ihres Gehalts lieber für sich behalten möchten.',
+				'Die Familie nach dem Rezept für den Apfelkuchen fragen, den Ihre Großmutter früher zu Geburtstagen gebacken hat.',
 				'Der Familie ein altes Foto vom Familienpicknick zeigen und fragen, wer darauf zu sehen ist.',
 			],
 			it: [
 				'Raccontare alla famiglia che lunedì cominci a lavorare nell’assistenza clienti di un’app per la consegna di pasti.',
-				'Dire alla famiglia che preferisci tenere per te quanto guadagni.',
+				'Chiedere in famiglia la ricetta della torta di mele che tua nonna preparava per i compleanni.',
 				'Mostrare ai parenti una vecchia foto di un picnic in famiglia e chiedere chi c’è nella foto.',
 			],
 			tr: [
 				'Ailenize pazartesi günü bir yemek siparişi uygulamasının müşteri hizmetlerinde işe başlayacağınızı söylemek.',
-				'Maaş miktarını kendinize saklamak istediğinizi ailenize söylemek.',
+				'Ailenizden büyükannenizin doğum günlerinde yaptığı elmalı turtanın tarifini istemek.',
 				'Ailenize eski bir aile pikniği fotoğrafını gösterip fotoğrafta kimlerin olduğunu sormak.',
 			],
 			ru: [
 				'Рассказать родным, что в понедельник вы начинаете работать в службе поддержки приложения для доставки еды.',
-				'Сказать родным, что хотите оставить сумму своей зарплаты при себе.',
+				'Попросить у родных рецепт яблочного пирога, который бабушка пекла на дни рождения.',
 				'Показать родным старую фотографию с семейного пикника и спросить, кто на ней.',
 			],
 		}),
@@ -406,13 +406,34 @@ export const kidsFamilyScenarios: AiDialogueScenarioSeedData[] = [
 			ru: 'Например: ребёнок говорит, что видел маму у киоска с мороженым, а охранник предлагает сделать объявление',
 		}),
 		conversationGoals: localizedList({
-			en: ['Ask a security guard to announce over the loudspeaker that a child is looking for their mum.'],
-			es: ['Pedir al personal de seguridad que anuncie por megafonía que un niño busca a su mamá.'],
-			fr: ['Demander à un agent de sécurité d’annoncer au micro qu’un enfant cherche sa mère.'],
-			de: ['Den Sicherheitsdienst bitten, per Lautsprecher durchzusagen, dass ein Kind seine Mutter sucht.'],
-			it: ['Chiedere a una guardia di annunciare all’altoparlante che un bambino sta cercando la mamma.'],
-			tr: ['Güvenlik görevlisinden bir çocuğun annesini aradığını hoparlörden anons etmesini istemek.'],
-			ru: ['Попросить охранника объявить по громкой связи, что ребёнок ищет маму.'],
+			en: [
+				'Ask a security guard to announce over the loudspeaker that a child is looking for their mum.',
+				'Ask the child where they last saw their mum and what was nearby.',
+			],
+			es: [
+				'Pedir al personal de seguridad que anuncie por megafonía que un niño busca a su mamá.',
+				'Preguntarle al niño dónde vio a su mamá por última vez y qué había cerca.',
+			],
+			fr: [
+				'Demander à un agent de sécurité d’annoncer au micro qu’un enfant cherche sa mère.',
+				'Demander à l’enfant où il a vu sa maman pour la dernière fois et ce qu’il y avait autour.',
+			],
+			de: [
+				'Den Sicherheitsdienst bitten, per Lautsprecher durchzusagen, dass ein Kind seine Mutter sucht.',
+				'Das Kind fragen, wo es seine Mutter zuletzt gesehen hat und was in der Nähe war.',
+			],
+			it: [
+				'Chiedere a una guardia di annunciare all’altoparlante che un bambino sta cercando la mamma.',
+				'Chiedere al bambino dove ha visto la mamma l’ultima volta e cosa c’era nei dintorni.',
+			],
+			tr: [
+				'Güvenlik görevlisinden bir çocuğun annesini aradığını hoparlörden anons etmesini istemek.',
+				'Çocuğa annesini en son nerede gördüğünü ve etrafta neler olduğunu sormak.',
+			],
+			ru: [
+				'Попросить охранника объявить по громкой связи, что ребёнок ищет маму.',
+				'Спросить ребёнка, где он в последний раз видел маму и что было рядом.',
+			],
 		}),
 		trainedSkills: localized({
 			en: 'Speak simply and kindly to a child and explain the situation to adults',
