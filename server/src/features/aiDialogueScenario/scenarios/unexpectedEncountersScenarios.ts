@@ -32,13 +32,34 @@ export const unexpectedEncountersScenarios: AiDialogueScenarioSeedData[] = [
 			ru: 'Например: свет гаснет, и попутчица включает фонарик на телефоне',
 		}),
 		conversationGoals: localizedList({
-			en: ['Calm her down', 'Work out together how to get out', 'Take her mind off it with conversation'],
-			es: ['Tranquilizarla', 'Pensar juntos cómo salir', 'Distraerla con una conversación'],
-			fr: ['La rassurer', 'Chercher ensemble comment sortir', 'La distraire en discutant'],
-			de: ['Sie beruhigen', 'Gemeinsam überlegen, wie Sie herauskommen', 'Sie mit einem Gespräch ablenken'],
-			it: ['Tranquillizzarla', 'Pensare insieme a come uscire', 'Distrarla chiacchierando'],
-			tr: ['Onu sakinleştirmek', 'Nasıl çıkacağınızı birlikte düşünmek', 'Sohbetle dikkatini dağıtmak'],
-			ru: ['Успокоить попутчицу', 'Вместе решить, как выбраться', 'Отвлечь её разговором'],
+			en: [
+				'Compare what you and the other passenger know about the building and where the lift stopped so you can clearly explain where you are stuck.',
+				'Ask the other passenger what is worrying her most so you can work out how to support her while you wait for help.',
+			],
+			es: [
+				'Repasar con la otra pasajera lo que sabéis del edificio y del punto en que se paró el ascensor para poder explicar con claridad dónde estáis.',
+				'Preguntar a la otra pasajera qué es lo que más le preocupa para saber cómo apoyarla mientras esperáis ayuda.',
+			],
+			fr: [
+				'Faire le point avec l’autre passagère sur ce que vous savez du bâtiment et de l’endroit où l’ascenseur s’est arrêté pour pouvoir expliquer clairement où vous êtes coincés.',
+				'Demander à l’autre passagère ce qui l’inquiète le plus pour savoir comment la soutenir en attendant les secours.',
+			],
+			de: [
+				'Mit der anderen Person abgleichen, was Sie über das Gebäude und die Stelle wissen, an der der Aufzug stehen geblieben ist, damit Sie Ihre Lage genau beschreiben können.',
+				'Die andere Person fragen, was ihr gerade am meisten Angst macht, um herauszufinden, wie Sie ihr bis zum Eintreffen der Hilfe beistehen können.',
+			],
+			it: [
+				'Confrontare con l’altra passeggera quello che sapete dell’edificio e del punto in cui si è fermato l’ascensore per poter spiegare con chiarezza dove siete bloccati.',
+				'Chiedere all’altra passeggera che cosa la preoccupa di più per capire come starle vicino mentre aspettate aiuto.',
+			],
+			tr: [
+				'Nerede mahsur kaldığınızı açıkça anlatabilmek için binayla ve asansörün durduğu yerle ilgili bildiklerinizi diğer yolcuyla paylaşmak.',
+				'Yardım gelene kadar diğer yolcuya nasıl destek olabileceğinizi anlamak için onu en çok neyin endişelendirdiğini sormak.',
+			],
+			ru: [
+				'Сверить с попутчицей, что вы знаете о здании и о том, между какими этажами остановился лифт, чтобы объяснить, где вас искать.',
+				'Спросить попутчицу, что её сейчас больше всего тревожит, чтобы понять, как поддержать её до прихода помощи.',
+			],
 		}),
 		trainedSkills: localized({
 			en: 'Calm someone down, keep talking and act together under stress',
@@ -83,29 +104,34 @@ export const unexpectedEncountersScenarios: AiDialogueScenarioSeedData[] = [
 			ru: 'Например: таксист предлагает дешевле довезти до остановки ночного трамвая',
 		}),
 		conversationGoals: localizedList({
-			en: ['Haggle over the price', 'Say no and look for another way', 'Ask the driver why it’s so expensive'],
-			es: ['Regatear el precio', 'Decir que no y buscar otra manera', 'Preguntar al taxista por qué es tan caro'],
+			en: [
+				'Offer the driver a fixed fare of 20 euros for the ten-minute ride to the main train station.',
+				'Find out whether you can still get to the main train station by taking a night service from another stop.',
+			],
+			es: [
+				'Proponerle al taxista un precio fijo de 20 euros por el trayecto de diez minutos hasta la estación principal.',
+				'Averiguar si todavía puedes llegar a la estación principal tomando un servicio nocturno en otra parada.',
+			],
 			fr: [
-				'Marchander le prix',
-				'Refuser et chercher une autre solution',
-				'Demander au chauffeur pourquoi c’est si cher',
+				'Proposer au chauffeur un prix fixe de 20 euros pour les dix minutes de trajet jusqu’à la gare principale.',
+				'Savoir s’il est encore possible de rejoindre la gare principale en prenant un transport de nuit à un autre arrêt.',
 			],
 			de: [
-				'Über den Preis verhandeln',
-				'Ablehnen und eine andere Möglichkeit suchen',
-				'Den Fahrer fragen, warum es so teuer ist',
+				'Dem Taxifahrer einen Festpreis von 20 Euro für die zehnminütige Fahrt zum Hauptbahnhof anbieten.',
+				'Herausfinden, ob Sie von einer anderen Haltestelle noch mit einer Nachtlinie zum Hauptbahnhof kommen.',
 			],
 			it: [
-				'Contrattare sul prezzo',
-				'Rifiutare e cercare un’altra soluzione',
-				'Chiedere all’autista perché costa così tanto',
+				'Proporre al tassista un prezzo fisso di 20 euro per i dieci minuti di tragitto fino alla stazione centrale.',
+				'Scoprire se puoi ancora raggiungere la stazione centrale prendendo un mezzo notturno da un’altra fermata.',
 			],
 			tr: [
-				'Fiyat için pazarlık yapmak',
-				'Reddedip başka bir yol aramak',
-				'Şoföre neden bu kadar pahalı olduğunu sormak',
+				'Ana tren istasyonuna kadar on dakikalık yol için taksiciye 20 avroluk sabit bir ücret teklif etmek.',
+				'Başka bir duraktan gece seferine binerek ana tren istasyonuna hâlâ ulaşıp ulaşamayacağınızı öğrenmek.',
 			],
-			ru: ['Поторговаться о цене', 'Отказаться и поискать другой способ', 'Спросить водителя, почему так дорого'],
+			ru: [
+				'Предложить таксисту фиксированную цену в 20 евро за десятиминутную поездку до главного вокзала.',
+				'Выяснить у водителя, можно ли ещё добраться до главного вокзала на ночном транспорте с другой остановки.',
+			],
 		}),
 		trainedSkills: localized({
 			en: 'Haggle, say no and negotiate in an awkward situation',
@@ -151,39 +177,32 @@ export const unexpectedEncountersScenarios: AiDialogueScenarioSeedData[] = [
 		}),
 		conversationGoals: localizedList({
 			en: [
-				'Reassure her that turbulence isn’t dangerous',
-				'Ask where she is going and why',
-				'Tell her a funny story',
+				'Keep your seatmate company by asking whether she has been to the city you are flying to and what she would like to see there.',
+				'Keep your seatmate company by finding out what film she likes to watch again and what she enjoys about it.',
 			],
 			es: [
-				'Tranquilizarla: las turbulencias no son peligrosas',
-				'Preguntarle adónde va y por qué',
-				'Contarle una historia divertida',
+				'Hacerle compañía a tu vecina de asiento preguntándole si ya ha estado en la ciudad a la que voláis y qué le gustaría ver allí.',
+				'Hacerle compañía a tu vecina de asiento averiguando qué película le gusta volver a ver y qué le gusta de ella.',
 			],
 			fr: [
-				'La rassurer : les turbulences ne sont pas dangereuses',
-				'Lui demander où elle va et pourquoi',
-				'Lui raconter une histoire drôle',
+				'Tenir compagnie à votre voisine en lui demandant si elle connaît déjà la ville où vous allez et ce qu’elle aimerait y voir.',
+				'Tenir compagnie à votre voisine en découvrant quel film elle aime revoir et ce qui lui plaît dans ce film.',
 			],
 			de: [
-				'Sie beruhigen: Turbulenzen sind nicht gefährlich',
-				'Fragen, wohin und warum sie fliegt',
-				'Eine lustige Geschichte erzählen',
+				'Ihrer Sitznachbarin Gesellschaft leisten, indem Sie sie fragen, ob sie die Stadt schon kennt, in die Sie fliegen, und was sie dort gerne sehen würde.',
+				'Ihrer Sitznachbarin Gesellschaft leisten, indem Sie herausfinden, welchen Film sie sich gern noch einmal ansieht und was ihr daran gefällt.',
 			],
 			it: [
-				'Rassicurarla: le turbolenze non sono pericolose',
-				'Chiederle dove va e perché',
-				'Raccontarle una storia divertente',
+				'Fare compagnia alla tua vicina di posto chiedendole se è già stata nella città in cui state andando e cosa le piacerebbe vedere lì.',
+				'Fare compagnia alla tua vicina di posto scoprendo quale film le piace rivedere e che cosa le piace di quel film.',
 			],
 			tr: [
-				'Türbülansın tehlikeli olmadığını söyleyip onu sakinleştirmek',
-				'Nereye ve neden gittiğini sormak',
-				'Komik bir hikâye anlatmak',
+				'Yanınızdaki yolcuya eşlik etmek için uçtuğunuz şehre daha önce gidip gitmediğini ve orada neleri görmek istediğini sormak.',
+				'Yanınızdaki yolcuya eşlik etmek için hangi filmi tekrar izlemeyi sevdiğini ve o filmde neyi beğendiğini öğrenmek.',
 			],
 			ru: [
-				'Успокоить и объяснить, что турбулентность не опасна',
-				'Расспросить, куда и зачем она летит',
-				'Рассказать забавную историю',
+				'Поддержать соседку разговором о городе, в который вы летите, узнав, бывала ли она там и что хотела бы увидеть.',
+				'Поддержать соседку разговором о кино, узнав, какой фильм она любит пересматривать и что ей в нём нравится.',
 			],
 		}),
 		trainedSkills: localized({
@@ -229,13 +248,34 @@ export const unexpectedEncountersScenarios: AiDialogueScenarioSeedData[] = [
 			ru: 'Например: репортёр предлагает назвать число и зачитывает вопрос под этим номером',
 		}),
 		conversationGoals: localizedList({
-			en: ['Share your opinion', 'Answer with a joke', 'Politely decline the interview'],
-			es: ['Dar tu opinión', 'Responder con una broma', 'Rechazar la entrevista con educación'],
-			fr: ['Donner votre avis', 'Répondre par une blague', 'Refuser poliment l’interview'],
-			de: ['Ihre Meinung sagen', 'Mit einem Witz antworten', 'Das Interview höflich ablehnen'],
-			it: ['Dire la tua opinione', 'Rispondere con una battuta', 'Rifiutare con gentilezza l’intervista'],
-			tr: ['Fikrinizi söylemek', 'Şakayla cevap vermek', 'Röportajı kibarca reddetmek'],
-			ru: ['Высказать своё мнение', 'Ответить шуткой', 'Вежливо отказаться от интервью'],
+			en: [
+				'Suggest public transport as a topic for the interview and explain who would benefit from weekend night buses.',
+				'Find out where the interview will appear and whether you can answer the questions without your name being published.',
+			],
+			es: [
+				'Proponer el transporte público como tema de la entrevista y explicar a quién le vendrían bien los autobuses nocturnos los fines de semana.',
+				'Averiguar dónde se difundirá la entrevista y si puedes responder a las preguntas sin que se publique tu nombre.',
+			],
+			fr: [
+				'Proposer les transports en commun comme sujet d’interview et expliquer à qui profiteraient des bus de nuit le week-end.',
+				'Savoir où l’interview sera diffusée et si vous pouvez répondre aux questions sans que votre nom soit publié.',
+			],
+			de: [
+				'Den öffentlichen Nahverkehr als Thema für das Interview vorschlagen und erklären, wem Nachtbusse am Wochenende helfen würden.',
+				'Herausfinden, wo das Interview veröffentlicht wird und ob Sie die Fragen beantworten können, ohne dass Ihr Name genannt wird.',
+			],
+			it: [
+				'Proporre il trasporto pubblico come tema dell’intervista e spiegare a chi farebbero comodo gli autobus notturni nel fine settimana.',
+				'Scoprire dove sarà pubblicata l’intervista e se puoi rispondere alle domande senza che venga reso pubblico il tuo nome.',
+			],
+			tr: [
+				'Röportaj konusu olarak toplu taşımayı önermek ve hafta sonu gece otobüslerinin kimlere fayda sağlayacağını açıklamak.',
+				'Röportajın nerede yayımlanacağını ve adınız yayımlanmadan soruları yanıtlayıp yanıtlayamayacağınızı öğrenmek.',
+			],
+			ru: [
+				'Предложить репортёру поговорить о городском транспорте и объяснить, кому пригодились бы ночные автобусы по выходным.',
+				'Узнать, где выйдет интервью и можно ли ответить на вопросы без указания вашего имени.',
+			],
 		}),
 		trainedSkills: localized({
 			en: 'Quickly put your opinion into words on any topic',
@@ -280,25 +320,19 @@ export const unexpectedEncountersScenarios: AiDialogueScenarioSeedData[] = [
 			ru: 'Например: пассажир называет следующую остановку и предлагает подсказать, когда выходить',
 		}),
 		conversationGoals: localizedList({
-			en: [
-				'Find out how to pay the fare',
-				'Help a passenger with directions',
-				'Explain yourself to the ticket inspector',
-			],
-			es: ['Averiguar cómo pagar el billete', 'Indicarle el camino a un pasajero', 'Explicarte ante el revisor'],
+			en: ['Find out how you can pay the fare when the driver will not take your card and you have no cash.'],
+			es: ['Averiguar cómo puedes pagar el billete si el conductor no acepta tu tarjeta y no llevas efectivo.'],
 			fr: [
-				'Savoir comment payer le trajet',
-				'Indiquer le chemin à un passager',
-				'Vous expliquer avec le contrôleur',
+				'Savoir comment payer le trajet si le chauffeur n’accepte pas votre carte et que vous n’avez pas d’espèces.',
 			],
 			de: [
-				'Herausfinden, wie man die Fahrt bezahlt',
-				'Einem Fahrgast den Weg erklären',
-				'Sich beim Kontrolleur erklären',
+				'Herausfinden, wie Sie die Fahrt bezahlen können, wenn der Fahrer Ihre Karte nicht annimmt und Sie kein Bargeld dabeihaben.',
 			],
-			it: ['Capire come pagare la corsa', 'Indicare la strada a un passeggero', 'Spiegarti con il controllore'],
-			tr: ['Ücreti nasıl ödeyeceğinizi öğrenmek', 'Bir yolcuya yol tarif etmek', 'Kontrolöre durumu açıklamak'],
-			ru: ['Разобраться, как оплатить проезд', 'Подсказать пассажиру дорогу', 'Объясниться с контролёром'],
+			it: ['Capire come pagare il biglietto se il conducente non accetta la tua carta e non hai contanti.'],
+			tr: [
+				'Şoför kartınızı kabul etmiyorsa ve yanınızda nakit yoksa yol ücretini nasıl ödeyebileceğinizi öğrenmek.',
+			],
+			ru: ['Выяснить, как оплатить проезд, если водитель не принимает вашу карту, а наличных у вас нет.'],
 		}),
 		trainedSkills: localized({
 			en: 'Deal with fares and talk to the driver and passengers',
@@ -343,25 +377,27 @@ export const unexpectedEncountersScenarios: AiDialogueScenarioSeedData[] = [
 			ru: 'Например: зонт незнакомца то и дело выворачивается от ветра',
 		}),
 		conversationGoals: localizedList({
-			en: ['Accept and chat on the way', 'Politely decline', 'Thank them and offer something in return'],
-			es: [
-				'Aceptar y charlar por el camino',
-				'Rechazar con educación',
-				'Dar las gracias y ofrecer algo a cambio',
+			en: [
+				'Ask the stranger where you can shelter from the rain near the bus stop when you still have twenty minutes before your bus.',
 			],
-			fr: ['Accepter et bavarder en chemin', 'Refuser poliment', 'Remercier et proposer quelque chose en retour'],
-			de: ['Annehmen und unterwegs plaudern', 'Höflich ablehnen', 'Sich bedanken und etwas zurückgeben'],
+			es: [
+				'Preguntarle al desconocido dónde puedes resguardarte de la lluvia cerca de la parada si todavía faltan veinte minutos para tu autobús.',
+			],
+			fr: [
+				'Demander à l’inconnu où vous pouvez vous abriter de la pluie près de l’arrêt s’il reste encore vingt minutes avant votre bus.',
+			],
+			de: [
+				'Die fremde Person fragen, wo Sie sich in der Nähe der Haltestelle unterstellen können, wenn Ihr Bus erst in zwanzig Minuten kommt.',
+			],
 			it: [
-				'Accettare e chiacchierare lungo la strada',
-				'Rifiutare con gentilezza',
-				'Ringraziare e offrire qualcosa in cambio',
+				'Chiedere allo sconosciuto dove puoi ripararti dalla pioggia vicino alla fermata se mancano ancora venti minuti al tuo autobus.',
 			],
 			tr: [
-				'Kabul edip yolda sohbet etmek',
-				'Kibarca reddetmek',
-				'Teşekkür edip karşılığında bir şey teklif etmek',
+				'Otobüsünüzün gelmesine yirmi dakika varken durak yakınında yağmurdan korunabileceğiniz bir yer olup olmadığını yabancıya sormak.',
 			],
-			ru: ['Согласиться и поболтать по дороге', 'Вежливо отказаться', 'Поблагодарить и предложить что-то взамен'],
+			ru: [
+				'Узнать у незнакомца, где у остановки можно переждать ливень, если до вашего автобуса ещё двадцать минут.',
+			],
 		}),
 		trainedSkills: localized({
 			en: 'Accept or decline an offer, say thank you and chat with a stranger',

@@ -42,30 +42,37 @@ export const travelScenarios: AiDialogueScenarioSeedData[] = [
 			en: [
 				'Explain to the officer that you are here for five days to visit the old town and will be staying at a hotel near the station.',
 				'Find out whether you need to declare the two boxes of homemade biscuits you brought as a gift for friends.',
+				'Tell the officer you are carrying 12,000 US dollars in cash and find out how to declare it.',
 			],
 			es: [
 				'Explicar al agente que vienes cinco días para visitar el casco antiguo y que te alojarás en un hotel cerca de la estación.',
 				'Averiguar si tienes que declarar las dos cajas de galletas caseras que traes de regalo para unos amigos.',
+				'Decirle al agente que llevas 12.000 dólares estadounidenses en efectivo y averiguar cómo declararlos.',
 			],
 			fr: [
 				'Expliquer à l’agent que vous venez passer cinq jours à visiter la vieille ville et que vous logerez dans un hôtel près de la gare.',
 				'Savoir si vous devez déclarer les deux boîtes de biscuits faits maison que vous avez apportées pour les offrir à des amis.',
+				'Indiquer à l’agent que vous transportez 12 000 dollars américains en espèces et savoir comment les déclarer.',
 			],
 			de: [
 				'Dem Beamten erklären, dass Sie für fünf Tage hier sind, um die Altstadt zu besuchen, und in einem Hotel in Bahnhofsnähe übernachten.',
 				'Herausfinden, ob Sie die beiden Schachteln mit selbst gebackenen Keksen anmelden müssen, die Sie als Geschenk für Freunde mitgebracht haben.',
+				'Dem Beamten sagen, dass Sie 12.000 US-Dollar in bar mitführen, und herausfinden, wie Sie das Geld anmelden können.',
 			],
 			it: [
 				'Spiegare all’agente che sei qui per cinque giorni per visitare il centro storico e che alloggerai in un hotel vicino alla stazione.',
 				'Scoprire se devi dichiarare le due scatole di biscotti fatti in casa che hai portato in regalo per degli amici.',
+				'Dire all’agente che porti con te 12.000 dollari statunitensi in contanti e scoprire come dichiararli.',
 			],
 			tr: [
 				'Görevliye şehrin tarihi merkezini gezmek için beş günlüğüne geldiğinizi ve tren istasyonuna yakın bir otelde kalacağınızı anlatmak.',
 				'Arkadaşlarınıza hediye olarak getirdiğiniz iki kutu ev yapımı kurabiyeyi beyan etmeniz gerekip gerekmediğini öğrenmek.',
+				'Görevliye yanınızda nakit 12.000 ABD doları olduğunu söylemek ve bu parayı nasıl beyan edeceğinizi öğrenmek.',
 			],
 			ru: [
 				'Объяснить пограничнику, что вы приехали на пять дней посмотреть старый город и остановитесь в отеле у вокзала.',
 				'Узнать, нужно ли декларировать две коробки домашнего печенья, которое вы привезли в подарок друзьям.',
+				'Сообщить пограничнику, что вы везёте 12 000 долларов США наличными, и выяснить, как их задекларировать.',
 			],
 		}),
 		trainedSkills: localized({

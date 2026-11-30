@@ -33,39 +33,25 @@ export const workScenarios: AiDialogueScenarioSeedData[] = [
 		}),
 		conversationGoals: localizedList({
 			en: [
-				'Find out what the client needs',
-				'Offer options and give advice',
-				'Politely turn down an impossible request',
+				'Find out what the client hopes to achieve today so you can explain what you can do for them in one visit.',
 			],
 			es: [
-				'Averiguar qué necesita el cliente',
-				'Ofrecer opciones y aconsejar',
-				'Rechazar con educación una petición imposible',
+				'Averiguar qué espera conseguir hoy el cliente para poder explicarle qué puedes hacer por él en una sola visita.',
 			],
 			fr: [
-				'Comprendre ce dont le client a besoin',
-				'Proposer des options et conseiller',
-				'Refuser poliment une demande impossible',
+				'Comprendre ce que le client espère obtenir aujourd’hui pour lui expliquer ce que vous pouvez faire pour lui en une seule visite.',
 			],
 			de: [
-				'Herausfinden, was der Kunde braucht',
-				'Möglichkeiten anbieten und beraten',
-				'Eine unmögliche Bitte höflich ablehnen',
+				'Herausfinden, welches Ergebnis der Kunde heute erwartet, um zu erklären, was Sie bei einem einzigen Besuch für ihn tun können.',
 			],
 			it: [
-				'Capire di cosa ha bisogno il cliente',
-				'Proporre opzioni e dare consigli',
-				'Rifiutare con gentilezza una richiesta impossibile',
+				'Capire che risultato spera di ottenere oggi il cliente per spiegargli cosa puoi fare per lui in una sola visita.',
 			],
 			tr: [
-				'Müşterinin neye ihtiyacı olduğunu öğrenmek',
-				'Seçenekler sunup tavsiye vermek',
-				'İmkânsız bir isteği kibarca reddetmek',
+				'Müşterinin bugün nasıl bir sonuç beklediğini öğrenip tek bir ziyarette onun için neler yapabileceğinizi açıklamak.',
 			],
 			ru: [
-				'Выяснить, что нужно клиенту',
-				'Предложить варианты и посоветовать',
-				'Вежливо отказать в невыполнимой просьбе',
+				'Выяснить, какого результата клиент ждёт сегодня, чтобы объяснить, что вы можете сделать за один визит.',
 			],
 		}),
 		trainedSkills: localized({
@@ -111,13 +97,34 @@ export const workScenarios: AiDialogueScenarioSeedData[] = [
 			ru: 'Например: специалист по найму объясняет, чем отличается график в двух офисах, и спрашивает, какой удобнее',
 		}),
 		conversationGoals: localizedList({
-			en: ['Accept straight away', 'Negotiate the salary or remote work', 'Ask for time to think'],
-			es: ['Aceptar enseguida', 'Negociar el sueldo o el teletrabajo', 'Pedir tiempo para pensarlo'],
-			fr: ['Accepter tout de suite', 'Négocier le salaire ou le télétravail', 'Demander un temps de réflexion'],
-			de: ['Sofort zusagen', 'Über Gehalt oder Homeoffice verhandeln', 'Um Bedenkzeit bitten'],
-			it: ['Accettare subito', 'Trattare sullo stipendio o sullo smart working', 'Chiedere tempo per pensarci'],
-			tr: ['Hemen kabul etmek', 'Maaş ya da uzaktan çalışma için pazarlık yapmak', 'Düşünmek için süre istemek'],
-			ru: ['Сразу согласиться', 'Поторговаться о зарплате или удалёнке', 'Попросить время подумать'],
+			en: [
+				'Propose starting in three weeks instead of two so you have time to hand over your responsibilities at your current job.',
+				'Propose working from home two days a week because it takes you an hour and a half to get to the office each way.',
+			],
+			es: [
+				'Proponer empezar dentro de tres semanas en vez de dos para tener tiempo de traspasar tus responsabilidades en tu trabajo actual.',
+				'Proponer trabajar desde casa dos días a la semana porque tardas una hora y media en llegar a la oficina y otro tanto en volver.',
+			],
+			fr: [
+				'Proposer de commencer dans trois semaines au lieu de deux pour avoir le temps de transmettre vos dossiers à votre poste actuel.',
+				'Proposer de télétravailler deux jours par semaine, car le trajet jusqu’au bureau vous prend une heure et demie dans chaque sens.',
+			],
+			de: [
+				'Vorschlagen, in drei statt in zwei Wochen anzufangen, damit Sie Ihre Aufgaben an Ihrer jetzigen Stelle übergeben können.',
+				'Vorschlagen, zwei Tage pro Woche von zu Hause aus zu arbeiten, weil Sie für den Arbeitsweg anderthalb Stunden pro Strecke brauchen.',
+			],
+			it: [
+				'Proporre di iniziare fra tre settimane invece di due per avere il tempo di passare le consegne nel tuo lavoro attuale.',
+				'Proporre di lavorare da casa due giorni alla settimana perché per andare in ufficio ci metti un’ora e mezza a tratta.',
+			],
+			tr: [
+				'Mevcut işinizde görevlerinizi devretmeye zaman ayırmak için iki hafta yerine üç hafta sonra başlamayı önermek.',
+				'Ofise gidişin ve dönüşün ayrı ayrı bir buçuk saat sürdüğünü açıklayarak haftada iki gün evden çalışmayı önermek.',
+			],
+			ru: [
+				'Предложить начать работу через три недели вместо двух, чтобы успеть передать дела на нынешнем месте.',
+				'Предложить работать из дома два дня в неделю, объяснив, что дорога до офиса занимает у вас полтора часа в одну сторону.',
+			],
 		}),
 		trainedSkills: localized({
 			en: 'Discuss job terms and negotiate your salary',
@@ -162,33 +169,25 @@ export const workScenarios: AiDialogueScenarioSeedData[] = [
 			ru: 'Например: руководитель смотрит график и говорит, что в этот день двое коллег уже взяли отгул',
 		}),
 		conversationGoals: localizedList({
-			en: ['Explain why you need the time off', 'Suggest how your tasks will be covered', 'Find a compromise'],
+			en: ['Ask for Friday off to help your parents move and offer to do Friday’s tasks on Thursday.'],
 			es: [
-				'Explicar por qué necesitas el día libre',
-				'Proponer cómo cubrir tus tareas',
-				'Buscar un término medio',
+				'Pedir el viernes libre para ayudar a tus padres con la mudanza y proponer hacer el jueves las tareas previstas para el viernes.',
 			],
 			fr: [
-				'Expliquer pourquoi vous avez besoin de ce congé',
-				'Proposer comment vos tâches seront assurées',
-				'Trouver un compromis',
+				'Demander votre vendredi pour aider vos parents à déménager et proposer d’effectuer dès jeudi les tâches prévues pour vendredi.',
 			],
 			de: [
-				'Erklären, warum Sie frei brauchen',
-				'Vorschlagen, wie Ihre Aufgaben erledigt werden',
-				'Einen Kompromiss finden',
+				'Für Freitag um einen freien Tag bitten, um Ihren Eltern beim Umzug zu helfen, und anbieten, die Aufgaben für Freitag schon am Donnerstag zu erledigen.',
 			],
 			it: [
-				'Spiegare perché ti serve il giorno libero',
-				'Proporre come coprire i tuoi compiti',
-				'Trovare un compromesso',
+				'Chiedere di avere il venerdì libero per aiutare i tuoi genitori a traslocare e proporre di svolgere giovedì il lavoro previsto per venerdì.',
 			],
 			tr: [
-				'Neden izne ihtiyacınız olduğunu açıklamak',
-				'İşlerinizin nasıl halledileceğini önermek',
-				'Orta yolu bulmak',
+				'Anne babanızın taşınmasına yardım etmek için cuma günü izin isteyip cuma günkü işlerinizi perşembe günü yapmayı önermek.',
 			],
-			ru: ['Объяснить, зачем нужен выходной', 'Предложить, как закрыть свои задачи', 'Найти компромисс'],
+			ru: [
+				'Попросить выходной в пятницу, чтобы помочь родителям с переездом, и предложить выполнить пятничные задачи в четверг.',
+			],
 		}),
 		trainedSkills: localized({
 			en: 'Ask politely, give reasons and negotiate with your boss',
@@ -233,25 +232,34 @@ export const workScenarios: AiDialogueScenarioSeedData[] = [
 			ru: 'Например: руководитель предлагает разовую премию и хочет вернуться к разговору об окладе через три месяца',
 		}),
 		conversationGoals: localizedList({
-			en: ['Name a figure and justify it', 'Discuss bonuses and other benefits', 'Ask for time to think'],
+			en: [
+				'Ask for a 10% raise in your base salary because you now train new hires in addition to your usual duties.',
+				'Ask for five additional days of paid leave per year so you can visit family who live abroad.',
+			],
 			es: [
-				'Decir una cifra y justificarla',
-				'Hablar de primas y otras condiciones',
-				'Pedir tiempo para pensarlo',
+				'Pedir una subida del 10 % en el sueldo base porque ahora también formas a los nuevos empleados, además de hacer tu trabajo habitual.',
+				'Pedir cinco días más de vacaciones pagadas al año para visitar a tus familiares que viven en otro país.',
 			],
 			fr: [
-				'Donner un chiffre et le justifier',
-				'Discuter des primes et d’autres avantages',
-				'Demander un temps de réflexion',
+				'Demander une hausse de 10 % de votre salaire de base en expliquant que vous formez désormais les nouvelles recrues en plus de vos tâches habituelles.',
+				'Demander cinq jours de congés payés supplémentaires par an pour rendre visite à vos proches qui vivent à l’étranger.',
 			],
-			de: ['Eine Zahl nennen und begründen', 'Über Boni und andere Leistungen sprechen', 'Um Bedenkzeit bitten'],
-			it: ['Dire una cifra e motivarla', 'Parlare di bonus e altre condizioni', 'Chiedere tempo per pensarci'],
+			de: [
+				'Um zehn Prozent mehr Grundgehalt bitten und erklären, dass Sie neben Ihren üblichen Aufgaben inzwischen auch neue Mitarbeitende einarbeiten.',
+				'Um fünf zusätzliche bezahlte Urlaubstage im Jahr bitten, damit Sie Ihre Familie im Ausland besuchen können.',
+			],
+			it: [
+				'Chiedere un aumento del 10% dello stipendio base spiegando che adesso, oltre alle tue mansioni abituali, formi anche i nuovi dipendenti.',
+				'Chiedere cinque giorni in più di ferie retribuite all’anno per poter far visita ai familiari che vivono all’estero.',
+			],
 			tr: [
-				'Bir rakam söyleyip gerekçelendirmek',
-				'Primleri ve diğer hakları konuşmak',
-				'Düşünmek için süre istemek',
+				'Her zamanki görevlerinizin yanında artık yeni çalışanlara da eğitim verdiğinizi açıklayarak temel maaşınıza yüzde 10 zam istemek.',
+				'Yurt dışında yaşayan yakınlarınızı ziyaret edebilmek için yılda beş gün ek ücretli izin istemek.',
 			],
-			ru: ['Назвать сумму и обосновать её', 'Обсудить бонусы и другие условия', 'Попросить время подумать'],
+			ru: [
+				'Попросить повысить оклад на 10%, объяснив, что помимо своих обычных задач вы теперь обучаете новых сотрудников.',
+				'Попросить пять дополнительных оплачиваемых дней отпуска в год, чтобы навещать родных, которые живут за границей.',
+			],
 		}),
 		trainedSkills: localized({
 			en: 'Make the case for your value and negotiate pay',
@@ -296,36 +304,33 @@ export const workScenarios: AiDialogueScenarioSeedData[] = [
 			ru: 'Например: руководитель зачитывает два анонимных отзыва коллег и спрашивает, что вы о них думаете',
 		}),
 		conversationGoals: localizedList({
-			en: ['Talk about your achievements', 'Admit weak spots and suggest a plan', 'Ask for specific feedback'],
+			en: [
+				'Propose leading a small project on your own next quarter and find out how your manager would assess the result.',
+				'Find out how your manager recommends deciding what to tackle first when several tasks are due on the same day.',
+			],
 			es: [
-				'Hablar de tus logros',
-				'Reconocer tus puntos débiles y proponer un plan',
-				'Pedir comentarios concretos',
+				'Proponer dirigir un proyecto pequeño por tu cuenta el próximo trimestre y averiguar cómo evaluaría el resultado la persona que te supervisa.',
+				'Averiguar qué criterio te recomienda seguir tu responsable para decidir por dónde empezar cuando varias tareas vencen el mismo día.',
 			],
 			fr: [
-				'Parler de vos réussites',
-				'Reconnaître vos points faibles et proposer un plan',
-				'Demander un retour précis',
+				'Proposer de piloter en autonomie un petit projet au prochain trimestre et savoir comment votre responsable en évaluerait le résultat.',
+				'Savoir comment votre responsable vous conseille de décider par quoi commencer lorsque plusieurs tâches sont à rendre le même jour.',
 			],
 			de: [
-				'Über Ihre Erfolge sprechen',
-				'Schwächen zugeben und einen Plan vorschlagen',
-				'Um konkretes Feedback bitten',
+				'Vorschlagen, im nächsten Quartal eigenständig ein kleines Projekt zu leiten, und klären, woran Ihre Führungskraft den Erfolg messen würde.',
+				'Herausfinden, nach welchen Kriterien Sie laut Ihrer Führungskraft entscheiden sollten, was Vorrang hat, wenn mehrere Aufgaben am selben Tag fällig sind.',
 			],
 			it: [
-				'Parlare dei tuoi successi',
-				'Ammettere i punti deboli e proporre un piano',
-				'Chiedere un feedback concreto',
+				'Proporre di gestire in autonomia un piccolo progetto nel prossimo trimestre e capire come il responsabile ne valuterebbe il risultato.',
+				'Capire come il tuo responsabile ti consiglia di decidere da dove cominciare quando più compiti vanno consegnati lo stesso giorno.',
 			],
 			tr: [
-				'Başarılarınızı anlatmak',
-				'Zayıf yönlerinizi kabul edip bir plan önermek',
-				'Somut geri bildirim istemek',
+				'Gelecek çeyrekte küçük bir projeyi tek başınıza yürütmeyi önermek ve yöneticinizin sonucu nasıl değerlendireceğini öğrenmek.',
+				'Birden fazla işin teslim tarihi aynı güne denk geldiğinde nereden başlamanız gerektiğine nasıl karar vereceğinizi yöneticinize sormak.',
 			],
 			ru: [
-				'Рассказать о своих достижениях',
-				'Признать слабые места и предложить план',
-				'Попросить конкретную обратную связь',
+				'Предложить самостоятельно вести небольшой проект в следующем квартале и выяснить, по каким критериям руководитель оценил бы результат.',
+				'Выяснить, как руководитель советует выбирать, за что браться в первую очередь, когда несколько задач нужно закончить в один день.',
 			],
 		}),
 		trainedSkills: localized({
@@ -372,24 +377,40 @@ export const workScenarios: AiDialogueScenarioSeedData[] = [
 		}),
 		conversationGoals: localizedList({
 			en: [
-				'Tell them how you ended up at the company',
-				'Talk about hobbies',
-				'Politely move on to another group',
+				'Ask your colleague where you could go for a two-hour walk near the city this weekend without needing a car.',
+				'Find out what hobby helps your colleague switch off after work and how they got into it.',
+				'Tell your colleague about your family.',
 			],
-			es: ['Contar cómo llegaste a la empresa', 'Hablar de aficiones', 'Pasar con educación a otro grupo'],
-			fr: ['Raconter votre arrivée dans l’entreprise', 'Parler de loisirs', 'Rejoindre poliment un autre groupe'],
+			es: [
+				'Preguntarle a tu colega dónde podrías dar un paseo de dos horas cerca de la ciudad este fin de semana sin necesitar coche.',
+				'Averiguar qué afición le ayuda a tu colega a desconectar después del trabajo y cómo empezó a practicarla.',
+				'Hablar de tu familia.',
+			],
+			fr: [
+				'Demander à votre collègue où faire une balade de deux heures près de la ville ce week-end sans avoir besoin de voiture.',
+				'Découvrir quel loisir aide votre collègue à déconnecter après le travail et comment cette passion a commencé.',
+				'Parler de votre famille.',
+			],
 			de: [
-				'Erzählen, wie Sie zur Firma gekommen sind',
-				'Über Hobbys sprechen',
-				'Sich höflich einer anderen Gruppe anschließen',
+				'Ihre Kollegin oder Ihren Kollegen fragen, wo Sie am Wochenende in der Nähe der Stadt zwei Stunden spazieren gehen können, ohne ein Auto zu brauchen.',
+				'Herausfinden, welches Hobby Ihrem Gegenüber hilft, nach der Arbeit abzuschalten, und wie es dazu gekommen ist.',
+				'Von Ihrer Familie erzählen.',
 			],
 			it: [
-				'Raccontare il tuo arrivo in azienda',
-				'Parlare di hobby',
-				'Spostarti con garbo verso un altro gruppo',
+				'Chiedere al collega dove puoi fare una passeggiata di due ore vicino alla città questo fine settimana senza usare la macchina.',
+				'Scoprire quale hobby aiuta il collega a staccare dopo il lavoro e come ha cominciato a praticarlo.',
+				'Raccontare della tua famiglia.',
 			],
-			tr: ['Şirkete nasıl geldiğinizi anlatmak', 'Hobilerden konuşmak', 'Kibarca başka bir gruba geçmek'],
-			ru: ['Рассказать, как вы оказались в компании', 'Поговорить о хобби', 'Вежливо перейти к другой компании'],
+			tr: [
+				'İş arkadaşınıza bu hafta sonu araba kullanmadan şehir yakınlarında nerede iki saat yürüyüş yapabileceğinizi sormak.',
+				'İş arkadaşınızın mesai sonrası kafasını dağıtmasına hangi hobinin yardımcı olduğunu ve bu hobiye nasıl başladığını öğrenmek.',
+				'Ailenizden bahsetmek.',
+			],
+			ru: [
+				'Расспросить коллегу, куда недалеко от города можно выбраться на пару часов погулять в эти выходные без машины.',
+				'Узнать, какое увлечение помогает коллеге отвлечься после работы и как он им заинтересовался.',
+				'Рассказать о своей семье.',
+			],
 		}),
 		trainedSkills: localized({
 			en: 'Make small talk with colleagues outside work',
@@ -434,17 +455,27 @@ export const workScenarios: AiDialogueScenarioSeedData[] = [
 			ru: 'Например: бухгалтер говорит, что одну сумму удержали дважды, и объясняет, когда это можно исправить',
 		}),
 		conversationGoals: localizedList({
-			en: ['Go through the payslip together', 'Find out what was deducted', 'Agree on a top-up payment'],
-			es: ['Revisar juntos la nómina', 'Averiguar qué te han descontado', 'Acordar el pago de la diferencia'],
-			fr: ['Vérifier ensemble la fiche de paie', 'Savoir ce qui a été retenu', 'Convenir d’un complément'],
-			de: [
-				'Gemeinsam die Gehaltsabrechnung durchgehen',
-				'Herausfinden, was abgezogen wurde',
-				'Eine Nachzahlung vereinbaren',
+			en: [
+				'Compare this month’s pay and deductions with last month’s together with the accountant to find out why you received 150 euros less.',
 			],
-			it: ['Controllare insieme la busta paga', 'Capire cosa è stato trattenuto', 'Concordare un conguaglio'],
-			tr: ['Maaş bordrosunu birlikte incelemek', 'Neyin kesildiğini öğrenmek', 'Farkın ödenmesinde anlaşmak'],
-			ru: ['Сверить расчётный листок', 'Выяснить, что удержали', 'Договориться о доплате'],
+			es: [
+				'Averiguar por qué has cobrado 150 euros menos este mes, comparando las percepciones y deducciones de este mes y el anterior con la persona de contabilidad.',
+			],
+			fr: [
+				'Comprendre pourquoi vous avez touché 150 euros de moins ce mois-ci en comparant avec la comptabilité les éléments de paie et les retenues de ce mois-ci et du mois dernier.',
+			],
+			de: [
+				'Herausfinden, warum Sie diesen Monat 150 Euro weniger bekommen haben, indem Sie mit der Buchhaltung die Bezüge und Abzüge dieses Monats und des Vormonats vergleichen.',
+			],
+			it: [
+				'Capire perché questo mese hai ricevuto 150 euro in meno, confrontando con la contabilità gli importi e le trattenute di questo mese e del mese scorso.',
+			],
+			tr: [
+				'Bu ay neden 150 avro daha az maaş aldığınızı öğrenmek için bu ayın ve geçen ayın maaş ödemelerini ve kesintilerini muhasebe görevlisiyle karşılaştırmak.',
+			],
+			ru: [
+				'Выяснить, почему зарплата оказалась на 150 евро меньше обычной, сверив с бухгалтером начисления и удержания за этот и прошлый месяц.',
+			],
 		}),
 		trainedSkills: localized({
 			en: 'Work through figures, ask clarifying questions and get what you’re owed',
@@ -490,39 +521,32 @@ export const workScenarios: AiDialogueScenarioSeedData[] = [
 		}),
 		conversationGoals: localizedList({
 			en: [
-				'Support them and ask questions',
-				'Ask for advice on getting a raise too',
-				'Decide whether to tell management',
+				'Find out how your colleague found a job with twice the pay and what advice they would give you for finding similar openings.',
+				'Suggest having lunch together once a month to stay in touch after your colleague leaves.',
 			],
 			es: [
-				'Apoyarle y hacerle preguntas',
-				'Pedirle consejo para pedir también un aumento',
-				'Decidir si contárselo a la dirección',
+				'Averiguar cómo encontró tu colega un trabajo con el doble de sueldo y qué te aconseja para encontrar ofertas parecidas.',
+				'Proponerle a tu colega quedar para comer una vez al mes para seguir en contacto cuando se vaya.',
 			],
 			fr: [
-				'Le soutenir et lui poser des questions',
-				'Lui demander conseil pour obtenir vous aussi une augmentation',
-				'Décider s’il faut en parler à la direction',
+				'Découvrir comment votre collègue a trouvé un poste payé deux fois plus et quels conseils il vous donnerait pour trouver des offres similaires.',
+				'Proposer à votre collègue de déjeuner ensemble une fois par mois pour garder le contact après son départ.',
 			],
 			de: [
-				'Ihn unterstützen und nachfragen',
-				'Um Rat bitten, wie Sie auch eine Gehaltserhöhung bekommen',
-				'Entscheiden, ob Sie es der Leitung sagen',
+				'Herausfinden, wie Ihr Kollege eine Stelle mit dem doppelten Gehalt gefunden hat und was er Ihnen bei der Suche nach ähnlichen Stellen rät.',
+				'Ihrem Kollegen vorschlagen, einmal im Monat zusammen Mittag zu essen, um nach seinem Weggang in Kontakt zu bleiben.',
 			],
 			it: [
-				'Sostenerlo e fargli domande',
-				'Chiedergli consiglio per ottenere anche tu un aumento',
-				'Decidere se dirlo alla direzione',
+				'Scoprire come il collega ha trovato un lavoro con uno stipendio doppio e che consiglio ti darebbe per trovare offerte simili.',
+				'Proporre al collega di pranzare insieme una volta al mese per restare in contatto dopo la sua partenza.',
 			],
 			tr: [
-				'Ona destek olup sorular sormak',
-				'Sizin de nasıl zam isteyebileceğinize dair tavsiye istemek',
-				'Yönetime söyleyip söylememeye karar vermek',
+				'İş arkadaşınızın iki kat maaş veren bir işi nasıl bulduğunu ve benzer ilanları bulmak için size ne önereceğini öğrenmek.',
+				'İş arkadaşınıza, işten ayrıldıktan sonra da görüşebilmek için ayda bir birlikte öğle yemeği yemeyi önermek.',
 			],
 			ru: [
-				'Поддержать и расспросить',
-				'Попросить совета, как тоже попросить прибавку',
-				'Решить, говорить ли руководству',
+				'Узнать у коллеги, как он нашёл работу с зарплатой вдвое выше и с чего он советует начать поиск похожих вакансий.',
+				'Предложить коллеге обедать вместе раз в месяц, чтобы оставаться на связи после его ухода.',
 			],
 		}),
 		trainedSkills: localized({
