@@ -31,7 +31,7 @@ export const transportCarScenarios: AiDialogueScenarioSeedData[] = [
 			tr: 'Örneğin: kiralama ofisinde küçük araç kalmamış, görevli üst sınıf bir araç öneriyor',
 			ru: 'Например: в прокате закончились маленькие машины, и сотрудник предлагает машину классом выше',
 		}),
-		conversationIdeas: localizedList({
+		conversationGoals: localizedList({
 			en: ['Accept or refuse the insurance', 'Haggle over the price', 'Check the deposit and return terms'],
 			es: [
 				'Aceptar o rechazar el seguro',
@@ -102,7 +102,7 @@ export const transportCarScenarios: AiDialogueScenarioSeedData[] = [
 			tr: 'Örneğin: kontrol karanlık bir garajda yapılıyor, görevli el feneri getiriyor',
 			ru: 'Например: осмотр проходит в тёмном гараже, и менеджер приносит фонарик',
 		}),
-		conversationIdeas: localizedList({
+		conversationGoals: localizedList({
 			en: [
 				'Inspect carefully and mark every scratch',
 				'Refuse to sign until the dent is noted',
@@ -181,7 +181,7 @@ export const transportCarScenarios: AiDialogueScenarioSeedData[] = [
 			tr: 'Örneğin: yoldan geçen biri çekiciyi gördüğünü söylüyor ve kapısında yazan şirketin adını veriyor',
 			ru: 'Например: прохожий говорит, что видел эвакуатор, и называет компанию, указанную на двери машины',
 		}),
-		conversationIdeas: localizedList({
+		conversationGoals: localizedList({
 			en: [
 				'Ask the passer-by where the car was taken',
 				'Find out at the impound lot how to get it back',
@@ -260,7 +260,7 @@ export const transportCarScenarios: AiDialogueScenarioSeedData[] = [
 			tr: 'Örneğin: polis ileride bir şeridin kapalı olduğunu söylüyor ve nereden dönüleceğini anlatıyor',
 			ru: 'Например: полицейский говорит, что дальше перекрыта полоса, и объясняет, где свернуть',
 		}),
-		conversationIdeas: localizedList({
+		conversationGoals: localizedList({
 			en: ['Explain yourself politely', 'Disagree with the fine', 'Say where you are coming from and going to'],
 			es: ['Explicarte con educación', 'No estar de acuerdo con la multa', 'Contar de dónde vienes y adónde vas'],
 			fr: ['Vous expliquer poliment', 'Contester l’amende', 'Dire d’où vous venez et où vous allez'],
@@ -311,7 +311,7 @@ export const transportCarScenarios: AiDialogueScenarioSeedData[] = [
 			tr: 'Örneğin: kiralama dükkânı elektrikli bisiklet öneriyor, bisiklet yolu tadilat nedeniyle kapalı',
 			ru: 'Например: в прокате предлагают электровелосипед, а велодорожка закрыта на ремонт',
 		}),
-		conversationIdeas: localizedList({
+		conversationGoals: localizedList({
 			en: ['Choose a bike and take it', 'Ask about routes', 'Check the return rules'],
 			es: ['Elegir una bici y llevártela', 'Preguntar por las rutas', 'Aclarar las normas de devolución'],
 			fr: [
@@ -366,7 +366,7 @@ export const transportCarScenarios: AiDialogueScenarioSeedData[] = [
 			tr: 'Örneğin: yağmur başlıyor, duran sürücünün krikonun yanı sıra el feneri de var',
 			ru: 'Например: начинается дождь, а у остановившегося водителя кроме домкрата есть фонарик',
 		}),
-		conversationIdeas: localizedList({
+		conversationGoals: localizedList({
 			en: ['Accept the help', 'Ask them to show you how to change a tyre', 'Politely refuse the help'],
 			es: ['Aceptar la ayuda', 'Pedir que te enseñe a cambiar una rueda', 'Rechazar la ayuda con educación'],
 			fr: ['Accepter l’aide', 'Demander qu’on vous montre comment changer une roue', 'Refuser poliment l’aide'],
@@ -429,7 +429,7 @@ export const transportCarScenarios: AiDialogueScenarioSeedData[] = [
 			tr: 'Örneğin: ekran kararıyor, başka bir yolcu tramvayla gidilebilecek bir güzergâh öneriyor',
 			ru: 'Например: табло гаснет, и другой пассажир предлагает добраться на трамвае',
 		}),
-		conversationIdeas: localizedList({
+		conversationGoals: localizedList({
 			en: ['Share information about the delay', 'Suggest sharing a taxi', 'Just wait and chat'],
 			es: [
 				'Compartir información sobre el retraso',
@@ -492,7 +492,7 @@ export const transportCarScenarios: AiDialogueScenarioSeedData[] = [
 			tr: 'Örneğin: güvenlik görevlisi yakında bir alışveriş arabası bırakıldığını söylüyor ve kamera kayıtlarına bakmayı öneriyor',
 			ru: 'Например: охранник говорит, что рядом оставили тележку, и предлагает проверить записи с камер',
 		}),
-		conversationIdeas: localizedList({
+		conversationGoals: localizedList({
 			en: [
 				'Admit it and exchange insurance details',
 				'Suggest checking the camera footage',

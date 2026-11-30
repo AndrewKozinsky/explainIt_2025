@@ -5,8 +5,8 @@ export type PublicAiDialogueScenarioModel = AiDialogueScenarioModel & {
 	slug: string
 	/** Пример пожеланий к сцене для плейсхолдера окна запуска; null, если у сценария его нет. */
 	userScenarioAmendmentHint: string | null
-	/** «Идеи для диалога»: 2–4 идеи, как пользователь может повести разговор. */
-	conversationIdeas: string[]
+	/** «Цели диалога»: 2–4 цели, которых пользователь может достичь в диалоге. */
+	conversationGoals: string[]
 	/** «Что тренирует»: одна строка о том, чему научится пользователь. */
 	trainedSkills: string
 	coverUrl: string

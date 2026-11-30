@@ -31,7 +31,7 @@ export const unexpectedEncountersScenarios: AiDialogueScenarioSeedData[] = [
 			tr: 'Örneğin: ışıklar sönüyor, asansördeki diğer yolcu telefonunun fenerini açıyor',
 			ru: 'Например: свет гаснет, и попутчица включает фонарик на телефоне',
 		}),
-		conversationIdeas: localizedList({
+		conversationGoals: localizedList({
 			en: ['Calm her down', 'Work out together how to get out', 'Take her mind off it with conversation'],
 			es: ['Tranquilizarla', 'Pensar juntos cómo salir', 'Distraerla con una conversación'],
 			fr: ['La rassurer', 'Chercher ensemble comment sortir', 'La distraire en discutant'],
@@ -82,7 +82,7 @@ export const unexpectedEncountersScenarios: AiDialogueScenarioSeedData[] = [
 			tr: 'Örneğin: taksi şoförü gece tramvayının durağına kadar daha düşük bir ücret öneriyor',
 			ru: 'Например: таксист предлагает дешевле довезти до остановки ночного трамвая',
 		}),
-		conversationIdeas: localizedList({
+		conversationGoals: localizedList({
 			en: ['Haggle over the price', 'Say no and look for another way', 'Ask the driver why it’s so expensive'],
 			es: ['Regatear el precio', 'Decir que no y buscar otra manera', 'Preguntar al taxista por qué es tan caro'],
 			fr: [
@@ -149,7 +149,7 @@ export const unexpectedEncountersScenarios: AiDialogueScenarioSeedData[] = [
 			tr: 'Örneğin: yan koltuktaki yolcu uçuşu düşünmemek için herhangi bir şehir hakkında ilginç bir bilgi duymak istiyor',
 			ru: 'Например: соседка просит рассказать что-нибудь интересное о любом городе, чтобы отвлечься от полёта',
 		}),
-		conversationIdeas: localizedList({
+		conversationGoals: localizedList({
 			en: [
 				'Reassure her that turbulence isn’t dangerous',
 				'Ask where she is going and why',
@@ -228,7 +228,7 @@ export const unexpectedEncountersScenarios: AiDialogueScenarioSeedData[] = [
 			tr: 'Örneğin: muhabir bir sayı seçilmesini istiyor ve o sayıya karşılık gelen soruyu sesli okuyor',
 			ru: 'Например: репортёр предлагает назвать число и зачитывает вопрос под этим номером',
 		}),
-		conversationIdeas: localizedList({
+		conversationGoals: localizedList({
 			en: ['Share your opinion', 'Answer with a joke', 'Politely decline the interview'],
 			es: ['Dar tu opinión', 'Responder con una broma', 'Rechazar la entrevista con educación'],
 			fr: ['Donner votre avis', 'Répondre par une blague', 'Refuser poliment l’interview'],
@@ -279,7 +279,7 @@ export const unexpectedEncountersScenarios: AiDialogueScenarioSeedData[] = [
 			tr: 'Örneğin: bir yolcu sıradaki durağın adını söylüyor ve inilecek durağa gelince haber vermeyi öneriyor',
 			ru: 'Например: пассажир называет следующую остановку и предлагает подсказать, когда выходить',
 		}),
-		conversationIdeas: localizedList({
+		conversationGoals: localizedList({
 			en: [
 				'Find out how to pay the fare',
 				'Help a passenger with directions',
@@ -342,7 +342,7 @@ export const unexpectedEncountersScenarios: AiDialogueScenarioSeedData[] = [
 			tr: 'Örneğin: yabancının şemsiyesi rüzgârda durmadan ters dönüyor',
 			ru: 'Например: зонт незнакомца то и дело выворачивается от ветра',
 		}),
-		conversationIdeas: localizedList({
+		conversationGoals: localizedList({
 			en: ['Accept and chat on the way', 'Politely decline', 'Thank them and offer something in return'],
 			es: [
 				'Aceptar y charlar por el camino',

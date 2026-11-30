@@ -31,7 +31,7 @@ export const sportsLeisureScenarios: AiDialogueScenarioSeedData[] = [
 			tr: 'Örneğin: antrenör ağırlık alanı kapalıyken egzersiz yapmanın iki yolunu anlatıyor',
 			ru: 'Например: тренер объясняет, как можно заниматься, пока зона с гантелями закрыта, и предлагает два варианта',
 		}),
-		conversationIdeas: localizedList({
+		conversationGoals: localizedList({
 			en: [
 				'Talk about your goals',
 				'Ask them to show you how a machine works',
@@ -106,7 +106,7 @@ export const sportsLeisureScenarios: AiDialogueScenarioSeedData[] = [
 			tr: 'Örneğin: antrenman açık havada, antrenör birini ilk yardım çantasını almaya gönderiyor',
 			ru: 'Например: тренировка на улице, и тренер просит кого-нибудь принести аптечку',
 		}),
-		conversationIdeas: localizedList({
+		conversationGoals: localizedList({
 			en: ['Carefully carry on', 'Ask for help', 'Ask when you can return to training'],
 			es: ['Seguir con cuidado', 'Pedir ayuda', 'Preguntar cuándo podrás volver a entrenar'],
 			fr: ['Continuer prudemment', 'Demander de l’aide', 'Demander quand vous pourrez reprendre l’entraînement'],
@@ -157,7 +157,7 @@ export const sportsLeisureScenarios: AiDialogueScenarioSeedData[] = [
 			tr: 'Örneğin: gişe görevlisi iade edilen biletler için bekleme listesi tutuyor',
 			ru: 'Например: кассир предлагает записаться в очередь на сданные билеты',
 		}),
-		conversationIdeas: localizedList({
+		conversationGoals: localizedList({
 			en: [
 				'Choose from what is left',
 				'Ask about refunds if plans change',

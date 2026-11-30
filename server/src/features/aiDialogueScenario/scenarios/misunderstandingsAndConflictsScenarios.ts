@@ -31,7 +31,7 @@ export const misunderstandingsAndConflictsScenarios: AiDialogueScenarioSeedData[
 			tr: 'Örneğin: hayran diziden bir repliğe başlıyor ve karşısındakinden repliği tamamlamasını istiyor',
 			ru: 'Например: поклонница начинает цитировать реплику из сериала и просит её закончить',
 		}),
-		conversationIdeas: localizedList({
+		conversationGoals: localizedList({
 			en: ['Explain that she has the wrong person', 'Play along and sign an autograph', 'Ask who you look like'],
 			es: [
 				'Explicar que te confunde con otra persona',
@@ -98,7 +98,7 @@ export const misunderstandingsAndConflictsScenarios: AiDialogueScenarioSeedData[
 			tr: 'Örneğin: piramitlerde bir rehber, resmî girişin kapalı olduğunu iddia ediyor',
 			ru: 'Например: у пирамид гид уверяет, что официальный вход закрыт',
 		}),
-		conversationIdeas: localizedList({
+		conversationGoals: localizedList({
 			en: ['Firmly say no and walk away', 'Agree on the price in advance', 'Haggle'],
 			es: ['Decir que no con firmeza y marcharte', 'Acordar el precio de antemano', 'Regatear'],
 			fr: ['Refuser fermement et partir', 'Fixer le prix à l’avance', 'Marchander'],
@@ -149,7 +149,7 @@ export const misunderstandingsAndConflictsScenarios: AiDialogueScenarioSeedData[
 			tr: 'Örneğin: yoldan geçen biri el işaretinin kime yapıldığını soruyor ve kendisine yapıldığını sandığını söylüyor',
 			ru: 'Например: прохожий спрашивает, кому махнули рукой, и говорит, что принял жест на свой счёт',
 		}),
-		conversationIdeas: localizedList({
+		conversationGoals: localizedList({
 			en: ['Apologise and explain what you meant', 'Show the photos on your phone', 'Calmly stand your ground'],
 			es: [
 				'Pedir perdón y explicar qué querías decir',

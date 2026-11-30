@@ -16,7 +16,7 @@ const meta = {
 	args: {
 		scenario: {
 			title: 'В кафе',
-			conversationIdeas: [
+			conversationGoals: [
 				'Узнайте, какие блюда и напитки есть в меню.',
 				'Попросите рекомендацию и объясните свои предпочтения.',
 			],

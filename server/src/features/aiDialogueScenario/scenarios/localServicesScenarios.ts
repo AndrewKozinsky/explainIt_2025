@@ -31,7 +31,7 @@ export const localServicesScenarios: AiDialogueScenarioSeedData[] = [
 			tr: 'Örneğin: kuaför iki saç kesimini tarif ediyor ve hangisine şekil vermenin daha kolay olduğunu anlatıyor',
 			ru: 'Например: парикмахер описывает два варианта стрижки и объясняет, какую проще укладывать',
 		}),
-		conversationIdeas: localizedList({
+		conversationGoals: localizedList({
 			en: [
 				'Explain how you want your hair cut',
 				'Ask for advice on what would suit you',
@@ -110,7 +110,7 @@ export const localServicesScenarios: AiDialogueScenarioSeedData[] = [
 			tr: 'Örneğin: ayakkabı tamircisi bugün geçici bir çözüm, gelecek hafta ise kapsamlı bir onarım öneriyor',
 			ru: 'Например: сапожник предлагает быструю починку сегодня или полноценный ремонт на следующей неделе',
 		}),
-		conversationIdeas: localizedList({
+		conversationGoals: localizedList({
 			en: ['Describe what is wrong', 'Ask about the price and how long it will take', 'Ask for an urgent repair'],
 			es: ['Describir qué les pasa', 'Preguntar el precio y cuánto tardarán', 'Pedir una reparación urgente'],
 			fr: ['Décrire le problème', 'Demander le prix et le délai', 'Demander une réparation urgente'],
@@ -161,7 +161,7 @@ export const localServicesScenarios: AiDialogueScenarioSeedData[] = [
 			tr: 'Örneğin: görevli temizleyiciyi görünmeyen bir dikişte denemeyi öneriyor',
 			ru: 'Например: приёмщица предлагает проверить средство на незаметном шве',
 		}),
-		conversationIdeas: localizedList({
+		conversationGoals: localizedList({
 			en: [
 				'Describe the item and the stain',
 				'Ask about the price and when it will be ready',
@@ -236,7 +236,7 @@ export const localServicesScenarios: AiDialogueScenarioSeedData[] = [
 			tr: 'Örneğin: elektrikli süpürge bozuk, görevli daha ucuz bir yıkama öneriyor',
 			ru: 'Например: пылесос сломан, и мойщик предлагает более дешёвый вариант мойки',
 		}),
-		conversationIdeas: localizedList({
+		conversationGoals: localizedList({
 			en: [
 				'Stick to the standard wash',
 				'Agree to deep cleaning for a fixed price',
@@ -315,7 +315,7 @@ export const localServicesScenarios: AiDialogueScenarioSeedData[] = [
 			tr: 'Örneğin: fotoğrafçı ilk çekimin neden tekrarlanması gerektiğini açıklıyor ve her seferinde tek bir talimat veriyor',
 			ru: 'Например: фотограф объясняет, почему первый кадр нужно переснять, и даёт по одной инструкции за раз',
 		}),
-		conversationIdeas: localizedList({
+		conversationGoals: localizedList({
 			en: [
 				'Explain which document the photo is for',
 				'Ask for a retake',

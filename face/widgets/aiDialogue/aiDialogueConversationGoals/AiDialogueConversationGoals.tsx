@@ -6,27 +6,27 @@ import ContentText from '@/shared/ui/content/ContentText/ContentText'
 import ContentWrapper from '@/shared/ui/content/ContentWrapper/ContentWrapper'
 
 type Props = {
-	conversationIdeas: AiDialogueScenarioModel['conversationIdeas']
+	conversationGoals: AiDialogueScenarioModel['conversationGoals']
 }
 
-export default function AiDialogueConversationTopics({ conversationIdeas }: Props) {
-	const t = useTranslations('aiDialoguePage.conversationTopics')
+export default function AiDialogueConversationGoals({ conversationGoals }: Props) {
+	const t = useTranslations('aiDialoguePage.conversationGoals')
 
 	return (
 		<ContentHeaderWithChildren title={t('title')} hTag={4}>
 			<ContentWrapper>
 				<ContentText>{t('beYourself')}</ContentText>
-				{conversationIdeas.length > 0 && (
+				{conversationGoals.length > 0 && (
 					<>
-						<ContentText>{t('ideasIntroduction')}</ContentText>
+						<ContentText>{t('goalsIntroduction')}</ContentText>
 						<ContentList>
-							{conversationIdeas.map((idea, index) => (
-								<li key={index}>{idea}</li>
+							{conversationGoals.map((goal, index) => (
+								<li key={index}>{goal}</li>
 							))}
 						</ContentList>
 					</>
 				)}
-				<ContentText>{t('ownTopic')}</ContentText>
+				<ContentText>{t('ownGoal')}</ContentText>
 			</ContentWrapper>
 		</ContentHeaderWithChildren>
 	)

@@ -85,26 +85,26 @@ describe('Public scenario seeds', () => {
 		}
 	})
 
-	it('has 2–4 conversation ideas on all seven interface languages, the same number in each language', () => {
+	it('has 2–4 conversation goals in all seven interface languages, the same number in each language', () => {
 		const { handler } = harness()
 
 		for (const scenario of handler.getScenariosData()) {
-			const translations: Record<string, unknown> = JSON.parse(scenario.conversationIdeas)
+			const translations: Record<string, unknown> = JSON.parse(scenario.conversationGoals)
 			expect(Object.keys(translations).sort()).toEqual(languageCodes)
 
-			const ideaCounts = new Set<number>()
+			const goalCounts = new Set<number>()
 
-			for (const ideas of Object.values(translations)) {
-				expect(Array.isArray(ideas)).toBe(true)
-				const languageIdeas = ideas as unknown[]
-				ideaCounts.add(languageIdeas.length)
-				for (const idea of languageIdeas) expect(idea).toEqual(expect.stringMatching(/\S/))
+			for (const goals of Object.values(translations)) {
+				expect(Array.isArray(goals)).toBe(true)
+				const languageGoals = goals as unknown[]
+				goalCounts.add(languageGoals.length)
+				for (const goal of languageGoals) expect(goal).toEqual(expect.stringMatching(/\S/))
 			}
 
-			expect(ideaCounts.size).toBe(1)
-			const [ideaCount] = ideaCounts
-			expect(ideaCount).toBeGreaterThanOrEqual(2)
-			expect(ideaCount).toBeLessThanOrEqual(4)
+			expect(goalCounts.size).toBe(1)
+			const [goalCount] = goalCounts
+			expect(goalCount).toBeGreaterThanOrEqual(2)
+			expect(goalCount).toBeLessThanOrEqual(4)
 		}
 	})
 

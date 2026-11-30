@@ -25,7 +25,7 @@ test('groups travel through generated API, repository, service and query without
 			title: scenarioId === 1 ? '' : `Сценарий ${scenarioId}`,
 			description: 'Описание',
 			userScenarioAmendmentHint: scenarioId === 1 ? null : 'Посольство Канады',
-			conversationIdeas: scenarioId === 1 ? ['Попросить скидку', ' '] : ['Попросить скидку', 'Отказаться и уйти'],
+			conversationGoals: scenarioId === 1 ? ['Попросить скидку', ' '] : ['Попросить скидку', 'Отказаться и уйти'],
 			trainedSkills: 'Спрашивать цену и торговаться',
 			coverUrl: `https://example.test/${scenarioId}.webp`,
 		})),
@@ -74,8 +74,8 @@ test('groups travel through generated API, repository, service and query without
 		assert.equal(config[0].scenarios[0].coverUrl, groups[0].scenarios[0].coverUrl)
 		assert.equal(config[0].scenarios[0].userScenarioAmendmentHint, 'Посольство Канады')
 		assert.equal(config[0].scenarios[1].userScenarioAmendmentHint, fallbackTexts.defaultUserScenarioAmendmentHint)
-		assert.deepEqual(config[0].scenarios[0].conversationIdeas, ['Попросить скидку', 'Отказаться и уйти'])
-		assert.deepEqual(config[0].scenarios[1].conversationIdeas, ['Попросить скидку'])
+		assert.deepEqual(config[0].scenarios[0].conversationGoals, ['Попросить скидку', 'Отказаться и уйти'])
+		assert.deepEqual(config[0].scenarios[1].conversationGoals, ['Попросить скидку'])
 		assert.equal(config[0].scenarios[0].trainedSkills, 'Спрашивать цену и торговаться')
 	} finally {
 		fetch.mock.restore()

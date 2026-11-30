@@ -277,7 +277,7 @@ model AiDialogueScenario {
     description                  String
     system_prompt                String
     user_scenario_amendment_hint String?
-    conversation_ideas           String?
+    conversation_goals           String?
     medal_s3_keys                String?
     trained_skills               String?
     position                     Int                      @default(0)

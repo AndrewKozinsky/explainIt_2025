@@ -39,7 +39,7 @@ export const doorKnocksScenarios: AiDialogueScenarioSeedData[] = [
 			tr: 'Örneğin: kurye bir buket getiriyor ve çiçekçinin alıcının adını yazmadığını söylüyor',
 			ru: 'Например: курьер приносит букет и говорит, что в цветочном магазине не записали имя получателя',
 		}),
-		conversationIdeas: localizedList({
+		conversationGoals: localizedList({
 			en: ['Find out who has come and why', 'Invite the visitor in', 'Politely say no and close the door'],
 			es: [
 				'Averiguar quién ha venido y para qué',
@@ -110,7 +110,7 @@ export const doorKnocksScenarios: AiDialogueScenarioSeedData[] = [
 			tr: 'Örneğin: tesisatçı iş emrindeki adresi sesli okuyup doğru binada olup olmadığını soruyor',
 			ru: 'Например: сантехник зачитывает адрес из заявки и спрашивает, в тот ли дом он пришёл',
 		}),
-		conversationIdeas: localizedList({
+		conversationGoals: localizedList({
 			en: ['Explain what is broken', 'Ask about the price before the work starts', 'Turn down the service'],
 			es: ['Explicar qué se ha roto', 'Preguntar el precio antes de empezar', 'Rechazar el servicio'],
 			fr: ['Expliquer ce qui est cassé', 'Demander le prix avant le début des travaux', 'Refuser l’intervention'],
@@ -162,7 +162,7 @@ export const doorKnocksScenarios: AiDialogueScenarioSeedData[] = [
 			tr: 'Örneğin: komşu kedinin seslenince saklandığını söylüyor ve ödül mamasıyla onu çıkarmayı öneriyor',
 			ru: 'Например: соседка объясняет, что кошка прячется, когда её зовут, и предлагает выманить её лакомством',
 		}),
-		conversationIdeas: localizedList({
+		conversationGoals: localizedList({
 			en: ['Invite the neighbour in', 'Promise to bring the cat down', 'Get to know your neighbour better'],
 			es: ['Invitar a la vecina a pasar', 'Prometer bajarle la gata', 'Conocer mejor a la vecina'],
 			fr: [
@@ -226,7 +226,7 @@ export const doorKnocksScenarios: AiDialogueScenarioSeedData[] = [
 			tr: 'Örneğin: komşu sızıntının merdiven boşluğundaki borudan geldiğini söylüyor',
 			ru: 'Например: сосед говорит, что течёт труба в подъезде',
 		}),
-		conversationIdeas: localizedList({
+		conversationGoals: localizedList({
 			en: [
 				'Explain what happened and ask them to check the pipes',
 				'Suggest finding the source of the leak together',
@@ -305,7 +305,7 @@ export const doorKnocksScenarios: AiDialogueScenarioSeedData[] = [
 			tr: 'Örneğin: komşu gürültüden şikâyet ediyor ve sesin avludan gelip gelmediğini soruyor',
 			ru: 'Например: сосед жалуется на шум и спрашивает, не со двора ли он доносится',
 		}),
-		conversationIdeas: localizedList({
+		conversationGoals: localizedList({
 			en: [
 				'Apologise and promise to keep it down',
 				'Explain where the noise comes from',
@@ -381,7 +381,7 @@ export const doorKnocksScenarios: AiDialogueScenarioSeedData[] = [
 			tr: 'Örneğin: polis, giriş kamerasından yalnızca olayın saatinin anlaşılabildiğini söylüyor ve yakında kimin olduğunu soruyor',
 			ru: 'Например: полицейский говорит, что по записи с камеры удалось установить только время происшествия, и спрашивает, кто был поблизости',
 		}),
-		conversationIdeas: localizedList({
+		conversationGoals: localizedList({
 			en: ['Tell them what you saw or heard', 'Ask what happened', 'Ask to see their ID'],
 			es: ['Contar lo que viste u oíste', 'Preguntar qué ha pasado', 'Pedirle que te enseñe la placa'],
 			fr: [

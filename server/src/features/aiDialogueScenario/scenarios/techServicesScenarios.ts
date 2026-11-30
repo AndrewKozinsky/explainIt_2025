@@ -31,7 +31,7 @@ export const techServicesScenarios: AiDialogueScenarioSeedData[] = [
 			tr: 'Örneğin: tamirci hangi arızanın bekleyebileceğini, hangisinin hemen giderilmesi gerektiğini anlatıyor',
 			ru: 'Например: мастер объясняет, с какой неисправностью можно подождать, а какую нужно устранить сразу',
 		}),
-		conversationIdeas: localizedList({
+		conversationGoals: localizedList({
 			en: [
 				'Agree to the repair',
 				'Haggle and ask about the warranty',
@@ -110,7 +110,7 @@ export const techServicesScenarios: AiDialogueScenarioSeedData[] = [
 			tr: 'Örneğin: kurye imza istemeden önce hasarı kayda geçirmeyi öneriyor',
 			ru: 'Например: курьер предлагает внести описание повреждений в отчёт о доставке, прежде чем просить подпись',
 		}),
-		conversationIdeas: localizedList({
+		conversationGoals: localizedList({
 			en: [
 				'Accept it and photograph the damage',
 				'Refuse the parcel',
@@ -189,7 +189,7 @@ export const techServicesScenarios: AiDialogueScenarioSeedData[] = [
 			tr: 'Örneğin: kurye navigasyonun kendisini yanlış avluya götürdüğünü söylüyor ve doğru girişi nasıl tanıyacağını soruyor',
 			ru: 'Например: курьер говорит, что навигатор привёл его в соседний двор, и спрашивает, как узнать нужный подъезд',
 		}),
-		conversationIdeas: localizedList({
+		conversationGoals: localizedList({
 			en: ['Give directions using landmarks', 'Walk him to the entrance', 'Help sort out a wrong address'],
 			es: [
 				'Indicar el camino con puntos de referencia',

@@ -35,13 +35,17 @@ test('scenario count includes scenarios from every group and handles an empty ca
 					title: 'Scenario',
 					description: '',
 					userScenarioAmendmentHint: null,
-					conversationIdeas: [],
+					conversationGoals: [],
 					trainedSkills: '',
 					coverUrl: '',
 				})),
 			}))
+
 			const queries = createQueries({ data: groups, error: null, errors: null })
-			assert.equal(await client.fetchQuery(queries.getPublicScenarioCount()), sizes.reduce((a, b) => a + b, 0))
+			assert.equal(
+				await client.fetchQuery(queries.getPublicScenarioCount()),
+				sizes.reduce((a, b) => a + b, 0),
+			)
 		}
 	} finally {
 		client.clear()

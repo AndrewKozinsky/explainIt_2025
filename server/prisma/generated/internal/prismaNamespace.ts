@@ -2664,7 +2664,7 @@ export const AiDialogueScenarioScalarFieldEnum = {
   description: 'description',
   system_prompt: 'system_prompt',
   user_scenario_amendment_hint: 'user_scenario_amendment_hint',
-  conversation_ideas: 'conversation_ideas',
+  conversation_goals: 'conversation_goals',
   medal_s3_keys: 'medal_s3_keys',
   trained_skills: 'trained_skills',
   position: 'position',

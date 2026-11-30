@@ -29,7 +29,7 @@ function rawDialogue(cefrLevel: AiDialogueModel['cefrLevel'] = 'A2'): AiDialogue
 			slug: 'customs',
 			title: 'Customs',
 			description: 'At customs',
-			conversationIdeas: ['Ask about customs rules'],
+			conversationGoals: ['Ask about customs rules'],
 		},
 		sourceLanguageCode: 'en',
 		targetLanguageCode: 'ru',
@@ -111,7 +111,7 @@ test('detail loading preserves the server level, including the unrestricted defa
 		const dialogue = await queryClient.fetchQuery(facade.getDialogue(1))
 		assert.equal(dialogue.cefrLevel, null)
 		assert.equal(dialogue.scenario.title, 'Customs')
-		assert.deepEqual(dialogue.scenario.conversationIdeas, ['Ask about customs rules'])
+		assert.deepEqual(dialogue.scenario.conversationGoals, ['Ask about customs rules'])
 	} finally {
 		queryClient.clear()
 	}

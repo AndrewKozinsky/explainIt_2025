@@ -31,7 +31,7 @@ export const moneyBankingScenarios: AiDialogueScenarioSeedData[] = [
 			tr: 'Örneğin: görevli, iade başvurusunun işleme alınması için önce başka bir şubenin havaleyi onaylaması gerektiğini açıklıyor',
 			ru: 'Например: сотрудник объясняет, что для рассмотрения заявки на возврат нужно подтверждение перевода из другого отделения',
 		}),
-		conversationIdeas: localizedList({
+		conversationGoals: localizedList({
 			en: [
 				'Say when and how much you sent',
 				'Ask them to speed up the refund',
@@ -110,7 +110,7 @@ export const moneyBankingScenarios: AiDialogueScenarioSeedData[] = [
 			tr: 'Örneğin: banka müdürü ödeme planları farklı iki krediyi karşılaştırıyor',
 			ru: 'Например: менеджер сравнивает два кредита с разными графиками платежей',
 		}),
-		conversationIdeas: localizedList({
+		conversationGoals: localizedList({
 			en: [
 				'Provide your documents',
 				'Ask about the terms and the interest rate',
@@ -181,7 +181,7 @@ export const moneyBankingScenarios: AiDialogueScenarioSeedData[] = [
 			tr: 'Örneğin: gişe görevlisi aynı döviz bürosunun başka bir şubesinde kurun daha iyi olduğunu söylüyor',
 			ru: 'Например: кассир говорит, что в другом отделении этой сети курс выгоднее',
 		}),
-		conversationIdeas: localizedList({
+		conversationGoals: localizedList({
 			en: ['Check the rate and the fee', 'Count the money and ask questions', 'Change it somewhere else'],
 			es: [
 				'Preguntar el tipo de cambio y la comisión',
@@ -236,7 +236,7 @@ export const moneyBankingScenarios: AiDialogueScenarioSeedData[] = [
 			tr: 'Örneğin: banka müdürü aylık ödeme tarihini değiştirmeyi öneriyor',
 			ru: 'Например: менеджер предлагает перенести дату ежемесячного платежа',
 		}),
-		conversationIdeas: localizedList({
+		conversationGoals: localizedList({
 			en: [
 				'Name a date for the payment',
 				'Explain your difficulties and ask for a payment plan',
@@ -315,7 +315,7 @@ export const moneyBankingScenarios: AiDialogueScenarioSeedData[] = [
 			tr: 'Örneğin: rehin dükkânının sahibi fiyat vermeden önce ikinci bir eksper çağırıyor',
 			ru: 'Например: оценщик в ломбарде зовёт коллегу, прежде чем назвать цену',
 		}),
-		conversationIdeas: localizedList({
+		conversationGoals: localizedList({
 			en: [
 				'Haggle over the amount',
 				'Choose between pawning and selling',
@@ -390,7 +390,7 @@ export const moneyBankingScenarios: AiDialogueScenarioSeedData[] = [
 			tr: 'Örneğin: garson ayrı hesap önerebiliyor ama bir arkadaş hesabı eşit bölmekte ısrar ediyor',
 			ru: 'Например: официант предлагает отдельные счета, а один из друзей настаивает, чтобы все заплатили поровну',
 		}),
-		conversationIdeas: localizedList({
+		conversationGoals: localizedList({
 			en: [
 				'Agree and say nothing',
 				'Tactfully suggest everyone pays for their own',

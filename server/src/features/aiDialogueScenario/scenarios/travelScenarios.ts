@@ -38,7 +38,7 @@ export const travelScenarios: AiDialogueScenarioSeedData[] = [
 			tr: 'Örneğin: Tokyo havalimanındaki görevli yavaş konuşup pasaport kontrolünden sonra nereye gidileceğini anlatıyor',
 			ru: 'Например: в аэропорту Токио пограничник говорит медленно и объясняет, куда идти после паспортного контроля',
 		}),
-		conversationIdeas: localizedList({
+		conversationGoals: localizedList({
 			en: [
 				'Explain the purpose of your trip',
 				'Show your hotel booking and return ticket',
@@ -117,7 +117,7 @@ export const travelScenarios: AiDialogueScenarioSeedData[] = [
 			tr: 'Örneğin: görevli valizin başka bir havalimanına gönderildiğini söylüyor ve teslimatı ayarlamayı öneriyor',
 			ru: 'Например: сотрудник говорит, что чемодан отправили в другой аэропорт, и предлагает организовать доставку',
 		}),
-		conversationIdeas: localizedList({
+		conversationGoals: localizedList({
 			en: [
 				'Describe your suitcase and what was inside',
 				'Ask when your luggage will be returned',
@@ -196,7 +196,7 @@ export const travelScenarios: AiDialogueScenarioSeedData[] = [
 			tr: 'Örneğin: Roma’da küçük bir otelde resepsiyon görevlisi rezervasyonları defterden kontrol ediyor',
 			ru: 'Например: в маленьком отеле в Риме администратор проверяет бронь по бумажному журналу',
 		}),
-		conversationIdeas: localizedList({
+		conversationGoals: localizedList({
 			en: [
 				'Give your booking details and check what is included',
 				'Ask for a quieter room or one with a view',
@@ -275,7 +275,7 @@ export const travelScenarios: AiDialogueScenarioSeedData[] = [
 			tr: 'Örneğin: teknisyen ancak yarın gelebiliyor, resepsiyon görevlisi başka bir oda öneriyor',
 			ru: 'Например: мастер сможет прийти только завтра, и администратор предлагает другой номер',
 		}),
-		conversationIdeas: localizedList({
+		conversationGoals: localizedList({
 			en: [
 				'Explain what is wrong with the room',
 				'Ask for a different room',
@@ -346,7 +346,7 @@ export const travelScenarios: AiDialogueScenarioSeedData[] = [
 			tr: 'Örneğin: şoför yol üzerindeki her köprü hakkında bir hikâye anlatıyor',
 			ru: 'Например: таксист рассказывает историю про каждый мост по дороге',
 		}),
-		conversationIdeas: localizedList({
+		conversationGoals: localizedList({
 			en: [
 				'Chat about the city',
 				'Agree to the tour and discuss the price',
@@ -425,7 +425,7 @@ export const travelScenarios: AiDialogueScenarioSeedData[] = [
 			tr: 'Örneğin: havayolu başka bir havalimanından kalkan uçuşta yer öneriyor',
 			ru: 'Например: авиакомпания предлагает места на рейсе из другого аэропорта',
 		}),
-		conversationIdeas: localizedList({
+		conversationGoals: localizedList({
 			en: [
 				'Agree and negotiate the compensation',
 				'Refuse because of a connection',
@@ -504,7 +504,7 @@ export const travelScenarios: AiDialogueScenarioSeedData[] = [
 			tr: 'Örneğin: mahalleden biri hangi sokağın kapalı olduğunu ve avludan nasıl geçileceğini anlatıyor',
 			ru: 'Например: местная жительница объясняет, какая улица перекрыта и как пройти через двор',
 		}),
-		conversationIdeas: localizedList({
+		conversationGoals: localizedList({
 			en: [
 				'Explain where you want to go',
 				'Ask her to show you the way on the map',
@@ -583,7 +583,7 @@ export const travelScenarios: AiDialogueScenarioSeedData[] = [
 			tr: 'Örneğin: ev sahibi kilidin takıldığını söylüyor ve anahtarı zorlamadan nasıl açılacağını anlatıyor',
 			ru: 'Например: хозяин предупреждает, что замок заедает, и объясняет, как открыть дверь без усилия',
 		}),
-		conversationIdeas: localizedList({
+		conversationGoals: localizedList({
 			en: [
 				'Ask about the rules, rubbish and Wi-Fi',
 				'Ask for tips on where to go',
@@ -662,7 +662,7 @@ export const travelScenarios: AiDialogueScenarioSeedData[] = [
 			tr: 'Örneğin: acente çalışanı son dakika paketini daha ucuz bir tren gezisiyle karşılaştırıyor',
 			ru: 'Например: менеджер сравнивает горящий тур с более дешёвой поездкой на поезде',
 		}),
-		conversationIdeas: localizedList({
+		conversationGoals: localizedList({
 			en: ['Describe what you want', 'Compare the options offered', 'Check what is included in the price'],
 			es: ['Contar lo que quieres', 'Comparar las opciones que te ofrecen', 'Preguntar qué incluye el precio'],
 			fr: [
@@ -725,7 +725,7 @@ export const travelScenarios: AiDialogueScenarioSeedData[] = [
 			tr: 'Örneğin: rehber iki kez taşınmış bir binayı anlatıyor ve gruptan neden taşınmış olabileceğini tahmin etmesini istiyor',
 			ru: 'Например: гид рассказывает о здании, которое дважды переносили с места на место, и предлагает угадать почему',
 		}),
-		conversationIdeas: localizedList({
+		conversationGoals: localizedList({
 			en: ['Tell them about yourself', 'Ask a question about the sights', 'Ask for tips on where to eat'],
 			es: ['Hablar de ti', 'Preguntar por los monumentos', 'Pedir recomendaciones para comer'],
 			fr: ['Parler de vous', 'Poser une question sur les monuments', 'Demander où bien manger'],

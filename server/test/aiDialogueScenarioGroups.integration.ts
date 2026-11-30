@@ -39,7 +39,7 @@ const storage = { getFileUrl: async (key: string) => `https://covers.example/${k
 class TestDependenciesModule {}
 
 const publicScenarioKeys = [
-	'conversationIdeas',
+	'conversationGoals',
 	'coverUrl',
 	'description',
 	'id',
@@ -88,6 +88,7 @@ async function migrateWithExistingScenarios(sql: Client) {
 	assert.ok(migrated.rows.every((row) => row.group_id !== null && row.cover_s3_key !== null))
 
 	let chosenStyleDialogueId: number | undefined
+
 	for (const name of names.filter((name) => name > lastMigration)) {
 		await sql.query(await readFile(resolve(migrationsPath, name, 'migration.sql'), 'utf8'))
 		if (name === '20261026120000_ai_dialogue_illustration_style') {
@@ -152,7 +153,7 @@ async function checkSynchronization(prisma: PrismaClient, userId: number) {
 		handler.getScenariosData().map((seed) => seed.slug),
 	)
 
-	assert.ok(before.every((scenarioRow) => scenarioRow.conversation_ideas && scenarioRow.trained_skills))
+	assert.ok(before.every((scenarioRow) => scenarioRow.conversation_goals && scenarioRow.trained_skills))
 	assert.ok(before.every((row) => row.cover_s3_key === getPublicScenarioCoverKey('localdev', row.slug!)))
 	const privateScenario = await repository.createScenario({
 		userId,
@@ -247,7 +248,7 @@ async function checkGroups(prisma: PrismaClient) {
 		for (const scenario of group.scenarios) {
 			assert.deepEqual(Object.keys(scenario).sort(), publicScenarioKeys)
 			assert.ok(scenario.coverUrl.includes(`/covers/localdev/${scenario.slug}.webp?signed=test`))
-			assert.ok(scenario.conversationIdeas.length >= 2 && scenario.conversationIdeas.length <= 4)
+			assert.ok(scenario.conversationGoals.length >= 2 && scenario.conversationGoals.length <= 4)
 			assert.ok(scenario.trainedSkills.length > 0)
 		}
 	}

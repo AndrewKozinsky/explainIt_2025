@@ -31,7 +31,7 @@ export const foodAndShoppingScenarios: AiDialogueScenarioSeedData[] = [
 			tr: 'Örneğin: Berlin’de bir kafe saat altıdan sonra sadece tatlı servis ediyor',
 			ru: 'Например: в берлинском кафе после шести подают только десерты',
 		}),
-		conversationIdeas: localizedList({
+		conversationGoals: localizedList({
 			en: [
 				'Ask the waiter for a recommendation',
 				'Order with your own preferences',
@@ -102,7 +102,7 @@ export const foodAndShoppingScenarios: AiDialogueScenarioSeedData[] = [
 			tr: 'Örneğin: bir Meksika restoranında ev yapımı sos her gün değişiyor ve menüde yer almıyor',
 			ru: 'Например: в мексиканском ресторане фирменный соус меняется каждый день, и его нет в меню',
 		}),
-		conversationIdeas: localizedList({
+		conversationGoals: localizedList({
 			en: ['Ask what the dish is made of and how', 'Mention an allergy or a diet', 'Ask to swap an ingredient'],
 			es: [
 				'Preguntar de qué está hecho el plato y cómo se prepara',
@@ -177,7 +177,7 @@ export const foodAndShoppingScenarios: AiDialogueScenarioSeedData[] = [
 			tr: 'Örneğin: deneme kabinleri kapalı, mağaza görevlisi iki beden getiriyor',
 			ru: 'Например: примерочные закрыты, а консультант приносит одежду двух размеров',
 		}),
-		conversationIdeas: localizedList({
+		conversationGoals: localizedList({
 			en: [
 				'Explain what you are looking for and for what occasion',
 				'Ask for another size or colour',
@@ -256,7 +256,7 @@ export const foodAndShoppingScenarios: AiDialogueScenarioSeedData[] = [
 			tr: 'Örneğin: mağaza iadelerde alışveriş çeki veriyor',
 			ru: 'Например: за возврат товара магазин предлагает подарочный сертификат',
 		}),
-		conversationIdeas: localizedList({
+		conversationGoals: localizedList({
 			en: [
 				'Explain why you are returning the item',
 				'Ask for an exchange instead of a refund',
@@ -335,7 +335,7 @@ export const foodAndShoppingScenarios: AiDialogueScenarioSeedData[] = [
 			tr: 'Örneğin: satıcı bir kasa meyveye indirim yapıyor',
 			ru: 'Например: продавец даёт скидку на целый ящик фруктов',
 		}),
-		conversationIdeas: localizedList({
+		conversationGoals: localizedList({
 			en: ['Ask what is freshest today', 'Ask to taste something', 'Haggle over the price'],
 			es: ['Preguntar qué es lo más fresco hoy', 'Pedir probar algo', 'Regatear el precio'],
 			fr: ['Demander ce qui est le plus frais aujourd’hui', 'Demander à goûter', 'Marchander le prix'],
@@ -386,7 +386,7 @@ export const foodAndShoppingScenarios: AiDialogueScenarioSeedData[] = [
 			tr: 'Örneğin: satıcı her eşyanın bir zamanlar bir film yıldızına ait olduğunu iddia ediyor',
 			ru: 'Например: продавец уверяет, что каждая вещь когда-то принадлежала кинозвезде',
 		}),
-		conversationIdeas: localizedList({
+		conversationGoals: localizedList({
 			en: ['Ask about the item’s story', 'Haggle', 'Doubt the story and walk away'],
 			es: ['Preguntar por la historia del objeto', 'Regatear', 'Dudar de la historia y marcharte'],
 			fr: ['Demander l’histoire de l’objet', 'Marchander', 'Douter de l’histoire et partir'],
@@ -437,7 +437,7 @@ export const foodAndShoppingScenarios: AiDialogueScenarioSeedData[] = [
 			tr: 'Örneğin: restoran dolu, garson barda oturmayı öneriyor',
 			ru: 'Например: в ресторане нет свободных столиков, и официант предлагает сесть за барную стойку',
 		}),
-		conversationIdeas: localizedList({
+		conversationGoals: localizedList({
 			en: [
 				'Choose a table and ask about today’s specials',
 				'Order a full dinner',
@@ -512,7 +512,7 @@ export const foodAndShoppingScenarios: AiDialogueScenarioSeedData[] = [
 			tr: 'Örneğin: satıcı her gitarın kendine özgü bir kişiliği olduğunu söylüyor ve hepsini tek tek anlatıyor',
 			ru: 'Например: продавец уверяет, что у каждой гитары свой характер, и рассказывает о них как о людях',
 		}),
-		conversationIdeas: localizedList({
+		conversationGoals: localizedList({
 			en: ['Talk about your tastes and choose', 'Ask to try an instrument', 'Turn down an expensive purchase'],
 			es: ['Hablar de tus gustos y elegir', 'Pedir probar un instrumento', 'Rechazar una compra cara'],
 			fr: ['Parler de vos goûts et choisir', 'Demander à essayer un instrument', 'Refuser un achat trop cher'],
@@ -579,7 +579,7 @@ export const foodAndShoppingScenarios: AiDialogueScenarioSeedData[] = [
 			tr: 'Örneğin: dükkânda tadım var, satıcı iki yerel şarabı karşılaştırıyor',
 			ru: 'Например: в магазине идёт дегустация, а продавец сравнивает два местных вина',
 		}),
-		conversationIdeas: localizedList({
+		conversationGoals: localizedList({
 			en: ['Describe the dish and your budget', 'Try a sample at the tasting', 'Ask them to explain the label'],
 			es: ['Hablar del plato y del presupuesto', 'Probar en la cata', 'Pedir que te expliquen la etiqueta'],
 			fr: [

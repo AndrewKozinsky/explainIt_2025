@@ -27,14 +27,14 @@ export interface PublicAiDialogueScenarioOutModel {
      * @maxLength 2000
      */
   description: string;
+  /** Goals the participant can achieve in the conversation, in the interface language (2–4 items, written as user actions) */
+  conversationGoals: string[];
   /**
      * Example of user wishes for the scene in the interface language (placeholder of the wishes field)
      * @maxLength 2000
      * @nullable
      */
   userScenarioAmendmentHint?: string | null;
-  /** Ideas of how the participant can steer the conversation, in the interface language (2–4 items, written as user actions) */
-  conversationIdeas: string[];
   /**
      * One line on what the scenario trains, in the interface language
      * @maxLength 2000

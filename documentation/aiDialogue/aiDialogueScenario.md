@@ -44,7 +44,7 @@ AiDialogueScenario:
 | description                  | JSON-строка переводов короткого описания                                                                   |
 | system_prompt                | Промпт начальной ситуации, не отдаётся клиенту                                                             |
 | user_scenario_amendment_hint | Nullable JSON-строка переводов примера пожеланий к сцене (плейсхолдер в окне запуска)                      |
-| conversation_ideas           | «Идеи для диалога»: JSON-строка переводов списков `{"en":["…","…"],…}`, 2–4 идеи как действия пользователя |
+| conversation_goals           | «Цели диалога»: JSON-строка переводов списков `{"en":["…","…"],…}`, 2–4 цели, сформулированные как действия пользователя |
 | trained_skills               | «Что тренирует»: JSON-строка переводов одной строки                                                        |
 | position                     | Порядок вывода публичного сценария; у пользовательского 0                                                  |
 | user_id                      | FK → User, null означает публичный сценарий                                                                |
@@ -55,7 +55,7 @@ AiDialogueScenario:
 SQL CHECK `AiDialogueScenario_public_group_cover_check` требует:
 
 - публичный сценарий (`user_id IS NULL`) имеет группу, непустой slug, непустой ключ обложки,
-  `conversation_ideas` и `trained_skills`;
+  `conversation_goals` и `trained_skills`;
 - пользовательский сценарий (`user_id IS NOT NULL`) имеет `group_id IS NULL`; обложка необязательна.
 
 Условная обязательность задана в SQL-миграции, поскольку Prisma и текущий dbConfig её не выражают.
@@ -65,7 +65,7 @@ Nullable-поля схемы сами по себе не означают, чт�
 Удаление непустой группы запрещено (`onDelete: Restrict`). Связь AiDialogue → AiDialogueScenario
 не менялась: удаление сценария каскадно удаляет его диалоги, поэтому синхронизация сидов сценарии не удаляет.
 Индексы: группы `(position, id)`; сценарии `(user_id)` и `(group_id, position, id)`.
-`conversation_ideas` и `trained_skills` видит только пользователь, в промпт LLM они не попадают.
+`conversation_goals` и `trained_skills` видит только пользователь, в промпт LLM они не попадают.
 Таблицы связи многие-ко-многим нет.
 
 ## REST API
@@ -92,7 +92,7 @@ AiDialogueScenarioGroupOutModel:
         "title": "Паспортный контроль",
         "description": "...",
         "userScenarioAmendmentHint": "Например: аэропорт Токио, пограничник строгий и придирчивый",
-        "conversationIdeas": ["Рассказать о цели поездки", "Показать бронь отеля и обратный билет"],
+        "conversationGoals": ["Рассказать о цели поездки", "Показать бронь отеля и обратный билет"],
         "trainedSkills": "Отвечать пограничнику коротко и уверенно: цель поездки, срок, где будете жить",
         "coverUrl": "https://r2.example/passport-control.webp?signature=temporary"
       }
@@ -102,7 +102,7 @@ AiDialogueScenarioGroupOutModel:
 ```
 
 Группы и сценарии в каждой группе сортируются `position ASC, id ASC`, то есть в порядке `getScenariosData()`.
-`conversationIdeas` выбирается тем же правилом языка, что и строки (`pickLocalizedList`).
+`conversationGoals` выбирается тем же правилом языка, что и строки (`pickLocalizedList`).
 Пустые группы и пользовательские сценарии исключаются. При отсутствии публичных сценариев возвращается `[]`.
 Пагинации, счётчиков и обёртки groups нет. Количество — scenarios.length на клиенте.
 Отдельных маршрутов группы по ID или плоского списка сценариев нет.
@@ -110,7 +110,7 @@ AiDialogueScenarioGroupOutModel:
 Контроллер → GetAiDialogueScenarioGroupsCommand → AiDialogueScenarioGroupQueryRepository.
 Репозиторий выбирает только поля карточек, без system_prompt и переписки. R2-ключ используется только для
 подписания и не входит в ответ. Ошибка БД/подписания не превращается в успешный пустой список.
-При отсутствующем slug, ключе обложки, `conversation_ideas` или `trained_skills` возвращается CustomError
+При отсутствующем slug, ключе обложки, `conversation_goals` или `trained_skills` возвращается CustomError
 `AI_DIALOGUE_INVALID_PUBLIC_SCENARIO` со статусом 500; обработчик ошибок БД не подменяет этот код.
 Ссылки формируются существующим CloudflareS3Service на шесть часов, `Cache-Control: no-store`.
 Таймеры обновления URL не предусмотрены. Загруженная картинка остаётся на странице после истечения ссылки;
@@ -125,7 +125,7 @@ StartServerTasksRunner сначала применяет миграции, за�
 Конфликт slug с пользовательским сценарием отменяет транзакцию, не меняет владельца и не обновляет его сценарий.
 
 Обновляются названия и описания групп и сценариев, подсказки пожеланий (`userScenarioAmendmentHint`),
-`conversationIdeas`, `trainedSkills`, промпты, группы, ключи обложек и позиции. ID и created_at не переписываются,
+`conversationGoals`, `trainedSkills`, промпты, группы, ключи обложек и позиции. ID и created_at не переписываются,
 поэтому повторный запуск не создаёт дубликаты.
 
 Порядок на странице задаёт `getScenariosData()` в `CreateAiDialogueScenarios.command.ts`: позиция сценария — его индекс
@@ -180,7 +180,7 @@ StartServerTasksRunner сначала применяет миграции, за�
 В `studyScenarios.ts` общее правило диалога «не исправлять язык участника и не превращать разговор в урок» сильнее
 сценария: репетитор в `tutor-first-lesson` говорит об учёбе, а письменную работу оценивает только в общих словах.
 Сценарии языконейтральны;
-у каждого один английский промпт, семь переводов карточки, обязательные `conversationIdeas` (`localizedList`)
+у каждого один английский промпт, семь переводов карточки, обязательные `conversationGoals` (`localizedList`)
 и `trainedSkills` (`localized`) и необязательная подсказка пожеланий `userScenarioAmendmentHint` на семи языках.
 Подсказка — короткий пример вида «Например: …», показывающий, что можно настроить в этом сценарии;
 сейчас она задана у всех сценариев.
@@ -212,7 +212,7 @@ StartServerTasksRunner сначала применяет миграции, за�
   Откровенных сексуальных сцен нет.
 - Сценарий языконейтрален: страна и язык практики не зашиты в сюжет, кроме случаев, когда место — суть сценария.
 - Тексты карточки не выдают пол участника там, где язык это позволяет.
-- `conversationIdeas` пишутся как действия участника («Попросить скидку»), а не как события сцены.
+- `conversationGoals` пишутся как действия участника («Попросить скидку»), а не как события сцены.
   `trainedSkills` — одна строка о том, чему научится участник, без пересказа сюжета.
 
 ## Обложки и R2
@@ -253,7 +253,7 @@ Worker для сидов и обложек не нужен.
 `PublicScenarioGroup` выводит описание группы
 одной приглушённой строкой под заголовком; пустое описание не выводится.
 Модель сценария и маппер `mapToAiDialogueScenario` используются в ответах диалога.
-`mapToAiDialogueScenarioGroup` передаёт в модель карточки также `conversationIdeas` и `trainedSkills`.
+`mapToAiDialogueScenarioGroup` передаёт в модель карточки также `conversationGoals` и `trainedSkills`.
 
 `PublicAiDialogueScenariosList` показывает загрузку, ошибку с кнопкой повтора или пустое состояние.
 Группы выводятся адаптивной сеткой: четыре колонки на широком экране, одна на узком; короткие группы
@@ -269,7 +269,7 @@ Worker для сидов и обложек не нужен.
 
 Клик по карточке открывает гостю окно входа и регистрации. Авторизованному пользователю открывается
 `StartDialogueModal`: обычное изображение обложки шириной 100%, локализованные группа,
-название и описание, блоки «Идеи для диалога» и «Что тренирует», переключатели языка практики, сложности и стиля
+название и описание, блоки «Цели диалога» и «Что тренирует», переключатели языка практики, сложности и стиля
 иллюстраций, поле «Пожелания к сцене»,
 кнопка «Начать диалог».
 Поле пожеланий — общий `TextInput` с `textarea` и счётчиком символов. Плейсхолдер — `userScenarioAmendmentHint`
@@ -312,11 +312,10 @@ A1/A2/B1/B2/C1 и Any (`null`).
 разметку с обложкой и блоком содержимого. Описание сценария вынесено в `ScenarioDescription.tsx`.
 `LabelWithField` с `LanguageSwitch` и `TextLevelSwitcher` находятся непосредственно в `StartDialogueModal.tsx`;
 отдельного компонента `StartDialogueSettings` нет.
-Блоки «Идеи для диалога» (`conversationIdeas`, маркированный список) и «Что тренирует» (`trainedSkills`)
-выводит `ScenarioPracticeHints.tsx` сразу под описанием, друг под другом на сером фоне. Пустой блок не выводится; пустые
-идеи отбрасывает `getScenarioGroupsConfig`.
-Заголовки блоков, как и остальные подписи окна, пока заданы по-русски в коде. Состояние и сохранение настроек остаются в
-`useStartDialogueOptions`.
+Блоки «Цели диалога» (`conversationGoals`, маркированный список) и «Что тренирует» (`trainedSkills`)
+выводят `ScenarioConversationGoals.tsx` и `ScenarioTrainedSkills.tsx` сразу под описанием. Пустые блоки скрыты.
+`getScenarioGroupsConfig` отбрасывает пустые пункты списка целей. Заголовки берутся из переводов интерфейса.
+Состояние и сохранение настроек остаются в `useStartDialogueOptions`.
 Кнопка запуска имеет размер `big`, тему `accent` и иконку `ArrowRightPureButtonIcon`; она передаёт `settings.options`
 в `onStart`. Пока дневной лимит ИИ исчерпан, вместо кнопки показывается `BalanceExhaustedNotice`
 ([billing.md](../topics/billing.md#баланс-в-реальном-времени)). `StartDialogueModal.scss` задаёт ширину окна 50rem (не
@@ -335,7 +334,7 @@ A1/A2/B1/B2/C1 и Any (`null`).
 
 - `npm test -- --testPathPatterns='aiDialogueScenario|pickLocalized'` — unit-тесты выборки, подписания, ключей
   окружений,
-  состава и порядка сидов (7 языков у всех текстов, 2–4 идеи) и создания пользовательского сценария.
+  состава и порядка сидов (7 языков у всех текстов, 2–4 цели) и создания пользовательского сценария.
 - `npm run test:ai-dialogue-scenario-groups` — интеграционный тест на настоящей PostgreSQL: миграции, CHECK/FK,
   повторный сид, сортировка, HTTP/CQRS и OpenAPI. Требует AI_DIALOGUE_SCENARIO_TEST_DB_URL на пустую БД с точным
   именем `explainit_scenario_groups_test`; другую или непустую БД тест не использует.
@@ -359,7 +358,7 @@ PLAYWRIGHT_CHROMIUM_EXECUTABLE=/path/to/chromium npx playwright test --config pl
 - `server/test/aiDialogueScenarioGroups.integration.ts` — PostgreSQL/HTTP/OpenAPI-проверка.
 - `face/entities/aiDialogueScenarioGroup/` — клиентский слой групп.
 - `../../face/widgets/aiDialogue/aiDialogueScenario` — список, группы, карточки и создание диалога.
-- `../../face/widgets/aiDialogue/aiDialogueScenario` — окно создания, описание сценария, блоки «Идеи для диалога» и «Что
+- `../../face/widgets/aiDialogue/aiDialogueScenario` — окно создания, описание сценария, блоки «Цели диалога» и «Что
   тренирует», стили.
 - `../../face/widgets/aiDialogue/aiDialogueScenario` — язык, сложность и сохранение выбора.
 - `face/shared/ui/Modal/Modal.tsx`, `face/shared/ui/Modal/ModalHeaderAndContent.tsx` — базовое окно и стандартная

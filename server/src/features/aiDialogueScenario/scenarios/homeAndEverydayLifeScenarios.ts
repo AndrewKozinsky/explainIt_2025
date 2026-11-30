@@ -32,7 +32,7 @@ export const homeAndEverydayLifeScenarios: AiDialogueScenarioSeedData[] = [
 			tr: 'Örneğin: tamirci çamaşır makinesinin nereden su kaçırdığını söylüyor, ev sahibi neyin değişmesi gerektiğini soruyor',
 			ru: 'Например: мастер говорит, откуда течёт стиральная машина, а хозяйка спрашивает, что придётся заменить',
 		}),
-		conversationIdeas: localizedList({
+		conversationGoals: localizedList({
 			en: [
 				'Prove the breakdown isn’t your fault',
 				'Stop her deducting the repair from your deposit',
@@ -111,7 +111,7 @@ export const homeAndEverydayLifeScenarios: AiDialogueScenarioSeedData[] = [
 			tr: 'Örneğin: ev sahibi taşınma tutanağını sesli okuyor ve çiziğin orada zaten kayıtlı olduğunu söylüyor',
 			ru: 'Например: хозяин зачитывает акт приёма квартиры и говорит, что царапина уже была указана',
 		}),
-		conversationIdeas: localizedList({
+		conversationGoals: localizedList({
 			en: [
 				'Prove the damage was there before you',
 				'Agree to a partial deduction',
@@ -190,7 +190,7 @@ export const homeAndEverydayLifeScenarios: AiDialogueScenarioSeedData[] = [
 			tr: 'Örneğin: odaya talip olan kişi nerede keman çalışabileceğini soruyor',
 			ru: 'Например: кандидат в соседи спрашивает, где можно репетировать на скрипке',
 		}),
-		conversationIdeas: localizedList({
+		conversationGoals: localizedList({
 			en: [
 				'Show the flat and ask the candidate questions',
 				'Discuss the rent and the rules',
@@ -269,7 +269,7 @@ export const homeAndEverydayLifeScenarios: AiDialogueScenarioSeedData[] = [
 			tr: 'Örneğin: oda arkadaşı haftalık temizlik sırası öneriyor',
 			ru: 'Например: сосед предлагает убирать комнату по очереди каждую неделю',
 		}),
-		conversationIdeas: localizedList({
+		conversationGoals: localizedList({
 			en: ['Find a compromise', 'Talk about your own habits', 'Go to the warden if you can’t agree'],
 			es: [
 				'Buscar un término medio',

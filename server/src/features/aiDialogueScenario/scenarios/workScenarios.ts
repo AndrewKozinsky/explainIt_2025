@@ -31,7 +31,7 @@ export const workScenarios: AiDialogueScenarioSeedData[] = [
 			tr: 'Örneğin: bir müşteri kapanışa az kala geliyor ve sürekli fikrini değiştiriyor',
 			ru: 'Например: клиент приходит перед закрытием и всё время меняет своё решение',
 		}),
-		conversationIdeas: localizedList({
+		conversationGoals: localizedList({
 			en: [
 				'Find out what the client needs',
 				'Offer options and give advice',
@@ -110,7 +110,7 @@ export const workScenarios: AiDialogueScenarioSeedData[] = [
 			tr: 'Örneğin: işe alım görevlisi iki ofisin çalışma saatleri arasındaki farkı anlatıyor ve hangisinin daha uygun olduğunu soruyor',
 			ru: 'Например: специалист по найму объясняет, чем отличается график в двух офисах, и спрашивает, какой удобнее',
 		}),
-		conversationIdeas: localizedList({
+		conversationGoals: localizedList({
 			en: ['Accept straight away', 'Negotiate the salary or remote work', 'Ask for time to think'],
 			es: ['Aceptar enseguida', 'Negociar el sueldo o el teletrabajo', 'Pedir tiempo para pensarlo'],
 			fr: ['Accepter tout de suite', 'Négocier le salaire ou le télétravail', 'Demander un temps de réflexion'],
@@ -161,7 +161,7 @@ export const workScenarios: AiDialogueScenarioSeedData[] = [
 			tr: 'Örneğin: yönetici vardiya çizelgesine bakıp o gün iki çalışanın zaten izinli olduğunu söylüyor',
 			ru: 'Например: руководитель смотрит график и говорит, что в этот день двое коллег уже взяли отгул',
 		}),
-		conversationIdeas: localizedList({
+		conversationGoals: localizedList({
 			en: ['Explain why you need the time off', 'Suggest how your tasks will be covered', 'Find a compromise'],
 			es: [
 				'Explicar por qué necesitas el día libre',
@@ -232,7 +232,7 @@ export const workScenarios: AiDialogueScenarioSeedData[] = [
 			tr: 'Örneğin: yönetici tek seferlik prim verip maaşı üç ay sonra tekrar görüşmeyi öneriyor',
 			ru: 'Например: руководитель предлагает разовую премию и хочет вернуться к разговору об окладе через три месяца',
 		}),
-		conversationIdeas: localizedList({
+		conversationGoals: localizedList({
 			en: ['Name a figure and justify it', 'Discuss bonuses and other benefits', 'Ask for time to think'],
 			es: [
 				'Decir una cifra y justificarla',
@@ -295,7 +295,7 @@ export const workScenarios: AiDialogueScenarioSeedData[] = [
 			tr: 'Örneğin: yönetici ekipten gelen iki anonim yorumu sesli okuyup görüş istiyor',
 			ru: 'Например: руководитель зачитывает два анонимных отзыва коллег и спрашивает, что вы о них думаете',
 		}),
-		conversationIdeas: localizedList({
+		conversationGoals: localizedList({
 			en: ['Talk about your achievements', 'Admit weak spots and suggest a plan', 'Ask for specific feedback'],
 			es: [
 				'Hablar de tus logros',
@@ -370,7 +370,7 @@ export const workScenarios: AiDialogueScenarioSeedData[] = [
 			tr: 'Örneğin: bir iş arkadaşı herkesin hobileriyle ilgili bir bilgi yarışması başlatıyor',
 			ru: 'Например: коллега устраивает викторину об увлечениях сотрудников',
 		}),
-		conversationIdeas: localizedList({
+		conversationGoals: localizedList({
 			en: [
 				'Tell them how you ended up at the company',
 				'Talk about hobbies',
@@ -433,7 +433,7 @@ export const workScenarios: AiDialogueScenarioSeedData[] = [
 			tr: 'Örneğin: bordro görevlisi aynı kesintinin iki kez yapıldığını söylüyor ve ne zaman düzeltilebileceğini açıklıyor',
 			ru: 'Например: бухгалтер говорит, что одну сумму удержали дважды, и объясняет, когда это можно исправить',
 		}),
-		conversationIdeas: localizedList({
+		conversationGoals: localizedList({
 			en: ['Go through the payslip together', 'Find out what was deducted', 'Agree on a top-up payment'],
 			es: ['Revisar juntos la nómina', 'Averiguar qué te han descontado', 'Acordar el pago de la diferencia'],
 			fr: ['Vérifier ensemble la fiche de paie', 'Savoir ce qui a été retenu', 'Convenir d’un complément'],
@@ -488,7 +488,7 @@ export const workScenarios: AiDialogueScenarioSeedData[] = [
 			tr: 'Örneğin: iş arkadaşı bir haftasının kaldığını söylüyor ve önce hangi işleri devretmesi gerektiğini soruyor',
 			ru: 'Например: коллега говорит, что ему осталась неделя, и спрашивает, какие дела передать в первую очередь',
 		}),
-		conversationIdeas: localizedList({
+		conversationGoals: localizedList({
 			en: [
 				'Support them and ask questions',
 				'Ask for advice on getting a raise too',

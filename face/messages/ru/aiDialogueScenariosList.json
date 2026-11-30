@@ -16,7 +16,7 @@
     "userScenarioAmendment": "Пожелания к сцене",
     "defaultUserScenarioAmendmentHint": "Например, где происходит действие и кто ваш собеседник",
     "start": "Начать диалог",
-    "conversationIdeas": "Идеи для диалога",
+    "conversationGoals": "Цели диалога",
     "trainedSkills": "Что тренирует",
     "mode": "Режим",
     "practice": "Практика",

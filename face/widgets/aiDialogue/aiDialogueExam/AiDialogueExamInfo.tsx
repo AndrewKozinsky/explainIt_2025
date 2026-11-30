@@ -5,11 +5,11 @@ import ContentHeaderWithChildren from '@/shared/ui/content/ContentHeaderWithChil
 import ContentList from '@/shared/ui/content/ContentList/ContentList'
 import ContentText from '@/shared/ui/content/ContentText/ContentText'
 import ContentWrapper from '@/shared/ui/content/ContentWrapper/ContentWrapper'
-import AiDialogueConversationTopics from '@/widgets/aiDialogue/aiDialogueConversationTopics/AiDialogueConversationTopics'
+import AiDialogueConversationGoals from '@/widgets/aiDialogue/aiDialogueConversationGoals/AiDialogueConversationGoals'
 import './AiDialogueExamInfo.scss'
 
 type Props = {
-	scenario: Pick<AiDialogueScenarioModel, 'title' | 'conversationIdeas'>
+	scenario: Pick<AiDialogueScenarioModel, 'title' | 'conversationGoals'>
 }
 
 export default function AiDialogueExamInfo({ scenario }: Props) {
@@ -41,7 +41,7 @@ export default function AiDialogueExamInfo({ scenario }: Props) {
 					</ContentBordered>
 				</ContentWrapper>
 			</ContentHeaderWithChildren>
-			<AiDialogueConversationTopics conversationIdeas={scenario.conversationIdeas} />
+			<AiDialogueConversationGoals conversationGoals={scenario.conversationGoals} />
 		</div>
 	)
 }

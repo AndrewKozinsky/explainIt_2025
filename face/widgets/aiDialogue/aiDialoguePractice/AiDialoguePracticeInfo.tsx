@@ -1,10 +1,10 @@
 import type { AiDialogueScenarioModel } from '@/entities/aiDialogueScenario/AiDialogueScenarioModel'
-import AiDialogueConversationTopics from '@/widgets/aiDialogue/aiDialogueConversationTopics/AiDialogueConversationTopics'
+import AiDialogueConversationGoals from '@/widgets/aiDialogue/aiDialogueConversationGoals/AiDialogueConversationGoals'
 
 type Props = {
-	scenario: Pick<AiDialogueScenarioModel, 'conversationIdeas'>
+	scenario: Pick<AiDialogueScenarioModel, 'conversationGoals'>
 }
 
 export default function AiDialoguePracticeInfo({ scenario }: Props) {
-	return <AiDialogueConversationTopics conversationIdeas={scenario.conversationIdeas} />
+	return <AiDialogueConversationGoals conversationGoals={scenario.conversationGoals} />
 }

@@ -47,7 +47,7 @@ export type AiDialogueScenarioMinAggregateOutputType = {
   description: string | null
   system_prompt: string | null
   user_scenario_amendment_hint: string | null
-  conversation_ideas: string | null
+  conversation_goals: string | null
   medal_s3_keys: string | null
   trained_skills: string | null
   position: number | null
@@ -64,7 +64,7 @@ export type AiDialogueScenarioMaxAggregateOutputType = {
   description: string | null
   system_prompt: string | null
   user_scenario_amendment_hint: string | null
-  conversation_ideas: string | null
+  conversation_goals: string | null
   medal_s3_keys: string | null
   trained_skills: string | null
   position: number | null
@@ -81,7 +81,7 @@ export type AiDialogueScenarioCountAggregateOutputType = {
   description: number
   system_prompt: number
   user_scenario_amendment_hint: number
-  conversation_ideas: number
+  conversation_goals: number
   medal_s3_keys: number
   trained_skills: number
   position: number
@@ -114,7 +114,7 @@ export type AiDialogueScenarioMinAggregateInputType = {
   description?: true
   system_prompt?: true
   user_scenario_amendment_hint?: true
-  conversation_ideas?: true
+  conversation_goals?: true
   medal_s3_keys?: true
   trained_skills?: true
   position?: true
@@ -131,7 +131,7 @@ export type AiDialogueScenarioMaxAggregateInputType = {
   description?: true
   system_prompt?: true
   user_scenario_amendment_hint?: true
-  conversation_ideas?: true
+  conversation_goals?: true
   medal_s3_keys?: true
   trained_skills?: true
   position?: true
@@ -148,7 +148,7 @@ export type AiDialogueScenarioCountAggregateInputType = {
   description?: true
   system_prompt?: true
   user_scenario_amendment_hint?: true
-  conversation_ideas?: true
+  conversation_goals?: true
   medal_s3_keys?: true
   trained_skills?: true
   position?: true
@@ -252,7 +252,7 @@ export type AiDialogueScenarioGroupByOutputType = {
   description: string
   system_prompt: string
   user_scenario_amendment_hint: string | null
-  conversation_ideas: string | null
+  conversation_goals: string | null
   medal_s3_keys: string | null
   trained_skills: string | null
   position: number
@@ -292,7 +292,7 @@ export type AiDialogueScenarioWhereInput = {
   description?: Prisma.StringFilter<"AiDialogueScenario"> | string
   system_prompt?: Prisma.StringFilter<"AiDialogueScenario"> | string
   user_scenario_amendment_hint?: Prisma.StringNullableFilter<"AiDialogueScenario"> | string | null
-  conversation_ideas?: Prisma.StringNullableFilter<"AiDialogueScenario"> | string | null
+  conversation_goals?: Prisma.StringNullableFilter<"AiDialogueScenario"> | string | null
   medal_s3_keys?: Prisma.StringNullableFilter<"AiDialogueScenario"> | string | null
   trained_skills?: Prisma.StringNullableFilter<"AiDialogueScenario"> | string | null
   position?: Prisma.IntFilter<"AiDialogueScenario"> | number
@@ -312,7 +312,7 @@ export type AiDialogueScenarioOrderByWithRelationInput = {
   description?: Prisma.SortOrder
   system_prompt?: Prisma.SortOrder
   user_scenario_amendment_hint?: Prisma.SortOrderInput | Prisma.SortOrder
-  conversation_ideas?: Prisma.SortOrderInput | Prisma.SortOrder
+  conversation_goals?: Prisma.SortOrderInput | Prisma.SortOrder
   medal_s3_keys?: Prisma.SortOrderInput | Prisma.SortOrder
   trained_skills?: Prisma.SortOrderInput | Prisma.SortOrder
   position?: Prisma.SortOrder
@@ -335,7 +335,7 @@ export type AiDialogueScenarioWhereUniqueInput = Prisma.AtLeast<{
   description?: Prisma.StringFilter<"AiDialogueScenario"> | string
   system_prompt?: Prisma.StringFilter<"AiDialogueScenario"> | string
   user_scenario_amendment_hint?: Prisma.StringNullableFilter<"AiDialogueScenario"> | string | null
-  conversation_ideas?: Prisma.StringNullableFilter<"AiDialogueScenario"> | string | null
+  conversation_goals?: Prisma.StringNullableFilter<"AiDialogueScenario"> | string | null
   medal_s3_keys?: Prisma.StringNullableFilter<"AiDialogueScenario"> | string | null
   trained_skills?: Prisma.StringNullableFilter<"AiDialogueScenario"> | string | null
   position?: Prisma.IntFilter<"AiDialogueScenario"> | number
@@ -355,7 +355,7 @@ export type AiDialogueScenarioOrderByWithAggregationInput = {
   description?: Prisma.SortOrder
   system_prompt?: Prisma.SortOrder
   user_scenario_amendment_hint?: Prisma.SortOrderInput | Prisma.SortOrder
-  conversation_ideas?: Prisma.SortOrderInput | Prisma.SortOrder
+  conversation_goals?: Prisma.SortOrderInput | Prisma.SortOrder
   medal_s3_keys?: Prisma.SortOrderInput | Prisma.SortOrder
   trained_skills?: Prisma.SortOrderInput | Prisma.SortOrder
   position?: Prisma.SortOrder
@@ -380,7 +380,7 @@ export type AiDialogueScenarioScalarWhereWithAggregatesInput = {
   description?: Prisma.StringWithAggregatesFilter<"AiDialogueScenario"> | string
   system_prompt?: Prisma.StringWithAggregatesFilter<"AiDialogueScenario"> | string
   user_scenario_amendment_hint?: Prisma.StringNullableWithAggregatesFilter<"AiDialogueScenario"> | string | null
-  conversation_ideas?: Prisma.StringNullableWithAggregatesFilter<"AiDialogueScenario"> | string | null
+  conversation_goals?: Prisma.StringNullableWithAggregatesFilter<"AiDialogueScenario"> | string | null
   medal_s3_keys?: Prisma.StringNullableWithAggregatesFilter<"AiDialogueScenario"> | string | null
   trained_skills?: Prisma.StringNullableWithAggregatesFilter<"AiDialogueScenario"> | string | null
   position?: Prisma.IntWithAggregatesFilter<"AiDialogueScenario"> | number
@@ -396,7 +396,7 @@ export type AiDialogueScenarioCreateInput = {
   description: string
   system_prompt: string
   user_scenario_amendment_hint?: string | null
-  conversation_ideas?: string | null
+  conversation_goals?: string | null
   medal_s3_keys?: string | null
   trained_skills?: string | null
   position?: number
@@ -414,7 +414,7 @@ export type AiDialogueScenarioUncheckedCreateInput = {
   description: string
   system_prompt: string
   user_scenario_amendment_hint?: string | null
-  conversation_ideas?: string | null
+  conversation_goals?: string | null
   medal_s3_keys?: string | null
   trained_skills?: string | null
   position?: number
@@ -431,7 +431,7 @@ export type AiDialogueScenarioUpdateInput = {
   description?: Prisma.StringFieldUpdateOperationsInput | string
   system_prompt?: Prisma.StringFieldUpdateOperationsInput | string
   user_scenario_amendment_hint?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  conversation_ideas?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  conversation_goals?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   medal_s3_keys?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   trained_skills?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   position?: Prisma.IntFieldUpdateOperationsInput | number
@@ -449,7 +449,7 @@ export type AiDialogueScenarioUncheckedUpdateInput = {
   description?: Prisma.StringFieldUpdateOperationsInput | string
   system_prompt?: Prisma.StringFieldUpdateOperationsInput | string
   user_scenario_amendment_hint?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  conversation_ideas?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  conversation_goals?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   medal_s3_keys?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   trained_skills?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   position?: Prisma.IntFieldUpdateOperationsInput | number
@@ -467,7 +467,7 @@ export type AiDialogueScenarioCreateManyInput = {
   description: string
   system_prompt: string
   user_scenario_amendment_hint?: string | null
-  conversation_ideas?: string | null
+  conversation_goals?: string | null
   medal_s3_keys?: string | null
   trained_skills?: string | null
   position?: number
@@ -483,7 +483,7 @@ export type AiDialogueScenarioUpdateManyMutationInput = {
   description?: Prisma.StringFieldUpdateOperationsInput | string
   system_prompt?: Prisma.StringFieldUpdateOperationsInput | string
   user_scenario_amendment_hint?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  conversation_ideas?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  conversation_goals?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   medal_s3_keys?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   trained_skills?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   position?: Prisma.IntFieldUpdateOperationsInput | number
@@ -498,7 +498,7 @@ export type AiDialogueScenarioUncheckedUpdateManyInput = {
   description?: Prisma.StringFieldUpdateOperationsInput | string
   system_prompt?: Prisma.StringFieldUpdateOperationsInput | string
   user_scenario_amendment_hint?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  conversation_ideas?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  conversation_goals?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   medal_s3_keys?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   trained_skills?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   position?: Prisma.IntFieldUpdateOperationsInput | number
@@ -525,7 +525,7 @@ export type AiDialogueScenarioCountOrderByAggregateInput = {
   description?: Prisma.SortOrder
   system_prompt?: Prisma.SortOrder
   user_scenario_amendment_hint?: Prisma.SortOrder
-  conversation_ideas?: Prisma.SortOrder
+  conversation_goals?: Prisma.SortOrder
   medal_s3_keys?: Prisma.SortOrder
   trained_skills?: Prisma.SortOrder
   position?: Prisma.SortOrder
@@ -549,7 +549,7 @@ export type AiDialogueScenarioMaxOrderByAggregateInput = {
   description?: Prisma.SortOrder
   system_prompt?: Prisma.SortOrder
   user_scenario_amendment_hint?: Prisma.SortOrder
-  conversation_ideas?: Prisma.SortOrder
+  conversation_goals?: Prisma.SortOrder
   medal_s3_keys?: Prisma.SortOrder
   trained_skills?: Prisma.SortOrder
   position?: Prisma.SortOrder
@@ -566,7 +566,7 @@ export type AiDialogueScenarioMinOrderByAggregateInput = {
   description?: Prisma.SortOrder
   system_prompt?: Prisma.SortOrder
   user_scenario_amendment_hint?: Prisma.SortOrder
-  conversation_ideas?: Prisma.SortOrder
+  conversation_goals?: Prisma.SortOrder
   medal_s3_keys?: Prisma.SortOrder
   trained_skills?: Prisma.SortOrder
   position?: Prisma.SortOrder
@@ -692,7 +692,7 @@ export type AiDialogueScenarioCreateWithoutUserInput = {
   description: string
   system_prompt: string
   user_scenario_amendment_hint?: string | null
-  conversation_ideas?: string | null
+  conversation_goals?: string | null
   medal_s3_keys?: string | null
   trained_skills?: string | null
   position?: number
@@ -709,7 +709,7 @@ export type AiDialogueScenarioUncheckedCreateWithoutUserInput = {
   description: string
   system_prompt: string
   user_scenario_amendment_hint?: string | null
-  conversation_ideas?: string | null
+  conversation_goals?: string | null
   medal_s3_keys?: string | null
   trained_skills?: string | null
   position?: number
@@ -755,7 +755,7 @@ export type AiDialogueScenarioScalarWhereInput = {
   description?: Prisma.StringFilter<"AiDialogueScenario"> | string
   system_prompt?: Prisma.StringFilter<"AiDialogueScenario"> | string
   user_scenario_amendment_hint?: Prisma.StringNullableFilter<"AiDialogueScenario"> | string | null
-  conversation_ideas?: Prisma.StringNullableFilter<"AiDialogueScenario"> | string | null
+  conversation_goals?: Prisma.StringNullableFilter<"AiDialogueScenario"> | string | null
   medal_s3_keys?: Prisma.StringNullableFilter<"AiDialogueScenario"> | string | null
   trained_skills?: Prisma.StringNullableFilter<"AiDialogueScenario"> | string | null
   position?: Prisma.IntFilter<"AiDialogueScenario"> | number
@@ -771,7 +771,7 @@ export type AiDialogueScenarioCreateWithoutGroupInput = {
   description: string
   system_prompt: string
   user_scenario_amendment_hint?: string | null
-  conversation_ideas?: string | null
+  conversation_goals?: string | null
   medal_s3_keys?: string | null
   trained_skills?: string | null
   position?: number
@@ -788,7 +788,7 @@ export type AiDialogueScenarioUncheckedCreateWithoutGroupInput = {
   description: string
   system_prompt: string
   user_scenario_amendment_hint?: string | null
-  conversation_ideas?: string | null
+  conversation_goals?: string | null
   medal_s3_keys?: string | null
   trained_skills?: string | null
   position?: number
@@ -830,7 +830,7 @@ export type AiDialogueScenarioCreateWithoutAiDialogueInput = {
   description: string
   system_prompt: string
   user_scenario_amendment_hint?: string | null
-  conversation_ideas?: string | null
+  conversation_goals?: string | null
   medal_s3_keys?: string | null
   trained_skills?: string | null
   position?: number
@@ -847,7 +847,7 @@ export type AiDialogueScenarioUncheckedCreateWithoutAiDialogueInput = {
   description: string
   system_prompt: string
   user_scenario_amendment_hint?: string | null
-  conversation_ideas?: string | null
+  conversation_goals?: string | null
   medal_s3_keys?: string | null
   trained_skills?: string | null
   position?: number
@@ -879,7 +879,7 @@ export type AiDialogueScenarioUpdateWithoutAiDialogueInput = {
   description?: Prisma.StringFieldUpdateOperationsInput | string
   system_prompt?: Prisma.StringFieldUpdateOperationsInput | string
   user_scenario_amendment_hint?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  conversation_ideas?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  conversation_goals?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   medal_s3_keys?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   trained_skills?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   position?: Prisma.IntFieldUpdateOperationsInput | number
@@ -896,7 +896,7 @@ export type AiDialogueScenarioUncheckedUpdateWithoutAiDialogueInput = {
   description?: Prisma.StringFieldUpdateOperationsInput | string
   system_prompt?: Prisma.StringFieldUpdateOperationsInput | string
   user_scenario_amendment_hint?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  conversation_ideas?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  conversation_goals?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   medal_s3_keys?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   trained_skills?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   position?: Prisma.IntFieldUpdateOperationsInput | number
@@ -913,7 +913,7 @@ export type AiDialogueScenarioCreateManyUserInput = {
   description: string
   system_prompt: string
   user_scenario_amendment_hint?: string | null
-  conversation_ideas?: string | null
+  conversation_goals?: string | null
   medal_s3_keys?: string | null
   trained_skills?: string | null
   position?: number
@@ -928,7 +928,7 @@ export type AiDialogueScenarioUpdateWithoutUserInput = {
   description?: Prisma.StringFieldUpdateOperationsInput | string
   system_prompt?: Prisma.StringFieldUpdateOperationsInput | string
   user_scenario_amendment_hint?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  conversation_ideas?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  conversation_goals?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   medal_s3_keys?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   trained_skills?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   position?: Prisma.IntFieldUpdateOperationsInput | number
@@ -945,7 +945,7 @@ export type AiDialogueScenarioUncheckedUpdateWithoutUserInput = {
   description?: Prisma.StringFieldUpdateOperationsInput | string
   system_prompt?: Prisma.StringFieldUpdateOperationsInput | string
   user_scenario_amendment_hint?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  conversation_ideas?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  conversation_goals?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   medal_s3_keys?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   trained_skills?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   position?: Prisma.IntFieldUpdateOperationsInput | number
@@ -962,7 +962,7 @@ export type AiDialogueScenarioUncheckedUpdateManyWithoutUserInput = {
   description?: Prisma.StringFieldUpdateOperationsInput | string
   system_prompt?: Prisma.StringFieldUpdateOperationsInput | string
   user_scenario_amendment_hint?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  conversation_ideas?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  conversation_goals?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   medal_s3_keys?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   trained_skills?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   position?: Prisma.IntFieldUpdateOperationsInput | number
@@ -978,7 +978,7 @@ export type AiDialogueScenarioCreateManyGroupInput = {
   description: string
   system_prompt: string
   user_scenario_amendment_hint?: string | null
-  conversation_ideas?: string | null
+  conversation_goals?: string | null
   medal_s3_keys?: string | null
   trained_skills?: string | null
   position?: number
@@ -993,7 +993,7 @@ export type AiDialogueScenarioUpdateWithoutGroupInput = {
   description?: Prisma.StringFieldUpdateOperationsInput | string
   system_prompt?: Prisma.StringFieldUpdateOperationsInput | string
   user_scenario_amendment_hint?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  conversation_ideas?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  conversation_goals?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   medal_s3_keys?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   trained_skills?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   position?: Prisma.IntFieldUpdateOperationsInput | number
@@ -1010,7 +1010,7 @@ export type AiDialogueScenarioUncheckedUpdateWithoutGroupInput = {
   description?: Prisma.StringFieldUpdateOperationsInput | string
   system_prompt?: Prisma.StringFieldUpdateOperationsInput | string
   user_scenario_amendment_hint?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  conversation_ideas?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  conversation_goals?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   medal_s3_keys?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   trained_skills?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   position?: Prisma.IntFieldUpdateOperationsInput | number
@@ -1027,7 +1027,7 @@ export type AiDialogueScenarioUncheckedUpdateManyWithoutGroupInput = {
   description?: Prisma.StringFieldUpdateOperationsInput | string
   system_prompt?: Prisma.StringFieldUpdateOperationsInput | string
   user_scenario_amendment_hint?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  conversation_ideas?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  conversation_goals?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   medal_s3_keys?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   trained_skills?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   position?: Prisma.IntFieldUpdateOperationsInput | number
@@ -1074,7 +1074,7 @@ export type AiDialogueScenarioSelect<ExtArgs extends runtime.Types.Extensions.In
   description?: boolean
   system_prompt?: boolean
   user_scenario_amendment_hint?: boolean
-  conversation_ideas?: boolean
+  conversation_goals?: boolean
   medal_s3_keys?: boolean
   trained_skills?: boolean
   position?: boolean
@@ -1095,7 +1095,7 @@ export type AiDialogueScenarioSelectCreateManyAndReturn<ExtArgs extends runtime.
   description?: boolean
   system_prompt?: boolean
   user_scenario_amendment_hint?: boolean
-  conversation_ideas?: boolean
+  conversation_goals?: boolean
   medal_s3_keys?: boolean
   trained_skills?: boolean
   position?: boolean
@@ -1114,7 +1114,7 @@ export type AiDialogueScenarioSelectUpdateManyAndReturn<ExtArgs extends runtime.
   description?: boolean
   system_prompt?: boolean
   user_scenario_amendment_hint?: boolean
-  conversation_ideas?: boolean
+  conversation_goals?: boolean
   medal_s3_keys?: boolean
   trained_skills?: boolean
   position?: boolean
@@ -1133,7 +1133,7 @@ export type AiDialogueScenarioSelectScalar = {
   description?: boolean
   system_prompt?: boolean
   user_scenario_amendment_hint?: boolean
-  conversation_ideas?: boolean
+  conversation_goals?: boolean
   medal_s3_keys?: boolean
   trained_skills?: boolean
   position?: boolean
@@ -1143,7 +1143,7 @@ export type AiDialogueScenarioSelectScalar = {
   created_at?: boolean
 }
 
-export type AiDialogueScenarioOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "slug" | "title" | "description" | "system_prompt" | "user_scenario_amendment_hint" | "conversation_ideas" | "medal_s3_keys" | "trained_skills" | "position" | "group_id" | "cover_s3_key" | "user_id" | "created_at", ExtArgs["result"]["aiDialogueScenario"]>
+export type AiDialogueScenarioOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "slug" | "title" | "description" | "system_prompt" | "user_scenario_amendment_hint" | "conversation_goals" | "medal_s3_keys" | "trained_skills" | "position" | "group_id" | "cover_s3_key" | "user_id" | "created_at", ExtArgs["result"]["aiDialogueScenario"]>
 export type AiDialogueScenarioInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   group?: boolean | Prisma.AiDialogueScenario$groupArgs<ExtArgs>
   user?: boolean | Prisma.AiDialogueScenario$userArgs<ExtArgs>
@@ -1173,7 +1173,7 @@ export type $AiDialogueScenarioPayload<ExtArgs extends runtime.Types.Extensions.
     description: string
     system_prompt: string
     user_scenario_amendment_hint: string | null
-    conversation_ideas: string | null
+    conversation_goals: string | null
     medal_s3_keys: string | null
     trained_skills: string | null
     position: number
@@ -1613,7 +1613,7 @@ export interface AiDialogueScenarioFieldRefs {
   readonly description: Prisma.FieldRef<"AiDialogueScenario", 'String'>
   readonly system_prompt: Prisma.FieldRef<"AiDialogueScenario", 'String'>
   readonly user_scenario_amendment_hint: Prisma.FieldRef<"AiDialogueScenario", 'String'>
-  readonly conversation_ideas: Prisma.FieldRef<"AiDialogueScenario", 'String'>
+  readonly conversation_goals: Prisma.FieldRef<"AiDialogueScenario", 'String'>
   readonly medal_s3_keys: Prisma.FieldRef<"AiDialogueScenario", 'String'>
   readonly trained_skills: Prisma.FieldRef<"AiDialogueScenario", 'String'>
   readonly position: Prisma.FieldRef<"AiDialogueScenario", 'Int'>

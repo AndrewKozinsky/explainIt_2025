@@ -31,7 +31,7 @@ export const healthEmergencyScenarios: AiDialogueScenarioSeedData[] = [
 			tr: 'Örneğin: eczacı sorularını bekleyenlerin duyamayacağı ayrı bir bankoda soruyor',
 			ru: 'Например: фармацевт задаёт вопросы у отдельной стойки в стороне от очереди',
 		}),
-		conversationIdeas: localizedList({
+		conversationGoals: localizedList({
 			en: [
 				'Describe your symptoms',
 				'Ask how to take the medicine',
@@ -106,7 +106,7 @@ export const healthEmergencyScenarios: AiDialogueScenarioSeedData[] = [
 			tr: 'Örneğin: eczane ilacı yarın sabaha sipariş edebiliyor',
 			ru: 'Например: аптека может заказать лекарство на завтра к утру',
 		}),
-		conversationIdeas: localizedList({
+		conversationGoals: localizedList({
 			en: ['Check how to take the medicine', 'Ask about side effects', 'Ask about a cheaper equivalent'],
 			es: [
 				'Confirmar cómo tomar el medicamento',
@@ -173,7 +173,7 @@ export const healthEmergencyScenarios: AiDialogueScenarioSeedData[] = [
 			tr: 'Örneğin: garson yardım çağırıyor ve mutfağın doğruladığı malzemeleri sesli okuyor',
 			ru: 'Например: официант зовёт на помощь и зачитывает список ингредиентов, который ему передали с кухни',
 		}),
-		conversationIdeas: localizedList({
+		conversationGoals: localizedList({
 			en: [
 				'Describe what you ate and how you feel',
 				'Ask for water or medicine',
@@ -252,7 +252,7 @@ export const healthEmergencyScenarios: AiDialogueScenarioSeedData[] = [
 			tr: 'Örneğin: başka bir tanık sis yüzünden her şeyi göremediğini söylüyor ve çarpışmadan önce ne olduğunu soruyor',
 			ru: 'Например: другой свидетель говорит, что из-за тумана видел не всё, и спрашивает, что случилось перед столкновением',
 		}),
-		conversationIdeas: localizedList({
+		conversationGoals: localizedList({
 			en: ['Help the injured', 'Describe how the accident happened', 'Explain exactly where it happened'],
 			es: ['Ayudar a los heridos', 'Describir cómo ocurrió el accidente', 'Explicar dónde ha pasado exactamente'],
 			fr: [
@@ -311,7 +311,7 @@ export const healthEmergencyScenarios: AiDialogueScenarioSeedData[] = [
 			tr: 'Örneğin: bekleme salonu dolu, hemşire hastaların öncelik sırasını nasıl belirlediklerini anlatıyor',
 			ru: 'Например: в приёмном покое много людей, и медсестра объясняет, кого вызывают первым',
 		}),
-		conversationIdeas: localizedList({
+		conversationGoals: localizedList({
 			en: [
 				'Describe what happened and where it hurts',
 				'Answer questions about allergies and insurance',
@@ -390,7 +390,7 @@ export const healthEmergencyScenarios: AiDialogueScenarioSeedData[] = [
 			tr: 'Örneğin: sigorta görevlisi bisiklet kiralama şirketinden yazılı olay raporu istiyor',
 			ru: 'Например: страховой агент запрашивает письменный отчёт о происшествии у велопроката',
 		}),
-		conversationIdeas: localizedList({
+		conversationGoals: localizedList({
 			en: ['Tell the story step by step', 'Find out what the policy covers', 'Challenge a refusal'],
 			es: ['Contar paso a paso lo que pasó', 'Averiguar qué cubre la póliza', 'Recurrir una negativa'],
 			fr: [
@@ -453,7 +453,7 @@ export const healthEmergencyScenarios: AiDialogueScenarioSeedData[] = [
 			tr: 'Örneğin: hemşire her adımda ne olacağını anlatıyor ve soru sormaya zaman ayırıyor',
 			ru: 'Например: медсестра по шагам рассказывает, как пройдёт сдача крови, и предлагает задать вопросы',
 		}),
-		conversationIdeas: localizedList({
+		conversationGoals: localizedList({
 			en: ['Answer honestly about your health', 'Admit that you’re scared', 'Ask how you will feel afterwards'],
 			es: [
 				'Responder con sinceridad sobre tu salud',
@@ -528,7 +528,7 @@ export const healthEmergencyScenarios: AiDialogueScenarioSeedData[] = [
 			tr: 'Örneğin: polis, istasyon kameralarını incelemek için hırsızlığın saatini soruyor',
 			ru: 'Например: дежурный спрашивает время кражи, чтобы проверить камеры на станции',
 		}),
-		conversationIdeas: localizedList({
+		conversationGoals: localizedList({
 			en: [
 				'Describe the phone, the place and the time',
 				'Ask for a report for your insurance',

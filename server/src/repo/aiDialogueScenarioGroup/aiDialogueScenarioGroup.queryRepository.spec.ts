@@ -28,7 +28,7 @@ function group() {
 				title: '{"ru":"Заселение в отель"}',
 				description: '{"ru":"Описание"}',
 				user_scenario_amendment_hint: '{"en":"A hotel in Rome","ru":"Отель в Риме"}',
-				conversation_ideas:
+				conversation_goals:
 					'{"en":["Ask about breakfast"],"ru":["Спросить про завтрак","Попросить номер с видом"]}',
 				trained_skills: '{"en":"Check in smoothly","ru":"Заселяться без заминок"}',
 				cover_s3_key: 'covers/localdev/hotel-check-in.webp',
@@ -39,7 +39,7 @@ function group() {
 				title: '{"ru":"Паспортный контроль"}',
 				description: '{"ru":"Описание"}',
 				user_scenario_amendment_hint: null,
-				conversation_ideas: '{"en":["Explain the purpose of your trip"]}',
+				conversation_goals: '{"en":["Explain the purpose of your trip"]}',
 				trained_skills: '{"en":"Answer a border officer"}',
 				cover_s3_key: 'covers/localdev/passport-control.webp',
 			},
@@ -69,7 +69,7 @@ describe('Public AI dialogue scenario groups', () => {
 						title: true,
 						description: true,
 						user_scenario_amendment_hint: true,
-						conversation_ideas: true,
+						conversation_goals: true,
 						trained_skills: true,
 						cover_s3_key: true,
 					},
@@ -97,7 +97,7 @@ describe('Public AI dialogue scenario groups', () => {
 						title: 'Заселение в отель',
 						description: 'Описание',
 						userScenarioAmendmentHint: 'Отель в Риме',
-						conversationIdeas: ['Спросить про завтрак', 'Попросить номер с видом'],
+						conversationGoals: ['Спросить про завтрак', 'Попросить номер с видом'],
 						trainedSkills: 'Заселяться без заминок',
 						coverUrl: 'https://signed.example/covers/localdev/hotel-check-in.webp',
 					},
@@ -107,7 +107,7 @@ describe('Public AI dialogue scenario groups', () => {
 						title: 'Паспортный контроль',
 						description: 'Описание',
 						userScenarioAmendmentHint: null,
-						conversationIdeas: ['Explain the purpose of your trip'],
+						conversationGoals: ['Explain the purpose of your trip'],
 						trainedSkills: 'Answer a border officer',
 						coverUrl: 'https://signed.example/covers/localdev/passport-control.webp',
 					},
@@ -123,7 +123,7 @@ describe('Public AI dialogue scenario groups', () => {
 			'title',
 			'description',
 			'userScenarioAmendmentHint',
-			'conversationIdeas',
+			'conversationGoals',
 			'trainedSkills',
 			'coverUrl',
 		])
@@ -143,7 +143,7 @@ describe('Public AI dialogue scenario groups', () => {
 		expect(storage.getFileUrl).not.toHaveBeenCalled()
 	})
 
-	it.each(['slug', 'cover_s3_key', 'conversation_ideas', 'trained_skills'] as const)(
+	it.each(['slug', 'cover_s3_key', 'conversation_goals', 'trained_skills'] as const)(
 		'preserves CustomError 500 when a public scenario has no %s',
 		async (field) => {
 			const row = group()

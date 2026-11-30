@@ -19,7 +19,7 @@ type CreateScenarioData = {
 			slug?: null | string
 			groupId?: never
 			coverS3Key?: null | string
-			conversationIdeas?: never
+			conversationGoals?: never
 			trainedSkills?: never
 	  }
 	| {
@@ -27,7 +27,7 @@ type CreateScenarioData = {
 			slug: string
 			groupId: number
 			coverS3Key: string
-			conversationIdeas: string
+			conversationGoals: string
 			trainedSkills: string
 	  }
 )
@@ -48,7 +48,7 @@ export class AiDialogueScenarioRepository {
 				user_id: dto.userId ?? null,
 				group_id: dto.groupId ?? null,
 				cover_s3_key: dto.coverS3Key ?? null,
-				conversation_ideas: dto.conversationIdeas ?? null,
+				conversation_goals: dto.conversationGoals ?? null,
 				trained_skills: dto.trainedSkills ?? null,
 				medal_s3_keys: dto.medals ? JSON.stringify(dto.medals) : null,
 			},
@@ -139,7 +139,7 @@ export class AiDialogueScenarioRepository {
 			description: scenario.description,
 			system_prompt: scenario.systemPrompt,
 			user_scenario_amendment_hint: scenario.userScenarioAmendmentHint ?? null,
-			conversation_ideas: scenario.conversationIdeas,
+			conversation_goals: scenario.conversationGoals,
 			trained_skills: scenario.trainedSkills,
 			medal_s3_keys: scenario.medals ? JSON.stringify(scenario.medals) : null,
 			position,

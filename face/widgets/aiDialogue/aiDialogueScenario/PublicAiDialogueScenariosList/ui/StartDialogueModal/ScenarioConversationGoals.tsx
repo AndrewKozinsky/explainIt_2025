@@ -3,20 +3,20 @@ import ContentHeaderWithChildren from '@/shared/ui/content/ContentHeaderWithChil
 import ContentList from '@/shared/ui/content/ContentList/ContentList'
 import type { ScenarioCardConfig } from '../../fn/getScenarioGroupsConfig'
 
-type Props = Pick<ScenarioCardConfig, 'conversationIdeas'>
+type Props = Pick<ScenarioCardConfig, 'conversationGoals'>
 
-export default function ScenarioConversationIdeas({ conversationIdeas }: Props) {
+export default function ScenarioConversationGoals({ conversationGoals }: Props) {
 	const t = useTranslations('aiDialogueScenariosList.startModal')
 
-	if (conversationIdeas.length === 0) {
+	if (conversationGoals.length === 0) {
 		return null
 	}
 
 	return (
-		<ContentHeaderWithChildren title={t('conversationIdeas')} hTag={5}>
+		<ContentHeaderWithChildren title={t('conversationGoals')} hTag={5}>
 			<ContentList size='small'>
-				{conversationIdeas.map((idea) => (
-					<li key={idea}>{idea}</li>
+				{conversationGoals.map((goal) => (
+					<li key={goal}>{goal}</li>
 				))}
 			</ContentList>
 		</ContentHeaderWithChildren>

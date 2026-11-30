@@ -31,7 +31,7 @@ export const studyScenarios: AiDialogueScenarioSeedData[] = [
 			tr: 'Örneğin: öğretmen okuldan istasyona nasıl gidileceğini sorarak başlıyor',
 			ru: 'Например: преподаватель начинает с вопроса о том, как добраться от школы до вокзала',
 		}),
-		conversationIdeas: localizedList({
+		conversationGoals: localizedList({
 			en: [
 				'Explain why you need the language',
 				'Argue if they put you in a group that’s too easy',
@@ -110,7 +110,7 @@ export const studyScenarios: AiDialogueScenarioSeedData[] = [
 			tr: 'Örneğin: öğretmen bir sonraki sınavdan önce telafi dersi öneriyor',
 			ru: 'Например: преподаватель предлагает наверстать пропущенное на дополнительном уроке перед контрольной',
 		}),
-		conversationIdeas: localizedList({
+		conversationGoals: localizedList({
 			en: [
 				'Explain why and apologise',
 				'Ask for the materials and homework',
@@ -185,7 +185,7 @@ export const studyScenarios: AiDialogueScenarioSeedData[] = [
 			tr: 'Örneğin: öğretmen aceleci bir garson rolüne giriyor ve siparişi soruyor',
 			ru: 'Например: репетитор изображает торопливого официанта и спрашивает, что будете заказывать',
 		}),
-		conversationIdeas: localizedList({
+		conversationGoals: localizedList({
 			en: ['Describe your weak spots', 'Show a piece of writing to be checked', 'Agree on homework'],
 			es: ['Describir tus puntos débiles', 'Enseñar un texto escrito para que lo revise', 'Acordar los deberes'],
 			fr: ['Décrire vos points faibles', 'Montrer un écrit à corriger', 'Convenir des devoirs'],

@@ -31,7 +31,7 @@ export const kidsFamilyScenarios: AiDialogueScenarioSeedData[] = [
 			tr: 'Örneğin: öğretmen grup çalışmasında tartışmanın nasıl başladığını anlatıyor ve neyin işe yarayabileceğini soruyor',
 			ru: 'Например: учительница рассказывает, как во время групповой работы началась ссора, и спрашивает, что могло бы помочь',
 		}),
-		conversationIdeas: localizedList({
+		conversationGoals: localizedList({
 			en: ['Find out what happened', 'Stand up for your child', 'Decide together what to do next'],
 			es: ['Averiguar qué ha pasado', 'Defender a tu hijo', 'Decidir juntos qué hacer'],
 			fr: ['Savoir ce qui s’est passé', 'Prendre la défense de votre enfant', 'Décider ensemble de la suite'],
@@ -86,7 +86,7 @@ export const kidsFamilyScenarios: AiDialogueScenarioSeedData[] = [
 			tr: 'Örneğin: aday referanslarını getiriyor ve bir öğleden sonra deneme yapmayı öneriyor',
 			ru: 'Например: кандидатка приносит рекомендации и спрашивает, можно ли прийти на пробу на несколько часов',
 		}),
-		conversationIdeas: localizedList({
+		conversationGoals: localizedList({
 			en: [
 				'Ask about experience and references',
 				'Discuss pay and hours',
@@ -165,7 +165,7 @@ export const kidsFamilyScenarios: AiDialogueScenarioSeedData[] = [
 			tr: 'Örneğin: bakıcı bir kutu oyunu getiriyor ve akşam düzenine uyup uymadığını soruyor',
 			ru: 'Например: няня приносит настольную игру и спрашивает, можно ли поиграть перед сном',
 		}),
-		conversationIdeas: localizedList({
+		conversationGoals: localizedList({
 			en: [
 				'Explain the daily routine in detail',
 				'Explain what is and isn’t allowed',
@@ -240,7 +240,7 @@ export const kidsFamilyScenarios: AiDialogueScenarioSeedData[] = [
 			tr: 'Örneğin: satıcının çocukların oyuncakları deneyebileceği bir masası var',
 			ru: 'Например: у продавца есть стол, за которым дети могут опробовать игрушки',
 		}),
-		conversationIdeas: localizedList({
+		conversationGoals: localizedList({
 			en: [
 				'Describe the child’s age and interests',
 				'Choose a present within your budget',
@@ -319,7 +319,7 @@ export const kidsFamilyScenarios: AiDialogueScenarioSeedData[] = [
 			tr: 'Örneğin: teyze ailenin başından geçen bir aksiliği anlatıyor ve sonunu kimin hatırladığını soruyor',
 			ru: 'Например: тётя рассказывает о семейном происшествии и спрашивает, кто помнит, чем всё закончилось',
 		}),
-		conversationIdeas: localizedList({
+		conversationGoals: localizedList({
 			en: ['Briefly tell them about yourself', 'Change the subject', 'Ask a question back'],
 			es: ['Contar brevemente cómo te va', 'Cambiar de tema', 'Hacer una pregunta a cambio'],
 			fr: ['Parler brièvement de vous', 'Changer de sujet', 'Poser une question en retour'],
@@ -370,7 +370,7 @@ export const kidsFamilyScenarios: AiDialogueScenarioSeedData[] = [
 			tr: 'Örneğin: çocuk annesini en son dondurma tezgâhının yanında gördüğünü söylüyor, güvenlik görevlisi anons yapmayı öneriyor',
 			ru: 'Например: ребёнок говорит, что видел маму у киоска с мороженым, а охранник предлагает сделать объявление',
 		}),
-		conversationIdeas: localizedList({
+		conversationGoals: localizedList({
 			en: [
 				'Calm the child and ask simple questions',
 				'Take the child to security',

@@ -28,7 +28,7 @@ export function mapToAiDialogueScenarioGroup(raw: AiDialogueScenarioGroupOutMode
 			title: scenario.title,
 			description: scenario.description,
 			userScenarioAmendmentHint: scenario.userScenarioAmendmentHint ?? null,
-			conversationIdeas: scenario.conversationIdeas,
+			conversationGoals: scenario.conversationGoals,
 			trainedSkills: scenario.trainedSkills,
 			coverUrl: scenario.coverUrl,
 		})),

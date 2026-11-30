@@ -29,7 +29,7 @@ function scenarios(start: number, end: number) {
 		title,
 		description: 'Вы обсуждаете ситуацию с собеседником. Уточните детали и договоритесь о решении.',
 		userScenarioAmendmentHint: null,
-		conversationIdeas: start + index === 1 ? [] : ['Уточнить детали', 'Договориться о решении'],
+		conversationGoals: start + index === 1 ? [] : ['Уточнить детали', 'Договориться о решении'],
 		trainedSkills: start + index === 1 ? '' : 'Уточнять детали и договариваться',
 		coverUrl: '/test-cover.svg',
 	}))
@@ -198,7 +198,7 @@ test('desktop groups preserve server order and have four equal columns, counts a
 	await expect(page.locator('.modal').getByText('Поездка за границу', { exact: true })).toBeVisible()
 	await expect(page.locator('.start-dialogue-modal__summary')).toHaveText(groups[0].scenarios[0].description)
 	const hints = page.locator('.start-dialogue-modal .content-section')
-	await expect(hints.getByRole('heading', { level: 5 })).toHaveText(['Идеи для диалога', 'Что тренирует'])
+	await expect(hints.getByRole('heading', { level: 5 })).toHaveText(['Цели диалога', 'Что тренирует'])
 	await expect(hints.getByRole('paragraph')).toHaveText('Уточнять детали и договариваться')
 	await expect(hints.getByRole('list').getByRole('listitem')).toHaveText([
 		'Уточнить детали',

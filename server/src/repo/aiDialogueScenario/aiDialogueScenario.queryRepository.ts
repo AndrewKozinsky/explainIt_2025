@@ -15,7 +15,7 @@ export class AiDialogueScenarioQueryRepository {
 			slug: dbScenario.slug,
 			title: pickLocalized(dbScenario.title, locale),
 			description: pickLocalized(dbScenario.description, locale),
-			conversationIdeas: pickLocalizedList(dbScenario.conversation_ideas ?? '', locale),
+			conversationGoals: pickLocalizedList(dbScenario.conversation_goals ?? '', locale),
 		}
 	}
 }

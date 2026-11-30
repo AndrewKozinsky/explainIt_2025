@@ -39,10 +39,10 @@ export type AiDialogueScenarioSeedData = {
 	/** Локализованный пример пожеланий к сцене для плейсхолдера окна запуска (localized). */
 	userScenarioAmendmentHint?: string
 	/**
-	 * «Идеи для диалога»: 2–4 идеи, как пользователь может повести разговор (localizedList).
+	 * «Цели диалога»: 2–4 цели, которых пользователь может достичь в диалоге (localizedList).
 	 * Пишутся как действия пользователя, а не события сцены. Видны только пользователю, в промпт не попадают.
 	 */
-	conversationIdeas: string
+	conversationGoals: string
 	/** «Что тренирует»: одна строка о том, чему научится пользователь (localized). В промпт не попадает. */
 	trainedSkills: string
 }
@@ -58,8 +58,8 @@ export function localized(translations: Partial<Record<Language, string>>): stri
 }
 
 /**
- * Упаковывает переводы списка (например, идей разговора) в JSON-строку вида `{"en":["...","..."]}`,
- * которую хранит колонка `conversation_ideas`.
+ * Упаковывает переводы списка (например, целей диалога) в JSON-строку вида `{"en":["...","..."]}`,
+ * которую хранит колонка `conversation_goals`.
  */
 export function localizedList(translations: Partial<Record<Language, string[]>>): string {
 	return JSON.stringify(translations)

@@ -1336,10 +1336,10 @@ export const bdConfig = {
 				required: false,
 				maxLength: 2000,
 			},
-			conversation_ideas: {
+			conversation_goals: {
 				type: 'string',
 				description:
-					'Ideas of how the participant can steer the conversation, as a JSON string of translated arrays; shown only to the user, never sent to the LLM (required for public scenarios, SQL CHECK)',
+					'Goals the participant can achieve in the conversation, as a JSON string of translated arrays; shown only to the user, never sent to the LLM (required for public scenarios, SQL CHECK)',
 				example:
 					'{"en":["Ask for a discount","Refuse and leave"],"ru":["Попросить скидку","Отказаться и уйти"]}',
 				required: false,

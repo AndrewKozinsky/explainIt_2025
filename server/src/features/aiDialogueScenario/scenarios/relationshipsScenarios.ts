@@ -39,7 +39,7 @@ export const relationshipsScenarios: AiDialogueScenarioSeedData[] = [
 			tr: 'Örneğin: yabancı bir köpeğe isim bulmak için yardım istiyor',
 			ru: 'Например: незнакомец просит помочь придумать кличку для собаки',
 		}),
-		conversationIdeas: localizedList({
+		conversationGoals: localizedList({
 			en: [
 				'Keep the conversation going and get to know them',
 				'Exchange contacts',
@@ -119,7 +119,7 @@ export const relationshipsScenarios: AiDialogueScenarioSeedData[] = [
 			tr: 'Örneğin: kafede bilgi yarışması var, buluşmaya gelen kişi takım olmayı öneriyor',
 			ru: 'Например: в кафе проходит викторина, и собеседник предлагает сыграть в одной команде',
 		}),
-		conversationIdeas: localizedList({
+		conversationGoals: localizedList({
 			en: [
 				'Ask about their job and hobbies',
 				'Talk about yourself and make a joke',
@@ -199,7 +199,7 @@ export const relationshipsScenarios: AiDialogueScenarioSeedData[] = [
 			tr: 'Örneğin: bir komşu taze hamur işleriyle kapıyı çalıyor',
 			ru: 'Например: сосед звонит в дверь и приносит свежую выпечку',
 		}),
-		conversationIdeas: localizedList({
+		conversationGoals: localizedList({
 			en: ['Offer to make breakfast', 'Talk about what happens next', 'Share your plans for the day'],
 			es: ['Ofrecerte a preparar el desayuno', 'Hablar de lo que viene ahora', 'Contar tus planes para el día'],
 			fr: [
@@ -263,7 +263,7 @@ export const relationshipsScenarios: AiDialogueScenarioSeedData[] = [
 			tr: 'Örneğin: garson çifte bir tatlıya tanıştıkları yerin adını vermeyi öneriyor',
 			ru: 'Например: официант предлагает назвать десерт в честь места, где пара познакомилась',
 		}),
-		conversationIdeas: localizedList({
+		conversationGoals: localizedList({
 			en: ['Remember together how you met', 'Choose dishes and wine', 'Talk about plans for the future'],
 			es: ['Recordar juntos cómo os conocisteis', 'Elegir los platos y el vino', 'Hablar de planes de futuro'],
 			fr: ['Vous rappeler ensemble votre rencontre', 'Choisir les plats et le vin', 'Parler de projets d’avenir'],
@@ -327,7 +327,7 @@ export const relationshipsScenarios: AiDialogueScenarioSeedData[] = [
 			tr: 'Örneğin: partner restoranın rezervasyonu doğrulamak için aradığını söylüyor ve saat kaçta çıkacaklarını soruyor',
 			ru: 'Например: партнёр говорит, что из ресторана звонили подтвердить бронь, и спрашивает, во сколько выходить',
 		}),
-		conversationIdeas: localizedList({
+		conversationGoals: localizedList({
 			en: [
 				'Admit it honestly and apologise',
 				'Quickly come up with a surprise',
@@ -391,7 +391,7 @@ export const relationshipsScenarios: AiDialogueScenarioSeedData[] = [
 			tr: 'Örneğin: partner bulaşık makinesinin bozulduğunu söylüyor ve tamir edilene kadar ev işlerini nasıl paylaşacaklarını soruyor',
 			ru: 'Например: партнёр сообщает, что сломалась посудомойка, и спрашивает, как поделить домашние дела до ремонта',
 		}),
-		conversationIdeas: localizedList({
+		conversationGoals: localizedList({
 			en: ['Apologise and offer to help', 'Explain your point of view', 'Suggest dividing the chores'],
 			es: ['Pedir perdón y ofrecer ayuda', 'Explicar tu punto de vista', 'Proponer repartir las tareas'],
 			fr: [
@@ -455,7 +455,7 @@ export const relationshipsScenarios: AiDialogueScenarioSeedData[] = [
 			tr: 'Örneğin: partner kalp emojili mesajı kimin neden gönderdiğini soruyor',
 			ru: 'Например: партнёр спрашивает, кто прислал сообщение с сердечком и почему',
 		}),
-		conversationIdeas: localizedList({
+		conversationGoals: localizedList({
 			en: ['Calmly explain who you were chatting with', 'Show the whole conversation', 'Talk about trust'],
 			es: ['Explicar con calma con quién hablabas', 'Enseñar toda la conversación', 'Hablar de la confianza'],
 			fr: ['Expliquer calmement avec qui vous discutiez', 'Montrer toute la conversation', 'Parler de confiance'],
@@ -507,7 +507,7 @@ export const relationshipsScenarios: AiDialogueScenarioSeedData[] = [
 			tr: 'Örneğin: ev sahibi yemekten önce herkesten mantı yapmaya yardım etmesini istiyor',
 			ru: 'Например: хозяин дома предлагает всем вместе налепить пельменей к ужину',
 		}),
-		conversationIdeas: localizedList({
+		conversationGoals: localizedList({
 			en: [
 				'Talk about yourself and your job',
 				'Compliment the dinner and the house',
@@ -575,7 +575,7 @@ export const relationshipsScenarios: AiDialogueScenarioSeedData[] = [
 			tr: 'Örneğin: fırtına yüzünden dağ yolları kapanıyor, partner başka seçenekler arıyor',
 			ru: 'Например: из-за бури горные маршруты закрыты, и партнёр ищет другие варианты',
 		}),
-		conversationIdeas: localizedList({
+		conversationGoals: localizedList({
 			en: ['Suggest your destination and explain why', 'Discuss the budget and dates', 'Find a compromise'],
 			es: [
 				'Proponer tu destino y explicar por qué',
@@ -639,7 +639,7 @@ export const relationshipsScenarios: AiDialogueScenarioSeedData[] = [
 			tr: 'Örneğin: partner tek dolabın bir rafının kırık olduğunu söylüyor ve kolileri nereye koyacaklarını soruyor',
 			ru: 'Например: партнёр говорит, что в единственном шкафу сломана полка, и спрашивает, куда поставить коробки',
 		}),
-		conversationIdeas: localizedList({
+		conversationGoals: localizedList({
 			en: [
 				'Agree on where everyone’s things go',
 				'Discuss rules: cleaning, guests, money',
@@ -719,7 +719,7 @@ export const relationshipsScenarios: AiDialogueScenarioSeedData[] = [
 			tr: 'Örneğin: şirket geçici konaklama sağlıyor ve cumaya kadar yanıt istiyor',
 			ru: 'Например: компания предлагает временное жильё и ждёт ответа до пятницы',
 		}),
-		conversationIdeas: localizedList({
+		conversationGoals: localizedList({
 			en: ['Ask about the offer and the country', 'Share your worries', 'Discuss moving together'],
 			es: ['Preguntar por la oferta y el país', 'Contar tus preocupaciones', 'Hablar de mudaros juntos'],
 			fr: ['Vous renseigner sur l’offre et le pays', 'Partager vos inquiétudes', 'Parler de partir à deux'],
@@ -779,7 +779,7 @@ export const relationshipsScenarios: AiDialogueScenarioSeedData[] = [
 			tr: 'Örneğin: mahalle eczanesi kapalı, partner eve teslimat olup olmadığını soruyor',
 			ru: 'Например: аптека рядом закрыта, и партнёр спрашивает, можно ли заказать доставку',
 		}),
-		conversationIdeas: localizedList({
+		conversationGoals: localizedList({
 			en: ['Ask how they feel', 'Offer medicine, tea or a doctor', 'Cheer them up and keep them company'],
 			es: [
 				'Preguntar cómo se encuentra',
@@ -851,7 +851,7 @@ export const relationshipsScenarios: AiDialogueScenarioSeedData[] = [
 			tr: 'Örneğin: barınak önce evde yaşayan herkesi yavru köpekle tanışmaya çağırıyor',
 			ru: 'Например: в приюте предлагают сначала прийти всем, кто живёт в квартире, и познакомиться со щенком',
 		}),
-		conversationIdeas: localizedList({
+		conversationGoals: localizedList({
 			en: [
 				'Agree and share the responsibilities',
 				'Explain why you are against it',
@@ -931,7 +931,7 @@ export const relationshipsScenarios: AiDialogueScenarioSeedData[] = [
 			tr: 'Örneğin: eski partner bir parti vereceğini söylüyor ve misafirler için kolay bir tarif istiyor',
 			ru: 'Например: бывший партнёр говорит, что устраивает вечеринку, и просит посоветовать простой рецепт для гостей',
 		}),
-		conversationIdeas: localizedList({
+		conversationGoals: localizedList({
 			en: ['Make polite small talk and say goodbye', 'Agree to have a coffee', 'Bring up an old grievance'],
 			es: ['Charlar con educación y despedirte', 'Aceptar tomar un café', 'Sacar un viejo rencor'],
 			fr: [
@@ -987,7 +987,7 @@ export const relationshipsScenarios: AiDialogueScenarioSeedData[] = [
 			tr: 'Örneğin: arkadaş yazılı bir geri ödeme planı getiriyor ve birlikte gözden geçirmeyi istiyor',
 			ru: 'Например: друг приносит письменный план возврата долга и предлагает обсудить его вместе',
 		}),
-		conversationIdeas: localizedList({
+		conversationGoals: localizedList({
 			en: [
 				'Lend the money and agree on when it will be paid back',
 				'Say no gently without hurting the friendship',

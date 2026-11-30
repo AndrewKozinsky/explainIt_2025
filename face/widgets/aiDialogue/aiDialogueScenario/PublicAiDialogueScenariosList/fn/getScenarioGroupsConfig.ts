@@ -18,7 +18,7 @@ export function getScenarioGroupsConfig(groups: AiDialogueScenarioGroupModel[], 
 			description: scenario.description,
 			userScenarioAmendmentHint:
 				scenario.userScenarioAmendmentHint || fallbackTexts.defaultUserScenarioAmendmentHint,
-			conversationIdeas: scenario.conversationIdeas.filter((idea) => idea.trim() !== ''),
+			conversationGoals: scenario.conversationGoals.filter((goal) => goal.trim() !== ''),
 			trainedSkills: scenario.trainedSkills,
 			coverUrl: scenario.coverUrl,
 		})),

@@ -12,7 +12,7 @@ import ArrowRightPureButtonIcon from '@/shared/ui/icons/buttonIcons/standard/Arr
 import LanguageSwitch from '@/shared/ui/LanguageSwitch/LanguageSwitch'
 import Modal from '@/shared/ui/Modal/Modal'
 import { type StartDialogueOptions, useStartDialogueOptions } from '../../fn/useStartDialogueOptions'
-import ScenarioConversationIdeas from './ScenarioConversationIdeas'
+import ScenarioConversationGoals from './ScenarioConversationGoals'
 import ScenarioDescription from './ScenarioDescription'
 import ScenarioTrainedSkills from './ScenarioTrainedSkills'
 import StartDialogueAppearance from './StartDialogueAppearance'
@@ -38,7 +38,7 @@ export default function StartDialogueModal({ scenario, groupTitle, loading, onCl
 			<div className='start-dialogue-modal__content'>
 				<div className='start-dialogue-modal__overview'>
 					<ScenarioDescription scenario={scenario} groupTitle={groupTitle} />
-					<ScenarioConversationIdeas conversationIdeas={scenario.conversationIdeas} />
+					<ScenarioConversationGoals conversationGoals={scenario.conversationGoals} />
 					<ScenarioTrainedSkills trainedSkills={scenario.trainedSkills} />
 				</div>
 				<LabelWithField label={t('mode')}>

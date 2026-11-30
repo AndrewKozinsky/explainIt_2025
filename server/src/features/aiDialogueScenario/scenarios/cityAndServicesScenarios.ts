@@ -31,7 +31,7 @@ export const cityAndServicesScenarios: AiDialogueScenarioSeedData[] = [
 			tr: 'Örneğin: diş hekimi her aleti eline almadan önce bir sonraki adımı anlatıyor',
 			ru: 'Например: стоматолог объясняет, что будет делать дальше, прежде чем взять очередной инструмент',
 		}),
-		conversationIdeas: localizedList({
+		conversationGoals: localizedList({
 			en: [
 				'Describe where it hurts and how',
 				'Ask about treatment options and the cost',
@@ -110,7 +110,7 @@ export const cityAndServicesScenarios: AiDialogueScenarioSeedData[] = [
 			tr: 'Örneğin: ana havuz tadilat nedeniyle kapalı',
 			ru: 'Например: большой бассейн закрыт на ремонт',
 		}),
-		conversationIdeas: localizedList({
+		conversationGoals: localizedList({
 			en: ['Ask about memberships and prices', 'Ask about opening hours and rules', 'Ask for a trial visit'],
 			es: [
 				'Preguntar por los abonos y los precios',
@@ -173,7 +173,7 @@ export const cityAndServicesScenarios: AiDialogueScenarioSeedData[] = [
 			tr: 'Örneğin: görevli, teslimat süreleri farklı iki gönderim seçeneği sunuyor',
 			ru: 'Например: сотрудник предлагает два способа отправки с разными сроками доставки',
 		}),
-		conversationIdeas: localizedList({
+		conversationGoals: localizedList({
 			en: [
 				'Describe the contents and their value',
 				'Ask what can’t be sent',

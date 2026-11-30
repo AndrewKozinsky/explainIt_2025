@@ -39,7 +39,7 @@ export const immigrationScenarios: AiDialogueScenarioSeedData[] = [
 			tr: 'Örneğin: konsolos aynı soruyu üç farklı şekilde soruyor',
 			ru: 'Например: консул задаёт один и тот же вопрос тремя разными способами',
 		}),
-		conversationIdeas: localizedList({
+		conversationGoals: localizedList({
 			en: ['Explain why you are moving', 'Talk about your job and income', 'Ask which documents are needed'],
 			es: [
 				'Explicar por qué te mudas',
@@ -111,7 +111,7 @@ export const immigrationScenarios: AiDialogueScenarioSeedData[] = [
 			tr: 'Örneğin: bagaj bandı duruyor, görevli valizleri başka bir kontuara yönlendiriyor',
 			ru: 'Например: багажная лента останавливается, и сотрудник отправляет чемоданы к другой стойке',
 		}),
-		conversationIdeas: localizedList({
+		conversationGoals: localizedList({
 			en: [
 				'Check in your luggage and ask about hand luggage',
 				'Ask for a window or aisle seat',
@@ -191,7 +191,7 @@ export const immigrationScenarios: AiDialogueScenarioSeedData[] = [
 			tr: 'Örneğin: pasaport okuyucu bozuluyor, görevli belgeleri elle kontrol ediyor',
 			ru: 'Например: сканер паспортов ломается, и пограничник проверяет документы вручную',
 		}),
-		conversationIdeas: localizedList({
+		conversationGoals: localizedList({
 			en: [
 				'Explain where you are flying and why',
 				'Show your visa and documents',
@@ -271,7 +271,7 @@ export const immigrationScenarios: AiDialogueScenarioSeedData[] = [
 			tr: 'Örneğin: yan koltuktaki yolcu yerel bir kütüphanede çalışıyor ve yeni gelenlere tavsiyeler veriyor',
 			ru: 'Например: попутчица работает в местной библиотеке и даёт советы тем, кто только переехал',
 		}),
-		conversationIdeas: localizedList({
+		conversationGoals: localizedList({
 			en: ['Ask about life and prices there', 'Ask for advice on where to start', 'Share your own plans'],
 			es: [
 				'Preguntar por la vida y los precios',
@@ -339,7 +339,7 @@ export const immigrationScenarios: AiDialogueScenarioSeedData[] = [
 			tr: 'Örneğin: görevli vizelerin ayrı bir gişede kontrol edildiğini söylüyor ve oraya nasıl gidileceğini tarif ediyor',
 			ru: 'Например: пограничник объясняет, что визы проверяют у отдельной стойки, и рассказывает, как туда пройти',
 		}),
-		conversationIdeas: localizedList({
+		conversationGoals: localizedList({
 			en: [
 				'Explain the purpose of your stay',
 				'Show your invitation or contract',
@@ -419,7 +419,7 @@ export const immigrationScenarios: AiDialogueScenarioSeedData[] = [
 			tr: 'Örneğin: şehre giden yol kapalı, şoför iki alternatif güzergâh öneriyor',
 			ru: 'Например: дорога в город перекрыта, и водитель предлагает два маршрута в объезд',
 		}),
-		conversationIdeas: localizedList({
+		conversationGoals: localizedList({
 			en: ['Explain where to go', 'Agree on the price in advance', 'Ask the driver about the city'],
 			es: ['Explicar adónde ir', 'Acordar el precio de antemano', 'Preguntar al taxista por la ciudad'],
 			fr: ['Expliquer où aller', 'Convenir du prix à l’avance', 'Interroger le chauffeur sur la ville'],
@@ -471,7 +471,7 @@ export const immigrationScenarios: AiDialogueScenarioSeedData[] = [
 			tr: 'Örneğin: otel haftalık fiyat sunuyor ama hafta sonu odaları bir grup ayırtmış',
 			ru: 'Например: в отеле есть недельный тариф, но на выходные номера забронировала группа',
 		}),
-		conversationIdeas: localizedList({
+		conversationGoals: localizedList({
 			en: [
 				'Agree on the length of stay and a long-stay price',
 				'Ask about laundry and a kitchen',
@@ -551,7 +551,7 @@ export const immigrationScenarios: AiDialogueScenarioSeedData[] = [
 			tr: 'Örneğin: satıcı yalnızca şehir içinde çalışan ucuz bir tarife öneriyor',
 			ru: 'Например: продавец предлагает дешёвый тариф, который действует только в городе',
 		}),
-		conversationIdeas: localizedList({
+		conversationGoals: localizedList({
 			en: [
 				'Explain how much you call and use data',
 				'Compare plans and ask about hidden fees',
@@ -631,7 +631,7 @@ export const immigrationScenarios: AiDialogueScenarioSeedData[] = [
 			tr: 'Örneğin: banka görevlisi aylık ücreti olmayan temel bir hesap öneriyor',
 			ru: 'Например: сотрудник предлагает простой счёт без ежемесячной платы',
 		}),
-		conversationIdeas: localizedList({
+		conversationGoals: localizedList({
 			en: [
 				'Find out which account suits you',
 				'Ask about fees and cards',
@@ -711,7 +711,7 @@ export const immigrationScenarios: AiDialogueScenarioSeedData[] = [
 			tr: 'Örneğin: ev sahibi daireyi gösterirken boyacılar hâlâ çalışıyor',
 			ru: 'Например: хозяйка показывает квартиру, пока маляры ещё красят стены',
 		}),
-		conversationIdeas: localizedList({
+		conversationGoals: localizedList({
 			en: [
 				'Ask about the apartment and the bills',
 				'Tell the landlord about yourself to make a good impression',
@@ -791,7 +791,7 @@ export const immigrationScenarios: AiDialogueScenarioSeedData[] = [
 			tr: 'Örneğin: sıra makinesi bozuk, memur insanları isimleriyle çağırıyor',
 			ru: 'Например: терминал электронной очереди сломан, и сотрудница вызывает людей по имени',
 		}),
-		conversationIdeas: localizedList({
+		conversationGoals: localizedList({
 			en: [
 				'Explain what you need to apply for',
 				'Ask again when something is unclear',
@@ -871,7 +871,7 @@ export const immigrationScenarios: AiDialogueScenarioSeedData[] = [
 			tr: 'Örneğin: okulda yerel dili yeni öğrenen öğrenciler için bir uyum sınıfı var',
 			ru: 'Например: в школе есть подготовительный класс для детей, которые только начинают учить местный язык',
 		}),
-		conversationIdeas: localizedList({
+		conversationGoals: localizedList({
 			en: [
 				'Tell them about your child and their previous school',
 				'Ask about language support',
@@ -951,7 +951,7 @@ export const immigrationScenarios: AiDialogueScenarioSeedData[] = [
 			tr: 'Örneğin: müdür iki sipariş karışırsa ne yapılacağını soruyor',
 			ru: 'Например: менеджер спрашивает, что делать, если перепутали два заказа',
 		}),
-		conversationIdeas: localizedList({
+		conversationGoals: localizedList({
 			en: [
 				'Talk about yourself and your experience',
 				'Discuss shifts and your availability',
@@ -1027,7 +1027,7 @@ export const immigrationScenarios: AiDialogueScenarioSeedData[] = [
 			tr: 'Örneğin: doktor bilinmeyen terimleri günlük dille anlatıyor ve açıklanması gereken bir şey olup olmadığını soruyor',
 			ru: 'Например: врач объясняет незнакомые термины простыми словами и спрашивает, что ещё нужно уточнить',
 		}),
-		conversationIdeas: localizedList({
+		conversationGoals: localizedList({
 			en: [
 				'Describe your symptoms and when they started',
 				'Mention chronic conditions and medication',
@@ -1107,7 +1107,7 @@ export const immigrationScenarios: AiDialogueScenarioSeedData[] = [
 			tr: 'Örneğin: komşu avluda bir kutlama düzenliyor ve davetiye getiriyor',
 			ru: 'Например: соседка устраивает праздник во дворе и приносит приглашение',
 		}),
-		conversationIdeas: localizedList({
+		conversationGoals: localizedList({
 			en: [
 				'Introduce yourself and say a little about yourself',
 				'Ask about the building and the area',
@@ -1183,7 +1183,7 @@ export const immigrationScenarios: AiDialogueScenarioSeedData[] = [
 			tr: 'Örneğin: ofis taşınıyor, iş arkadaşı koli yığınlarının arasında ofisi gezdiriyor',
 			ru: 'Например: офис переезжает, и коллега проводит экскурсию среди стопок коробок',
 		}),
-		conversationIdeas: localizedList({
+		conversationGoals: localizedList({
 			en: ['Introduce yourself', 'Ask about the rules and customs at work', 'Ask for help with your first task'],
 			es: [
 				'Presentarte',
