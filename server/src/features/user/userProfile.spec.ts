@@ -255,15 +255,15 @@ describe('avatar photo processing and upload', () => {
 			expect(metadata.format).toBe('webp')
 			expect([mime, timeout]).toEqual(['image/webp', 60_000])
 			expect(key).toMatch(/^user-avatars\/uploads\/ru\/localtest\/1\/[0-9a-f-]+\.webp$/)
-			expect(h.repository.updateProfile).toHaveBeenCalledWith(1, { avatar_s3_key: key })
+			expect(h.repository.updateProfile).toHaveBeenCalledWith(1, { avatar_s3_key: key, avatar_preset_id: null })
 		},
 	)
 
-	it.each(['female-1', null])('preserves the active selection %s when saving a photo', async (presetId) => {
+	it.each(['female-1', null])('activates the uploaded photo when the previous selection is %s', async (presetId) => {
 		const h = harness()
 		h.user.avatar_preset_id = presetId
 		const result = await h.upload.execute(new UploadUserAvatarCommand(1, { buffer: await photo(600, 800) }))
-		expect(result).toMatchObject({ avatar_preset_id: presetId, avatar_s3_key: expect.any(String) })
+		expect(result).toMatchObject({ avatar_preset_id: null, avatar_s3_key: expect.any(String) })
 	})
 
 	it('orients EXIF photos before resizing and strips EXIF metadata', async () => {

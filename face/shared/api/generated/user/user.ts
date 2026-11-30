@@ -525,7 +525,7 @@ export const getUserControllerUploadAvatarUrl = () => {
 }
 
 /**
- * Photo is resized without cropping. The active avatar selection is preserved.
+ * Photo is resized without cropping and becomes the active avatar.
  * @summary Upload current user avatar
  */
 export const userControllerUploadAvatar = async (userControllerUploadAvatarBody: UserControllerUploadAvatarBody, options?: Parameters<typeof customMutator>[1]): Promise<userControllerUploadAvatarResponse> => {
@@ -580,7 +580,7 @@ const {mutation: mutationOptions, request: requestOptions} = options ?
     export type UserControllerUploadAvatarMutationVariables = {data: UserControllerUploadAvatarBody}
 
     /**
- * Photo is resized without cropping. The active avatar selection is preserved.
+ * Photo is resized without cropping and becomes the active avatar.
  * @summary Upload current user avatar
  */
 export const useUserControllerUploadAvatar = <TError = unknown,

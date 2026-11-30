@@ -20,7 +20,9 @@ type UserAppearanceFormProps = {
 
 function UserAppearanceForm(props: UserAppearanceFormProps) {
 	const user = useUser()
-	if (!user) return null
+	if (!user) {
+		return null
+	}
 
 	return <AppearanceFields key={user.id} user={user} {...props} />
 }
@@ -39,6 +41,7 @@ function AppearanceFields({
 	const selectedId = state.pendingPresetId ?? user.avatarPresetId
 	const isDisabled = disabled || isSaving
 	const avatar = useUserAvatarField(user, { selected: selectedId === null, disabled: isDisabled })
+
 	return (
 		<section className='user-appearance-form' aria-label={ariaLabel} aria-busy={isSaving}>
 			<UserGenderField

@@ -51,6 +51,7 @@ export class UploadUserAvatarHandler implements ICommandHandler<UploadUserAvatar
 		// The orphan scanner removes it later only if no user references it.
 		const result = await this.repository.updateProfile(command.userId, {
 			avatar_s3_key: key,
+			avatar_preset_id: null,
 		})
 		if (!result) {
 			throw new CustomError(errorMessage.user.notFound, ErrorStatusCode.NotFound_404)

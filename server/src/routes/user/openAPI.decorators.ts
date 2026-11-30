@@ -53,7 +53,7 @@ export function ApiUploadAvatar() {
 	return applyDecorators(
 		ApiOperation({
 			summary: 'Upload current user avatar',
-			description: 'Photo is resized without cropping. The active avatar selection is preserved.',
+			description: 'Photo is resized without cropping and becomes the active avatar.',
 		}),
 		ApiCookieAuth(),
 		ApiConsumes('multipart/form-data'),

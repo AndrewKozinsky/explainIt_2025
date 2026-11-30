@@ -385,7 +385,17 @@ test('the appearance section saves gender and portraits and supports uploading a
 	await page.route('**/api/user/me/avatar', (route) => {
 		const method = route.request().method()
 		photoRequests.push(method)
-		profile.uploadedAvatarUrl = method === 'POST' ? '/test-uploaded-avatar.png' : null
+		if (method === 'POST') {
+			profile.uploadedAvatarUrl = '/test-uploaded-avatar.png'
+			profile.avatarPresetId = null
+			profile.avatarUrl = profile.uploadedAvatarUrl
+		} else {
+			profile.uploadedAvatarUrl = null
+			if (profile.avatarPresetId === null) {
+				profile.avatarPresetId = profile.gender === 'MALE' ? 'male-1' : 'female-1'
+				profile.avatarUrl = '/preset.jpg'
+			}
+		}
 		return route.fulfill({ json: profile })
 	})
 	await page.route('**/test-uploaded-avatar.png', (route) => route.fulfill({ body: photo, contentType: 'image/png' }))
@@ -409,7 +419,10 @@ test('the appearance section saves gender and portraits and supports uploading a
 	await appearance
 		.locator('input[type="file"]')
 		.setInputFiles({ name: 'profile.png', mimeType: 'image/png', buffer: photo })
-	const preview = appearance.getByRole('button', { name: 'Своё фото', exact: true }).locator('img')
+	const ownPhoto = appearance.getByRole('button', { name: 'Своё фото', exact: true })
+	const preview = ownPhoto.locator('img')
+	await expect(ownPhoto).toHaveAttribute('aria-pressed', 'true')
+	await expect(femalePortrait).toHaveAttribute('aria-pressed', 'false')
 	await expect(preview).toBeVisible()
 	await expect(preview).toHaveJSProperty('naturalWidth', 1)
 	await expect(upload).toHaveCount(0)
@@ -417,6 +430,7 @@ test('the appearance section saves gender and portraits and supports uploading a
 	await appearance.getByRole('button', { name: 'Удалить своё фото' }).click()
 	await expect(upload).toBeEnabled()
 	await expect(preview).toHaveCount(0)
+	await expect(femalePortrait).toHaveAttribute('aria-pressed', 'true')
 	await malePortrait.click()
 	await expect.poll(() => updates.at(-1)).toEqual({ avatarPresetId: 'male-1' })
 	await expect(malePortrait).toHaveAttribute('aria-pressed', 'true')
@@ -429,7 +443,8 @@ test('the appearance section saves gender and portraits and supports uploading a
 		.locator('input[type="file"]')
 		.setInputFiles({ name: 'profile.png', mimeType: 'image/png', buffer: photo })
 	await expect(preview).toBeVisible()
-	await expect(malePortrait).toHaveAttribute('aria-pressed', 'true')
+	await expect(ownPhoto).toHaveAttribute('aria-pressed', 'true')
+	await expect(malePortrait).toHaveAttribute('aria-pressed', 'false')
 	await page.locator('.modal__close-button').click()
 	await page.getByRole('button', { name: titles[0], exact: true }).click()
 	await expect(page.locator('.start-dialogue-modal')).toBeVisible()
