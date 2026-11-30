@@ -248,7 +248,7 @@ async function checkGroups(prisma: PrismaClient) {
 		for (const scenario of group.scenarios) {
 			assert.deepEqual(Object.keys(scenario).sort(), publicScenarioKeys)
 			assert.ok(scenario.coverUrl.includes(`/covers/localdev/${scenario.slug}.webp?signed=test`))
-			assert.ok(scenario.conversationGoals.length >= 2 && scenario.conversationGoals.length <= 4)
+			assert.ok(scenario.conversationGoals.length >= 1 && scenario.conversationGoals.length <= 4)
 			assert.ok(scenario.trainedSkills.length > 0)
 		}
 	}

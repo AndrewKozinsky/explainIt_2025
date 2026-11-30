@@ -28,6 +28,6 @@ export interface AiDialogueScenarioOutModel {
      * @maxLength 2000
      */
   description: string;
-  /** Goals the participant can achieve in the conversation, in the interface language (2–4 items, written as user actions) */
+  /** Goals the participant can achieve in the conversation, in the interface language */
   conversationGoals: string[];
 }

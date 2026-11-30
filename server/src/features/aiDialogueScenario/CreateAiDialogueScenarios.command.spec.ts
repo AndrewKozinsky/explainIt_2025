@@ -85,7 +85,7 @@ describe('Public scenario seeds', () => {
 		}
 	})
 
-	it('has 2–4 conversation goals in all seven interface languages, the same number in each language', () => {
+	it('has 1–4 conversation goals in all seven interface languages, the same number in each language', () => {
 		const { handler } = harness()
 
 		for (const scenario of handler.getScenariosData()) {
@@ -103,7 +103,7 @@ describe('Public scenario seeds', () => {
 
 			expect(goalCounts.size).toBe(1)
 			const [goalCount] = goalCounts
-			expect(goalCount).toBeGreaterThanOrEqual(2)
+			expect(goalCount).toBeGreaterThanOrEqual(1)
 			expect(goalCount).toBeLessThanOrEqual(4)
 		}
 	})

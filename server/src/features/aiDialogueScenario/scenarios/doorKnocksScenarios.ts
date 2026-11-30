@@ -40,33 +40,34 @@ export const doorKnocksScenarios: AiDialogueScenarioSeedData[] = [
 			ru: 'Например: курьер приносит букет и говорит, что в цветочном магазине не записали имя получателя',
 		}),
 		conversationGoals: localizedList({
-			en: ['Find out who has come and why', 'Invite the visitor in', 'Politely say no and close the door'],
+			en: [
+				'Find out whether the visitor is looking for your flat or a neighbour’s.',
+				'Arrange for the visitor to come back tomorrow after 6 p.m. if now is a bad time.',
+			],
 			es: [
-				'Averiguar quién ha venido y para qué',
-				'Invitar al visitante a pasar',
-				'Decir que no con educación y cerrar la puerta',
+				'Averiguar si la visita busca tu piso o el de algún vecino.',
+				'Acordar que vuelva mañana después de las seis de la tarde si ahora no te viene bien.',
 			],
 			fr: [
-				'Savoir qui est là et pourquoi',
-				'Inviter le visiteur à entrer',
-				'Refuser poliment et fermer la porte',
+				'Vérifier si la personne cherche votre appartement ou celui d’un voisin.',
+				'Convenir qu’elle repassera demain après 18 h si le moment est mal choisi.',
 			],
 			de: [
-				'Herausfinden, wer gekommen ist und warum',
-				'Den Besucher hereinbitten',
-				'Höflich ablehnen und die Tür schließen',
+				'Herausfinden, ob der Besuch Ihre Wohnung oder die eines Nachbarn sucht.',
+				'Vereinbaren, dass der Besuch morgen nach 18 Uhr wiederkommt, wenn es gerade nicht passt.',
 			],
 			it: [
-				'Scoprire chi è venuto e perché',
-				'Invitare il visitatore a entrare',
-				'Rifiutare con gentilezza e chiudere la porta',
+				'Capire se la persona alla porta cerca il tuo appartamento o quello di un vicino.',
+				'Metterti d’accordo perché torni domani dopo le sei di sera, se adesso non è un buon momento.',
 			],
 			tr: [
-				'Kimin ve neden geldiğini öğrenmek',
-				'Ziyaretçiyi içeri davet etmek',
-				'Kibarca reddedip kapıyı kapatmak',
+				'Kapınızdaki kişinin sizin dairenizi mi yoksa bir komşunuzunkini mi aradığını öğrenmek.',
+				'Şu an uygun değilseniz ziyaretçinin yarın akşam altıdan sonra tekrar gelmesini kararlaştırmak.',
 			],
-			ru: ['Узнать, кто пришёл и зачем', 'Пригласить гостя войти', 'Вежливо отказать и закрыть дверь'],
+			ru: [
+				'Выяснить, в вашу ли квартиру пришёл посетитель или хотел попасть к соседям.',
+				'Договориться, чтобы посетитель вернулся завтра после шести вечера, если сейчас вам неудобно.',
+			],
 		}),
 		trainedSkills: localized({
 			en: 'Start a conversation with a stranger and politely set boundaries',
@@ -111,13 +112,34 @@ export const doorKnocksScenarios: AiDialogueScenarioSeedData[] = [
 			ru: 'Например: сантехник зачитывает адрес из заявки и спрашивает, в тот ли дом он пришёл',
 		}),
 		conversationGoals: localizedList({
-			en: ['Explain what is broken', 'Ask about the price before the work starts', 'Turn down the service'],
-			es: ['Explicar qué se ha roto', 'Preguntar el precio antes de empezar', 'Rechazar el servicio'],
-			fr: ['Expliquer ce qui est cassé', 'Demander le prix avant le début des travaux', 'Refuser l’intervention'],
-			de: ['Erklären, was kaputt ist', 'Vor Arbeitsbeginn nach dem Preis fragen', 'Die Leistung ablehnen'],
-			it: ['Spiegare cosa si è rotto', 'Chiedere il prezzo prima di iniziare', 'Rifiutare il servizio'],
-			tr: ['Neyin bozulduğunu anlatmak', 'İşe başlamadan fiyatı sormak', 'Hizmeti reddetmek'],
-			ru: ['Рассказать, что сломалось', 'Уточнить цену до начала работы', 'Отказаться от услуг'],
+			en: [
+				'Arrange for the plumber to fix the leak under the kitchen sink.',
+				'Find out which flat the plumber was called to if you didn’t make the call.',
+			],
+			es: [
+				'Acordar con el fontanero que arregle la fuga debajo del fregadero de la cocina.',
+				'Averiguar para qué piso era el aviso si tú no llamaste al fontanero.',
+			],
+			fr: [
+				'Convenir avec le plombier de réparer la fuite sous l’évier de la cuisine.',
+				'Vérifier pour quel appartement le plombier a été appelé si vous ne l’avez pas appelé vous-même.',
+			],
+			de: [
+				'Mit dem Klempner vereinbaren, dass er das Leck unter der Küchenspüle repariert.',
+				'Klären, für welche Wohnung der Klempner gerufen wurde, wenn Sie ihn nicht bestellt haben.',
+			],
+			it: [
+				'Accordarti con l’idraulico per riparare la perdita sotto il lavello della cucina.',
+				'Scoprire per quale appartamento è stato chiamato l’idraulico, se non l’hai chiamato tu.',
+			],
+			tr: [
+				'Mutfak lavabosunun altındaki sızıntıyı gidermesi için tesisatçıyla anlaşmak.',
+				'Tesisatçıyı siz çağırmadıysanız hangi daire için geldiğini öğrenmek.',
+			],
+			ru: [
+				'Договориться с сантехником, чтобы он устранил течь под кухонной раковиной.',
+				'Выяснить, в какую квартиру вызвали сантехника, если вы его не вызывали.',
+			],
 		}),
 		trainedSkills: localized({
 			en: 'Describe a fault, agree on a price and say no politely',
@@ -163,25 +185,13 @@ export const doorKnocksScenarios: AiDialogueScenarioSeedData[] = [
 			ru: 'Например: соседка объясняет, что кошка прячется, когда её зовут, и предлагает выманить её лакомством',
 		}),
 		conversationGoals: localizedList({
-			en: ['Invite the neighbour in', 'Promise to bring the cat down', 'Get to know your neighbour better'],
-			es: ['Invitar a la vecina a pasar', 'Prometer bajarle la gata', 'Conocer mejor a la vecina'],
-			fr: [
-				'Inviter la voisine à entrer',
-				'Promettre de lui ramener sa chatte',
-				'Faire plus ample connaissance avec la voisine',
-			],
-			de: [
-				'Die Nachbarin hereinbitten',
-				'Versprechen, die Katze hinunterzubringen',
-				'Die Nachbarin besser kennenlernen',
-			],
-			it: ['Invitare la vicina a entrare', 'Promettere di riportarle la gatta', 'Conoscere meglio la vicina'],
-			tr: [
-				'Komşuyu içeri davet etmek',
-				'Kediyi aşağı getireceğinize söz vermek',
-				'Komşunuzu daha yakından tanımak',
-			],
-			ru: ['Пригласить соседку войти', 'Пообещать вынести кошку', 'Познакомиться с соседкой поближе'],
+			en: ['Help your neighbour get her cat back from your balcony.'],
+			es: ['Ayudar a tu vecina a recuperar a la gata que saltó a tu balcón.'],
+			fr: ['Aider votre voisine à récupérer sa chatte sur votre balcon.'],
+			de: ['Der Nachbarin helfen, ihre Katze von Ihrem Balkon zurückzuholen.'],
+			it: ['Aiutare la vicina a recuperare la sua gatta dal tuo balcone.'],
+			tr: ['Komşunuzun kedisini balkonunuzdan almasına yardım etmek.'],
+			ru: ['Помочь соседке забрать кошку с вашего балкона.'],
 		}),
 		trainedSkills: localized({
 			en: 'Talk to neighbours, invite someone in and offer help',
@@ -228,39 +238,32 @@ export const doorKnocksScenarios: AiDialogueScenarioSeedData[] = [
 		}),
 		conversationGoals: localizedList({
 			en: [
-				'Explain what happened and ask them to check the pipes',
-				'Suggest finding the source of the leak together',
-				'Agree on who pays for the repairs',
+				'Agree that your neighbour will call an emergency plumber right away.',
+				'Agree on who will pay to repair the damaged ceiling.',
 			],
 			es: [
-				'Explicar qué ha pasado y pedirle que revise las tuberías',
-				'Proponer buscar juntos de dónde sale el agua',
-				'Acordar quién paga las reparaciones',
+				'Acordar que tu vecino llame de inmediato a un fontanero de urgencia.',
+				'Ponerse de acuerdo sobre quién pagará la reparación del techo dañado.',
 			],
 			fr: [
-				'Expliquer ce qui se passe et lui demander de vérifier les tuyaux',
-				'Proposer de chercher ensemble l’origine de la fuite',
-				'Convenir de qui paiera les réparations',
+				'Convenir avec votre voisin qu’il appellera tout de suite un plombier en urgence.',
+				'Vous entendre sur qui paiera la réparation du plafond endommagé.',
 			],
 			de: [
-				'Erklären, was passiert ist, und bitten, die Leitungen zu prüfen',
-				'Vorschlagen, gemeinsam nach der Ursache zu suchen',
-				'Klären, wer die Reparatur bezahlt',
+				'Mit Ihrem Nachbarn vereinbaren, dass er sofort den Klempnernotdienst ruft.',
+				'Sich darauf einigen, wer die Reparatur der beschädigten Decke bezahlt.',
 			],
 			it: [
-				'Spiegare cosa è successo e chiedere di controllare i tubi',
-				'Proporre di cercare insieme da dove arriva l’acqua',
-				'Mettersi d’accordo su chi paga i lavori',
+				'Metterti d’accordo con il vicino perché chiami subito un idraulico d’urgenza.',
+				'Concordare chi pagherà la riparazione del soffitto danneggiato.',
 			],
 			tr: [
-				'Ne olduğunu anlatıp boruları kontrol etmesini istemek',
-				'Suyun nereden geldiğini birlikte bulmayı önermek',
-				'Tamir masrafını kimin ödeyeceğinde anlaşmak',
+				'Komşunuzla hemen acil tesisat servisini araması konusunda anlaşmak.',
+				'Hasar gören tavanın onarım masrafını kimin karşılayacağına karar vermek.',
 			],
 			ru: [
-				'Объяснить, что случилось, и попросить проверить трубы',
-				'Предложить вместе найти, откуда течёт',
-				'Договориться, кто заплатит за ремонт',
+				'Договориться, чтобы сосед сразу вызвал аварийного сантехника.',
+				'Согласовать, кто оплатит ремонт повреждённого потолка.',
 			],
 		}),
 		trainedSkills: localized({
@@ -307,36 +310,33 @@ export const doorKnocksScenarios: AiDialogueScenarioSeedData[] = [
 		}),
 		conversationGoals: localizedList({
 			en: [
-				'Apologise and promise to keep it down',
-				'Explain where the noise comes from',
-				'Invite the neighbour to join you',
+				'Agree with your neighbour to turn down the music at your party after 10 p.m.',
+				'Find out with your neighbour whether the music is coming from the courtyard.',
 			],
 			es: [
-				'Pedir perdón y prometer hacer menos ruido',
-				'Explicar de dónde viene el ruido',
-				'Invitar al vecino a unirse',
+				'Acordar con tu vecino que bajarás la música de tu fiesta después de las diez de la noche.',
+				'Averiguar junto con tu vecino si la música viene del patio.',
 			],
 			fr: [
-				'Vous excuser et promettre de faire moins de bruit',
-				'Expliquer d’où vient le bruit',
-				'Inviter le voisin à se joindre à vous',
+				'Convenir avec votre voisin que vous baisserez la musique de votre fête après 22 h.',
+				'Vérifier avec votre voisin si la musique vient de la cour.',
 			],
 			de: [
-				'Sich entschuldigen und versprechen, leiser zu sein',
-				'Erklären, woher der Lärm kommt',
-				'Den Nachbarn einladen mitzufeiern',
+				'Mit Ihrem Nachbarn vereinbaren, dass Sie die Musik auf Ihrer Feier nach 22 Uhr leiser stellen.',
+				'Zusammen mit Ihrem Nachbarn herausfinden, ob die Musik aus dem Innenhof kommt.',
 			],
 			it: [
-				'Chiedere scusa e promettere di fare meno rumore',
-				'Spiegare da dove arriva il rumore',
-				'Invitare il vicino a unirsi',
+				'Accordarti con il vicino per abbassare la musica della tua festa dopo le dieci di sera.',
+				'Scoprire insieme al vicino se la musica viene dal cortile.',
 			],
 			tr: [
-				'Özür dileyip daha sessiz olacağınıza söz vermek',
-				'Gürültünün nereden geldiğini açıklamak',
-				'Komşuyu size katılmaya davet etmek',
+				'Komşunuzla partinizdeki müziğin sesini akşam ondan sonra kısmak üzere anlaşmak.',
+				'Müziğin avludan gelip gelmediğini komşunuzla birlikte öğrenmek.',
 			],
-			ru: ['Извиниться и пообещать вести себя тише', 'Объяснить, откуда шум', 'Пригласить соседа присоединиться'],
+			ru: [
+				'Договориться с соседом, что вы убавите музыку на вечеринке после десяти вечера.',
+				'Вместе с соседом выяснить, доносится ли музыка из двора.',
+			],
 		}),
 		trainedSkills: localized({
 			en: 'Apologise, explain yourself and settle a dispute with neighbours',
@@ -382,28 +382,33 @@ export const doorKnocksScenarios: AiDialogueScenarioSeedData[] = [
 			ru: 'Например: полицейский говорит, что по записи с камеры удалось установить только время происшествия, и спрашивает, кто был поблизости',
 		}),
 		conversationGoals: localizedList({
-			en: ['Tell them what you saw or heard', 'Ask what happened', 'Ask to see their ID'],
-			es: ['Contar lo que viste u oíste', 'Preguntar qué ha pasado', 'Pedirle que te enseñe la placa'],
+			en: [
+				'Tell the officer you heard glass breaking by the building entrance around 11 p.m.',
+				'Arrange how to send the police footage from your door camera from last night.',
+			],
+			es: [
+				'Contarle al policía que hacia las once de la noche oíste romperse un cristal junto a la entrada del edificio.',
+				'Acordar cómo enviar a la policía la grabación de anoche de la cámara de tu puerta.',
+			],
 			fr: [
-				'Raconter ce que vous avez vu ou entendu',
-				'Demander ce qui s’est passé',
-				'Demander à voir sa carte de police',
+				'Dire au policier que vous avez entendu du verre se briser près de l’entrée de l’immeuble vers 23 h.',
+				'Convenir de la façon de transmettre à la police l’enregistrement d’hier soir de la caméra de votre porte.',
 			],
 			de: [
-				'Erzählen, was Sie gesehen oder gehört haben',
-				'Fragen, was passiert ist',
-				'Um den Dienstausweis bitten',
+				'Dem Polizisten berichten, dass Sie gegen 23 Uhr am Hauseingang Glas splittern hörten.',
+				'Absprechen, wie Sie der Polizei die Aufnahme Ihrer Türkamera von gestern Abend zukommen lassen.',
 			],
-			it: ['Raccontare cosa hai visto o sentito', 'Chiedere cosa è successo', 'Chiedere di vedere il distintivo'],
+			it: [
+				'Dire al poliziotto che verso le undici di sera hai sentito del vetro rompersi vicino all’ingresso del palazzo.',
+				'Concordare come inviare alla polizia il filmato di ieri sera della videocamera alla tua porta.',
+			],
 			tr: [
-				'Gördüklerinizi ya da duyduklarınızı anlatmak',
-				'Ne olduğunu sormak',
-				'Kimliğini göstermesini istemek',
+				'Polise gece saat on bir civarında bina girişinde cam kırılma sesi duyduğunuzu söylemek.',
+				'Dün akşam kapınızdaki kameranın çektiği görüntüleri polise nasıl ileteceğinizi kararlaştırmak.',
 			],
 			ru: [
-				'Рассказать, что видели или слышали',
-				'Расспросить, что случилось',
-				'Попросить показать удостоверение',
+				'Сообщить полицейскому, что около одиннадцати вечера вы слышали звон разбитого стекла у подъезда.',
+				'Договориться, как передать полиции запись с камеры у вашей двери за вчерашний вечер.',
 			],
 		}),
 		trainedSkills: localized({

@@ -22,9 +22,8 @@ export class AiDialogueScenarioOutModel {
 
 	@ApiProperty({
 		type: [String],
-		description:
-			'Goals the participant can achieve in the conversation, in the interface language (2–4 items, written as user actions)',
-		example: ['Ask for a discount', 'Refuse and leave'],
+		description: 'Goals the participant can achieve in the conversation, in the interface language',
+		example: ['Send a parcel abroad'],
 	})
 	conversationGoals: string[]
 }

@@ -33,39 +33,32 @@ export const cityAndServicesScenarios: AiDialogueScenarioSeedData[] = [
 		}),
 		conversationGoals: localizedList({
 			en: [
-				'Describe where it hurts and how',
-				'Ask about treatment options and the cost',
-				'Admit you are scared and ask for an anaesthetic',
+				'Find out why cold water makes a lower tooth on the right hurt and what treatment the dentist recommends.',
+				'Arrange to have the filling that fell out yesterday replaced.',
 			],
 			es: [
-				'Describir dónde y cómo te duele',
-				'Preguntar por las opciones de tratamiento y el precio',
-				'Confesar que tienes miedo y pedir anestesia',
+				'Averiguar por qué te duele un diente de abajo a la derecha al beber agua fría y qué tratamiento recomienda el dentista.',
+				'Acordar con el dentista que te reponga el empaste que se te cayó ayer.',
 			],
 			fr: [
-				'Décrire où et comment vous avez mal',
-				'Se renseigner sur les traitements et leur prix',
-				'Avouer que vous avez peur et demander une anesthésie',
+				'Comprendre pourquoi l’eau froide vous fait mal à une dent en bas à droite et quel traitement le dentiste recommande.',
+				'Prévoir avec le dentiste de remplacer le plombage qui est tombé hier.',
 			],
 			de: [
-				'Beschreiben, wo und wie es wehtut',
-				'Nach Behandlungsmöglichkeiten und Kosten fragen',
-				'Zugeben, dass Sie Angst haben, und um Betäubung bitten',
+				'Herausfinden, warum ein Zahn rechts unten bei kaltem Wasser wehtut und welche Behandlung der Zahnarzt empfiehlt.',
+				'Mit dem Zahnarzt vereinbaren, die gestern herausgefallene Füllung zu ersetzen.',
 			],
 			it: [
-				'Descrivere dove e come fa male',
-				'Chiedere le opzioni di cura e il prezzo',
-				'Ammettere di avere paura e chiedere l’anestesia',
+				'Capire perché un dente in basso a destra fa male quando bevi acqua fredda e quale cura consiglia il dentista.',
+				'Concordare con il dentista la sostituzione dell’otturazione che è saltata ieri.',
 			],
 			tr: [
-				'Nerenizin ve nasıl ağrıdığını anlatmak',
-				'Tedavi seçeneklerini ve fiyatı sormak',
-				'Korktuğunuzu söyleyip uyuşturma istemek',
+				'Soğuk su içince sağ alt dişinizin neden ağrıdığını ve diş hekiminin hangi tedaviyi önerdiğini öğrenmek.',
+				'Dün düşen dolgunun yenilenmesi için diş hekimiyle anlaşmak.',
 			],
 			ru: [
-				'Описать, где и как болит',
-				'Расспросить о вариантах лечения и цене',
-				'Признаться, что боитесь, и попросить обезболивание',
+				'Узнать, почему от холодной воды болит нижний зуб справа и какое лечение предлагает стоматолог.',
+				'Договориться о замене пломбы, которая выпала вчера.',
 			],
 		}),
 		trainedSkills: localized({
@@ -111,25 +104,34 @@ export const cityAndServicesScenarios: AiDialogueScenarioSeedData[] = [
 			ru: 'Например: большой бассейн закрыт на ремонт',
 		}),
 		conversationGoals: localizedList({
-			en: ['Ask about memberships and prices', 'Ask about opening hours and rules', 'Ask for a trial visit'],
+			en: [
+				'Choose a one-month pool pass so you can swim before work.',
+				'Sign up for a first swimming lesson for adults who can’t swim yet.',
+			],
 			es: [
-				'Preguntar por los abonos y los precios',
-				'Preguntar por el horario y las normas',
-				'Pedir una visita de prueba',
+				'Elegir un abono de un mes para nadar antes del trabajo.',
+				'Apuntarte a una primera clase de natación para adultos que aún no saben nadar.',
 			],
 			fr: [
-				'Se renseigner sur les abonnements et les tarifs',
-				'Demander les horaires et le règlement',
-				'Demander une séance d’essai',
+				'Choisir un abonnement d’un mois pour nager avant d’aller travailler.',
+				'S’inscrire à un premier cours de natation pour adultes qui ne savent pas encore nager.',
 			],
 			de: [
-				'Nach Abos und Preisen fragen',
-				'Nach Öffnungszeiten und Regeln fragen',
-				'Um einen Probebesuch bitten',
+				'Ein Monatsabo fürs Schwimmbad finden, um vor der Arbeit zu schwimmen.',
+				'Sich für die erste Stunde eines Schwimmkurses für erwachsene Nichtschwimmer anmelden.',
 			],
-			it: ['Informarsi su abbonamenti e prezzi', 'Chiedere orari e regolamento', 'Chiedere un ingresso di prova'],
-			tr: ['Üyelikleri ve fiyatları sormak', 'Çalışma saatlerini ve kuralları sormak', 'Deneme girişi istemek'],
-			ru: ['Узнать про абонементы и цены', 'Спросить про расписание и правила', 'Попросить пробное посещение'],
+			it: [
+				'Scegliere un abbonamento mensile per nuotare prima di andare al lavoro.',
+				'Iscriversi a una prima lezione di nuoto per adulti che non sanno ancora nuotare.',
+			],
+			tr: [
+				'İşe gitmeden önce yüzebilmek için bir aylık havuz üyeliği seçmek.',
+				'Henüz yüzme bilmeyen yetişkinlere yönelik ilk yüzme dersine kaydolmak.',
+			],
+			ru: [
+				'Подобрать абонемент на месяц, чтобы плавать по утрам до работы.',
+				'Записаться на первое занятие для взрослых, которые ещё не умеют плавать.',
+			],
 		}),
 		trainedSkills: localized({
 			en: 'Ask about services, terms and prices before you pay',
@@ -174,41 +176,13 @@ export const cityAndServicesScenarios: AiDialogueScenarioSeedData[] = [
 			ru: 'Например: сотрудник предлагает два способа отправки с разными сроками доставки',
 		}),
 		conversationGoals: localizedList({
-			en: [
-				'Describe the contents and their value',
-				'Ask what can’t be sent',
-				'Choose the shipping method and delivery time',
-			],
-			es: [
-				'Describir el contenido y su valor',
-				'Preguntar qué no se puede enviar',
-				'Elegir el tipo de envío y el plazo',
-			],
-			fr: [
-				'Décrire le contenu et sa valeur',
-				'Demander ce qu’on ne peut pas envoyer',
-				'Choisir le mode d’envoi et le délai',
-			],
-			de: [
-				'Inhalt und Wert beschreiben',
-				'Fragen, was man nicht verschicken darf',
-				'Versandart und Lieferzeit wählen',
-			],
-			it: [
-				'Descrivere il contenuto e il suo valore',
-				'Chiedere cosa non si può spedire',
-				'Scegliere il tipo di spedizione e i tempi',
-			],
-			tr: [
-				'İçeriği ve değerini anlatmak',
-				'Nelerin gönderilemeyeceğini sormak',
-				'Gönderim şeklini ve süresini seçmek',
-			],
-			ru: [
-				'Описать содержимое и его ценность',
-				'Уточнить, что нельзя отправлять',
-				'Выбрать способ отправки и срок',
-			],
+			en: ['Send your sister in Canada a scarf worth €25 for her birthday.'],
+			es: ['Enviar a Canadá una bufanda de 25 euros como regalo de cumpleaños para tu hermana.'],
+			fr: ['Envoyer à votre sœur au Canada une écharpe d’une valeur de 25 euros pour son anniversaire.'],
+			de: ['Ihrer Schwester in Kanada zum Geburtstag einen Schal im Wert von 25 Euro schicken.'],
+			it: ['Spedire a tua sorella in Canada una sciarpa del valore di 25 euro per il suo compleanno.'],
+			tr: ['Kanada’daki kız kardeşinize doğum günü için 25 avro değerinde bir atkı göndermek.'],
+			ru: ['Отправить сестре в Канаду шарф стоимостью 25 евро к её дню рождения.'],
 		}),
 		trainedSkills: localized({
 			en: 'Describe items, answer questions for a form and compare delivery options',
