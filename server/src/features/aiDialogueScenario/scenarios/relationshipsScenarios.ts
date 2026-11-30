@@ -41,39 +41,32 @@ export const relationshipsScenarios: AiDialogueScenarioSeedData[] = [
 		}),
 		conversationGoals: localizedList({
 			en: [
-				'Keep the conversation going and get to know them',
-				'Exchange contacts',
-				'Politely make it clear you’re not interested',
+				'Find out what caught the person’s attention about you and what made them decide to come over and introduce themselves.',
+				'Explain that you’re happy to chat for a bit and prefer to exchange contact details once you know someone better.',
 			],
 			es: [
-				'Seguir la conversación y conocer mejor a la persona',
-				'Intercambiar contactos',
-				'Dejar claro con educación que no te interesa',
+				'Averiguar qué le llamó la atención de ti y por qué se animó a acercarse para conocerte.',
+				'Explicar que te apetece charlar un rato y que prefieres intercambiar vuestros datos de contacto cuando os conozcáis mejor.',
 			],
 			fr: [
-				'Poursuivre la conversation et faire connaissance',
-				'Échanger vos coordonnées',
-				'Faire comprendre poliment que cela ne vous intéresse pas',
+				'Découvrir ce qui a attiré l’attention de cette personne chez vous et ce qui lui a donné envie de venir faire votre connaissance.',
+				'Expliquer que vous voulez bien bavarder un peu et que vous préférez échanger vos coordonnées quand vous connaissez mieux la personne.',
 			],
 			de: [
-				'Das Gespräch fortführen und die Person besser kennenlernen',
-				'Kontakte austauschen',
-				'Höflich zeigen, dass Sie kein Interesse haben',
+				'Erfahren, was die Person auf Sie aufmerksam gemacht hat und warum sie sich entschlossen hat, Sie anzusprechen.',
+				'Erklären, dass Sie sich gern kurz unterhalten und Kontaktdaten lieber austauschen, wenn Sie jemanden besser kennen.',
 			],
 			it: [
-				'Continuare la conversazione e conoscere meglio la persona',
-				'Scambiarsi i contatti',
-				'Far capire con gentilezza che non ti interessa',
+				'Scoprire che cosa di te ha attirato l’attenzione di quella persona e cosa l’ha spinta ad avvicinarsi per conoscerti.',
+				'Spiegare che ti fa piacere chiacchierare un po’ e che preferisci scambiare i contatti quando conosci meglio una persona.',
 			],
 			tr: [
-				'Sohbeti sürdürüp kişiyi daha iyi tanımak',
-				'İletişim bilgilerini paylaşmak',
-				'İlgilenmediğinizi kibarca belli etmek',
+				'Yanınıza gelen kişinin sizde neyi fark ettiğini ve sizinle tanışmaya nasıl karar verdiğini öğrenmek.',
+				'Biraz sohbet etmekten memnun olacağınızı, iletişim bilgilerini ise birini daha iyi tanıdıktan sonra paylaşmayı tercih ettiğinizi anlatmak.',
 			],
 			ru: [
-				'Поддержать разговор и узнать человека получше',
-				'Обменяться контактами',
-				'Вежливо дать понять, что вам это неинтересно',
+				'Узнать, что привлекло внимание человека и как он решился подойти познакомиться.',
+				'Объяснить, что вам приятно немного поговорить, а контактами вы предпочитаете обмениваться, когда узнаете человека получше.',
 			],
 		}),
 		trainedSkills: localized({
@@ -121,39 +114,32 @@ export const relationshipsScenarios: AiDialogueScenarioSeedData[] = [
 		}),
 		conversationGoals: localizedList({
 			en: [
-				'Ask about their job and hobbies',
-				'Talk about yourself and make a joke',
-				'Suggest meeting again or say a polite goodbye',
+				'Find out what your date is looking for on the app and what pace they’re comfortable getting to know someone at, so you can see whether your expectations match.',
+				'Find out how your date spends a free weekend and see what interests you both.',
 			],
 			es: [
-				'Preguntar por su trabajo y sus aficiones',
-				'Hablar de ti y hacer una broma',
-				'Proponer volver a quedar o despedirte con educación',
+				'Averiguar qué busca la otra persona en la aplicación y a qué ritmo le gusta conocer a alguien para ver si vuestras expectativas coinciden.',
+				'Averiguar cómo pasa un fin de semana libre la otra persona y descubrir qué os interesa a los dos.',
 			],
 			fr: [
-				'Demander son travail et ses loisirs',
-				'Parler de vous et faire une blague',
-				'Proposer de se revoir ou prendre congé poliment',
+				'Vérifier si vos attentes se rejoignent en demandant ce que l’autre personne recherche sur l’application et à quel rythme elle aime faire connaissance.',
+				'Découvrir comment l’autre personne passe un week-end libre pour trouver ce qui vous intéresse tous les deux.',
 			],
 			de: [
-				'Nach Beruf und Hobbys fragen',
-				'Von sich erzählen und einen Witz machen',
-				'Ein weiteres Treffen vorschlagen oder sich höflich verabschieden',
+				'Herausfinden, ob Ihre Erwartungen zusammenpassen, indem Sie fragen, was Ihr Date auf der App sucht und welches Tempo beim Kennenlernen angenehm ist.',
+				'Erfahren, wie Ihr Date ein freies Wochenende verbringt, und herausfinden, was Sie beide interessiert.',
 			],
 			it: [
-				'Chiedere del lavoro e degli hobby',
-				'Parlare di te e fare una battuta',
-				'Proporre di rivedersi o salutare con gentilezza',
+				'Capire se vi aspettate le stesse cose chiedendo cosa cerca l’altra persona sull’app e con quale ritmo preferisce fare conoscenza.',
+				'Scoprire come passa un fine settimana libero l’altra persona e capire quali interessi avete in comune.',
 			],
 			tr: [
-				'İşini ve hobilerini sormak',
-				'Kendinizden bahsedip şaka yapmak',
-				'Tekrar buluşmayı önermek ya da kibarca vedalaşmak',
+				'Karşınızdaki kişinin uygulamada ne aradığını ve tanışırken nasıl bir tempoyu tercih ettiğini öğrenerek beklentilerinizin örtüşüp örtüşmediğini anlamak.',
+				'Buluştuğunuz kişinin boş bir hafta sonunu nasıl geçirdiğini öğrenip ikinizin de ilgisini çeken şeyleri bulmak.',
 			],
 			ru: [
-				'Расспросить о работе и увлечениях',
-				'Рассказать о себе и пошутить',
-				'Предложить встретиться ещё раз или вежливо попрощаться',
+				'Понять, совпадают ли ваши ожидания от знакомства, выяснив, что собеседник ищет в приложении и в каком темпе ему комфортно узнавать человека.',
+				'Узнать, как собеседник проводит свободные выходные, и понять, есть ли у вас общие интересы.',
 			],
 		}),
 		trainedSkills: localized({
@@ -200,25 +186,27 @@ export const relationshipsScenarios: AiDialogueScenarioSeedData[] = [
 			ru: 'Например: сосед звонит в дверь и приносит свежую выпечку',
 		}),
 		conversationGoals: localizedList({
-			en: ['Offer to make breakfast', 'Talk about what happens next', 'Share your plans for the day'],
-			es: ['Ofrecerte a preparar el desayuno', 'Hablar de lo que viene ahora', 'Contar tus planes para el día'],
+			en: [
+				'Find out how the other person feels this morning and what pace feels comfortable to each of you as you get to know each other.',
+			],
+			es: [
+				'Saber cómo se siente la otra persona esta mañana y a qué ritmo os resulta cómodo seguir conociéndoos.',
+			],
 			fr: [
-				'Proposer de préparer le petit-déjeuner',
-				'Parler de la suite',
-				'Raconter vos projets pour la journée',
+				'Comprendre comment l’autre personne se sent ce matin et à quel rythme chacun souhaite continuer à faire connaissance.',
 			],
 			de: [
-				'Anbieten, Frühstück zu machen',
-				'Darüber reden, wie es weitergeht',
-				'Von den Plänen für den Tag erzählen',
+				'Herausfinden, wie es der anderen Person an diesem Morgen geht und welches Tempo sich beim weiteren Kennenlernen für Sie beide richtig anfühlt.',
 			],
 			it: [
-				'Offrirti di preparare la colazione',
-				'Parlare di cosa succederà',
-				'Raccontare i tuoi programmi per la giornata',
+				'Capire come si sente l’altra persona questa mattina e con quale ritmo vi sentite a vostro agio nel continuare a conoscervi.',
 			],
-			tr: ['Kahvaltı hazırlamayı teklif etmek', 'Bundan sonrasını konuşmak', 'Gün için planlarınızı anlatmak'],
-			ru: ['Предложить приготовить завтрак', 'Поговорить о том, что дальше', 'Рассказать о планах на день'],
+			tr: [
+				'Karşınızdaki kişinin bu sabah nasıl hissettiğini ve birbirinizi tanımaya devam ederken hangi temponun ikinize de rahat geldiğini anlamak.',
+			],
+			ru: [
+				'Узнать, как собеседник чувствует себя этим утром и в каком темпе вам обоим комфортно продолжать знакомство.',
+			],
 		}),
 		trainedSkills: localized({
 			en: 'Talk about feelings and plans gently and tactfully',
@@ -264,25 +252,34 @@ export const relationshipsScenarios: AiDialogueScenarioSeedData[] = [
 			ru: 'Например: официант предлагает назвать десерт в честь места, где пара познакомилась',
 		}),
 		conversationGoals: localizedList({
-			en: ['Remember together how you met', 'Choose dishes and wine', 'Talk about plans for the future'],
-			es: ['Recordar juntos cómo os conocisteis', 'Elegir los platos y el vino', 'Hablar de planes de futuro'],
-			fr: ['Vous rappeler ensemble votre rencontre', 'Choisir les plats et le vin', 'Parler de projets d’avenir'],
+			en: [
+				'Find out what your partner remembers about meeting you and what first caught their attention.',
+				'Find out whether your partner would like to set aside one evening a month for the two of you and how they’d like to spend it.',
+			],
+			es: [
+				'Descubrir cómo recuerda tu pareja el día en que os conocisteis y qué fue lo primero que le llamó la atención.',
+				'Averiguar si a tu pareja le gustaría reservar una noche al mes para estar juntos y cómo querría pasarla.',
+			],
+			fr: [
+				'Découvrir comment votre partenaire se souvient de votre rencontre et ce qui avait d’abord retenu son attention.',
+				'Savoir si votre partenaire aimerait réserver une soirée par mois pour vous deux et comment vous pourriez la passer.',
+			],
 			de: [
-				'Gemeinsam an das Kennenlernen erinnern',
-				'Gerichte und Wein auswählen',
-				'Über Zukunftspläne sprechen',
+				'Erfahren, wie sich die andere Person an Ihr Kennenlernen erinnert und was ihr damals zuerst an Ihnen aufgefallen ist.',
+				'Herausfinden, ob sich die andere Person einen Abend im Monat nur für Sie beide wünscht und wie sie ihn verbringen möchte.',
 			],
 			it: [
-				'Ricordare insieme come vi siete conosciuti',
-				'Scegliere i piatti e il vino',
-				'Parlare dei progetti per il futuro',
+				'Scoprire come l’altra persona ricorda il vostro incontro e che cosa ha attirato per prima la sua attenzione.',
+				'Capire se all’altra persona piacerebbe ritagliarvi una serata al mese solo per voi e come vorrebbe passarla.',
 			],
 			tr: [
-				'Nasıl tanıştığınızı birlikte hatırlamak',
-				'Yemekleri ve şarabı seçmek',
-				'Gelecek planlarını konuşmak',
+				'Partnerinizin tanışmanızı nasıl hatırladığını ve ilk olarak neyin dikkatini çektiğini öğrenmek.',
+				'Partnerinizin ayda bir akşamı sadece ikinize ayırmak isteyip istemediğini ve o akşamı nasıl geçirmek isteyeceğini öğrenmek.',
 			],
-			ru: ['Вспомнить вместе, как вы познакомились', 'Выбрать блюда и вино', 'Обсудить планы на будущее'],
+			ru: [
+				'Узнать, как партнёр запомнил ваше знакомство и что именно в вас тогда привлекло его внимание.',
+				'Узнать, понравилась бы партнёру идея выделять один вечер в месяц для вас двоих и как ему хотелось бы его проводить.',
+			],
 		}),
 		trainedSkills: localized({
 			en: 'Talk about the past, share feelings and order in a restaurant',
@@ -329,24 +326,33 @@ export const relationshipsScenarios: AiDialogueScenarioSeedData[] = [
 		}),
 		conversationGoals: localizedList({
 			en: [
-				'Admit it honestly and apologise',
-				'Quickly come up with a surprise',
-				'Try to talk your way out of it',
+				'Apologise for forgetting the anniversary, acknowledge why the day matters to your partner and suggest spending Saturday evening together to celebrate.',
+				'Find out what your partner values most about an anniversary, whether it’s time together, a surprise or something you plan as a couple.',
 			],
-			es: ['Admitirlo con sinceridad y pedir perdón', 'Improvisar una sorpresa', 'Intentar salir del paso'],
-			fr: ['Avouer franchement et vous excuser', 'Improviser vite une surprise', 'Essayer de vous en sortir'],
+			es: [
+				'Disculparte por haber olvidado el aniversario, reconocer la importancia que tiene para tu pareja y proponer celebrarlo juntos el sábado por la noche.',
+				'Averiguar qué valora más tu pareja en un aniversario, ya sea pasar tiempo juntos, recibir una sorpresa o preparar algo entre los dos.',
+			],
+			fr: [
+				'Vous excuser d’avoir oublié votre anniversaire de couple, reconnaître l’importance de cette date pour votre partenaire et proposer de passer la soirée de samedi ensemble pour le fêter.',
+				'Comprendre ce qui compte le plus pour votre partenaire lors d’un anniversaire de couple, que ce soit un moment à deux, une surprise ou un projet préparé ensemble.',
+			],
 			de: [
-				'Es ehrlich zugeben und sich entschuldigen',
-				'Schnell eine Überraschung improvisieren',
-				'Versuchen, sich herauszureden',
+				'Sich dafür entschuldigen, dass Sie den Jahrestag vergessen haben, seine Bedeutung für die andere Person anerkennen und einen gemeinsamen Samstagabend zum Feiern vorschlagen.',
+				'Herausfinden, was der anderen Person an einem Jahrestag am wichtigsten ist, etwa Zeit zu zweit, eine Überraschung oder etwas gemeinsam Geplantes.',
 			],
-			it: ['Ammetterlo con sincerità e chiedere scusa', 'Improvvisare una sorpresa', 'Cercare di cavartela'],
+			it: [
+				'Chiedere scusa per aver dimenticato l’anniversario, riconoscere l’importanza che ha per l’altra persona e proporre di festeggiarlo passando insieme sabato sera.',
+				'Capire che cosa conta di più per l’altra persona in un anniversario, che sia il tempo insieme, una sorpresa o qualcosa da organizzare in due.',
+			],
 			tr: [
-				'Dürüstçe itiraf edip özür dilemek',
-				'Hemen bir sürpriz ayarlamak',
-				'İşin içinden sıyrılmaya çalışmak',
+				'Yıl dönümünü unuttuğunuz için özür dilemek, günün partneriniz için önemini dile getirmek ve kutlamak için cumartesi akşamını birlikte geçirmeyi önermek.',
+				'Yıl dönümünde partnerinizin en çok neye değer verdiğini öğrenmek, örneğin birlikte geçirilen zamana, bir sürprize veya beraber yapılan bir plana.',
 			],
-			ru: ['Честно признаться и извиниться', 'Быстро придумать сюрприз', 'Попробовать выкрутиться'],
+			ru: [
+				'Извиниться за забытую годовщину, признать, что этот день важен для партнёра, и предложить отметить его вдвоём в субботу вечером.',
+				'Узнать, что для партнёра важнее в годовщину — время вдвоём, сюрприз или планы, которые вы строите вместе.',
+			],
 		}),
 		trainedSkills: localized({
 			en: 'Apologise, admit a mistake and smooth over an awkward moment',
@@ -392,25 +398,34 @@ export const relationshipsScenarios: AiDialogueScenarioSeedData[] = [
 			ru: 'Например: партнёр сообщает, что сломалась посудомойка, и спрашивает, как поделить домашние дела до ремонта',
 		}),
 		conversationGoals: localizedList({
-			en: ['Apologise and offer to help', 'Explain your point of view', 'Suggest dividing the chores'],
-			es: ['Pedir perdón y ofrecer ayuda', 'Explicar tu punto de vista', 'Proponer repartir las tareas'],
+			en: [
+				'Propose taking responsibility for the dishes after dinner on weekdays and find out what split of the remaining chores would feel fair to your partner.',
+				'Find out which chore takes the most time and energy out of your partner’s week and what kind of help would make a difference.',
+			],
+			es: [
+				'Proponer encargarte de los platos después de cenar entre semana y averiguar qué reparto del resto de las tareas le parece justo a tu pareja.',
+				'Averiguar qué tarea doméstica le quita más tiempo y energía a tu pareja durante la semana y qué tipo de ayuda le vendría mejor.',
+			],
 			fr: [
-				'Vous excuser et proposer votre aide',
-				'Expliquer votre point de vue',
-				'Proposer de partager les tâches',
+				'Proposer de prendre en charge la vaisselle après le dîner en semaine et découvrir quelle répartition des autres tâches paraît équitable à votre partenaire.',
+				'Comprendre quelle tâche prend le plus de temps et d’énergie à votre partenaire pendant la semaine et quelle aide ferait la différence.',
 			],
 			de: [
-				'Sich entschuldigen und Hilfe anbieten',
-				'Den eigenen Standpunkt erklären',
-				'Vorschlagen, die Aufgaben aufzuteilen',
+				'Anbieten, werktags nach dem Abendessen abzuwaschen, und herausfinden, welche Aufteilung der übrigen Aufgaben der anderen Person fair erscheint.',
+				'Herausfinden, welche Hausarbeit die andere Person im Laufe der Woche am meisten Zeit und Kraft kostet und welche Unterstützung helfen würde.',
 			],
 			it: [
-				'Chiedere scusa e offrire aiuto',
-				'Spiegare il tuo punto di vista',
-				'Proporre di dividere le faccende',
+				'Proporre di lavare i piatti dopo cena nei giorni feriali e capire quale divisione delle altre faccende sembri equa all’altra persona.',
+				'Capire quale faccenda porta via più tempo ed energie all’altra persona durante la settimana e quale aiuto sarebbe davvero utile.',
 			],
-			tr: ['Özür dileyip yardım teklif etmek', 'Kendi bakış açınızı anlatmak', 'İşleri paylaşmayı önermek'],
-			ru: ['Извиниться и предложить помощь', 'Объяснить свою точку зрения', 'Предложить разделить обязанности'],
+			tr: [
+				'Hafta içi akşam yemeğinden sonra bulaşıkları üstlenmeyi teklif etmek ve partnerinizin diğer ev işlerinin nasıl adilce bölüşülebileceğini düşündüğünü öğrenmek.',
+				'Hafta içinde hangi ev işinin partnerinizin en çok zamanını ve enerjisini aldığını ve nasıl bir yardımın fark yaratacağını öğrenmek.',
+			],
+			ru: [
+				'Предложить взять на себя посуду после ужина по будням и узнать, какое распределение остальных дел партнёр считает справедливым.',
+				'Выяснить, какая домашняя обязанность отнимает у партнёра больше всего сил и времени за неделю и какая помощь ему пригодилась бы.',
+			],
 		}),
 		trainedSkills: localized({
 			en: 'Argue calmly, listen to the other person and reach an agreement',
@@ -456,13 +471,34 @@ export const relationshipsScenarios: AiDialogueScenarioSeedData[] = [
 			ru: 'Например: партнёр спрашивает, кто прислал сообщение с сердечком и почему',
 		}),
 		conversationGoals: localizedList({
-			en: ['Calmly explain who you were chatting with', 'Show the whole conversation', 'Talk about trust'],
-			es: ['Explicar con calma con quién hablabas', 'Enseñar toda la conversación', 'Hablar de la confianza'],
-			fr: ['Expliquer calmement avec qui vous discutiez', 'Montrer toute la conversation', 'Parler de confiance'],
-			de: ['Ruhig erklären, mit wem Sie geschrieben haben', 'Den ganzen Chat zeigen', 'Über Vertrauen sprechen'],
-			it: ['Spiegare con calma con chi chattavi', 'Mostrare tutta la conversazione', 'Parlare di fiducia'],
-			tr: ['Kiminle yazıştığınızı sakince açıklamak', 'Yazışmanın tamamını göstermek', 'Güven hakkında konuşmak'],
-			ru: ['Спокойно объяснить, с кем переписка', 'Показать переписку целиком', 'Поговорить о доверии'],
+			en: [
+				'Explain that you were texting a colleague about swapping Friday shifts and find out what about the messages worried your partner.',
+				'Explain that you’re willing to answer questions about the messages in your own words while keeping your private conversations to yourself.',
+			],
+			es: [
+				'Explicar que escribías a una persona del trabajo para cambiar el turno del viernes y averiguar qué le preocupó a tu pareja de esos mensajes.',
+				'Explicar que puedes responder con tus propias palabras a las preguntas sobre los mensajes y que quieres mantener tus conversaciones privadas.',
+			],
+			fr: [
+				'Expliquer que vous écriviez à une personne du travail pour échanger le service de vendredi et découvrir ce qui a inquiété votre partenaire dans les messages.',
+				'Expliquer que vous pouvez répondre avec vos propres mots aux questions sur ces messages tout en gardant vos échanges privés pour vous.',
+			],
+			de: [
+				'Erklären, dass es in den Nachrichten mit jemandem von der Arbeit um einen Schichttausch am Freitag ging, und herausfinden, was daran beunruhigt hat.',
+				'Erklären, dass Sie Fragen zu den Nachrichten mit eigenen Worten beantworten möchten und Ihre privaten Unterhaltungen für sich behalten wollen.',
+			],
+			it: [
+				'Spiegare che scrivevi a una persona del lavoro per cambiare il turno di venerdì e capire che cosa ha preoccupato l’altra persona dei messaggi.',
+				'Spiegare che vuoi rispondere con parole tue alle domande sui messaggi e tenere per te le conversazioni private.',
+			],
+			tr: [
+				'Mesajların bir iş arkadaşınızla cuma vardiyasını değiştirmek için olduğunu açıklamak ve partnerinizin mesajlarda neye kaygılandığını öğrenmek.',
+				'Özel yazışmalarınızı kendinize saklamak istediğinizi ve mesajlarla ilgili soruları kendi sözlerinizle yanıtlayabileceğinizi açıklamak.',
+			],
+			ru: [
+				'Объяснить, что переписывались с коллегой об обмене сменами в пятницу, и узнать, что именно в сообщениях встревожило партнёра.',
+				'Объяснить, что вы готовы отвечать на вопросы о переписке своими словами и хотите сохранять личные сообщения приватными.',
+			],
 		}),
 		trainedSkills: localized({
 			en: 'Explain yourself in a tense conversation without shouting',
@@ -509,28 +545,33 @@ export const relationshipsScenarios: AiDialogueScenarioSeedData[] = [
 		}),
 		conversationGoals: localizedList({
 			en: [
-				'Talk about yourself and your job',
-				'Compliment the dinner and the house',
-				'Handle an awkward question',
+				'Tell your partner’s parents about your job in a bicycle repair shop and find out what places in town they like to visit on foot or by bike.',
+				'Find out whether the family has a favourite Sunday dinner dish and what their family gatherings are usually like.',
 			],
-			es: ['Hablar de ti y de tu trabajo', 'Elogiar la cena y la casa', 'Responder a una pregunta incómoda'],
+			es: [
+				'Contarles a los padres de tu pareja que trabajas en un taller de bicicletas y averiguar qué lugares de la ciudad les gusta visitar a pie o en bici.',
+				'Averiguar si la familia tiene algún plato favorito para la cena del domingo y cómo suelen ser sus reuniones familiares.',
+			],
 			fr: [
-				'Parler de vous et de votre travail',
-				'Complimenter le dîner et la maison',
-				'Répondre à une question gênante',
+				'Parler aux parents de votre partenaire de votre travail dans un atelier de vélos et découvrir quels endroits de la ville ils aiment fréquenter à pied ou à vélo.',
+				'Savoir si la famille a un plat préféré pour le dîner du dimanche et comment se passent habituellement ses réunions de famille.',
 			],
 			de: [
-				'Von sich und der Arbeit erzählen',
-				'Das Essen und das Haus loben',
-				'Auf eine unangenehme Frage antworten',
+				'Den Eltern der anderen Person von Ihrer Arbeit in der Fahrradwerkstatt erzählen und erfahren, welche Orte in der Stadt sie gern zu Fuß oder mit dem Rad besuchen.',
+				'Herausfinden, ob es ein Lieblingsgericht fürs Sonntagsessen gibt und wie Familientreffen bei ihnen normalerweise ablaufen.',
 			],
 			it: [
-				'Parlare di te e del tuo lavoro',
-				'Fare i complimenti per la cena e la casa',
-				'Rispondere a una domanda imbarazzante',
+				'Raccontare ai genitori dell’altra persona del tuo lavoro in un’officina di biciclette e scoprire quali posti in città amano visitare a piedi o in bici.',
+				'Scoprire se in famiglia c’è un piatto preferito per la cena della domenica e come sono di solito le loro riunioni di famiglia.',
 			],
-			tr: ['Kendinizi ve işinizi anlatmak', 'Yemeği ve evi övmek', 'Rahatsız edici bir soruya cevap vermek'],
-			ru: ['Рассказать о себе и своей работе', 'Похвалить ужин и дом', 'Ответить на неудобный вопрос'],
+			tr: [
+				'Partnerinizin ailesine bisiklet tamirhanesindeki işinizden bahsetmek ve şehirde yürüyerek ya da bisikletle gitmeyi sevdikleri yerleri öğrenmek.',
+				'Ailenin pazar akşamı için sevdiği bir yemek olup olmadığını ve aile buluşmalarının genelde nasıl geçtiğini öğrenmek.',
+			],
+			ru: [
+				'Рассказать родителям партнёра о работе в веломастерской и узнать, какие места в городе они любят посещать пешком или на велосипеде.',
+				'Узнать, есть ли у семьи любимое блюдо для воскресного ужина и как обычно проходят семейные встречи.',
+			],
 		}),
 		trainedSkills: localized({
 			en: 'Make a good impression and answer personal questions politely',
@@ -576,25 +617,34 @@ export const relationshipsScenarios: AiDialogueScenarioSeedData[] = [
 			ru: 'Например: из-за бури горные маршруты закрыты, и партнёр ищет другие варианты',
 		}),
 		conversationGoals: localizedList({
-			en: ['Suggest your destination and explain why', 'Discuss the budget and dates', 'Find a compromise'],
+			en: [
+				'Find out whether three days by the sea at the end of June would suit you both by describing the morning swims you’d like and asking what your partner would enjoy doing.',
+				'Find out how much each of you would put toward transport and accommodation out of your €800 budget for two.',
+			],
 			es: [
-				'Proponer tu destino y explicar por qué',
-				'Hablar del presupuesto y las fechas',
-				'Encontrar un término medio',
+				'Averiguar si pasar tres días junto al mar a finales de junio os vendría bien a los dos, contando que te gustaría nadar por las mañanas y preguntando qué le apetecería hacer a tu pareja.',
+				'Averiguar qué parte de vuestro presupuesto de 800 euros para dos dedicaría cada uno al transporte y al alojamiento.',
 			],
 			fr: [
-				'Proposer votre destination et expliquer pourquoi',
-				'Parler du budget et des dates',
-				'Trouver un compromis',
+				'Voir si trois jours au bord de la mer fin juin conviendraient à tous les deux, en parlant des baignades que vous aimeriez faire le matin et de ce que votre partenaire aurait envie de faire.',
+				'Savoir quelle part de votre budget de 800 euros pour deux chacun consacrerait au trajet et au logement.',
 			],
 			de: [
-				'Das eigene Reiseziel vorschlagen und begründen',
-				'Budget und Termine besprechen',
-				'Einen Kompromiss finden',
+				'Herausfinden, ob drei Tage am Meer Ende Juni für Sie beide passen, indem Sie von Ihrem Wunsch erzählen, morgens schwimmen zu gehen, und nach den Wünschen der anderen Person fragen.',
+				'Klären, wie viel jede Person von Ihrem Budget von 800 Euro für zwei für die Anreise und die Unterkunft einplanen würde.',
 			],
-			it: ['Proporre la tua meta e spiegare perché', 'Parlare di budget e date', 'Trovare un compromesso'],
-			tr: ['Kendi tatil yerinizi önerip nedenini anlatmak', 'Bütçeyi ve tarihleri konuşmak', 'Orta yolu bulmak'],
-			ru: ['Предложить своё направление и объяснить почему', 'Обсудить бюджет и даты', 'Найти компромисс'],
+			it: [
+				'Capire se tre giorni al mare a fine giugno andrebbero bene a entrambi, parlando del tuo desiderio di nuotare al mattino e chiedendo cosa piacerebbe fare all’altra persona.',
+				'Capire quale parte degli 800 euro di budget per due ciascuno destinerebbe al viaggio e all’alloggio.',
+			],
+			tr: [
+				'Sabahları yüzmek istediğinizi anlatıp partnerinizin neler yapmak istediğini sorarak haziran sonunda deniz kenarında üç gün geçirmenin ikinize de uyup uymayacağını anlamak.',
+				'İki kişilik 800 avroluk bütçenin ne kadarını her birinizin ulaşım ve konaklamaya ayırmak isteyeceğini öğrenmek.',
+			],
+			ru: [
+				'Понять, подойдёт ли вам двоим отдых у моря на три дня в конце июня, рассказав, что хотите плавать по утрам, и выяснив, чем партнёр хотел бы заняться.',
+				'Выяснить, какую часть бюджета в 800 евро на двоих каждый готов выделить на дорогу и жильё.',
+			],
 		}),
 		trainedSkills: localized({
 			en: 'Make suggestions, persuade and find a compromise',
@@ -641,39 +691,32 @@ export const relationshipsScenarios: AiDialogueScenarioSeedData[] = [
 		}),
 		conversationGoals: localizedList({
 			en: [
-				'Agree on where everyone’s things go',
-				'Discuss rules: cleaning, guests, money',
-				'Stand up for what matters to you',
+				'Suggest keeping one wardrobe shelf for your work clothes and find out how you could divide the remaining space.',
+				'Suggest giving each other a day’s notice before inviting people over and explain how that would help you plan your work calls from home.',
 			],
 			es: [
-				'Acordar dónde van las cosas de cada uno',
-				'Hablar de normas: limpieza, invitados, dinero',
-				'Defender lo que te importa',
+				'Proponer reservar un estante del armario para tu ropa de trabajo y averiguar cómo podríais repartir el espacio restante.',
+				'Proponer avisaros con un día de antelación cuando invitéis a alguien y explicar cómo eso te ayudaría a planificar tus llamadas de trabajo desde casa.',
 			],
 			fr: [
-				'Décider où vont les affaires de chacun',
-				'Parler des règles : ménage, invités, argent',
-				'Défendre ce qui compte pour vous',
+				'Proposer de garder une étagère de l’armoire pour vos vêtements de travail et trouver comment répartir le reste de l’espace.',
+				'Proposer de vous prévenir la veille avant d’inviter quelqu’un et expliquer en quoi cela vous aiderait à organiser vos appels professionnels à la maison.',
 			],
 			de: [
-				'Klären, wo wessen Sachen hinkommen',
-				'Regeln besprechen: Putzen, Gäste, Geld',
-				'Verteidigen, was Ihnen wichtig ist',
+				'Vorschlagen, ein Fach im Schrank für Ihre Arbeitskleidung zu reservieren, und klären, wie Sie den übrigen Platz aufteilen könnten.',
+				'Vorschlagen, sich bei Besuch einen Tag vorher Bescheid zu geben, und erklären, wie Ihnen das bei der Planung Ihrer beruflichen Anrufe zu Hause hilft.',
 			],
 			it: [
-				'Decidere dove vanno le cose di ciascuno',
-				'Parlare di regole: pulizie, ospiti, soldi',
-				'Difendere ciò che conta per te',
+				'Proporre di riservare un ripiano dell’armadio ai tuoi vestiti da lavoro e capire come dividere lo spazio rimanente.',
+				'Proporre di avvisarvi almeno un giorno prima di invitare qualcuno e spiegare come questo ti aiuterebbe a organizzare le chiamate di lavoro da casa.',
 			],
 			tr: [
-				'Kimin eşyasının nereye konacağında anlaşmak',
-				'Kuralları konuşmak: temizlik, misafirler, para',
-				'Sizin için önemli olanı savunmak',
+				'Dolabın bir rafını iş kıyafetlerinize ayırmayı önermek ve kalan alanı nasıl paylaşabileceğinizi öğrenmek.',
+				'Misafirler için birbirinize bir gün önceden haber vermeyi önermek ve bunun evden yaptığınız iş görüşmelerini planlamanıza nasıl yardımcı olacağını açıklamak.',
 			],
 			ru: [
-				'Договориться, где чьи вещи',
-				'Обсудить правила: уборку, гостей, деньги',
-				'Отстоять то, что для вас важно',
+				'Предложить выделить одну полку под вашу рабочую одежду и выяснить, как разделить остальное место в шкафу.',
+				'Предложить предупреждать друг друга о гостях за день и объяснить, как это поможет вам планировать рабочие звонки из дома.',
 			],
 		}),
 		trainedSkills: localized({
@@ -720,21 +763,34 @@ export const relationshipsScenarios: AiDialogueScenarioSeedData[] = [
 			ru: 'Например: компания предлагает временное жильё и ждёт ответа до пятницы',
 		}),
 		conversationGoals: localizedList({
-			en: ['Ask about the offer and the country', 'Share your worries', 'Discuss moving together'],
-			es: ['Preguntar por la oferta y el país', 'Contar tus preocupaciones', 'Hablar de mudaros juntos'],
-			fr: ['Vous renseigner sur l’offre et le pays', 'Partager vos inquiétudes', 'Parler de partir à deux'],
+			en: [
+				'Find out how soon the job offer would require a move by asking about the start date and the possibility of working remotely for the first month.',
+				'Explain that you want to finish the semester where you are and suggest a weekly call if your partner moves before then.',
+			],
+			es: [
+				'Averiguar con qué urgencia habría que mudarse, preguntando por la fecha de inicio y por la posibilidad de trabajar a distancia el primer mes.',
+				'Explicar que quieres terminar el semestre donde estás y proponer llamaros una vez a la semana si tu pareja se muda antes.',
+			],
+			fr: [
+				'Savoir sous quel délai l’offre implique un déménagement, en demandant la date de prise de poste et la possibilité de travailler à distance le premier mois.',
+				'Expliquer que vous souhaitez terminer le semestre là où vous êtes et proposer de vous appeler chaque semaine si votre partenaire déménage plus tôt.',
+			],
 			de: [
-				'Nach dem Angebot und dem Land fragen',
-				'Die eigenen Bedenken äußern',
-				'Über einen gemeinsamen Umzug sprechen',
+				'Herausfinden, wie bald für die Stelle ein Umzug nötig wäre, indem Sie nach dem Beginn und der Möglichkeit fragen, im ersten Monat aus der Ferne zu arbeiten.',
+				'Erklären, dass Sie das Semester am jetzigen Ort abschließen möchten, und wöchentliche Telefonate vorschlagen, falls die andere Person früher umzieht.',
 			],
 			it: [
-				'Chiedere dell’offerta e del paese',
-				'Raccontare le tue preoccupazioni',
-				'Parlare di trasferirvi insieme',
+				'Capire quanto sia urgente il trasferimento chiedendo quando inizia il lavoro e se il primo mese si può lavorare a distanza.',
+				'Spiegare che vuoi finire il semestre dove sei e proporre di sentirvi ogni settimana se l’altra persona si trasferisce prima.',
 			],
-			tr: ['Teklifi ve ülkeyi sormak', 'Endişelerinizi paylaşmak', 'Birlikte taşınmayı konuşmak'],
-			ru: ['Расспросить о предложении и стране', 'Рассказать о своих опасениях', 'Обсудить переезд вдвоём'],
+			tr: [
+				'İşe başlama tarihini ve ilk ay uzaktan çalışma olasılığını sorarak teklifin ne kadar erken taşınmayı gerektirdiğini öğrenmek.',
+				'Dönemi bulunduğunuz yerde bitirmek istediğinizi açıklamak ve partneriniz daha erken taşınırsa haftada bir görüşmeyi önermek.',
+			],
+			ru: [
+				'Понять, насколько срочного переезда требует предложение о работе, выяснив дату начала и возможность первого месяца на удалёнке.',
+				'Объяснить, что вы хотите закончить семестр на месте, и предложить еженедельные созвоны на случай, если партнёр переедет раньше.',
+			],
 		}),
 		trainedSkills: localized({
 			en: 'Discuss big decisions, share doubts and be supportive',
@@ -780,32 +836,33 @@ export const relationshipsScenarios: AiDialogueScenarioSeedData[] = [
 			ru: 'Например: аптека рядом закрыта, и партнёр спрашивает, можно ли заказать доставку',
 		}),
 		conversationGoals: localizedList({
-			en: ['Ask how they feel', 'Offer medicine, tea or a doctor', 'Cheer them up and keep them company'],
+			en: [
+				'Find out when the fever started, how your partner has been feeling since then and whether they’d like to contact a doctor.',
+				'Find out whether your partner would prefer some company or quiet time alone so you can offer the support they want right now.',
+			],
 			es: [
-				'Preguntar cómo se encuentra',
-				'Ofrecer una medicina, un té o ir al médico',
-				'Animarle y hacerle compañía',
+				'Averiguar cuándo empezó la fiebre, cómo se ha sentido tu pareja desde entonces y si le gustaría consultar a un médico.',
+				'Averiguar si tu pareja prefiere compañía o un rato de tranquilidad para poder ofrecerle el apoyo que necesita ahora.',
 			],
 			fr: [
-				'Demander comment l’autre se sent',
-				'Proposer un médicament, un thé ou un médecin',
-				'Remonter le moral et tenir compagnie',
+				'Savoir quand la fièvre a commencé, comment votre partenaire se sent depuis et si votre partenaire souhaite contacter un médecin.',
+				'Savoir si votre partenaire préfère de la compagnie ou un moment de calme pour lui proposer le soutien dont il ou elle a besoin.',
 			],
 			de: [
-				'Fragen, wie es geht',
-				'Medizin, Tee oder einen Arztbesuch anbieten',
-				'Aufmuntern und Gesellschaft leisten',
+				'Erfahren, wann das Fieber angefangen hat, wie es der anderen Person seitdem geht und ob sie ärztlichen Rat möchte.',
+				'Herausfinden, ob sich die andere Person gerade Gesellschaft oder Ruhe wünscht, um ihr die passende Unterstützung anzubieten.',
 			],
 			it: [
-				'Chiedere come si sente',
-				'Offrire una medicina, un tè o il medico',
-				'Tirare su il morale e fare compagnia',
+				'Sapere quando è iniziata la febbre, come si sente l’altra persona da allora e se vorrebbe sentire un medico.',
+				'Capire se l’altra persona preferisce un po’ di compagnia o riposare in tranquillità, per offrirle il sostegno di cui ha bisogno.',
 			],
-			tr: ['Nasıl hissettiğini sormak', 'İlaç, çay ya da doktor önermek', 'Moral verip yanında olmak'],
+			tr: [
+				'Partnerinizin ateşinin ne zaman çıktığını, o zamandan beri nasıl hissettiğini ve bir doktora danışmak isteyip istemediğini öğrenmek.',
+				'Partnerinize istediği şekilde destek olmak için yanında birini mi yoksa biraz sessizlik mi istediğini öğrenmek.',
+			],
 			ru: [
-				'Расспросить о самочувствии',
-				'Предложить лекарство, чай или врача',
-				'Подбодрить и составить компанию',
+				'Узнать, когда поднялась температура, как партнёр чувствует себя с тех пор и хочет ли связаться с врачом.',
+				'Выяснить, хочется ли партнёру компании или спокойного отдыха в одиночестве, чтобы предложить поддержку, которая ему сейчас нужна.',
 			],
 		}),
 		trainedSkills: localized({
@@ -853,39 +910,39 @@ export const relationshipsScenarios: AiDialogueScenarioSeedData[] = [
 		}),
 		conversationGoals: localizedList({
 			en: [
-				'Agree and share the responsibilities',
-				'Explain why you are against it',
-				'Suggest fostering a dog first',
+				'Work out how weekday walks could be shared if you were to take the puppy out after seven in the evenings.',
+				'Suggest meeting the puppy at the shelter on Saturday and taking the rest of the weekend to think about how much time you can give it.',
+				'Make the case for holding off on adopting the puppy, explaining that you work late on weekdays and can’t take on its daily care.',
 			],
 			es: [
-				'Aceptar y repartir las responsabilidades',
-				'Explicar por qué estás en contra',
-				'Proponer acoger primero a un perro',
+				'Averiguar cómo podríais repartiros los paseos del cachorro entre semana si tú te encargas de sacarlo después de las siete de la tarde.',
+				'Proponer conocer al cachorro en el refugio el sábado y tomaros el resto del fin de semana para pensar cuánto tiempo podéis dedicarle.',
+				'Intentar convencer a tu pareja de que aplacéis la adopción del cachorro, explicando que trabajas hasta tarde entre semana y no puedes encargarte de sus cuidados diarios.',
 			],
 			fr: [
-				'Accepter et partager les responsabilités',
-				'Expliquer pourquoi vous êtes contre',
-				'Proposer d’abord d’accueillir un chien temporairement',
+				'Voir comment vous pourriez vous répartir les promenades du chiot en semaine, en proposant de vous charger des sorties du soir après 19 h.',
+				'Proposer de rencontrer le chiot au refuge samedi et de prendre le reste du week-end pour réfléchir au temps que vous pourriez lui consacrer.',
+				'Essayer de convaincre votre partenaire de remettre l’adoption du chiot à plus tard en expliquant que vous travaillez tard en semaine et ne pouvez pas vous en occuper tous les jours.',
 			],
 			de: [
-				'Zustimmen und die Aufgaben aufteilen',
-				'Erklären, warum Sie dagegen sind',
-				'Vorschlagen, zuerst einen Pflegehund aufzunehmen',
+				'Herausfinden, wie Sie die Spaziergänge unter der Woche aufteilen könnten, wenn Sie abends nach 19 Uhr mit dem Welpen rausgehen.',
+				'Vorschlagen, den Welpen am Samstag im Tierheim kennenzulernen und sich den Rest des Wochenendes zu nehmen, um zu überlegen, wie viel Zeit Sie ihm widmen können.',
+				'Dafür argumentieren, mit der Adoption des Welpen zu warten, und erklären, dass Sie werktags bis spät arbeiten und sich nicht jeden Tag um ihn kümmern können.',
 			],
 			it: [
-				'Accettare e dividere le responsabilità',
-				'Spiegare perché non sei d’accordo',
-				'Proporre di prendere prima un cane in affido',
+				'Capire come dividervi le passeggiate del cucciolo nei giorni feriali, se puoi portarlo fuori la sera dopo le sette.',
+				'Proporre di conoscere il cucciolo al rifugio sabato e di prendersi il resto del fine settimana per valutare quanto tempo potete dedicargli.',
+				'Cercare di convincere l’altra persona a rimandare l’adozione del cucciolo, spiegando che lavori fino a tardi nei giorni feriali e non puoi occupartene tutti i giorni.',
 			],
 			tr: [
-				'Kabul edip sorumlulukları paylaşmak',
-				'Neden karşı olduğunuzu açıklamak',
-				'Önce geçici olarak bir köpeğe bakmayı önermek',
+				'Akşamları saat yediden sonra köpeği siz gezdirirseniz hafta içindeki yürüyüşleri nasıl paylaşabileceğinizi öğrenmek.',
+				'Cumartesi günü barınakta yavruyla tanışmayı ve hafta sonunun kalanında ona ne kadar zaman ayırabileceğinizi düşünmeyi önermek.',
+				'Hafta içi geç saatlere kadar çalıştığınızı ve yavru köpeğin günlük bakımını üstlenemeyeceğinizi anlatarak partnerinizi şimdilik köpek sahiplenmekten vazgeçirmeye çalışmak.',
 			],
 			ru: [
-				'Согласиться и распределить обязанности',
-				'Объяснить, почему вы против',
-				'Предложить сначала взять собаку на передержку',
+				'Выяснить, как можно разделить прогулки со щенком по будням, если вы готовы брать на себя вечера после семи.',
+				'Предложить познакомиться со щенком в приюте в субботу и взять остаток выходных, чтобы оценить, сколько времени сможете ему уделять.',
+				'Попытаться отговорить партнёра от идеи взять щенка, объяснив, что вы допоздна работаете по будням и не можете взять на себя ежедневный уход.',
 			],
 		}),
 		trainedSkills: localized({
@@ -932,17 +989,34 @@ export const relationshipsScenarios: AiDialogueScenarioSeedData[] = [
 			ru: 'Например: бывший партнёр говорит, что устраивает вечеринку, и просит посоветовать простой рецепт для гостей',
 		}),
 		conversationGoals: localizedList({
-			en: ['Make polite small talk and say goodbye', 'Agree to have a coffee', 'Bring up an old grievance'],
-			es: ['Charlar con educación y despedirte', 'Aceptar tomar un café', 'Sacar un viejo rencor'],
-			fr: [
-				'Échanger quelques politesses et prendre congé',
-				'Accepter de prendre un café',
-				'Revenir sur une vieille rancune',
+			en: [
+				'Find out what your ex is doing now and what has changed in their life since you last met.',
+				'Say you’re glad to see your ex and would like to keep the encounter to a short chat about how you’re both doing now.',
 			],
-			de: ['Höflich plaudern und sich verabschieden', 'Einem Kaffee zustimmen', 'Einen alten Groll ansprechen'],
-			it: ['Fare due chiacchiere cortesi e salutare', 'Accettare un caffè', 'Tirare fuori un vecchio rancore'],
-			tr: ['Kibarca sohbet edip vedalaşmak', 'Kahve içmeyi kabul etmek', 'Eski bir kırgınlığı açmak'],
-			ru: ['Вежливо поболтать и попрощаться', 'Согласиться выпить кофе', 'Вспомнить старую обиду'],
+			es: [
+				'Averiguar a qué se dedica tu expareja ahora y qué ha cambiado en su vida desde la última vez que os visteis.',
+				'Decir que te alegra ver a tu expareja y que te apetece una charla breve sobre cómo os va ahora a los dos.',
+			],
+			fr: [
+				'Découvrir ce que fait votre ex aujourd’hui et ce qui a changé dans sa vie depuis votre dernière rencontre.',
+				'Dire que cela vous fait plaisir de revoir votre ex et que vous souhaitez simplement échanger quelques nouvelles sur vos vies actuelles.',
+			],
+			de: [
+				'Erfahren, was die andere Person heute macht und was sich seit Ihrem letzten Treffen in ihrem Leben verändert hat.',
+				'Sagen, dass Sie sich über das Wiedersehen freuen und sich gern kurz darüber unterhalten möchten, wie es Ihnen beiden heute geht.',
+			],
+			it: [
+				'Scoprire che cosa fa adesso la persona con cui stavi e che cosa è cambiato nella sua vita dall’ultima volta che vi siete visti.',
+				'Dire che ti fa piacere rivedere l’altra persona e che preferisci scambiare due parole su come vi vanno le cose adesso.',
+			],
+			tr: [
+				'Eski partnerinizin şu anda ne yaptığını ve son görüşmenizden beri hayatında nelerin değiştiğini öğrenmek.',
+				'Eski partnerinizi gördüğünüze sevindiğinizi ve buluşmayı ikinizin de şu anda nasıl olduğuna dair kısa bir sohbetle sınırlamak istediğinizi söylemek.',
+			],
+			ru: [
+				'Узнать, чем бывший партнёр сейчас занимается и что изменилось в его жизни с вашей последней встречи.',
+				'Сказать, что вы рады встрече и хотите ограничиться коротким разговором о том, как у каждого сейчас дела.',
+			],
 		}),
 		trainedSkills: localized({
 			en: 'Make small talk in an awkward situation and talk about how your life has changed',
@@ -989,39 +1063,39 @@ export const relationshipsScenarios: AiDialogueScenarioSeedData[] = [
 		}),
 		conversationGoals: localizedList({
 			en: [
-				'Lend the money and agree on when it will be paid back',
-				'Say no gently without hurting the friendship',
-				'Ask what happened and help in another way',
+				'Find out whether €50 would help your friend and what date they could realistically pay it back.',
+				'Explain that you have set your money aside for rent and offer to work out together which expenses your friend could put off until after the end of the month.',
+				'Politely turn down your friend’s request and explain that you don’t lend money to anyone because you don’t want debts to strain your personal relationships.',
 			],
 			es: [
-				'Prestarle el dinero y acordar cuándo lo devolverá',
-				'Decir que no con tacto sin estropear la amistad',
-				'Preguntar qué ha pasado y ayudar de otra forma',
+				'Averiguar si 50 euros le servirían a tu amigo y en qué fecha podría devolvértelos de manera realista.',
+				'Explicar que has reservado el dinero para el alquiler y ofrecerte a ver juntos qué gastos puede aplazar hasta después de fin de mes.',
+				'Rechazar con tacto la petición de tu amigo y explicar que no le prestas dinero a nadie para evitar que las deudas compliquen tus relaciones personales.',
 			],
 			fr: [
-				'Prêter l’argent et convenir d’une date de remboursement',
-				'Refuser gentiment sans abîmer l’amitié',
-				'Demander ce qui se passe et aider autrement',
+				'Savoir si 50 euros aideraient votre ami et à quelle date il pourrait réellement vous les rendre.',
+				'Expliquer que vous avez mis l’argent de côté pour le loyer et proposer de voir ensemble quelles dépenses votre ami pourrait repousser au mois prochain.',
+				'Décliner poliment la demande de votre ami et expliquer que vous ne prêtez d’argent à personne pour éviter que les dettes compliquent vos relations personnelles.',
 			],
 			de: [
-				'Das Geld leihen und die Rückzahlung vereinbaren',
-				'Behutsam ablehnen, ohne die Freundschaft zu belasten',
-				'Fragen, was passiert ist, und anders helfen',
+				'Herausfinden, ob Ihrem Freund 50 Euro helfen würden und wann er sie realistischerweise zurückzahlen könnte.',
+				'Erklären, dass Sie Ihr Geld für die Miete zurückgelegt haben, und anbieten, gemeinsam zu überlegen, welche Ausgaben bis nach Monatsende warten können.',
+				'Die Bitte Ihres Freundes höflich ablehnen und erklären, dass Sie grundsätzlich niemandem Geld leihen, damit Schulden Ihre persönlichen Beziehungen nicht belasten.',
 			],
 			it: [
-				'Prestare i soldi e concordare quando li restituirà',
-				'Dire di no con tatto senza rovinare l’amicizia',
-				'Chiedere cosa è successo e aiutare in un altro modo',
+				'Capire se 50 euro aiuterebbero il tuo amico e in quale data potrebbe realisticamente restituirteli.',
+				'Spiegare che hai messo da parte i soldi per l’affitto e proporti di capire insieme quali spese il tuo amico può rimandare al mese prossimo.',
+				'Rifiutare con garbo la richiesta del tuo amico e spiegare che non presti soldi a nessuno per evitare che i debiti complichino i rapporti personali.',
 			],
 			tr: [
-				'Borç verip ne zaman ödeneceğinde anlaşmak',
-				'Arkadaşlığı bozmadan nazikçe reddetmek',
-				'Ne olduğunu sorup başka şekilde yardım etmek',
+				'50 avronun arkadaşınızın işine yarayıp yaramayacağını ve bu parayı hangi tarihte geri ödeyebileceğini öğrenmek.',
+				'Paranızı kiraya ayırdığınızı açıklamak ve arkadaşınızın hangi harcamaları gelecek aya erteleyebileceğini birlikte değerlendirmeyi önermek.',
+				'Arkadaşınızın isteğini kibarca reddetmek ve borçların kişisel ilişkilerinizi zorlaştırmaması için kimseye borç para vermediğinizi açıklamak.',
 			],
 			ru: [
-				'Дать в долг и договориться о сроке',
-				'Мягко отказать, не испортив отношения',
-				'Расспросить, что случилось, и помочь иначе',
+				'Выяснить, помогут ли другу 50 евро и к какой дате он сможет их вернуть.',
+				'Объяснить, что деньги отложены на аренду, и предложить другу вместе посмотреть, какие расходы можно отложить до следующего месяца.',
+				'Вежливо отказать другу и объяснить, что вы никому не даёте в долг, чтобы деньги не осложняли личные отношения.',
 			],
 		}),
 		trainedSkills: localized({
