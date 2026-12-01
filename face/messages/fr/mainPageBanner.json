@@ -25,32 +25,32 @@
   },
   "scenes": {
     "en": {
-      "place": "Café à Londres · soir",
-      "alt": "Un jeune homme, un café à la main, discute avec une barista dans un café chaleureux"
+      "place": "Café à Bristol · soirée pluvieuse",
+      "alt": "Une cliente en imperméable discute avec un barista au comptoir"
     },
     "de": {
-      "place": "Marché de Noël à Nuremberg · soir",
-      "alt": "Un jeune homme achète du vin chaud à une vendeuse sur un marché de Noël"
+      "place": "Métro de Berlin",
+      "alt": "Un voyageur demande à une agente du métro où changer de ligne"
     },
     "fr": {
       "place": "Quais de Seine à Paris · matin",
-      "alt": "Un jeune homme discute avec un bouquiniste sur les quais de Seine"
+      "alt": "Une cliente demande des cartes postales anciennes à un bouquiniste des quais de Seine"
     },
     "it": {
       "place": "Marché à Rome · midi",
-      "alt": "Une marchande d'un marché romain tend un citron à un jeune homme"
+      "alt": "Un client demande à une marchande de peser des citrons sur un marché à Rome"
     },
     "es": {
-      "place": "Patio à Séville · coucher du soleil",
-      "alt": "La propriétaire d'une maison d'hôtes remet une clé à un jeune homme dans un patio"
+      "place": "Boutique de chaussures à Valence · après-midi",
+      "alt": "Une cliente essaie des espadrilles et demande la pointure au-dessus"
     },
     "tr": {
-      "place": "Grand Bazar d'Istanbul · jour",
-      "alt": "Un vendeur de lampes du bazar offre du thé à un jeune homme"
+      "place": "Mosquée bleue d'Istanbul · après-midi",
+      "alt": "Une visiteuse discute avec un agent à l'entrée de la mosquée bleue"
     },
     "ru": {
       "place": "Train Moscou — Saint-Pétersbourg · nuit",
-      "alt": "Une voyageuse dans un compartiment de train pose devant un jeune homme un verre de thé dans un porte-verre en métal"
+      "alt": "Une agente de bord sert à une passagère du thé dans un verre muni d'un porte-verre en métal"
     }
   }
 }
