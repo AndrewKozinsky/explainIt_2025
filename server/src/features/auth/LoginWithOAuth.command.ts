@@ -49,7 +49,11 @@ export class LoginWithOAuthHandler implements ICommandHandler<LoginWithOAuthComm
 	async execute(command: LoginWithOAuthCommand) {
 		const { request, loginWithOAuthInput, clientIP, clientName, overrideDataFromProvider } = command.input
 
-		const { email } = await this.getUserDataFromOAuthCode(loginWithOAuthInput, overrideDataFromProvider)
+		const { email } = await this.getUserDataFromOAuthCode(
+			loginWithOAuthInput,
+			overrideDataFromProvider,
+			request.headers.origin,
+		)
 
 		const user = await this.userRepository.getUserByEmail(email)
 
@@ -84,6 +88,7 @@ export class LoginWithOAuthHandler implements ICommandHandler<LoginWithOAuthComm
 	async getUserDataFromOAuthCode(
 		loginWithOAuthInput: LoginWithOAuthInput,
 		overrideDataFromProvider?: UserDataFromProvider,
+		requestOrigin?: string,
 	): Promise<UserDataFromProvider> {
 		if (overrideDataFromProvider) {
 			return overrideDataFromProvider
@@ -91,7 +96,7 @@ export class LoginWithOAuthHandler implements ICommandHandler<LoginWithOAuthComm
 
 		const { code, providerType } = loginWithOAuthInput
 
-		let accessToken = await this.getAccessToken(code, providerType)
+		let accessToken = await this.getAccessToken(code, providerType, requestOrigin)
 
 		if (!accessToken) {
 			throw new CustomError(errorMessage.cannotGetAccessTokenForOAuthProvider, ErrorStatusCode.BadRequest_400)
@@ -109,10 +114,10 @@ export class LoginWithOAuthHandler implements ICommandHandler<LoginWithOAuthComm
 		return userData
 	}
 
-	async getAccessToken(code: string, providerType: OAuthProviderType) {
+	async getAccessToken(code: string, providerType: OAuthProviderType, requestOrigin?: string) {
 		const getAccessTokenMapper: Record<OAuthProviderType, (code: string) => Promise<null | string>> = {
 			github: this.getAccessTokenForGitHub.bind(this),
-			google: this.getAccessTokenForGoogle.bind(this),
+			google: (code) => this.getAccessTokenForGoogle(code, requestOrigin),
 			yandex: this.getAccessTokenForYandex.bind(this),
 		}
 
@@ -141,21 +146,41 @@ export class LoginWithOAuthHandler implements ICommandHandler<LoginWithOAuthComm
 		return getGitHubAccessTokenResp.data.access_token
 	}
 
-	async getAccessTokenForGoogle(code: string) {
-		const { clientId, clientSecret, redirectUrl } = this.mainConfigService.get().oauth.google
-		const requestUrl = `https://www.googleapis.com/oauth2/v4/token?client_id=${clientId}&client_secret=${clientSecret}&code=${code}&grant_type=authorization_code&redirect_uri=${redirectUrl}`
+	async getAccessTokenForGoogle(code: string, requestOrigin?: string) {
+		const { oauth, site } = this.mainConfigService.get()
+		const { clientId, clientSecret, redirectUrl } = oauth.google
+		const redirectUri = this.getGoogleRedirectUri(site.domainRootWithProtocol, redirectUrl, requestOrigin)
+		if (!redirectUri || !clientId || !clientSecret) return null
 
-		const getGoogleAccessTokenResp = await axios.post(
-			requestUrl,
-			{},
-			{
-				headers: {
-					Accept: 'application/json',
-				},
-			},
-		)
+		const data = new URLSearchParams({
+			client_id: clientId,
+			client_secret: clientSecret,
+			code,
+			grant_type: 'authorization_code',
+			redirect_uri: redirectUri,
+		})
+		const getGoogleAccessTokenResp = await axios.post('https://oauth2.googleapis.com/token', data)
 
 		return getGoogleAccessTokenResp.data.access_token
+	}
+
+	private getGoogleRedirectUri(siteUrl: string, legacyRedirectUrl?: string, requestOrigin?: string) {
+		const siteOrigin = new URL(siteUrl)
+		const callbackPath = '/auth/oauth/google-verification-code'
+		if (requestOrigin === undefined) {
+			return legacyRedirectUrl || new URL(callbackPath, siteOrigin).href
+		}
+
+		const origin = URL.parse(requestOrigin)
+		if (!origin || origin.origin !== requestOrigin || origin.protocol !== siteOrigin.protocol) return null
+
+		const isLoopback = ['localhost', '127.0.0.1', '[::1]'].includes(siteOrigin.hostname)
+		const validHost = isLoopback
+			? origin.hostname === siteOrigin.hostname
+			: origin.hostname === siteOrigin.hostname || origin.hostname === `www.${siteOrigin.hostname}`
+		if (!validHost || (!isLoopback && origin.port !== siteOrigin.port)) return null
+
+		return new URL(callbackPath, origin).href
 	}
 
 	async getAccessTokenForYandex(code: string) {

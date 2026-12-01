@@ -155,7 +155,6 @@ export class MainConfigService {
 			oauth: {
 				github: {
 					clientId: enVariables.oauth.github.clientId,
-					redirectUrl: enVariables.oauth.github.redirectUrl,
 					clientSecret: enVariables.oauth.github.clientSecret,
 				},
 				google: {
@@ -273,7 +272,6 @@ export class MainConfigService {
 			oauth: {
 				github: {
 					clientId: this.configService.get<string>('NEXT_PUBLIC_OAUTH_GITHUB_CLIENT_ID'),
-					redirectUrl: this.configService.get<string>('NEXT_PUBLIC_OAUTH_GITHUB_REDIRECT_URL'),
 					clientSecret: this.configService.get<string>('OAUTH_GITHUB_CLIENT_SECRET'),
 				},
 				google: {

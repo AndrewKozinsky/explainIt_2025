@@ -32,22 +32,18 @@ export const pageUrls = {
 			path: '/auth/resend-confirmation-letter',
 		},
 		oauth: {
-			github: {
-				getPermissions(input: { clientId: string; redirectUri: string; state: string }) {
-					return {
-						nameKey: 'oauthGithub' as const satisfies PageNameKey,
-						path: `https://github.com/login/oauth/authorize?client_id=${input.clientId}&response_type=code&scope=user&redirect_uri=${input.redirectUri}&state=${input.state}`,
-					}
-				},
-			},
-			google: {
-				getPermissions(input: { clientId: string; redirectUri: string; state: string }) {
-					return {
-						nameKey: 'oauthGoogle' as const satisfies PageNameKey,
-						path: `https://accounts.google.com/o/oauth2/v2/auth?client_id=${input.clientId}&response_type=code&scope=email profile&redirect_uri=${input.redirectUri}&state=${input.state}`,
-					}
-				},
-			},
+			github: createOAuthProviderUrls({
+				nameKey: 'oauthGithub',
+				authorizationUrl: 'https://github.com/login/oauth/authorize',
+				callbackPath: '/auth/oauth/github-verification-code',
+				scope: 'user',
+			}),
+			google: createOAuthProviderUrls({
+				nameKey: 'oauthGoogle',
+				authorizationUrl: 'https://accounts.google.com/o/oauth2/v2/auth',
+				callbackPath: '/auth/oauth/google-verification-code',
+				scope: 'email profile',
+			}),
 			yandex: {
 				getPermissions(input: { clientId: string; redirectUri: string; state: string }) {
 					return {
@@ -126,6 +122,31 @@ export const pageUrls = {
 			path: '/docs/content-use-policy',
 		},
 	},
+}
+
+function createOAuthProviderUrls<NameKey extends PageNameKey>(config: {
+	nameKey: NameKey
+	authorizationUrl: string
+	callbackPath: string
+	scope: string
+}) {
+	return {
+		getPermissions(input: { clientId: string; origin: string; state: string }) {
+			const redirectUri = new URL(config.callbackPath, input.origin)
+			const params = new URLSearchParams({
+				client_id: input.clientId,
+				response_type: 'code',
+				scope: config.scope,
+				redirect_uri: redirectUri.href,
+				state: input.state,
+			})
+
+			return {
+				nameKey: config.nameKey,
+				path: `${config.authorizationUrl}?${params}`,
+			}
+		},
+	}
 }
 
 /** Добавляет языковой префикс к пути: localizePath('en', '/books') → '/en/books' */

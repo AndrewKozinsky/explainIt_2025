@@ -170,6 +170,41 @@ docker/
 
 6. Перегенерировать docker-compose файлы.
 
+## Вход через GitHub
+
+Кнопка GitHub формирует `redirect_uri` из протокола, домена и порта открытого сайта и пути
+`/auth/oauth/github-verification-code`. Языковой префикс добавляет next-intl при возврате на сайт.
+Переменную `NEXT_PUBLIC_OAUTH_GITHUB_REDIRECT_URL` можно удалить из env-файлов.
+
+В настройках OAuth App с соответствующим `NEXT_PUBLIC_OAUTH_GITHUB_CLIENT_ID`
+добавьте адрес каждого домена, на котором доступен вход. [GitHub поддерживает несколько callback URL в одном OAuth App](https://github.blog/changelog/2026-08-14-multiple-redirect-uris-and-token-refresh-for-oauth-apps/).
+
+| Развёртывание | Authorization callback URL |
+|---------------|----------------------------|
+| Международный сайт | `https://immersia.site/auth/oauth/github-verification-code` |
+| Российский сайт, при запуске | `https://explainit.ru/auth/oauth/github-verification-code` |
+
+Если вход доступен на `www`, домене dev-окружения или локальном адресе, для каждого такого
+адреса добавьте callback с тем же протоколом, хостом и портом, что и у страницы входа.
+
+## Вход через Google
+
+Кнопка Google формирует callback от адреса открытого сайта. При обмене кода сервер использует
+тот же callback по заголовку `Origin` и сверяет его с доменом своего региона. Для браузерного
+входа настройка `NEXT_PUBLIC_OAUTH_GOOGLE_REDIRECT_URL` больше не нужна. Сервер учитывает её
+как резервный адрес для старых вызовов API без `Origin`.
+
+В Google Cloud Console в разделе **Authorized redirect URIs** OAuth-клиента с соответствующим
+`NEXT_PUBLIC_OAUTH_GOOGLE_CLIENT_ID` зарегистрируйте адреса используемых развёртываний.
+Языковой префикс добавляет next-intl при возврате на сайт. [Документация Google](https://developers.google.com/identity/protocols/oauth2/web-server).
+
+| Развёртывание | Authorized redirect URI |
+|---------------|-------------------------|
+| Международный сайт | `https://immersia.site/auth/oauth/google-verification-code` |
+| Российский сайт, при запуске | `https://explainit.ru/auth/oauth/google-verification-code` |
+
+Для `www`, dev-окружения и локального запуска действуют те же правила для протокола, хоста и порта.
+
 ## GitHub Secrets
 
 Для каждого сервера используются секреты:
