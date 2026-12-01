@@ -80,12 +80,12 @@ export type PrismaVersion = {
 }
 
 /**
- * Prisma Client JS version: 7.8.0
- * Query Engine version: 3c6e192761c0362d496ed980de936e2f3cebcd3a
+ * Prisma Client JS version: 7.10.1
+ * Query Engine version: d1b3f377ca835d73fd50954a5e22128b9ebdd6b8
  */
 export const prismaVersion: PrismaVersion = {
-  client: "7.8.0",
-  engine: "3c6e192761c0362d496ed980de936e2f3cebcd3a"
+  client: "7.10.1",
+  engine: "d1b3f377ca835d73fd50954a5e22128b9ebdd6b8"
 }
 
 /**
@@ -156,6 +156,19 @@ export type Subset<T, U> = {
 };
 
 /**
+ * Resolved type of the argument passed to the `PrismaClient` constructor.
+ *
+ * When called without a narrower options type (the common case), this resolves
+ * to `PrismaClientOptions` directly, which produces a clear TypeScript error
+ * message (`not assignable to parameter of type 'PrismaClientOptions'`) when
+ * the argument is missing or incomplete. When the user supplies a narrower
+ * options type (e.g. via a literal), it falls back to `Subset` to keep
+ * filtering out unknown properties.
+ */
+export type PrismaClientConstructorArgs<Options extends PrismaClientOptions> =
+  [PrismaClientOptions] extends [Options] ? PrismaClientOptions : Subset<Options, PrismaClientOptions>;
+
+/**
  * SelectSubset
  * @desc From `T` pick properties that exist in `U`. Simple version of Intersection.
  * Additionally, it validates, if both select and include are present. If the case, it errors.
@@ -187,7 +200,7 @@ type Without<T, U> = { [P in Exclude<keyof T, keyof U>]?: never };
 export type XOR<T, U> =
   T extends object ?
   U extends object ?
-    (Without<T, U> & U) | (Without<U, T> & T)
+    ((Without<T, U> & U) | (Without<U, T> & T)) & object
   : U : T
 
 
@@ -385,8 +398,6 @@ type FieldRefInputType<Model, FieldType> = Model extends never ? never : FieldRe
 
 export const ModelName = {
   User: 'User',
-  UserBalanceTransaction: 'UserBalanceTransaction',
-  Payment: 'Payment',
   Book: 'Book',
   BookChapter: 'BookChapter',
   Video: 'Video',
@@ -399,9 +410,19 @@ export const ModelName = {
   UniversalTranscription: 'UniversalTranscription',
   UniversalAudioPronunciation: 'UniversalAudioPronunciation',
   UniversalPhraseTranslation: 'UniversalPhraseTranslation',
+  WordSense: 'WordSense',
   SentenceChatThread: 'SentenceChatThread',
   SentenceChatMessage: 'SentenceChatMessage',
-  Flashcard: 'Flashcard'
+  AiDialogueScenarioGroup: 'AiDialogueScenarioGroup',
+  AiDialogueScenario: 'AiDialogueScenario',
+  AiDialogue: 'AiDialogue',
+  AiDialogueMessage: 'AiDialogueMessage',
+  AiDialogueCharacter: 'AiDialogueCharacter',
+  AiDialogueImage: 'AiDialogueImage',
+  ImageGenerationJob: 'ImageGenerationJob',
+  ImageGenerationOutbox: 'ImageGenerationOutbox',
+  AiDialogueVoice: 'AiDialogueVoice',
+  AiDialogueAudio: 'AiDialogueAudio'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -417,7 +438,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "user" | "userBalanceTransaction" | "payment" | "book" | "bookChapter" | "video" | "sentence" | "sentenceTranslation" | "sentencePhraseTranslation" | "subtitle" | "subtitleSentenceInit" | "universalPhrase" | "universalTranscription" | "universalAudioPronunciation" | "universalPhraseTranslation" | "sentenceChatThread" | "sentenceChatMessage" | "flashcard"
+    modelProps: "user" | "book" | "bookChapter" | "video" | "sentence" | "sentenceTranslation" | "sentencePhraseTranslation" | "subtitle" | "subtitleSentenceInit" | "universalPhrase" | "universalTranscription" | "universalAudioPronunciation" | "universalPhraseTranslation" | "wordSense" | "sentenceChatThread" | "sentenceChatMessage" | "aiDialogueScenarioGroup" | "aiDialogueScenario" | "aiDialogue" | "aiDialogueMessage" | "aiDialogueCharacter" | "aiDialogueImage" | "imageGenerationJob" | "imageGenerationOutbox" | "aiDialogueVoice" | "aiDialogueAudio"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -492,154 +513,6 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         count: {
           args: Prisma.UserCountArgs<ExtArgs>
           result: runtime.Types.Utils.Optional<Prisma.UserCountAggregateOutputType> | number
-        }
-      }
-    }
-    UserBalanceTransaction: {
-      payload: Prisma.$UserBalanceTransactionPayload<ExtArgs>
-      fields: Prisma.UserBalanceTransactionFieldRefs
-      operations: {
-        findUnique: {
-          args: Prisma.UserBalanceTransactionFindUniqueArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$UserBalanceTransactionPayload> | null
-        }
-        findUniqueOrThrow: {
-          args: Prisma.UserBalanceTransactionFindUniqueOrThrowArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$UserBalanceTransactionPayload>
-        }
-        findFirst: {
-          args: Prisma.UserBalanceTransactionFindFirstArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$UserBalanceTransactionPayload> | null
-        }
-        findFirstOrThrow: {
-          args: Prisma.UserBalanceTransactionFindFirstOrThrowArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$UserBalanceTransactionPayload>
-        }
-        findMany: {
-          args: Prisma.UserBalanceTransactionFindManyArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$UserBalanceTransactionPayload>[]
-        }
-        create: {
-          args: Prisma.UserBalanceTransactionCreateArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$UserBalanceTransactionPayload>
-        }
-        createMany: {
-          args: Prisma.UserBalanceTransactionCreateManyArgs<ExtArgs>
-          result: BatchPayload
-        }
-        createManyAndReturn: {
-          args: Prisma.UserBalanceTransactionCreateManyAndReturnArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$UserBalanceTransactionPayload>[]
-        }
-        delete: {
-          args: Prisma.UserBalanceTransactionDeleteArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$UserBalanceTransactionPayload>
-        }
-        update: {
-          args: Prisma.UserBalanceTransactionUpdateArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$UserBalanceTransactionPayload>
-        }
-        deleteMany: {
-          args: Prisma.UserBalanceTransactionDeleteManyArgs<ExtArgs>
-          result: BatchPayload
-        }
-        updateMany: {
-          args: Prisma.UserBalanceTransactionUpdateManyArgs<ExtArgs>
-          result: BatchPayload
-        }
-        updateManyAndReturn: {
-          args: Prisma.UserBalanceTransactionUpdateManyAndReturnArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$UserBalanceTransactionPayload>[]
-        }
-        upsert: {
-          args: Prisma.UserBalanceTransactionUpsertArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$UserBalanceTransactionPayload>
-        }
-        aggregate: {
-          args: Prisma.UserBalanceTransactionAggregateArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.AggregateUserBalanceTransaction>
-        }
-        groupBy: {
-          args: Prisma.UserBalanceTransactionGroupByArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.UserBalanceTransactionGroupByOutputType>[]
-        }
-        count: {
-          args: Prisma.UserBalanceTransactionCountArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.UserBalanceTransactionCountAggregateOutputType> | number
-        }
-      }
-    }
-    Payment: {
-      payload: Prisma.$PaymentPayload<ExtArgs>
-      fields: Prisma.PaymentFieldRefs
-      operations: {
-        findUnique: {
-          args: Prisma.PaymentFindUniqueArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$PaymentPayload> | null
-        }
-        findUniqueOrThrow: {
-          args: Prisma.PaymentFindUniqueOrThrowArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$PaymentPayload>
-        }
-        findFirst: {
-          args: Prisma.PaymentFindFirstArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$PaymentPayload> | null
-        }
-        findFirstOrThrow: {
-          args: Prisma.PaymentFindFirstOrThrowArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$PaymentPayload>
-        }
-        findMany: {
-          args: Prisma.PaymentFindManyArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$PaymentPayload>[]
-        }
-        create: {
-          args: Prisma.PaymentCreateArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$PaymentPayload>
-        }
-        createMany: {
-          args: Prisma.PaymentCreateManyArgs<ExtArgs>
-          result: BatchPayload
-        }
-        createManyAndReturn: {
-          args: Prisma.PaymentCreateManyAndReturnArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$PaymentPayload>[]
-        }
-        delete: {
-          args: Prisma.PaymentDeleteArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$PaymentPayload>
-        }
-        update: {
-          args: Prisma.PaymentUpdateArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$PaymentPayload>
-        }
-        deleteMany: {
-          args: Prisma.PaymentDeleteManyArgs<ExtArgs>
-          result: BatchPayload
-        }
-        updateMany: {
-          args: Prisma.PaymentUpdateManyArgs<ExtArgs>
-          result: BatchPayload
-        }
-        updateManyAndReturn: {
-          args: Prisma.PaymentUpdateManyAndReturnArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$PaymentPayload>[]
-        }
-        upsert: {
-          args: Prisma.PaymentUpsertArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$PaymentPayload>
-        }
-        aggregate: {
-          args: Prisma.PaymentAggregateArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.AggregatePayment>
-        }
-        groupBy: {
-          args: Prisma.PaymentGroupByArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.PaymentGroupByOutputType>[]
-        }
-        count: {
-          args: Prisma.PaymentCountArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.PaymentCountAggregateOutputType> | number
         }
       }
     }
@@ -1531,6 +1404,80 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    WordSense: {
+      payload: Prisma.$WordSensePayload<ExtArgs>
+      fields: Prisma.WordSenseFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.WordSenseFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$WordSensePayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.WordSenseFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$WordSensePayload>
+        }
+        findFirst: {
+          args: Prisma.WordSenseFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$WordSensePayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.WordSenseFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$WordSensePayload>
+        }
+        findMany: {
+          args: Prisma.WordSenseFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$WordSensePayload>[]
+        }
+        create: {
+          args: Prisma.WordSenseCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$WordSensePayload>
+        }
+        createMany: {
+          args: Prisma.WordSenseCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.WordSenseCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$WordSensePayload>[]
+        }
+        delete: {
+          args: Prisma.WordSenseDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$WordSensePayload>
+        }
+        update: {
+          args: Prisma.WordSenseUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$WordSensePayload>
+        }
+        deleteMany: {
+          args: Prisma.WordSenseDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.WordSenseUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.WordSenseUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$WordSensePayload>[]
+        }
+        upsert: {
+          args: Prisma.WordSenseUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$WordSensePayload>
+        }
+        aggregate: {
+          args: Prisma.WordSenseAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateWordSense>
+        }
+        groupBy: {
+          args: Prisma.WordSenseGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.WordSenseGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.WordSenseCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.WordSenseCountAggregateOutputType> | number
+        }
+      }
+    }
     SentenceChatThread: {
       payload: Prisma.$SentenceChatThreadPayload<ExtArgs>
       fields: Prisma.SentenceChatThreadFieldRefs
@@ -1679,77 +1626,743 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
-    Flashcard: {
-      payload: Prisma.$FlashcardPayload<ExtArgs>
-      fields: Prisma.FlashcardFieldRefs
+    AiDialogueScenarioGroup: {
+      payload: Prisma.$AiDialogueScenarioGroupPayload<ExtArgs>
+      fields: Prisma.AiDialogueScenarioGroupFieldRefs
       operations: {
         findUnique: {
-          args: Prisma.FlashcardFindUniqueArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$FlashcardPayload> | null
+          args: Prisma.AiDialogueScenarioGroupFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AiDialogueScenarioGroupPayload> | null
         }
         findUniqueOrThrow: {
-          args: Prisma.FlashcardFindUniqueOrThrowArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$FlashcardPayload>
+          args: Prisma.AiDialogueScenarioGroupFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AiDialogueScenarioGroupPayload>
         }
         findFirst: {
-          args: Prisma.FlashcardFindFirstArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$FlashcardPayload> | null
+          args: Prisma.AiDialogueScenarioGroupFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AiDialogueScenarioGroupPayload> | null
         }
         findFirstOrThrow: {
-          args: Prisma.FlashcardFindFirstOrThrowArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$FlashcardPayload>
+          args: Prisma.AiDialogueScenarioGroupFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AiDialogueScenarioGroupPayload>
         }
         findMany: {
-          args: Prisma.FlashcardFindManyArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$FlashcardPayload>[]
+          args: Prisma.AiDialogueScenarioGroupFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AiDialogueScenarioGroupPayload>[]
         }
         create: {
-          args: Prisma.FlashcardCreateArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$FlashcardPayload>
+          args: Prisma.AiDialogueScenarioGroupCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AiDialogueScenarioGroupPayload>
         }
         createMany: {
-          args: Prisma.FlashcardCreateManyArgs<ExtArgs>
+          args: Prisma.AiDialogueScenarioGroupCreateManyArgs<ExtArgs>
           result: BatchPayload
         }
         createManyAndReturn: {
-          args: Prisma.FlashcardCreateManyAndReturnArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$FlashcardPayload>[]
+          args: Prisma.AiDialogueScenarioGroupCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AiDialogueScenarioGroupPayload>[]
         }
         delete: {
-          args: Prisma.FlashcardDeleteArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$FlashcardPayload>
+          args: Prisma.AiDialogueScenarioGroupDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AiDialogueScenarioGroupPayload>
         }
         update: {
-          args: Prisma.FlashcardUpdateArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$FlashcardPayload>
+          args: Prisma.AiDialogueScenarioGroupUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AiDialogueScenarioGroupPayload>
         }
         deleteMany: {
-          args: Prisma.FlashcardDeleteManyArgs<ExtArgs>
+          args: Prisma.AiDialogueScenarioGroupDeleteManyArgs<ExtArgs>
           result: BatchPayload
         }
         updateMany: {
-          args: Prisma.FlashcardUpdateManyArgs<ExtArgs>
+          args: Prisma.AiDialogueScenarioGroupUpdateManyArgs<ExtArgs>
           result: BatchPayload
         }
         updateManyAndReturn: {
-          args: Prisma.FlashcardUpdateManyAndReturnArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$FlashcardPayload>[]
+          args: Prisma.AiDialogueScenarioGroupUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AiDialogueScenarioGroupPayload>[]
         }
         upsert: {
-          args: Prisma.FlashcardUpsertArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$FlashcardPayload>
+          args: Prisma.AiDialogueScenarioGroupUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AiDialogueScenarioGroupPayload>
         }
         aggregate: {
-          args: Prisma.FlashcardAggregateArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.AggregateFlashcard>
+          args: Prisma.AiDialogueScenarioGroupAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateAiDialogueScenarioGroup>
         }
         groupBy: {
-          args: Prisma.FlashcardGroupByArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.FlashcardGroupByOutputType>[]
+          args: Prisma.AiDialogueScenarioGroupGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AiDialogueScenarioGroupGroupByOutputType>[]
         }
         count: {
-          args: Prisma.FlashcardCountArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.FlashcardCountAggregateOutputType> | number
+          args: Prisma.AiDialogueScenarioGroupCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AiDialogueScenarioGroupCountAggregateOutputType> | number
+        }
+      }
+    }
+    AiDialogueScenario: {
+      payload: Prisma.$AiDialogueScenarioPayload<ExtArgs>
+      fields: Prisma.AiDialogueScenarioFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.AiDialogueScenarioFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AiDialogueScenarioPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.AiDialogueScenarioFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AiDialogueScenarioPayload>
+        }
+        findFirst: {
+          args: Prisma.AiDialogueScenarioFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AiDialogueScenarioPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.AiDialogueScenarioFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AiDialogueScenarioPayload>
+        }
+        findMany: {
+          args: Prisma.AiDialogueScenarioFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AiDialogueScenarioPayload>[]
+        }
+        create: {
+          args: Prisma.AiDialogueScenarioCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AiDialogueScenarioPayload>
+        }
+        createMany: {
+          args: Prisma.AiDialogueScenarioCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.AiDialogueScenarioCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AiDialogueScenarioPayload>[]
+        }
+        delete: {
+          args: Prisma.AiDialogueScenarioDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AiDialogueScenarioPayload>
+        }
+        update: {
+          args: Prisma.AiDialogueScenarioUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AiDialogueScenarioPayload>
+        }
+        deleteMany: {
+          args: Prisma.AiDialogueScenarioDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.AiDialogueScenarioUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.AiDialogueScenarioUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AiDialogueScenarioPayload>[]
+        }
+        upsert: {
+          args: Prisma.AiDialogueScenarioUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AiDialogueScenarioPayload>
+        }
+        aggregate: {
+          args: Prisma.AiDialogueScenarioAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateAiDialogueScenario>
+        }
+        groupBy: {
+          args: Prisma.AiDialogueScenarioGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AiDialogueScenarioGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.AiDialogueScenarioCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AiDialogueScenarioCountAggregateOutputType> | number
+        }
+      }
+    }
+    AiDialogue: {
+      payload: Prisma.$AiDialoguePayload<ExtArgs>
+      fields: Prisma.AiDialogueFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.AiDialogueFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AiDialoguePayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.AiDialogueFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AiDialoguePayload>
+        }
+        findFirst: {
+          args: Prisma.AiDialogueFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AiDialoguePayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.AiDialogueFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AiDialoguePayload>
+        }
+        findMany: {
+          args: Prisma.AiDialogueFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AiDialoguePayload>[]
+        }
+        create: {
+          args: Prisma.AiDialogueCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AiDialoguePayload>
+        }
+        createMany: {
+          args: Prisma.AiDialogueCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.AiDialogueCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AiDialoguePayload>[]
+        }
+        delete: {
+          args: Prisma.AiDialogueDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AiDialoguePayload>
+        }
+        update: {
+          args: Prisma.AiDialogueUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AiDialoguePayload>
+        }
+        deleteMany: {
+          args: Prisma.AiDialogueDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.AiDialogueUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.AiDialogueUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AiDialoguePayload>[]
+        }
+        upsert: {
+          args: Prisma.AiDialogueUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AiDialoguePayload>
+        }
+        aggregate: {
+          args: Prisma.AiDialogueAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateAiDialogue>
+        }
+        groupBy: {
+          args: Prisma.AiDialogueGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AiDialogueGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.AiDialogueCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AiDialogueCountAggregateOutputType> | number
+        }
+      }
+    }
+    AiDialogueMessage: {
+      payload: Prisma.$AiDialogueMessagePayload<ExtArgs>
+      fields: Prisma.AiDialogueMessageFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.AiDialogueMessageFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AiDialogueMessagePayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.AiDialogueMessageFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AiDialogueMessagePayload>
+        }
+        findFirst: {
+          args: Prisma.AiDialogueMessageFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AiDialogueMessagePayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.AiDialogueMessageFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AiDialogueMessagePayload>
+        }
+        findMany: {
+          args: Prisma.AiDialogueMessageFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AiDialogueMessagePayload>[]
+        }
+        create: {
+          args: Prisma.AiDialogueMessageCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AiDialogueMessagePayload>
+        }
+        createMany: {
+          args: Prisma.AiDialogueMessageCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.AiDialogueMessageCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AiDialogueMessagePayload>[]
+        }
+        delete: {
+          args: Prisma.AiDialogueMessageDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AiDialogueMessagePayload>
+        }
+        update: {
+          args: Prisma.AiDialogueMessageUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AiDialogueMessagePayload>
+        }
+        deleteMany: {
+          args: Prisma.AiDialogueMessageDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.AiDialogueMessageUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.AiDialogueMessageUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AiDialogueMessagePayload>[]
+        }
+        upsert: {
+          args: Prisma.AiDialogueMessageUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AiDialogueMessagePayload>
+        }
+        aggregate: {
+          args: Prisma.AiDialogueMessageAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateAiDialogueMessage>
+        }
+        groupBy: {
+          args: Prisma.AiDialogueMessageGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AiDialogueMessageGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.AiDialogueMessageCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AiDialogueMessageCountAggregateOutputType> | number
+        }
+      }
+    }
+    AiDialogueCharacter: {
+      payload: Prisma.$AiDialogueCharacterPayload<ExtArgs>
+      fields: Prisma.AiDialogueCharacterFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.AiDialogueCharacterFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AiDialogueCharacterPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.AiDialogueCharacterFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AiDialogueCharacterPayload>
+        }
+        findFirst: {
+          args: Prisma.AiDialogueCharacterFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AiDialogueCharacterPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.AiDialogueCharacterFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AiDialogueCharacterPayload>
+        }
+        findMany: {
+          args: Prisma.AiDialogueCharacterFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AiDialogueCharacterPayload>[]
+        }
+        create: {
+          args: Prisma.AiDialogueCharacterCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AiDialogueCharacterPayload>
+        }
+        createMany: {
+          args: Prisma.AiDialogueCharacterCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.AiDialogueCharacterCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AiDialogueCharacterPayload>[]
+        }
+        delete: {
+          args: Prisma.AiDialogueCharacterDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AiDialogueCharacterPayload>
+        }
+        update: {
+          args: Prisma.AiDialogueCharacterUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AiDialogueCharacterPayload>
+        }
+        deleteMany: {
+          args: Prisma.AiDialogueCharacterDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.AiDialogueCharacterUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.AiDialogueCharacterUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AiDialogueCharacterPayload>[]
+        }
+        upsert: {
+          args: Prisma.AiDialogueCharacterUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AiDialogueCharacterPayload>
+        }
+        aggregate: {
+          args: Prisma.AiDialogueCharacterAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateAiDialogueCharacter>
+        }
+        groupBy: {
+          args: Prisma.AiDialogueCharacterGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AiDialogueCharacterGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.AiDialogueCharacterCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AiDialogueCharacterCountAggregateOutputType> | number
+        }
+      }
+    }
+    AiDialogueImage: {
+      payload: Prisma.$AiDialogueImagePayload<ExtArgs>
+      fields: Prisma.AiDialogueImageFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.AiDialogueImageFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AiDialogueImagePayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.AiDialogueImageFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AiDialogueImagePayload>
+        }
+        findFirst: {
+          args: Prisma.AiDialogueImageFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AiDialogueImagePayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.AiDialogueImageFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AiDialogueImagePayload>
+        }
+        findMany: {
+          args: Prisma.AiDialogueImageFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AiDialogueImagePayload>[]
+        }
+        create: {
+          args: Prisma.AiDialogueImageCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AiDialogueImagePayload>
+        }
+        createMany: {
+          args: Prisma.AiDialogueImageCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.AiDialogueImageCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AiDialogueImagePayload>[]
+        }
+        delete: {
+          args: Prisma.AiDialogueImageDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AiDialogueImagePayload>
+        }
+        update: {
+          args: Prisma.AiDialogueImageUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AiDialogueImagePayload>
+        }
+        deleteMany: {
+          args: Prisma.AiDialogueImageDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.AiDialogueImageUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.AiDialogueImageUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AiDialogueImagePayload>[]
+        }
+        upsert: {
+          args: Prisma.AiDialogueImageUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AiDialogueImagePayload>
+        }
+        aggregate: {
+          args: Prisma.AiDialogueImageAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateAiDialogueImage>
+        }
+        groupBy: {
+          args: Prisma.AiDialogueImageGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AiDialogueImageGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.AiDialogueImageCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AiDialogueImageCountAggregateOutputType> | number
+        }
+      }
+    }
+    ImageGenerationJob: {
+      payload: Prisma.$ImageGenerationJobPayload<ExtArgs>
+      fields: Prisma.ImageGenerationJobFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.ImageGenerationJobFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ImageGenerationJobPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.ImageGenerationJobFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ImageGenerationJobPayload>
+        }
+        findFirst: {
+          args: Prisma.ImageGenerationJobFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ImageGenerationJobPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.ImageGenerationJobFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ImageGenerationJobPayload>
+        }
+        findMany: {
+          args: Prisma.ImageGenerationJobFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ImageGenerationJobPayload>[]
+        }
+        create: {
+          args: Prisma.ImageGenerationJobCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ImageGenerationJobPayload>
+        }
+        createMany: {
+          args: Prisma.ImageGenerationJobCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.ImageGenerationJobCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ImageGenerationJobPayload>[]
+        }
+        delete: {
+          args: Prisma.ImageGenerationJobDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ImageGenerationJobPayload>
+        }
+        update: {
+          args: Prisma.ImageGenerationJobUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ImageGenerationJobPayload>
+        }
+        deleteMany: {
+          args: Prisma.ImageGenerationJobDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.ImageGenerationJobUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.ImageGenerationJobUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ImageGenerationJobPayload>[]
+        }
+        upsert: {
+          args: Prisma.ImageGenerationJobUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ImageGenerationJobPayload>
+        }
+        aggregate: {
+          args: Prisma.ImageGenerationJobAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateImageGenerationJob>
+        }
+        groupBy: {
+          args: Prisma.ImageGenerationJobGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ImageGenerationJobGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.ImageGenerationJobCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ImageGenerationJobCountAggregateOutputType> | number
+        }
+      }
+    }
+    ImageGenerationOutbox: {
+      payload: Prisma.$ImageGenerationOutboxPayload<ExtArgs>
+      fields: Prisma.ImageGenerationOutboxFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.ImageGenerationOutboxFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ImageGenerationOutboxPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.ImageGenerationOutboxFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ImageGenerationOutboxPayload>
+        }
+        findFirst: {
+          args: Prisma.ImageGenerationOutboxFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ImageGenerationOutboxPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.ImageGenerationOutboxFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ImageGenerationOutboxPayload>
+        }
+        findMany: {
+          args: Prisma.ImageGenerationOutboxFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ImageGenerationOutboxPayload>[]
+        }
+        create: {
+          args: Prisma.ImageGenerationOutboxCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ImageGenerationOutboxPayload>
+        }
+        createMany: {
+          args: Prisma.ImageGenerationOutboxCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.ImageGenerationOutboxCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ImageGenerationOutboxPayload>[]
+        }
+        delete: {
+          args: Prisma.ImageGenerationOutboxDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ImageGenerationOutboxPayload>
+        }
+        update: {
+          args: Prisma.ImageGenerationOutboxUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ImageGenerationOutboxPayload>
+        }
+        deleteMany: {
+          args: Prisma.ImageGenerationOutboxDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.ImageGenerationOutboxUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.ImageGenerationOutboxUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ImageGenerationOutboxPayload>[]
+        }
+        upsert: {
+          args: Prisma.ImageGenerationOutboxUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ImageGenerationOutboxPayload>
+        }
+        aggregate: {
+          args: Prisma.ImageGenerationOutboxAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateImageGenerationOutbox>
+        }
+        groupBy: {
+          args: Prisma.ImageGenerationOutboxGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ImageGenerationOutboxGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.ImageGenerationOutboxCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ImageGenerationOutboxCountAggregateOutputType> | number
+        }
+      }
+    }
+    AiDialogueVoice: {
+      payload: Prisma.$AiDialogueVoicePayload<ExtArgs>
+      fields: Prisma.AiDialogueVoiceFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.AiDialogueVoiceFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AiDialogueVoicePayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.AiDialogueVoiceFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AiDialogueVoicePayload>
+        }
+        findFirst: {
+          args: Prisma.AiDialogueVoiceFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AiDialogueVoicePayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.AiDialogueVoiceFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AiDialogueVoicePayload>
+        }
+        findMany: {
+          args: Prisma.AiDialogueVoiceFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AiDialogueVoicePayload>[]
+        }
+        create: {
+          args: Prisma.AiDialogueVoiceCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AiDialogueVoicePayload>
+        }
+        createMany: {
+          args: Prisma.AiDialogueVoiceCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.AiDialogueVoiceCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AiDialogueVoicePayload>[]
+        }
+        delete: {
+          args: Prisma.AiDialogueVoiceDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AiDialogueVoicePayload>
+        }
+        update: {
+          args: Prisma.AiDialogueVoiceUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AiDialogueVoicePayload>
+        }
+        deleteMany: {
+          args: Prisma.AiDialogueVoiceDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.AiDialogueVoiceUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.AiDialogueVoiceUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AiDialogueVoicePayload>[]
+        }
+        upsert: {
+          args: Prisma.AiDialogueVoiceUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AiDialogueVoicePayload>
+        }
+        aggregate: {
+          args: Prisma.AiDialogueVoiceAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateAiDialogueVoice>
+        }
+        groupBy: {
+          args: Prisma.AiDialogueVoiceGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AiDialogueVoiceGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.AiDialogueVoiceCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AiDialogueVoiceCountAggregateOutputType> | number
+        }
+      }
+    }
+    AiDialogueAudio: {
+      payload: Prisma.$AiDialogueAudioPayload<ExtArgs>
+      fields: Prisma.AiDialogueAudioFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.AiDialogueAudioFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AiDialogueAudioPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.AiDialogueAudioFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AiDialogueAudioPayload>
+        }
+        findFirst: {
+          args: Prisma.AiDialogueAudioFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AiDialogueAudioPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.AiDialogueAudioFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AiDialogueAudioPayload>
+        }
+        findMany: {
+          args: Prisma.AiDialogueAudioFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AiDialogueAudioPayload>[]
+        }
+        create: {
+          args: Prisma.AiDialogueAudioCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AiDialogueAudioPayload>
+        }
+        createMany: {
+          args: Prisma.AiDialogueAudioCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.AiDialogueAudioCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AiDialogueAudioPayload>[]
+        }
+        delete: {
+          args: Prisma.AiDialogueAudioDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AiDialogueAudioPayload>
+        }
+        update: {
+          args: Prisma.AiDialogueAudioUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AiDialogueAudioPayload>
+        }
+        deleteMany: {
+          args: Prisma.AiDialogueAudioDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.AiDialogueAudioUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.AiDialogueAudioUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AiDialogueAudioPayload>[]
+        }
+        upsert: {
+          args: Prisma.AiDialogueAudioUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AiDialogueAudioPayload>
+        }
+        aggregate: {
+          args: Prisma.AiDialogueAudioAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateAiDialogueAudio>
+        }
+        groupBy: {
+          args: Prisma.AiDialogueAudioGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AiDialogueAudioGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.AiDialogueAudioCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AiDialogueAudioCountAggregateOutputType> | number
         }
       }
     }
@@ -1801,36 +2414,14 @@ export const UserScalarFieldEnum = {
   is_email_confirmed: 'is_email_confirmed',
   is_user_confirmed: 'is_user_confirmed',
   balance: 'balance',
+  gender: 'gender',
+  avatar_preset_id: 'avatar_preset_id',
+  avatar_s3_key: 'avatar_s3_key',
+  preferences: 'preferences',
   created_at: 'created_at'
 } as const
 
 export type UserScalarFieldEnum = (typeof UserScalarFieldEnum)[keyof typeof UserScalarFieldEnum]
-
-
-export const UserBalanceTransactionScalarFieldEnum = {
-  id: 'id',
-  user_id: 'user_id',
-  type: 'type',
-  amount: 'amount',
-  payment_id: 'payment_id',
-  created_at: 'created_at'
-} as const
-
-export type UserBalanceTransactionScalarFieldEnum = (typeof UserBalanceTransactionScalarFieldEnum)[keyof typeof UserBalanceTransactionScalarFieldEnum]
-
-
-export const PaymentScalarFieldEnum = {
-  id: 'id',
-  user_id: 'user_id',
-  amount: 'amount',
-  status: 'status',
-  provider_name: 'provider_name',
-  external_id: 'external_id',
-  created_at: 'created_at',
-  updated_at: 'updated_at'
-} as const
-
-export type PaymentScalarFieldEnum = (typeof PaymentScalarFieldEnum)[keyof typeof PaymentScalarFieldEnum]
 
 
 export const BookScalarFieldEnum = {
@@ -1879,7 +2470,6 @@ export const VideoScalarFieldEnum = {
   is_file_uploaded: 'is_file_uploaded',
   file_size_mb: 'file_size_mb',
   duration_sec: 'duration_sec',
-  file_duration_sec: 'file_duration_sec',
   original_content: 'original_content',
   processed_content: 'processed_content',
   content_type: 'content_type',
@@ -2006,10 +2596,28 @@ export const UniversalPhraseTranslationScalarFieldEnum = {
   status: 'status',
   error_code: 'error_code',
   non_existent_word: 'non_existent_word',
+  lemmas: 'lemmas',
+  deep_sections: 'deep_sections',
   created_at: 'created_at'
 } as const
 
 export type UniversalPhraseTranslationScalarFieldEnum = (typeof UniversalPhraseTranslationScalarFieldEnum)[keyof typeof UniversalPhraseTranslationScalarFieldEnum]
+
+
+export const WordSenseScalarFieldEnum = {
+  id: 'id',
+  source_language_code: 'source_language_code',
+  lemma: 'lemma',
+  gloss: 'gloss',
+  visual_kind: 'visual_kind',
+  visual_aspect: 'visual_aspect',
+  visual_prompt: 'visual_prompt',
+  image_s3_key: 'image_s3_key',
+  image_status: 'image_status',
+  created_at: 'created_at'
+} as const
+
+export type WordSenseScalarFieldEnum = (typeof WordSenseScalarFieldEnum)[keyof typeof WordSenseScalarFieldEnum]
 
 
 export const SentenceChatThreadScalarFieldEnum = {
@@ -2037,24 +2645,156 @@ export const SentenceChatMessageScalarFieldEnum = {
 export type SentenceChatMessageScalarFieldEnum = (typeof SentenceChatMessageScalarFieldEnum)[keyof typeof SentenceChatMessageScalarFieldEnum]
 
 
-export const FlashcardScalarFieldEnum = {
+export const AiDialogueScenarioGroupScalarFieldEnum = {
   id: 'id',
-  user_id: 'user_id',
-  language_code: 'language_code',
-  sentence_text: 'sentence_text',
-  sentence_translation: 'sentence_translation',
-  phrase: 'phrase',
-  phrase_start_offset: 'phrase_start_offset',
-  phrase_end_offset: 'phrase_end_offset',
-  phrase_translation: 'phrase_translation',
-  examples: 'examples',
-  book_id: 'book_id',
-  video_id: 'video_id',
-  sentence_phrase_translation_id: 'sentence_phrase_translation_id',
+  slug: 'slug',
+  title: 'title',
+  description: 'description',
+  position: 'position',
   created_at: 'created_at'
 } as const
 
-export type FlashcardScalarFieldEnum = (typeof FlashcardScalarFieldEnum)[keyof typeof FlashcardScalarFieldEnum]
+export type AiDialogueScenarioGroupScalarFieldEnum = (typeof AiDialogueScenarioGroupScalarFieldEnum)[keyof typeof AiDialogueScenarioGroupScalarFieldEnum]
+
+
+export const AiDialogueScenarioScalarFieldEnum = {
+  id: 'id',
+  slug: 'slug',
+  title: 'title',
+  description: 'description',
+  system_prompt: 'system_prompt',
+  user_scenario_amendment_hint: 'user_scenario_amendment_hint',
+  conversation_goals: 'conversation_goals',
+  medal_s3_keys: 'medal_s3_keys',
+  trained_skills: 'trained_skills',
+  position: 'position',
+  group_id: 'group_id',
+  cover_s3_key: 'cover_s3_key',
+  user_id: 'user_id',
+  created_at: 'created_at'
+} as const
+
+export type AiDialogueScenarioScalarFieldEnum = (typeof AiDialogueScenarioScalarFieldEnum)[keyof typeof AiDialogueScenarioScalarFieldEnum]
+
+
+export const AiDialogueScalarFieldEnum = {
+  illustration_style_id: 'illustration_style_id',
+  user_scenario_amendment: 'user_scenario_amendment',
+  mode: 'mode',
+  cefr_level: 'cefr_level',
+  id: 'id',
+  scenario_id: 'scenario_id',
+  user_id: 'user_id',
+  source_language_code: 'source_language_code',
+  target_language_code: 'target_language_code',
+  summary: 'summary',
+  summary_up_to: 'summary_up_to',
+  created_at: 'created_at',
+  updated_at: 'updated_at'
+} as const
+
+export type AiDialogueScalarFieldEnum = (typeof AiDialogueScalarFieldEnum)[keyof typeof AiDialogueScalarFieldEnum]
+
+
+export const AiDialogueMessageScalarFieldEnum = {
+  id: 'id',
+  dialogue_id: 'dialogue_id',
+  character_id: 'character_id',
+  type: 'type',
+  payload: 'payload',
+  request_id: 'request_id',
+  created_at: 'created_at'
+} as const
+
+export type AiDialogueMessageScalarFieldEnum = (typeof AiDialogueMessageScalarFieldEnum)[keyof typeof AiDialogueMessageScalarFieldEnum]
+
+
+export const AiDialogueCharacterScalarFieldEnum = {
+  id: 'id',
+  dialogue_id: 'dialogue_id',
+  npc_id: 'npc_id',
+  name: 'name',
+  role: 'role',
+  appearance: 'appearance',
+  created_at: 'created_at',
+  updated_at: 'updated_at'
+} as const
+
+export type AiDialogueCharacterScalarFieldEnum = (typeof AiDialogueCharacterScalarFieldEnum)[keyof typeof AiDialogueCharacterScalarFieldEnum]
+
+
+export const AiDialogueImageScalarFieldEnum = {
+  id: 'id',
+  character_id: 'character_id',
+  message_id: 'message_id',
+  type: 'type',
+  layout_version: 'layout_version',
+  s3_key: 's3_key',
+  mime_type: 'mime_type',
+  width: 'width',
+  height: 'height',
+  created_at: 'created_at'
+} as const
+
+export type AiDialogueImageScalarFieldEnum = (typeof AiDialogueImageScalarFieldEnum)[keyof typeof AiDialogueImageScalarFieldEnum]
+
+
+export const ImageGenerationJobScalarFieldEnum = {
+  id: 'id',
+  dedup_key: 'dedup_key',
+  type: 'type',
+  status: 'status',
+  character_id: 'character_id',
+  message_id: 'message_id',
+  input: 'input',
+  provider_request_id: 'provider_request_id',
+  provider_polling_url: 'provider_polling_url',
+  attempts: 'attempts',
+  error: 'error',
+  created_at: 'created_at',
+  updated_at: 'updated_at'
+} as const
+
+export type ImageGenerationJobScalarFieldEnum = (typeof ImageGenerationJobScalarFieldEnum)[keyof typeof ImageGenerationJobScalarFieldEnum]
+
+
+export const ImageGenerationOutboxScalarFieldEnum = {
+  id: 'id',
+  job_id: 'job_id',
+  status: 'status',
+  attempts: 'attempts',
+  error: 'error',
+  published_at: 'published_at',
+  created_at: 'created_at',
+  updated_at: 'updated_at'
+} as const
+
+export type ImageGenerationOutboxScalarFieldEnum = (typeof ImageGenerationOutboxScalarFieldEnum)[keyof typeof ImageGenerationOutboxScalarFieldEnum]
+
+
+export const AiDialogueVoiceScalarFieldEnum = {
+  id: 'id',
+  dialogue_id: 'dialogue_id',
+  npc_id: 'npc_id',
+  voice: 'voice',
+  instructions: 'instructions',
+  created_at: 'created_at'
+} as const
+
+export type AiDialogueVoiceScalarFieldEnum = (typeof AiDialogueVoiceScalarFieldEnum)[keyof typeof AiDialogueVoiceScalarFieldEnum]
+
+
+export const AiDialogueAudioScalarFieldEnum = {
+  id: 'id',
+  message_id: 'message_id',
+  action_index: 'action_index',
+  s3_key: 's3_key',
+  status: 'status',
+  created_at: 'created_at',
+  updated_at: 'updated_at'
+} as const
+
+export type AiDialogueAudioScalarFieldEnum = (typeof AiDialogueAudioScalarFieldEnum)[keyof typeof AiDialogueAudioScalarFieldEnum]
 
 
 export const SortOrder = {
@@ -2065,12 +2805,28 @@ export const SortOrder = {
 export type SortOrder = (typeof SortOrder)[keyof typeof SortOrder]
 
 
+export const JsonNullValueInput = {
+  JsonNull: JsonNull
+} as const
+
+export type JsonNullValueInput = (typeof JsonNullValueInput)[keyof typeof JsonNullValueInput]
+
+
 export const QueryMode = {
   default: 'default',
   insensitive: 'insensitive'
 } as const
 
 export type QueryMode = (typeof QueryMode)[keyof typeof QueryMode]
+
+
+export const JsonNullValueFilter = {
+  DbNull: DbNull,
+  JsonNull: JsonNull,
+  AnyNull: AnyNull
+} as const
+
+export type JsonNullValueFilter = (typeof JsonNullValueFilter)[keyof typeof JsonNullValueFilter]
 
 
 export const NullsOrder = {
@@ -2123,6 +2879,34 @@ export type BooleanFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel,
 
 
 /**
+ * Reference to a field of type 'UserGender'
+ */
+export type EnumUserGenderFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'UserGender'>
+    
+
+
+/**
+ * Reference to a field of type 'UserGender[]'
+ */
+export type ListEnumUserGenderFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'UserGender[]'>
+    
+
+
+/**
+ * Reference to a field of type 'Json'
+ */
+export type JsonFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Json'>
+
+
+
+/**
+ * Reference to a field of type 'QueryMode'
+ */
+export type EnumQueryModeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'QueryMode'>
+
+
+
+/**
  * Reference to a field of type 'DateTime'
  */
 export type DateTimeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'DateTime'>
@@ -2133,48 +2917,6 @@ export type DateTimeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel
  * Reference to a field of type 'DateTime[]'
  */
 export type ListDateTimeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'DateTime[]'>
-    
-
-
-/**
- * Reference to a field of type 'BalanceTransactionType'
- */
-export type EnumBalanceTransactionTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'BalanceTransactionType'>
-    
-
-
-/**
- * Reference to a field of type 'BalanceTransactionType[]'
- */
-export type ListEnumBalanceTransactionTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'BalanceTransactionType[]'>
-    
-
-
-/**
- * Reference to a field of type 'PaymentStatus'
- */
-export type EnumPaymentStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'PaymentStatus'>
-    
-
-
-/**
- * Reference to a field of type 'PaymentStatus[]'
- */
-export type ListEnumPaymentStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'PaymentStatus[]'>
-    
-
-
-/**
- * Reference to a field of type 'PaymentProviderName'
- */
-export type EnumPaymentProviderNameFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'PaymentProviderName'>
-    
-
-
-/**
- * Reference to a field of type 'PaymentProviderName[]'
- */
-export type ListEnumPaymentProviderNameFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'PaymentProviderName[]'>
     
 
 
@@ -2291,6 +3033,20 @@ export type ListEnumUniversalPhraseTranslationStatusFieldRefInput<$PrismaModel> 
 
 
 /**
+ * Reference to a field of type 'WordSenseImageStatus'
+ */
+export type EnumWordSenseImageStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'WordSenseImageStatus'>
+    
+
+
+/**
+ * Reference to a field of type 'WordSenseImageStatus[]'
+ */
+export type ListEnumWordSenseImageStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'WordSenseImageStatus[]'>
+    
+
+
+/**
  * Reference to a field of type 'SentenceChatMessageRole'
  */
 export type EnumSentenceChatMessageRoleFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'SentenceChatMessageRole'>
@@ -2319,6 +3075,118 @@ export type ListEnumSentenceChatMessageStatusFieldRefInput<$PrismaModel> = Field
 
 
 /**
+ * Reference to a field of type 'AiDialogueMode'
+ */
+export type EnumAiDialogueModeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'AiDialogueMode'>
+    
+
+
+/**
+ * Reference to a field of type 'AiDialogueMode[]'
+ */
+export type ListEnumAiDialogueModeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'AiDialogueMode[]'>
+    
+
+
+/**
+ * Reference to a field of type 'AiDialogueCefrLevel'
+ */
+export type EnumAiDialogueCefrLevelFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'AiDialogueCefrLevel'>
+    
+
+
+/**
+ * Reference to a field of type 'AiDialogueCefrLevel[]'
+ */
+export type ListEnumAiDialogueCefrLevelFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'AiDialogueCefrLevel[]'>
+    
+
+
+/**
+ * Reference to a field of type 'AiDialogueMessageType'
+ */
+export type EnumAiDialogueMessageTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'AiDialogueMessageType'>
+    
+
+
+/**
+ * Reference to a field of type 'AiDialogueMessageType[]'
+ */
+export type ListEnumAiDialogueMessageTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'AiDialogueMessageType[]'>
+    
+
+
+/**
+ * Reference to a field of type 'AiDialogueImageType'
+ */
+export type EnumAiDialogueImageTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'AiDialogueImageType'>
+    
+
+
+/**
+ * Reference to a field of type 'AiDialogueImageType[]'
+ */
+export type ListEnumAiDialogueImageTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'AiDialogueImageType[]'>
+    
+
+
+/**
+ * Reference to a field of type 'ImageGenerationJobType'
+ */
+export type EnumImageGenerationJobTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'ImageGenerationJobType'>
+    
+
+
+/**
+ * Reference to a field of type 'ImageGenerationJobType[]'
+ */
+export type ListEnumImageGenerationJobTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'ImageGenerationJobType[]'>
+    
+
+
+/**
+ * Reference to a field of type 'ImageGenerationJobStatus'
+ */
+export type EnumImageGenerationJobStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'ImageGenerationJobStatus'>
+    
+
+
+/**
+ * Reference to a field of type 'ImageGenerationJobStatus[]'
+ */
+export type ListEnumImageGenerationJobStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'ImageGenerationJobStatus[]'>
+    
+
+
+/**
+ * Reference to a field of type 'ImageGenerationOutboxStatus'
+ */
+export type EnumImageGenerationOutboxStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'ImageGenerationOutboxStatus'>
+    
+
+
+/**
+ * Reference to a field of type 'ImageGenerationOutboxStatus[]'
+ */
+export type ListEnumImageGenerationOutboxStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'ImageGenerationOutboxStatus[]'>
+    
+
+
+/**
+ * Reference to a field of type 'AiDialogueAudioStatus'
+ */
+export type EnumAiDialogueAudioStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'AiDialogueAudioStatus'>
+    
+
+
+/**
+ * Reference to a field of type 'AiDialogueAudioStatus[]'
+ */
+export type ListEnumAiDialogueAudioStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'AiDialogueAudioStatus[]'>
+    
+
+
+/**
  * Reference to a field of type 'Float'
  */
 export type FloatFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Float'>
@@ -2341,19 +3209,10 @@ export type BatchPayload = {
 export const defineExtension = runtime.Extensions.defineExtension as unknown as runtime.Types.Extensions.ExtendsHook<"define", TypeMapCb, runtime.Types.Extensions.DefaultArgs>
 export type DefaultPrismaClient = PrismaClient
 export type ErrorFormat = 'pretty' | 'colorless' | 'minimal'
-export type PrismaClientOptions = ({
-  /**
-   * Instance of a Driver Adapter, e.g., like one provided by `@prisma/adapter-pg`.
-   */
-  adapter: runtime.SqlDriverAdapterFactory
-  accelerateUrl?: never
-} | {
-  /**
-   * Prisma Accelerate URL allowing the client to connect through Accelerate instead of a direct database.
-   */
-  accelerateUrl: string
-  adapter?: never
-}) & {
+/**
+ * Options common to all variants of `PrismaClientOptions`, regardless of whether you connect to your database through a driver adapter or through Prisma Accelerate.
+ */
+export interface PrismaClientBaseOptions {
   /**
    * @default "colorless"
    */
@@ -2440,10 +3299,58 @@ export type PrismaClientOptions = ({
    */
   queryPlanCacheMaxSize?: number
 }
+
+/**
+ * `PrismaClient` options for connecting to your database through Prisma Accelerate instead of a driver adapter.
+ * 
+ * Learn more: https://pris.ly/d/accelerate
+ */
+export interface PrismaClientOptionsWithAccelerateUrl extends PrismaClientBaseOptions {
+  /**
+   * The Prisma Accelerate connection URL. Use this option to connect to your database through Prisma Accelerate instead of using a driver adapter to connect directly.
+   * 
+   * Learn more: https://pris.ly/d/accelerate
+   */
+  accelerateUrl: string
+  adapter?: never
+}
+
+/**
+ * `PrismaClient` options for connecting to your database through a driver adapter. This is the common case in Prisma 7.
+ * 
+ * Learn more: https://pris.ly/d/driver-adapters
+ */
+export interface PrismaClientOptionsWithAdapter extends PrismaClientBaseOptions {
+  /**
+   * A driver adapter that PrismaClient uses to connect to your database, such as the ones provided by `@prisma/adapter-pg`, `@prisma/adapter-libsql`, `@prisma/adapter-planetscale`, etc.
+   * 
+   * A driver adapter is **required** unless you connect to your database through Prisma Accelerate (in which case use `accelerateUrl` instead).
+   * 
+   * Learn more: https://pris.ly/d/driver-adapters
+   * 
+   * @example
+   * ```ts
+   * import { PrismaPg } from '@prisma/adapter-pg'
+   * import { PrismaClient } from './generated/prisma/client'
+   * 
+   * const adapter = new PrismaPg({ connectionString: process.env.DATABASE_URL })
+   * const prisma = new PrismaClient({ adapter })
+   * ```
+   */
+  adapter: runtime.SqlDriverAdapterFactory
+  accelerateUrl?: never
+}
+
+/**
+ * Options passed to the `PrismaClient` constructor.
+ * 
+ * A driver adapter (or, alternatively, a Prisma Accelerate URL) is **required**. See {@link PrismaClientOptionsWithAdapter} and {@link PrismaClientOptionsWithAccelerateUrl} for the two variants. All other properties live in {@link PrismaClientBaseOptions} and are optional.
+ * 
+ * Learn more about driver adapters: https://pris.ly/d/driver-adapters
+ */
+export type PrismaClientOptions = PrismaClientOptionsWithAccelerateUrl | PrismaClientOptionsWithAdapter
 export type GlobalOmitConfig = {
   user?: Prisma.UserOmit
-  userBalanceTransaction?: Prisma.UserBalanceTransactionOmit
-  payment?: Prisma.PaymentOmit
   book?: Prisma.BookOmit
   bookChapter?: Prisma.BookChapterOmit
   video?: Prisma.VideoOmit
@@ -2456,9 +3363,19 @@ export type GlobalOmitConfig = {
   universalTranscription?: Prisma.UniversalTranscriptionOmit
   universalAudioPronunciation?: Prisma.UniversalAudioPronunciationOmit
   universalPhraseTranslation?: Prisma.UniversalPhraseTranslationOmit
+  wordSense?: Prisma.WordSenseOmit
   sentenceChatThread?: Prisma.SentenceChatThreadOmit
   sentenceChatMessage?: Prisma.SentenceChatMessageOmit
-  flashcard?: Prisma.FlashcardOmit
+  aiDialogueScenarioGroup?: Prisma.AiDialogueScenarioGroupOmit
+  aiDialogueScenario?: Prisma.AiDialogueScenarioOmit
+  aiDialogue?: Prisma.AiDialogueOmit
+  aiDialogueMessage?: Prisma.AiDialogueMessageOmit
+  aiDialogueCharacter?: Prisma.AiDialogueCharacterOmit
+  aiDialogueImage?: Prisma.AiDialogueImageOmit
+  imageGenerationJob?: Prisma.ImageGenerationJobOmit
+  imageGenerationOutbox?: Prisma.ImageGenerationOutboxOmit
+  aiDialogueVoice?: Prisma.AiDialogueVoiceOmit
+  aiDialogueAudio?: Prisma.AiDialogueAudioOmit
 }
 
 /* Types for Logging */

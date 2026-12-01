@@ -1,0 +1,45 @@
+@use '@/styles/variables' as vars;
+
+.ai-dialogue-last-message {
+	display: flex;
+	flex-direction: column;
+	gap: .8rem;
+	min-width: 0;
+	font-size: 1.5rem;
+	line-height: 2.1rem;
+}
+
+.ai-dialogue-last-message__speaker {
+	display: flex;
+	align-items: center;
+	flex-wrap: wrap;
+	gap: .2rem .6rem;
+	overflow-wrap: anywhere;
+	--avatar-size: 2.6rem;
+}
+
+.ai-dialogue-last-message__name {
+	font-weight: 600;
+}
+
+.ai-dialogue-last-message__role {
+	color: vars.$grayColor-5;
+}
+
+.ai-dialogue-last-message__text,
+.ai-dialogue-last-message--empty {
+	color: vars.$grayColor-5;
+}
+
+.ai-dialogue-last-message__text {
+	display: -webkit-box;
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: 2;
+	overflow: hidden;
+	overflow-wrap: anywhere;
+	white-space: pre-line;
+}
+
+.ai-dialogue-last-message__text--action {
+	font-style: italic;
+}

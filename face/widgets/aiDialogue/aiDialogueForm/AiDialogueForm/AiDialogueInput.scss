@@ -1,0 +1,108 @@
+@use '@/styles/variables' as vars;
+
+.ai-dialogue-input {
+	display: flex;
+	flex-direction: column;
+	gap: 1.6rem;
+	min-width: 0;
+	background: white;
+	border-radius: vars.$radius-2;
+}
+
+.ai-dialogue-input__header,
+.ai-dialogue-input__footer,
+.ai-dialogue-input__actions {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 1rem;
+	flex-wrap: wrap;
+}
+
+.ai-dialogue-input__header {
+	flex-wrap: wrap;
+}
+
+.ai-dialogue-input__header > .button {
+	margin-left: auto;
+}
+
+.ai-dialogue-input__actions {
+	flex-shrink: 0;
+	gap: 0.6rem;
+	margin-inline-start: auto;
+}
+
+.ai-dialogue-input__actions > .button {
+	white-space: nowrap;
+}
+
+.ai-dialogue-input__actions .lds-spinner {
+	width: 1.4rem;
+	height: 1.4rem;
+}
+
+.ai-dialogue-input__editor {
+	display: block;
+	font-size: 2.4rem;
+	line-height: 3.2rem;
+	color: vars.$textColor;
+	box-sizing: border-box;
+	width: 100%;
+	min-height: 3.2rem;
+	padding: 0.2rem 0;
+	resize: none;
+	overflow: hidden;
+	border: 0;
+	outline: none;
+	background: transparent;
+
+	&:focus {
+		outline: none;
+	}
+}
+
+.ai-dialogue-input__editor::placeholder {
+	color: vars.$grayColor-4;
+	opacity: 1;
+}
+
+.ai-dialogue-input__editor::selection {
+	background: #ffe0ce;
+	color: vars.$textColor;
+}
+
+.ai-dialogue-input__editor--pending {
+	color: vars.$grayColor-4;
+}
+
+.ai-dialogue-input__error-area:empty {
+	display: none;
+}
+
+.ai-dialogue-input__request-error {
+	display: flex;
+	align-items: center;
+	gap: 0.5rem;
+	color: vars.$dangerColor-1;
+	font-size: 1.3rem;
+	line-height: 1.5;
+}
+
+.ai-dialogue-input__request-error svg {
+	flex-shrink: 0;
+}
+
+.ai-dialogue-input__footer {
+	flex-wrap: nowrap;
+}
+
+.ai-dialogue-input__waveform {
+	display: block;
+	flex: 1 1 0;
+	width: 0;
+	min-width: 0;
+	height: 3.8rem;
+	color: vars.$grayColor-5;
+	fill: none;
+}

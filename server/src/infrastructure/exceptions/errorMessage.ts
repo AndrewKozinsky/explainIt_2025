@@ -20,14 +20,12 @@ export const errorMessage = {
 		notFound: { code: 'USER_NOT_FOUND' }, // Пользователь не найден.
 		unauthorized: { code: 'USER_UNAUTHORIZED' }, // Пользователь не авторизован.
 		isNotOwner: { code: 'USER_IS_NOT_OWNER' }, // Пользователь не является владельцем этой сущности.
+		invalidAvatarPreset: { code: 'USER_INVALID_AVATAR_PRESET' }, // Готовый аватар не найден.
+		invalidProfileUpdate: { code: 'USER_INVALID_PROFILE_UPDATE' }, // Передайте пол или ID готового аватара; null не допускается.
+		invalidAvatarPhoto: { code: 'USER_INVALID_AVATAR_PHOTO' }, // Требуется корректное фото JPEG/PNG/WebP без анимации, до 30 MiB и 80 млн пикселей.
 	},
 
-	userBalanceIsNegative: { code: 'USER_BALANCE_IS_NEGATIVE' }, // Отрицательный баланс.
-	userBalanceBelowMinimum: { code: 'USER_BALANCE_BELOW_MINIMUM' }, // Недостаточно средств на балансе для выполнения операции.
-	insufficientBalanceForTranslation: { code: 'INSUFFICIENT_BALANCE_FOR_TRANSLATION' }, // Недостаточно средств на балансе для перевода.
-	paymentIdIsRequiredForPaymentTransactions: { code: 'PAYMENT_ID_IS_REQUIRED_FOR_PAYMENT_TRANSACTIONS' }, // Payment ID is required for payment transactions
-	cannotDepositAmountLessThanZero: { code: 'CANNOT_DEPOSIT_AMOUNT_LESS_THAN_ZERO' }, // You cannot deposit an amount less than zero into your balance.
-	cannotWriteOffAmountGreaterThanZero: { code: 'CANNOT_WRITE_OFF_AMOUNT_GREATER_THAN_ZERO' }, // You cannot write off an amount greater than zero from your balance.
+	balanceExhausted: { code: 'BALANCE_EXHAUSTED' }, // Дневной баланс израсходован: запрос к ИИ не выполнен. Баланс восстановится в 00:00 UTC.
 	invalidSrtFormat: { code: 'INVALID_SRT_FORMAT' }, // Invalid SRT format
 	invalidSrtTimeFormat: { code: 'INVALID_SRT_TIME_FORMAT' }, // Invalid SRT time format
 
@@ -88,9 +86,6 @@ export const errorMessage = {
 	cannotSaveSession: { code: 'CANNOT_SAVE_SESSION' }, // Невозможно сохранить сессию
 	onlyDevMode: { code: 'ONLY_DEV_MODE' }, // Работает только в режиме разработки.
 
-	// YOOKASSA
-	yookassaCannotCreatePayment: { code: 'YOOKASSA_CANNOT_CREATE_PAYMENT' }, // Не удалось создать платеж .
-
 	book: {
 		notCreated: { code: 'BOOK_NOT_CREATED' }, // Книга не создана.
 		notFound: { code: 'BOOK_NOT_FOUND' }, // Книга не найдена.
@@ -149,14 +144,31 @@ export const errorMessage = {
 		threadAlreadyExists: { code: 'SENTENCE_CHAT_THREAD_ALREADY_EXISTS' }, // Тред обсуждения для этого предложения уже существует.
 		lastMessageIsNotUserQuestion: { code: 'SENTENCE_CHAT_LAST_MESSAGE_IS_NOT_USER_QUESTION' }, // Невозможно сгенерировать ответ: последнее сообщение в треде не является вопросом пользователя.
 		previousAnswerNotReady: { code: 'SENTENCE_CHAT_PREVIOUS_ANSWER_NOT_READY' }, // Невозможно отправить новый вопрос: предыдущий ответ ещё не завершён.
-		insufficientBalance: { code: 'SENTENCE_CHAT_INSUFFICIENT_BALANCE' }, // Недостаточно средств на балансе для генерации ответа.
 	},
-	flashcard: {
-		notFound: { code: 'FLASHCARD_NOT_FOUND' }, // Карточка не найдена.
-		sourcePhraseNotFound: { code: 'FLASHCARD_SOURCE_PHRASE_NOT_FOUND' }, // Фраза-источник для карточки не найдена.
-		sourceSentenceNotFound: { code: 'FLASHCARD_SOURCE_SENTENCE_NOT_FOUND' }, // Предложение-источник для карточки не найдено.
-		sourceLanguageNotFound: { code: 'FLASHCARD_SOURCE_LANGUAGE_NOT_FOUND' }, // Не удалось определить язык фразы для карточки.
-		alreadyExists: { code: 'FLASHCARD_ALREADY_EXISTS' }, // Карточка для этой фразы уже существует.
+	aiDialogue: {
+		examOnly: { code: 'AI_DIALOGUE_EXAM_ONLY' }, // Проверка доступна только в режиме экзамена.
+		cannotParseExamResult: { code: 'AI_DIALOGUE_CANNOT_PARSE_EXAM_RESULT' }, // Не удалось получить корректный отчёт экзамена.
+		illustrationStyleNotFound: { code: 'AI_DIALOGUE_ILLUSTRATION_STYLE_NOT_FOUND' }, // Выберите доступный стиль иллюстраций.
+		invalidIllustrationStyleCatalog: { code: 'AI_DIALOGUE_INVALID_ILLUSTRATION_STYLE_CATALOG' }, // Неверная конфигурация каталога стилей или MODE.
+		dictationInvalidInput: { code: 'AI_DIALOGUE_DICTATION_INVALID_INPUT' }, // Неверный формат или порядок данных диктовки.
+		dictationProviderFailed: { code: 'AI_DIALOGUE_DICTATION_PROVIDER_FAILED' }, // Сервис распознавания недоступен.
+		dictationTimeout: { code: 'AI_DIALOGUE_DICTATION_TIMEOUT' }, // Время ожидания диктовки истекло.
+		dictationLimitExceeded: { code: 'AI_DIALOGUE_DICTATION_LIMIT_EXCEEDED' }, // Превышен лимит диктовки.
+		dictationAlreadyActive: { code: 'AI_DIALOGUE_DICTATION_ALREADY_ACTIVE' }, // Диктовка пользователя уже активна.
+		dictationOriginForbidden: { code: 'AI_DIALOGUE_DICTATION_ORIGIN_FORBIDDEN' }, // Источник подключения не разрешён.
+		checkTextRequired: { code: 'AI_DIALOGUE_CHECK_TEXT_REQUIRED' }, // Заполните реплику и/или действие для проверки.
+		messageRequestIdReused: { code: 'AI_DIALOGUE_MESSAGE_REQUEST_ID_REUSED' }, // Этот идентификатор уже использован для другого сообщения.
+		cannotParseMessageCheck: { code: 'AI_DIALOGUE_CANNOT_PARSE_MESSAGE_CHECK' }, // Не удалось разобрать результат проверки текста.
+		notFound: { code: 'AI_DIALOGUE_NOT_FOUND' }, // Диалог не найден.
+		scenarioNotFound: { code: 'AI_DIALOGUE_SCENARIO_NOT_FOUND' }, // Сценарий диалога не найден.
+		invalidPublicScenario: { code: 'AI_DIALOGUE_INVALID_PUBLIC_SCENARIO' }, // У публичного сценария отсутствует slug или обложка.
+		invalidScenarioCoverKey: { code: 'AI_DIALOGUE_INVALID_SCENARIO_COVER_KEY' }, // Неверный MODE или slug для ключа обложки сценария.
+		scenarioGroupNotFound: { code: 'AI_DIALOGUE_SCENARIO_GROUP_NOT_FOUND' }, // Группа публичного сценария отсутствует в сиде.
+		scenarioSlugAlreadyOwned: { code: 'AI_DIALOGUE_SCENARIO_SLUG_ALREADY_OWNED' }, // Slug публичного сценария занят пользовательским сценарием.
+		generationAlreadyActive: { code: 'AI_DIALOGUE_GENERATION_ALREADY_ACTIVE' }, // У вас уже есть активная генерация ответа. Дождитесь её завершения.
+		cannotParseLlmResponse: { code: 'AI_DIALOGUE_CANNOT_PARSE_LLM_RESPONSE' }, // Не удалось разобрать ответ LLM.
+		audioNotAvailable: { code: 'AI_DIALOGUE_AUDIO_NOT_AVAILABLE' }, // Для этого текста озвучка недоступна.
+		audioGenerationFailed: { code: 'AI_DIALOGUE_AUDIO_GENERATION_FAILED' }, // Не удалось озвучить текст. Попробуйте ещё раз.
 	},
 	audioPronunciation: {
 		notCreated: { code: 'AUDIO_PRONUNCIATION_NOT_CREATED' }, // Не удалось создать озвучку.

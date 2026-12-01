@@ -1,0 +1,6 @@
+{
+	"title": "Günlük yapay zekâ limitinize ulaştınız.",
+	"refill": "Limitiniz {day, select, today {bugün} other {yarın}} saat {time} itibarıyla yenilenecek.",
+	"subscription": "Abonelikle günlük limit {multiplier} kat daha yüksek.",
+	"pricingButton": "Planları görün"
+}

@@ -1,6 +1,6 @@
 import cn from 'classnames'
 import BaseButton from '@/shared/ui/formRelated/buttons/BaseButton/BaseButton'
-import { ErrorIcon } from '@/shared/ui/icons/ErrorIcon'
+import { ErrorIcon } from '@/shared/ui/icons/common/ErrorIcon'
 import Spinner from '@/shared/ui/Spinner/Spinner'
 import { canLanguageHaveTranscription } from '@/shared/utils/languages'
 import { useAudioPlayback } from './fn/useAudioPlayback'
@@ -12,7 +12,6 @@ import './TranscriptionAndAudio.scss'
 
 function TranscriptionAndAudio(props: TranscriptionAndAudioProps) {
 	const {
-		bg = 'pale',
 		extraClass,
 		phrase,
 		languageCode,
@@ -37,20 +36,10 @@ function TranscriptionAndAudio(props: TranscriptionAndAudioProps) {
 
 	const isLoading = transcriptionLoading || effectiveTranscription?.status === 'loading' || phrase === 'loading'
 
-	const rootClasses = cn(
-		'transcription-audio',
-		`transcription-audio--${bg}-bg`,
-		isLoading && 'transcription-audio--loading',
-		extraClass,
-	)
+	const rootClasses = cn('transcription-audio', isLoading && 'transcription-audio--loading', extraClass)
 
 	return (
-		<BaseButton
-			extraClass={rootClasses}
-			onClick={handleClick}
-			type='button'
-			theme={bg === 'pale' ? 'regular' : 'plain'}
-		>
+		<BaseButton extraClass={rootClasses} onClick={handleClick} type='button' theme='outline'>
 			{showAudioIcon ? <AudioIcon audioStatus={audioStatus} isPlaying={isPlaying} /> : null}
 			<TranscriptionBlock transcription={effectiveTranscription} isLoading={isLoading} />
 		</BaseButton>

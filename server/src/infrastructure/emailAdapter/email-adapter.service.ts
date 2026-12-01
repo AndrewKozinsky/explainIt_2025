@@ -1,98 +1,55 @@
 import { Injectable } from '@nestjs/common'
+import { Resend } from 'resend'
 import { MainConfigService } from '../mainConfig/mainConfig.service'
-const sendPulse = require('sendpulse-api')
 
-@Injectable()
-export class EmailAdapterService implements EmailAdapterServiceI {
-	constructor(private mainConfig: MainConfigService) {}
+/** Содержимое письма без получателя: то, что собирают шаблоны из infrastructure/emails. */
+export type EmailContent = {
+	subject: string
+	text: string
+	html: string
+}
 
-	async sendEmailConfirmationMessage(userEmail: string, confirmationCode: string) {
-		const siteName = this.mainConfig.get().site.name
-		const { domainRootWithProtocol } = this.mainConfig.get().site
-
-		const subject = 'Регистрация на ' + siteName
-		const textMessage = 'Регистрация на ' + siteName
-		const htmlMessage = `
-<h1>Спасибо за регистрацию на explainit.ru</h1>
-<p>Чтобы закончить регистрацию <a href="${domainRootWithProtocol}/auth/email-confirmation?code=${confirmationCode}">подтвердите почту</a>
-</p>
-<p>
-	<a href="${domainRootWithProtocol}/unsubscribe">отписаться</a>
-</p>`
-
-		// Send an email
-		await this.sendEmail(userEmail, subject, textMessage, htmlMessage)
-	}
-
-	async sendPasswordRecoveryMessage(userEmail: string, recoveryCode: string) {
-		const { domainRootWithProtocol } = this.mainConfig.get().site
-
-		const subject = 'Password recovery at our web-site'
-		const textMessage = 'Password recovery at our web-site'
-		const htmlMessage = `
-<h1>Password recovery</h1>
-<p>To finish password recovery please follow the link below:
-  <a href='${domainRootWithProtocol}/auth/password-recovery?recoveryCode=${recoveryCode}'>recovery password</a>
-</p>`
-
-		// Send an email
-		await this.sendEmail(userEmail, subject, textMessage, htmlMessage)
-	}
-
-	async sendEmail(toEmail: string, subject: string, textMessage: string, htmlMessage: string): Promise<null> {
-		return new Promise((resolve, reject) => {
-			// Don't operate in testing mode
-			if (this.mainConfig.get().mode === 'localtest') {
-				console.log('Letter is not sent in testing mode')
-				resolve(null)
-				return
-			}
-
-			/* https://login.sendpulse.com/settings/#api */
-			const API_USER_ID = this.mainConfig.get().emailAdapter.userId
-			const API_SECRET = this.mainConfig.get().emailAdapter.secret
-			const FROM_NAME = this.mainConfig.get().emailAdapter.fromName
-			const FROM_EMAIL = this.mainConfig.get().emailAdapter.fromEmail
-			const TOKEN_STORAGE = '/tmp/'
-
-			sendPulse.init(API_USER_ID, API_SECRET, TOKEN_STORAGE, function () {
-				const emailOptions = {
-					html: htmlMessage,
-					text: textMessage,
-					subject: subject,
-					from: {
-						name: FROM_NAME,
-						email: FROM_EMAIL,
-					},
-					to: [
-						{
-							email: toEmail,
-						},
-					],
-				}
-
-				try {
-					sendPulse.smtpSendMail(() => {
-						resolve(null)
-					}, emailOptions)
-				} catch (err) {
-					console.log(err)
-					reject()
-				}
-			})
-		})
-	}
+export type EmailMessage = EmailContent & {
+	to: string
 }
 
 export interface EmailAdapterServiceI {
-	sendEmail(toEmail: string, subject: string, textMessage: string, htmlMessage: string): Promise<null>
+	send(message: EmailMessage): Promise<void>
 }
 
+/** Отправляет готовые письма через Resend. О содержимом писем ничего не знает. */
+@Injectable()
+export class EmailAdapterService implements EmailAdapterServiceI {
+	private resend: Resend
+
+	constructor(private mainConfig: MainConfigService) {
+		this.resend = new Resend(this.mainConfig.get().emailAdapter.resendApiKey)
+	}
+
+	/**
+	 * Отправляет письмо от имени сайта.
+	 * Ошибка отправки только логируется: часть вызывающих команд не ждёт результата,
+	 * и выброшенное исключение стало бы необработанным отказом промиса.
+	 */
+	async send(message: EmailMessage) {
+		const { fromName, fromEmail } = this.mainConfig.get().emailAdapter
+
+		const { error } = await this.resend.emails.send({
+			from: `${fromName} <${fromEmail}>`,
+			to: message.to,
+			subject: message.subject,
+			text: message.text,
+			html: message.html,
+		})
+
+		if (error) {
+			console.error(`Failed to send email via Resend: ${error.name} ${error.message}`)
+		}
+	}
+}
+
+/** Заглушка для режима localtest: письма не отправляются. */
 @Injectable()
 export class EmailAdapterServiceMock implements EmailAdapterServiceI {
-	constructor() {}
-
-	async sendEmail(toEmail: string, subject: string, textMessage: string, htmlMessage: string) {
-		return null
-	}
+	async send(_message: EmailMessage) {}
 }

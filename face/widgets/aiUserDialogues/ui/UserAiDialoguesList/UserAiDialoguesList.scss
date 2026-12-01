@@ -1,0 +1,24 @@
+@use '@/styles/mixins' as mix;
+
+.user-ai-dialogues-list {
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+	min-width: 0;
+}
+
+.user-ai-dialogues-list__cards {
+	container-type: inline-size;
+	display: flex;
+	flex-direction: column;
+	gap: 1.2rem;
+
+	@include mix.page-width(900px) {
+		gap: .8rem;
+	}
+}
+
+.user-ai-dialogues-list__more {
+	display: flex;
+	justify-content: center;
+}

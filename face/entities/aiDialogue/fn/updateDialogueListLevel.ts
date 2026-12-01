@@ -1,0 +1,21 @@
+import type { AiDialogueModel } from '../repository/AiDialogueRepository'
+import type { AiDialoguesPageModel } from '../types/aiDialogueList'
+import type { InfiniteData } from '@tanstack/react-query'
+
+/** После PATCH обновляет выбранную сложность, сохраняя данные карточки. */
+export function updateDialogueListLevel(
+	data: InfiniteData<AiDialoguesPageModel> | undefined,
+	dialogue: AiDialogueModel,
+) {
+	if (!data) return data
+
+	return {
+		...data,
+		pages: data.pages.map((page) => ({
+			...page,
+			items: page.items.map((item) =>
+				item.id === dialogue.id ? { ...item, cefrLevel: dialogue.cefrLevel } : item,
+			),
+		})),
+	}
+}

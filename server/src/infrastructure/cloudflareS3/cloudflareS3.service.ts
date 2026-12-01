@@ -1,7 +1,50 @@
-import { DeleteObjectCommand, GetObjectCommand, PutObjectCommand, S3Client } from '@aws-sdk/client-s3'
+import { Readable } from 'node:stream'
+import {
+	DeleteObjectCommand,
+	GetObjectCommand,
+	ListObjectsV2Command,
+	PutObjectCommand,
+	S3Client,
+} from '@aws-sdk/client-s3'
 import { getSignedUrl } from '@aws-sdk/s3-request-presigner'
 import { Injectable } from '@nestjs/common'
 import { MainConfigService } from '../mainConfig/mainConfig.service'
+import { getPublicFileUrl } from './publicFileUrl'
+import type { ReadableStream } from 'node:stream/web'
+
+const maxReadBytes = 32 * 1024 * 1024
+
+async function readBody(body: AsyncIterable<Uint8Array>): Promise<Buffer> {
+	const chunks: Buffer[] = []
+
+	let size = 0
+
+	for await (const chunk of body) {
+		size += chunk.length
+		if (size > maxReadBytes) {
+			throw new Error('R2 image is too large')
+		}
+		chunks.push(Buffer.from(chunk))
+	}
+
+	return Buffer.concat(chunks)
+}
+
+/** Окно, внутри которого getFileUrl возвращает одну и ту же ссылку на файл. */
+export const signedFileUrlWindowSeconds = 6 * 60 * 60
+
+/**
+ * Окно подписи, в которое попадает момент now: подпись ставится на начало окна и действует два окна.
+ * @param windowSeconds Длина окна в секундах.
+ * @param now Момент запроса в миллисекундах.
+ */
+export function getSignedFileUrlWindow(windowSeconds = signedFileUrlWindowSeconds, now = Date.now()) {
+	const windowMs = windowSeconds * 1000
+	const signingDate = new Date(Math.floor(now / windowMs) * windowMs)
+	const expiresInSeconds = windowSeconds * 2
+
+	return { signingDate, expiresInSeconds }
+}
 
 @Injectable()
 export class CloudflareS3Service {
@@ -39,18 +82,28 @@ export class CloudflareS3Service {
 		})
 	}
 
+	/**
+	 * Подписывает GET-ссылку на файл, одинаковую для всех запросов внутри окна signedFileUrlWindowSeconds,
+	 * чтобы повторный ответ API не заставлял браузер скачивать тот же файл заново. Время подписи округляется
+	 * вниз до начала окна, ссылка живёт два окна (не меньше 6 часов от любого момента), а ответ R2 получает
+	 * Cache-Control на тот же срок. Замена файла становится видна не позже, чем начнётся следующее окно.
+	 * @param key Ключ объекта в R2.
+	 */
 	async getFileUrl(key: string) {
-		return await getSignedUrl(
+		const { signingDate, expiresInSeconds } = getSignedFileUrlWindow()
+
+		return getSignedUrl(
 			this.s3,
 			new GetObjectCommand({
 				Bucket: this.mainConfig.get().cloudflareR2.s3.bucketName,
 				Key: key,
+				ResponseCacheControl: `private, max-age=${expiresInSeconds}`,
 			}),
-			{ expiresIn: 60 * 60 * 6 }, // 6 часов
+			{ signingDate, expiresIn: expiresInSeconds },
 		)
 	}
 
-	async uploadFile(fileKey: string, body: Buffer, contentType: string): Promise<void> {
+	async uploadFile(fileKey: string, body: Buffer, contentType: string, timeoutMs?: number): Promise<void> {
 		const command = new PutObjectCommand({
 			Bucket: this.mainConfig.get().cloudflareR2.s3.bucketName,
 			Key: fileKey,
@@ -58,16 +111,66 @@ export class CloudflareS3Service {
 			ContentType: contentType,
 		})
 
-		await this.s3.send(command)
+		await this.s3.send(command, timeoutMs ? { abortSignal: AbortSignal.timeout(timeoutMs) } : {})
 	}
 
-	async deleteFile(fileKey: string): Promise<void> {
+	/** Reads a bounded original object for image validation and in-memory reference preparation. */
+	async readFile(fileKey: string): Promise<Buffer> {
+		const response = await this.s3.send(
+			new GetObjectCommand({
+				Bucket: this.mainConfig.get().cloudflareR2.s3.bucketName,
+				Key: fileKey,
+			}),
+			{ abortSignal: AbortSignal.timeout(60_000) },
+		)
+
+		if (!response.Body || (response.ContentLength ?? 0) > maxReadBytes) {
+			if (response.Body instanceof Readable) response.Body.destroy()
+			throw new Error('R2 image missing or too large')
+		}
+
+		return readBody(response.Body as AsyncIterable<Uint8Array>)
+	}
+
+	async readPublicFile(fileKey: string): Promise<Buffer> {
+		const response = await fetch(getPublicFileUrl(fileKey), {
+			redirect: 'error',
+			signal: AbortSignal.timeout(60_000),
+		})
+		if (!response.ok) {
+			await response.body?.cancel()
+			throw new Error(`Public R2 read failed with HTTP ${response.status}`)
+		}
+
+		if (!response.body || Number(response.headers.get('content-length')) > maxReadBytes) {
+			await response.body?.cancel()
+			throw new Error('R2 image missing or too large')
+		}
+
+		return readBody(Readable.fromWeb(response.body as ReadableStream<Uint8Array>))
+	}
+
+	/** Читает ограниченную страницу ключей и времени изменения; не загружает содержимое объектов. */
+	async listFilesByPrefix(prefix: string, continuationToken?: string, maxKeys = 25) {
+		return this.s3.send(
+			new ListObjectsV2Command({
+				Bucket: this.mainConfig.get().cloudflareR2.s3.bucketName,
+				Prefix: prefix,
+				ContinuationToken: continuationToken,
+				MaxKeys: maxKeys,
+			}),
+			{ abortSignal: AbortSignal.timeout(10_000) },
+		)
+	}
+
+	/** Удаляет объект по ключу; необязательный timeoutMs ограничивает ожидание фоновой очистки. */
+	async deleteFile(fileKey: string, timeoutMs?: number): Promise<void> {
 		const command = new DeleteObjectCommand({
 			Bucket: this.mainConfig.get().cloudflareR2.s3.bucketName,
 			Key: fileKey,
 		})
 
-		await this.s3.send(command)
+		await this.s3.send(command, timeoutMs ? { abortSignal: AbortSignal.timeout(timeoutMs) } : {})
 	}
 }
 

@@ -1,0 +1,37 @@
+{
+  "loading": "Chargement des conversations…",
+  "loadError": "Impossible de charger les conversations.",
+  "retry": "Réessayer",
+  "empty": "Vous n’avez encore aucune conversation. Choisissez un scénario pour commencer.",
+  "refreshError": "Impossible de mettre à jour les conversations. Réessayez.",
+  "loadMore": "Conversations précédentes",
+  "deleteModal": {
+    "header": "Suppression de la conversation",
+    "content": "Voulez-vous vraiment supprimer cette conversation ?",
+    "confirm": "Supprimer la conversation"
+  },
+  "card": {
+    "untitledDialogue": "Conversation",
+    "openDialogue": "Ouvrir la conversation « {title} »",
+    "sceneImageAlt": "Scène de la conversation « {title} »",
+    "deleteButton": "Supprimer la conversation",
+    "deleteDialogue": "Supprimer la conversation « {title} »",
+    "noMessages": "Aucun message des personnages pour le moment.",
+    "characterFallback": "Personnage",
+    "anyLevel": "Sans limite",
+    "exam": {
+      "inProgress": {
+        "title": "Examen commencé",
+        "description": "Poursuivez le dialogue et soumettez-le pour évaluation."
+      },
+      "passed": {
+        "title": "Examen réussi",
+        "description": "Vous avez démontré le niveau {level} dans cette situation. Consultez les recommandations."
+      },
+      "failed": {
+        "title": "Examen non réussi",
+        "description": "Consultez l’analyse de vos erreurs."
+      }
+    }
+  }
+}

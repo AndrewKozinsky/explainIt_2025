@@ -1,15 +1,15 @@
-// import ErrorMessage from '@/shared/ui/ErrorMessage/ErrorMessage'
-// import ChatInput from '../ChatInput/ChatInput'
-// import MessageList from '../MessageList/MessageList'
-// import WordsQuickPrompt from '../WordsQuickPrompt/WordsQuickPrompt'
-// import { useSentenceChat } from './fn/useSentenceChat'
-// import './SentenceChat.scss'
+import BalanceExhaustedNotice from '@/entities/user/ui/BalanceExhaustedNotice/BalanceExhaustedNotice'
+import ErrorMessage from '@/shared/ui/ErrorMessage/ErrorMessage'
+import ChatInput from '../ChatInput/ChatInput'
+import MessageList from '../MessageList/MessageList'
+import { useSentenceChat } from './fn/useSentenceChat'
+import './SentenceChat.scss'
 
-/*type SentenceChatProps = {
+type SentenceChatProps = {
 	sentenceId: number
-}*/
+}
 
-/*function SentenceChat(props: SentenceChatProps) {
+function SentenceChat(props: SentenceChatProps) {
 	const { sentenceId } = props
 
 	const { messages, isLoadingThread, isGenerating, threadError, sendQuestion, cancelGeneration } =
@@ -20,14 +20,15 @@
 			<div className='sentence-chat__messages'>
 				{!isLoadingThread && !threadError && <MessageList messages={messages} />}
 				{threadError && <ErrorMessage text={threadError} />}
-				<WordsQuickPrompt />
 			</div>
+
+			<BalanceExhaustedNotice placement='sentence_chat' />
 
 			<div className='sentence-chat__input'>
 				<ChatInput isGenerating={isGenerating} onSend={sendQuestion} onCancel={cancelGeneration} />
 			</div>
 		</div>
 	)
-}*/
+}
 
-// export default SentenceChat
+export default SentenceChat

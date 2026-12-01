@@ -1,29 +1,21 @@
 import MediaCardActionButton from '@/entities/mediaCard/MediaCardActionButton/MediaCardActionButton'
-import { EditIcon } from '@/shared/ui/icons/buttonIcons/EditIcon'
-import { InfoIcon } from '@/shared/ui/icons/InfoIcon'
 import './MediaCardWrapper.scss'
 
 type MediaCardProps = {
-	type: 'edit' | 'info'
-	actionUrl: string
+	actionIcon: React.ReactNode
+	actionUrl?: string
+	onActionClick?: () => void
 	children: React.ReactNode
 }
 
 function MediaCardWrapper(props: MediaCardProps) {
-	const { type, actionUrl, children } = props
+	const { actionIcon, actionUrl, onActionClick, children } = props
 
 	return (
 		<div className='media-card-wrapper'>
-			{type === 'edit' && (
-				<MediaCardActionButton url={actionUrl}>
-					<EditIcon />
-				</MediaCardActionButton>
-			)}
-			{type === 'info' && (
-				<MediaCardActionButton url={actionUrl}>
-					<InfoIcon />
-				</MediaCardActionButton>
-			)}
+			<MediaCardActionButton url={actionUrl} onClick={onActionClick}>
+				{actionIcon}
+			</MediaCardActionButton>
 			{children}
 		</div>
 	)

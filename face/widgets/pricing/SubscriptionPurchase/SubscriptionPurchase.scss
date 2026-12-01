@@ -1,0 +1,27 @@
+@use '@/styles/variables' as vars;
+
+.subscription-purchase {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: 2.4rem;
+}
+
+.subscription-purchase__price {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: baseline;
+	gap: 0.4rem;
+}
+
+.subscription-purchase__amount {
+	font-size: 2.8rem;
+	line-height: 3.4rem;
+	font-weight: 400;
+}
+
+.subscription-purchase__period {
+	font-size: 1.4rem;
+	line-height: 2rem;
+	color: vars.$grayColor-5;
+}

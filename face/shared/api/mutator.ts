@@ -1,3 +1,8 @@
+import { notifyBalanceExhausted } from '@/shared/api/balanceExhaustedSignal'
+import { getApiInternalUrl } from '@/shared/api/getApiInternalUrl'
+import { getRequestLocale } from '@/shared/api/getRequestLocale'
+import { uploadWithProgress, type UploadProgressCallbacks } from '@/shared/api/uploadWithProgress'
+
 /**
  * Custom mutator for Orval-generated API calls.
  *
@@ -22,7 +27,9 @@ export class ApiError extends Error {
 	}
 }
 
-export async function customMutator<TResponse = unknown>(url: string, options?: RequestInit): Promise<TResponse> {
+type ApiRequestOptions = RequestInit & { uploadProgress?: UploadProgressCallbacks }
+
+export async function customMutator<TResponse = unknown>(url: string, options?: ApiRequestOptions): Promise<TResponse> {
 	// When running on the server (Server Components), relative URLs need an absolute base.
 	// In Docker, the Next.js server cannot reach nginx via localhost — use the internal
 	// Docker hostname of the server container directly.
@@ -31,7 +38,7 @@ export async function customMutator<TResponse = unknown>(url: string, options?: 
 	// include the user's session cookie — without this, the server-side fetch has no
 	// access to browser cookies and the API sees every request as unauthenticated.
 	if (typeof window === 'undefined' && url.startsWith('/')) {
-		const apiBase = process.env.NEXT_PUBLIC_API_BASE_URL || 'http://explainserverlocaldev:3001'
+		const apiBase = getApiInternalUrl()
 		url = apiBase + url
 
 		try {
@@ -54,18 +61,28 @@ export async function customMutator<TResponse = unknown>(url: string, options?: 
 		}
 	}
 
-	const res = await fetch(url, {
-		...options,
-		credentials: 'include', // Send session cookie (client-side)
-	})
+	// Сервер возвращает тексты контента (группы и сценарии диалогов) и отправляет письма на языке из Accept-Language.
+	const headers = new Headers(options?.headers)
+	const locale = await getRequestLocale()
+	if (locale && !headers.has('Accept-Language')) headers.set('Accept-Language', locale)
+
+	const { uploadProgress, ...requestOptions } = options ?? {}
+	const res =
+		uploadProgress && typeof XMLHttpRequest !== 'undefined' && requestOptions.body instanceof FormData
+			? await uploadWithProgress(url, requestOptions.body, { ...requestOptions, headers }, uploadProgress)
+			: await fetch(url, { ...requestOptions, headers, credentials: 'include' })
 
 	if (!res.ok) {
 		let body: unknown
+
 		try {
 			body = await res.json()
 		} catch {
 			body = await res.text()
 		}
+
+		// 402 сервер возвращает только при исчерпанном балансе (BALANCE_EXHAUSTED).
+		if (res.status === 402 && typeof window !== 'undefined') notifyBalanceExhausted()
 		throw new ApiError(res.status, body)
 	}
 

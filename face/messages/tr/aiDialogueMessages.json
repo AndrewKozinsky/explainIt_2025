@@ -1,0 +1,17 @@
+{
+  "avatar": "Avatar: {name}",
+  "you": "Sen",
+  "participant": "Katılımcı",
+  "sceneIllustration": "Sahne illüstrasyonu",
+  "illustrationUnavailable": "İllüstrasyon kullanılamıyor",
+  "retryLoading": "Yeniden yükle",
+  "waitingForReply": "Yanıt bekleniyor",
+  "userLeft": "Sohbetten ayrıldınız.",
+  "showText": "Metni göster",
+  "audio": {
+    "play": "Dinle",
+    "stop": "Durdur",
+    "failed": "Seslendirilemedi. Tekrar dene",
+    "limitReached": "Seslendirme kullanılamıyor: günlük yapay zekâ limitine ulaşıldı"
+  }
+}

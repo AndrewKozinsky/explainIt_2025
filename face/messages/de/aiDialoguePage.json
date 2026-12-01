@@ -1,0 +1,51 @@
+{
+  "loading": "Gespräch wird geladen…",
+  "tabs": {
+    "exam": "Über die Prüfung",
+    "dictionary": "Wörterbuch",
+    "dialogue": "Gespräch",
+    "settings": "Einstellungen",
+    "message": "Nachricht"
+  },
+  "messageReview": {
+    "empty": "Klicke auf die Anzahl der Anmerkungen neben einer Nachricht…",
+    "original": "Deine Antwort",
+    "corrected": "Korrigierter Text",
+    "noCorrections": "Keine Korrekturen",
+    "critical": "Fehler",
+    "suggestions": "Vorschläge",
+    "issueCount": "{count, plural, one {# Anmerkung} other {# Anmerkungen}}"
+  },
+  "exam": {
+    "availableAfter": "Prüfung nach {count, plural, one {# weiteren Antwort} other {# weiteren Antworten}} verfügbar",
+    "check": "Ergebnis prüfen",
+    "checking": "Wird geprüft…",
+    "result": "Prüfungsergebnis",
+    "attemptNotPassed": "Versuch nicht gewertet",
+    "achievedLevel": "Du hast Niveau {level} erreicht",
+    "strengths": "Stärken",
+    "errors": "Was du verbessern kannst",
+    "recommendations": "Was du als Nächstes üben kannst",
+    "failed": "Das Ergebnis konnte nicht geprüft werden. Versuche es erneut.",
+    "medal": "Medaille für Niveau {level}"
+  },
+  "examInfo": {
+    "title": "Prüfung: {scenarioTitle}",
+    "introduction": "Finden Sie heraus, wie selbstständig Sie sich in diesem Szenario verständigen können. Wir empfehlen, die Prüfung erst abzulegen, nachdem Sie dieses Szenario geübt haben.",
+    "realLife": "Die Prüfung simuliert das echte Leben:",
+    "speech": "Sie können die Äußerungen der Figur nur hören und ihre Handlungen lesen.",
+    "translation": "Eine Übersetzung ist nicht verfügbar.",
+    "corrections": "Ihre Antworten werden nach dem Absenden nicht korrigiert.",
+    "processTitle": "So läuft die Prüfung ab",
+    "detailedAnswers": "Halten Sie das Gespräch aufrecht und geben Sie ausführliche Antworten, um Ihre Kenntnisse zu zeigen.",
+    "minimumAnswers": "Geben Sie mindestens 10 Antworten, damit die Schaltfläche „{checkButton}“ verfügbar wird. Falls das Material für eine Bewertung nicht ausreicht, setzen Sie das Gespräch fort und lassen Sie Ihr Ergebnis erneut prüfen.",
+    "assessment": "Sobald genügend Material vorliegt, bewertet die Anwendung Ihre Antworten und zeigt das Ergebnis an. Wenn Sie mindestens das niedrigste Niveau erreichen, erhalten Sie eine Medaille für dieses Szenario.",
+    "recommendations": "Nach der Bewertung erhalten Sie Empfehlungen, wie Sie Ihre Fähigkeiten verbessern und beim nächsten Mal ein höheres Niveau zeigen können. Sie erhalten diese Empfehlungen unabhängig davon, ob Sie die Prüfung bestehen."
+  },
+  "conversationGoals": {
+    "title": "Gesprächsziele",
+    "beYourself": "Am einfachsten ist es, Sie selbst zu bleiben und so zu antworten, wie Sie es normalerweise tun würden, statt sich eine andere Identität auszudenken.",
+    "goalsIntroduction": "Diese Ziele können Sie im Gespräch verfolgen.",
+    "ownGoal": "Sie können sich auch ein eigenes Ziel setzen."
+  }
+}

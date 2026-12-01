@@ -1,0 +1,35 @@
+{
+  "loading": "Chargement des scénarios…",
+  "loadError": "Impossible de charger les scénarios.",
+  "retry": "Réessayer",
+  "empty": "Aucun scénario disponible pour le moment.",
+  "emptyScenarioName": "Sans titre…",
+  "creatingDialogue": "Création de la conversation",
+  "startModal": {
+    "appearance": {
+      "title": "Votre apparence",
+      "genderLabel": "Les personnages tiendront compte du genre que vous avez choisi pendant la conversation.",
+      "photoHint": "Ajoutez une photo pour vous voir dès la première illustration."
+    },
+    "practiceLanguage": "Langue à pratiquer",
+    "textLevelDescription": "Modifiable pendant la conversation",
+    "userScenarioAmendment": "Souhaits pour la scène",
+    "defaultUserScenarioAmendmentHint": "Par exemple, où se déroule l’action et qui est votre interlocuteur",
+    "start": "Commencer la conversation",
+    "conversationGoals": "Objectifs de la conversation",
+    "trainedSkills": "Ce que vous travaillez",
+    "mode": "Mode",
+    "practice": "Pratique",
+    "practiceDescription": "Conversez avec des traductions et des explications sur vos erreurs. Vos réponses sont corrigées automatiquement. Vous pouvez modifier la difficulté.",
+    "exam": "Examen",
+    "examDescription": "Testez-vous dans cette situation : les répliques sont uniquement disponibles à l’oral et vos réponses ne sont pas corrigées. Le niveau choisi ne peut pas être modifié.",
+    "initialTextLevel": "Difficulté initiale",
+    "initialTextLevelDescription": "Choisissez la difficulté au début de la conversation"
+  },
+  "loginModal": {
+    "header": "Connectez-vous à votre compte",
+    "text": "Connectez-vous pour commencer une conversation avec des personnages IA.",
+    "login": "Se connecter",
+    "register": "S’inscrire"
+  }
+}

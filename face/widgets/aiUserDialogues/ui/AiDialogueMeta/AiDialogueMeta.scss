@@ -1,0 +1,19 @@
+@use '@/styles/variables' as vars;
+
+.ai-dialogue-meta {
+	display: flex;
+	align-items: center;
+	flex-wrap: wrap;
+	gap: .2rem .6rem;
+	color: vars.$grayColor-5;
+	font-size: 1.3rem;
+	line-height: 1.6rem;
+}
+
+.ai-dialogue-meta__level {
+	padding: .1rem .5rem;
+	border: 1px solid vars.$grayColor-3;
+	border-radius: vars.$radius-1;
+	color: vars.$textColor;
+	font-weight: 600;
+}

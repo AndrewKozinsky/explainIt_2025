@@ -1,0 +1,30 @@
+{
+  "logout": "Abmelden",
+  "profile": {
+    "ariaLabel": "Profileinstellungen",
+    "saveError": "Das Profil konnte nicht gespeichert werden. Bitte versuchen Sie es erneut.",
+    "status": {
+      "idle": "Änderungen werden automatisch gespeichert",
+      "saving": "Änderungen werden gespeichert…",
+      "saved": "Änderungen gespeichert",
+      "error": "Änderungen konnten nicht gespeichert werden"
+    }
+  },
+  "gender": {
+    "label": "Geschlecht",
+    "male": "Männlich",
+    "female": "Weiblich"
+  },
+  "avatar": {
+    "label": "Porträt",
+    "loading": "Fertige Avatare werden geladen…",
+    "loadError": "Fertige Avatare konnten nicht geladen werden.",
+    "retry": "Erneut versuchen",
+    "presetLabel": "{gender, select, MALE {Männliches Porträt} other {Weibliches Porträt}}",
+    "imageUnavailable": "Bild nicht verfügbar",
+    "ownPhoto": "Eigenes Foto",
+    "deleteOwnPhoto": "Eigenes Foto löschen",
+    "processingPhoto": "Foto wird verarbeitet…",
+    "deleting": "Foto wird gelöscht…"
+  }
+}

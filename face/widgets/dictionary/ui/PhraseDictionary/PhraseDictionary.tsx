@@ -1,3 +1,5 @@
+'use client'
+
 import { LanguageCode } from '@/shared/utils/languages'
 import DictionaryPhraseTranscription from '../DictionaryPhraseTranscription/DictionaryPhraseTranscription'
 import PhraseDictionaryError from '../PhraseDictionaryError/PhraseDictionaryError'
@@ -14,7 +16,7 @@ import './PhraseDictionary.scss'
 type PhraseDictionaryProps = {
 	languageCode: LanguageCode
 	currentWord?: string
-	words: string[]
+	words?: string[]
 }
 
 function PhraseDictionary(props: PhraseDictionaryProps) {
@@ -26,7 +28,7 @@ function PhraseDictionary(props: PhraseDictionaryProps) {
 
 	return (
 		<div className='phrase-dictionary'>
-			<WordsQuickAccess words={words} />
+			{words && <WordsQuickAccess words={words} />}
 			<PhraseDictionaryInput />
 			<DictionaryPhraseTranscription />
 			<PhraseDictionaryLoading />

@@ -9,21 +9,26 @@ import './Button.scss'
 
 interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
 	theme?: 'regular' | 'danger' | 'accent' | 'plain' | 'outline'
+	colorScheme?: 'dark' | 'light'
+	rounded?: boolean
 	size?: 'small' | 'medium' | 'big'
+	href?: string
 	children?: ReactNode
 	icon?: string | ReactNode
 	loading?: boolean
 	extraClass?: string
-	onClick?: () => void
 }
 
 function Button(props: ButtonProps) {
 	const {
 		theme = 'regular',
+		colorScheme = 'dark',
+		rounded,
 		size = 'medium',
 		children,
 		icon,
 		loading = false,
+		href,
 		extraClass,
 		onClick,
 		...restProps
@@ -33,18 +38,29 @@ function Button(props: ButtonProps) {
 		restProps.type = 'button'
 	}
 
-	const buttonClasses = ['button', `button--size-${size}`, !children && icon && 'button--icon-only']
+	const buttonClasses = [
+		'button',
+		`button--size-${size}`,
+		!children && icon && 'button--icon-only',
+		rounded && 'button--rounded',
+	]
 	const buttonType = restProps.type || 'button'
 
 	let disabled = (props.disabled || loading) ?? false
 
 	return (
 		<BaseButton
+			href={href}
 			extraClass={cn(buttonClasses, extraClass)}
 			disabled={disabled}
 			theme={theme}
+			colorScheme={colorScheme}
 			onClick={onClick}
+			onPointerDown={restProps.onPointerDown}
 			type={buttonType}
+			title={restProps.title}
+			aria-label={restProps['aria-label']}
+			aria-pressed={restProps['aria-pressed']}
 		>
 			<ButtonIcon icon={icon} disabled={disabled} />
 			{children}

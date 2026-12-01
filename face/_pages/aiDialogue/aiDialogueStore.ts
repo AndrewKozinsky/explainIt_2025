@@ -1,0 +1,53 @@
+import { create } from 'zustand'
+import type { DialogueServerMessage } from '@/widgets/aiDialogue/aiDialogueMessages/types/aiDialogueMessage'
+
+/**
+ * Состояние страницы диалога с ИИ.
+ *
+ * - `messages` — сохранённые сообщения (replay + финальные), ключ — id сообщения.
+ *   Map используется для дедупликации: при переподключении SSE сервер повторяет
+ *   replay, а новое сообщение может прийти параллельно;
+ * - `isGenerating` — идёт ли генерация ответа прямо сейчас;
+ * - `turnError` — текст ошибки последнего неудачного хода (событие turnError).
+ */
+export type AiDialogueStoreValues = {
+	messages: Map<number, DialogueServerMessage>
+	isGenerating: boolean
+	turnError: null | string
+}
+
+export type AiDialogueStoreMethods = {
+	upsertMessage: (message: DialogueServerMessage) => void
+	setGenerating: (isGenerating: boolean) => void
+	setTurnError: (turnError: null | string) => void
+	clearStore: () => void
+}
+
+const aiDialogueStoreValues: AiDialogueStoreValues = {
+	messages: new Map(),
+	isGenerating: false,
+	turnError: null,
+}
+
+export const useAiDialogueStore = create<AiDialogueStoreValues & AiDialogueStoreMethods>()((set) => ({
+	...aiDialogueStoreValues,
+
+	upsertMessage: (message) =>
+		set((state) => {
+			const messages = new Map(state.messages)
+
+			const currentEvent = state.messages.get(message.id)?.payload
+			const current = currentEvent && 'wordMap' in currentEvent ? currentEvent.wordMap : undefined
+			let wordMap = 'wordMap' in message.payload ? message.payload.wordMap : undefined
+			if (wordMap?.status !== 'ready' && current?.status === 'ready') wordMap = current
+			messages.set(message.id, { ...message, payload: { ...message.payload, ...(wordMap ? { wordMap } : {}) } })
+
+			return { messages }
+		}),
+
+	setGenerating: (isGenerating) => set({ isGenerating }),
+
+	setTurnError: (turnError) => set({ turnError }),
+
+	clearStore: () => set({ ...aiDialogueStoreValues, messages: new Map() }),
+}))

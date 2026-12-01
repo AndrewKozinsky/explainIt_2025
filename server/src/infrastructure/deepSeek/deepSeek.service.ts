@@ -1,16 +1,29 @@
 import { Injectable } from '@nestjs/common'
 import OpenAI from 'openai'
 import {
+	ReasoningEffort,
 	ResponseFormatJSONObject,
 	ResponseFormatJSONSchema,
 	ResponseFormatText,
-	ReasoningEffort,
 } from 'openai/resources'
 import { DeepSeekModels } from 'types/AIModels'
 import { CustomError } from 'infrastructure/exceptions/customErrors'
 import { errorMessage } from 'infrastructure/exceptions/errorMessage'
 import { ErrorStatusCode } from 'infrastructure/exceptions/errorStatusCode'
+import { LlmTokenUsage, toLlmTokenUsage } from 'infrastructure/llmProviderAdapter/llmTokenUsage'
 import { MainConfigService } from '../mainConfig/mainConfig.service'
+
+/**
+ * Параметры рассуждения для запроса к DeepSeek.
+ * API по умолчанию включает рассуждение с усилием high, поэтому без reasoningEffort оно явно выключается.
+ */
+function getThinkingParams(reasoningEffort?: ReasoningEffort) {
+	if (!reasoningEffort || reasoningEffort === 'none') {
+		return { thinking: { type: 'disabled' } }
+	}
+
+	return { thinking: { type: 'enabled' }, reasoning_effort: reasoningEffort }
+}
 
 @Injectable()
 export class DeepSeekService {
@@ -36,6 +49,7 @@ export class DeepSeekService {
 			response_format: input.responseFormat ?? {
 				type: 'text',
 			},
+			...getThinkingParams(input.reasoningEffort),
 		})
 
 		if (!response.usage) {
@@ -43,8 +57,7 @@ export class DeepSeekService {
 		}
 
 		return {
-			inputTokens: response.usage.prompt_tokens,
-			outputTokens: response.usage.completion_tokens,
+			...toLlmTokenUsage(response.usage),
 			message: response?.choices[0]?.message?.content as null | string,
 		}
 	}
@@ -52,18 +65,20 @@ export class DeepSeekService {
 	async *generateTextStreamChunks(input: {
 		messages: OpenAI.Chat.Completions.ChatCompletionMessageParam[]
 		model?: string
+		responseFormat?: ResponseFormatText | ResponseFormatJSONObject
 		reasoningEffort?: ReasoningEffort
 		abortSignal?: AbortSignal
-		onUsage?: (usage: null | { inputTokens: number; outputTokens: number }) => void
+		onUsage?: (usage: null | LlmTokenUsage) => void
 		lowPriority?: boolean
 	}): AsyncGenerator<string, void, void> {
 		const stream = await this.deepseek.chat.completions.create(
 			{
 				model: input.model ?? DeepSeekModels.Flash,
 				messages: input.messages,
-				response_format: {
+				response_format: input.responseFormat ?? {
 					type: 'text',
 				},
+				...getThinkingParams(input.reasoningEffort),
 				stream: true,
 				stream_options: {
 					include_usage: true,
@@ -76,7 +91,7 @@ export class DeepSeekService {
 
 		let usageSent = false
 
-		function maybeSendUsage(usage: null | { inputTokens: number; outputTokens: number }) {
+		function maybeSendUsage(usage: null | LlmTokenUsage) {
 			if (usageSent) return
 
 			usageSent = true
@@ -89,8 +104,7 @@ export class DeepSeekService {
 
 				if (usage) {
 					maybeSendUsage({
-						inputTokens: usage.prompt_tokens,
-						outputTokens: usage.completion_tokens,
+						...toLlmTokenUsage(usage),
 					})
 				}
 

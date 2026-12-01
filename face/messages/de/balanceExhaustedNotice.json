@@ -1,0 +1,6 @@
+{
+	"title": "Ihr tägliches KI-Limit ist erreicht.",
+	"refill": "Das Limit wird {day, select, today {heute} other {morgen}} um {time} erneuert.",
+	"subscription": "Mit einem Abonnement ist das tägliche Limit {multiplier}-mal höher.",
+	"pricingButton": "Tarife ansehen"
+}

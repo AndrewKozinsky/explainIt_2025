@@ -1,0 +1,37 @@
+{
+  "loading": "Sohbetler yükleniyor…",
+  "loadError": "Sohbetler yüklenemedi.",
+  "retry": "Tekrar dene",
+  "empty": "Henüz hiç sohbetiniz yok. Başlamak için bir senaryo seçin.",
+  "refreshError": "Sohbetler güncellenemedi. Lütfen tekrar deneyin.",
+  "loadMore": "Önceki sohbetler",
+  "deleteModal": {
+    "header": "Sohbeti sil",
+    "content": "Sohbeti silmek istediğinizden emin misiniz?",
+    "confirm": "Sohbeti sil"
+  },
+  "card": {
+    "untitledDialogue": "Sohbet",
+    "openDialogue": "“{title}” sohbetini aç",
+    "sceneImageAlt": "“{title}” sohbetinin sahnesi",
+    "deleteButton": "Sohbeti sil",
+    "deleteDialogue": "“{title}” sohbetini sil",
+    "noMessages": "Henüz karakter mesajı yok.",
+    "characterFallback": "Karakter",
+    "anyLevel": "Sınırsız",
+    "exam": {
+      "inProgress": {
+        "title": "Sınav başladı",
+        "description": "Diyaloğa devam edin ve değerlendirmeye gönderin."
+      },
+      "passed": {
+        "title": "Sınavı geçtiniz",
+        "description": "Bu durumda {level} seviyesini gösterdiniz. Önerilere göz atın."
+      },
+      "failed": {
+        "title": "Sınavı geçemediniz",
+        "description": "Hatalarınızı inceleyin."
+      }
+    }
+  }
+}

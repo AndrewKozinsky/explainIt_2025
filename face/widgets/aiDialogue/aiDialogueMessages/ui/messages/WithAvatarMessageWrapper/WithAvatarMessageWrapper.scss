@@ -1,0 +1,46 @@
+@use "@/styles/variables" as vars;
+@use '@/styles/mixins' as mix;
+
+.ai-dialogue-message-with-avatar {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: 1rem;
+
+	@include mix.container-width(35rem) {
+		flex-direction: row;
+		gap: 1.6rem;
+	}
+}
+
+.ai-dialogue-message-with-avatar__body {
+	flex: 1;
+	display: flex;
+	flex-direction: column;
+}
+
+.ai-dialogue-message-with-avatar__header {
+	display: flex;
+	align-items: center;
+	flex-wrap: wrap;
+	column-gap: 6px;
+	font-size: 1.8rem;
+	line-height: 2.4rem;
+	margin-bottom: 4px;
+}
+
+.ai-dialogue-message-with-avatar__name {
+	color: vars.$accentColor-2;
+	font-weight: 500;
+}
+
+.ai-dialogue-message-with-avatar__role {
+	font-weight: 300;
+}
+
+.ai-dialogue-message-with-avatar__content,
+.ai-dialogue-message-with-avatar__group {
+	display: flex;
+	flex-direction: column;
+	gap: 0.6rem;
+}

@@ -2,12 +2,14 @@ import { BullModule } from '@nestjs/bullmq'
 import { Global, Module } from '@nestjs/common'
 import { MainConfigModule } from 'infrastructure/mainConfig/mainConfig.module'
 import { MainConfigService } from 'infrastructure/mainConfig/mainConfig.service'
+import { AiDialogueImageGenerationQueue } from './aiDialogueImageGeneration.queue'
 import { buildBullmqConnection } from './bullmq.connection'
+import { DictionaryEnrichmentQueue } from './dictionaryEnrichment.queue'
 import { QueueNames } from './queueNames'
 import { SubtitlesGenerationQueue } from './subtitlesGeneration.queue'
 
 /**
- * Global module wiring a single BullMQ connection and exposing queue producer services.
+ * Global module exposing queue producers with shared Redis configuration.
  * Worker-side processors live in features/video/subtitlesGeneration/SubtitlesGeneration.processor.ts
  * and are registered in WorkerModule (main.worker.ts), not in AppModule.
  */
@@ -30,8 +32,29 @@ import { SubtitlesGenerationQueue } from './subtitlesGeneration.queue'
 				removeOnFail: { count: 500 },
 			},
 		}),
+		BullModule.registerQueueAsync({
+			name: QueueNames.AI_DIALOGUE_IMAGE_GENERATION,
+			imports: [MainConfigModule],
+			inject: [MainConfigService],
+			useFactory: (mainConfig: MainConfigService) => ({
+				connection: {
+					...buildBullmqConnection(mainConfig),
+					maxRetriesPerRequest: 1,
+					enableOfflineQueue: false,
+					commandTimeout: 10_000,
+					connectTimeout: 10_000,
+				},
+			}),
+		}),
+		BullModule.registerQueue({
+			name: QueueNames.DICTIONARY_ENRICHMENT,
+			defaultJobOptions: {
+				removeOnComplete: { count: 100 },
+				removeOnFail: { count: 500 },
+			},
+		}),
 	],
-	providers: [SubtitlesGenerationQueue],
-	exports: [BullModule, SubtitlesGenerationQueue],
+	providers: [SubtitlesGenerationQueue, AiDialogueImageGenerationQueue, DictionaryEnrichmentQueue],
+	exports: [BullModule, SubtitlesGenerationQueue, AiDialogueImageGenerationQueue, DictionaryEnrichmentQueue],
 })
 export class QueuesModule {}

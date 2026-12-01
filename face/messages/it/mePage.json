@@ -1,0 +1,30 @@
+{
+  "logout": "Esci dall’account",
+  "profile": {
+    "ariaLabel": "Impostazioni del profilo",
+    "saveError": "Impossibile salvare il profilo. Riprova.",
+    "status": {
+      "idle": "Le modifiche vengono salvate automaticamente",
+      "saving": "Salvataggio delle modifiche…",
+      "saved": "Modifiche salvate",
+      "error": "Impossibile salvare le modifiche"
+    }
+  },
+  "gender": {
+    "label": "Genere",
+    "male": "Maschile",
+    "female": "Femminile"
+  },
+  "avatar": {
+    "label": "Ritratto",
+    "loading": "Caricamento degli avatar predefiniti…",
+    "loadError": "Impossibile caricare gli avatar predefiniti.",
+    "retry": "Riprova",
+    "presetLabel": "{gender, select, MALE {Ritratto maschile} other {Ritratto femminile}}",
+    "imageUnavailable": "Immagine non disponibile",
+    "ownPhoto": "La tua foto",
+    "deleteOwnPhoto": "Elimina la tua foto",
+    "processingPhoto": "Elaborazione della foto…",
+    "deleting": "Eliminazione della foto…"
+  }
+}

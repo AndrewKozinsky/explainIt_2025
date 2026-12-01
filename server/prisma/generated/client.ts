@@ -45,16 +45,6 @@ export { Prisma }
  */
 export type User = Prisma.UserModel
 /**
- * Model UserBalanceTransaction
- * 
- */
-export type UserBalanceTransaction = Prisma.UserBalanceTransactionModel
-/**
- * Model Payment
- * 
- */
-export type Payment = Prisma.PaymentModel
-/**
  * Model Book
  * 
  */
@@ -115,6 +105,11 @@ export type UniversalAudioPronunciation = Prisma.UniversalAudioPronunciationMode
  */
 export type UniversalPhraseTranslation = Prisma.UniversalPhraseTranslationModel
 /**
+ * Model WordSense
+ * 
+ */
+export type WordSense = Prisma.WordSenseModel
+/**
  * Model SentenceChatThread
  * 
  */
@@ -125,7 +120,52 @@ export type SentenceChatThread = Prisma.SentenceChatThreadModel
  */
 export type SentenceChatMessage = Prisma.SentenceChatMessageModel
 /**
- * Model Flashcard
+ * Model AiDialogueScenarioGroup
  * 
  */
-export type Flashcard = Prisma.FlashcardModel
+export type AiDialogueScenarioGroup = Prisma.AiDialogueScenarioGroupModel
+/**
+ * Model AiDialogueScenario
+ * 
+ */
+export type AiDialogueScenario = Prisma.AiDialogueScenarioModel
+/**
+ * Model AiDialogue
+ * 
+ */
+export type AiDialogue = Prisma.AiDialogueModel
+/**
+ * Model AiDialogueMessage
+ * 
+ */
+export type AiDialogueMessage = Prisma.AiDialogueMessageModel
+/**
+ * Model AiDialogueCharacter
+ * 
+ */
+export type AiDialogueCharacter = Prisma.AiDialogueCharacterModel
+/**
+ * Model AiDialogueImage
+ * 
+ */
+export type AiDialogueImage = Prisma.AiDialogueImageModel
+/**
+ * Model ImageGenerationJob
+ * 
+ */
+export type ImageGenerationJob = Prisma.ImageGenerationJobModel
+/**
+ * Model ImageGenerationOutbox
+ * 
+ */
+export type ImageGenerationOutbox = Prisma.ImageGenerationOutboxModel
+/**
+ * Model AiDialogueVoice
+ * 
+ */
+export type AiDialogueVoice = Prisma.AiDialogueVoiceModel
+/**
+ * Model AiDialogueAudio
+ * 
+ */
+export type AiDialogueAudio = Prisma.AiDialogueAudioModel

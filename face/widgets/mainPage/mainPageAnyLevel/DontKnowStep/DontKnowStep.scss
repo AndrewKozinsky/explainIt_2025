@@ -1,0 +1,106 @@
+@use '@/styles/variables' as vars;
+@use '@/styles/mixins' as mix;
+
+// Ширина карточки, после которой слева от текста помещается парень.
+// Совпадает с $full-first-step-width в MainPageAnyLevel.scss: с этой ширины первый шаг встаёт во всю ширину раздела
+$guy-visible-width: 90rem;
+
+// Ширина карточки, после которой справа помещается и девушка
+$barista-visible-width: 100rem;
+
+// Колонки задаёт сетка, а не иллюстрации: те обрезаются по ширине своей колонки.
+// На узкой карточке только текст во всю ширину. Шире — парень и текст делят карточку пополам.
+// Ещё шире — справа девушка: текст занимает половину, парень и девушка по четверти
+.any-level-dont-know-step {
+	display: grid;
+	grid-template-columns: auto minmax(0, 1fr) auto;
+
+	@include mix.container-width($guy-visible-width) {
+		grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto;
+	}
+
+	@include mix.container-width($barista-visible-width) {
+		grid-template-columns: minmax(0, 1fr) minmax(0, 2fr) minmax(0, 1fr);
+	}
+}
+
+.any-level-dont-know-step__guy {
+	display: none;
+	grid-column: 1;
+
+	@include mix.container-width($guy-visible-width) {
+		display: block;
+	}
+}
+
+.any-level-dont-know-step__barista {
+	display: none;
+	grid-column: 3;
+
+	@include mix.container-width($barista-visible-width) {
+		display: block;
+	}
+}
+
+// Кружки от облаков мыслей ведут к голове парня, поэтому видны только вместе с ним
+.any-level-dont-know-step__thought-tail {
+	display: none;
+
+	@include mix.container-width($guy-visible-width) {
+		display: block;
+	}
+}
+
+.any-level-dont-know-step__main {
+	grid-column: 2;
+	display: flex;
+	flex-direction: column;
+	gap: 1.2rem;
+}
+
+.any-level-dont-know-step__call {
+	font-family: 'Roboto Serif', serif;
+	font-style: italic;
+	font-weight: 400;
+	font-size: 2.4rem;
+	line-height: 3rem;
+	margin-top: .4rem;
+}
+
+// Блок ответа по ширине текста, как облака мыслей над ним
+.any-level-dont-know-step__answer {
+	width: fit-content;
+	max-width: 100%;
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: .2rem;
+	background-color: #fff;
+	padding: 1rem 1.2rem;
+	border-radius: vars.$radius-2;
+}
+
+.any-level-dont-know-step__answer-label {
+	font-size: 1.4rem;
+	line-height: 2rem;
+	font-weight: 400;
+	color: vars.$grayColor-5;
+}
+
+.any-level-dont-know-step__answer-text {
+	font-size: 2rem;
+	line-height: 2.8rem;
+	font-weight: 300;
+}
+
+.any-level-dont-know-step__check {
+	border-radius: vars.$radius-1;
+	font-size: 1.6rem;
+	line-height: 2.2rem;
+	font-weight: 400;
+	color: white;
+	background-color: vars.$textColor;
+	user-select: none;
+	padding: .6rem 1.6rem;
+	margin-top: .8rem;
+}

@@ -1,0 +1,65 @@
+@use '@/styles/variables' as vars;
+
+.start-dialogue-modal {
+	width: 50rem;
+	max-width: 100%;
+}
+
+.start-dialogue-modal__cover {
+	display: block;
+	width: 100%;
+}
+
+.start-dialogue-modal__content {
+	display: flex;
+	flex-direction: column;
+	gap: 2rem;
+	padding: 2rem;
+}
+
+.start-dialogue-modal__overview {
+	display: flex;
+	flex-direction: column;
+	gap: 1.2rem;
+}
+
+.start-dialogue-modal__description {
+	display: flex;
+	flex-direction: column;
+	gap: 0.1rem;
+}
+
+.start-dialogue-modal__group {
+	font-size: 1.2rem;
+	line-height: 1.8rem;
+	font-weight: 400;
+	text-transform: uppercase;
+}
+
+.start-dialogue-modal__title {
+	font-size: 3.2rem;
+	line-height: 3.8rem;
+	font-weight: 700;
+	color: vars.$accentColor-2;
+}
+
+.start-dialogue-modal__summary {
+	color: vars.$grayColor-5;
+}
+
+.start-dialogue-modal__appearance {
+	display: flex;
+	flex-direction: column;
+	gap: 1.2rem;
+	padding: 1.2rem;
+	border-radius: vars.$radius-2;
+	background-color: vars.$grayColor-1;
+	font-size: 1.6rem;
+	line-height: 2.2rem;
+}
+
+.start-dialogue-modal__appearance-title {
+	font-size: inherit;
+	line-height: 2.4rem;
+	font-weight: 700;
+}

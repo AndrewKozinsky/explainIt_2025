@@ -9,45 +9,24 @@ datasource db {
 }
 
 model User {
-    id                                      Int                      @id @default(autoincrement())
-    email                                   String                   @unique
+    id                                      Int                  @id @default(autoincrement())
+    email                                   String               @unique
     password                                String?
     email_confirmation_code                 String?
     email_confirmation_code_expiration_date String?
-    is_email_confirmed                      Boolean                  @default(false)
-    is_user_confirmed                       Boolean                  @default(false)
-    balance                                 Int                      @default(0)
-    Payment                                 Payment[]
-    UserBalanceTransaction                  UserBalanceTransaction[]
+    is_email_confirmed                      Boolean              @default(false)
+    is_user_confirmed                       Boolean              @default(false)
+    balance                                 Int                  @default(0)
+    gender                                  UserGender           @default(MALE)
+    avatar_preset_id                        String?              @default("male-1")
+    avatar_s3_key                           String?
+    preferences                            Json                 @default("{}")
     Book                                    Book[]
     Video                                   Video[]
     SentenceChatThread                      SentenceChatThread[]
-    Flashcard                               Flashcard[]
-    created_at                              DateTime                 @default(now())
-}
-
-model UserBalanceTransaction {
-    id         Int                    @id @default(autoincrement())
-    user       User                   @relation(fields: [user_id], references: [id], onDelete: Cascade)
-    user_id    Int
-    type       BalanceTransactionType
-    amount     Int
-    payment    Payment?               @relation(fields: [payment_id], references: [id], onDelete: Cascade)
-    payment_id Int?                   @unique
-    created_at DateTime               @default(now())
-}
-
-model Payment {
-    id                     Int                      @id @default(autoincrement())
-    user                   User                     @relation(fields: [user_id], references: [id], onDelete: Cascade)
-    user_id                Int
-    amount                 Int
-    status                 PaymentStatus            @default(PENDING)
-    provider_name          PaymentProviderName      @default(YOOKASSA)
-    external_id            String                   @unique
-    UserBalanceTransaction UserBalanceTransaction[]
-    created_at             DateTime                 @default(now())
-    updated_at             DateTime                 @default(now())
+    AiDialogueScenario                      AiDialogueScenario[]
+    AiDialogue                              AiDialogue[]
+    created_at                              DateTime             @default(now())
 }
 
 model Book {
@@ -64,7 +43,6 @@ model Book {
     cover_file_s3_provider_name S3ProviderName?
     is_cover_file_uploaded      Boolean         @default(false)
     BookChapter                 BookChapter[]
-    Flashcard                   Flashcard[]
     created_at                  DateTime        @default(now())
 }
 
@@ -113,7 +91,6 @@ model Video {
     learnability_score          Int?
     Subtitle                    Subtitle[]
     Sentence                    Sentence[]
-    Flashcard                   Flashcard[]
     created_at                  DateTime        @default(now())
     updated_at                  DateTime        @default(now())
 }
@@ -157,7 +134,6 @@ model SentencePhraseTranslation {
     examples             String[]
     status               SentencePhraseTranslationStatus
     error_code           String?
-    Flashcard            Flashcard[]
     created_at           DateTime                        @default(now())
     updated_at           DateTime                        @default(now())
 
@@ -230,10 +206,28 @@ model UniversalPhraseTranslation {
     status               UniversalPhraseTranslationStatus @default(pending)
     error_code           String?
     non_existent_word    Boolean                          @default(false)
+    lemmas               String?
+    deep_sections        String?
     created_at           DateTime                         @default(now())
 
     @@unique([universal_phrase_id, target_language_code])
     @@index([universal_phrase_id])
+}
+
+model WordSense {
+    id                   Int                  @id @default(autoincrement())
+    source_language_code LanguageCode
+    lemma                String
+    gloss                String
+    visual_kind          String?
+    visual_aspect        String?
+    visual_prompt        String?
+    image_s3_key         String?
+    image_status         WordSenseImageStatus @default(none)
+    created_at           DateTime             @default(now())
+
+    @@unique([source_language_code, lemma, gloss])
+    @@index([source_language_code, lemma])
 }
 
 model SentenceChatThread {
@@ -264,46 +258,185 @@ model SentenceChatMessage {
     @@index([thread_id])
 }
 
-model Flashcard {
-    id                             Int                        @id @default(autoincrement())
-    user                           User                       @relation(fields: [user_id], references: [id], onDelete: Cascade)
-    user_id                        Int
-    language_code                  LanguageCode
-    sentence_text                  String
-    sentence_translation           String?
-    phrase                         String
-    phrase_start_offset            Int
-    phrase_end_offset              Int
-    phrase_translation             String?
-    examples                       String[]
-    book                           Book?                      @relation(fields: [book_id], references: [id], onDelete: SetNull)
-    book_id                        Int?
-    video                          Video?                     @relation(fields: [video_id], references: [id], onDelete: SetNull)
-    video_id                       Int?
-    sentencePhraseTranslation      SentencePhraseTranslation? @relation(fields: [sentence_phrase_translation_id], references: [id], onDelete: SetNull)
-    sentence_phrase_translation_id Int?
-    created_at                     DateTime                   @default(now())
+model AiDialogueScenarioGroup {
+    id                 Int                  @id @default(autoincrement())
+    slug               String               @unique
+    title              String
+    description        String
+    position           Int                  @default(0)
+    AiDialogueScenario AiDialogueScenario[]
+    created_at         DateTime             @default(now())
 
-    @@unique([user_id, sentence_phrase_translation_id])
+    @@index([position, id])
+}
+
+model AiDialogueScenario {
+    id                           Int                      @id @default(autoincrement())
+    slug                         String?                  @unique
+    title                        String
+    description                  String
+    system_prompt                String
+    user_scenario_amendment_hint String?
+    conversation_goals           String?
+    medal_s3_keys                String?
+    trained_skills               String?
+    position                     Int                      @default(0)
+    group                        AiDialogueScenarioGroup? @relation(fields: [group_id], references: [id], onDelete: Restrict)
+    group_id                     Int?
+    cover_s3_key                 String?
+    user                         User?                    @relation(fields: [user_id], references: [id], onDelete: Cascade)
+    user_id                      Int?
+    AiDialogue                   AiDialogue[]
+    created_at                   DateTime                 @default(now())
+
     @@index([user_id])
-    @@index([user_id, language_code])
+    @@index([group_id, position, id])
 }
 
-enum BalanceTransactionType {
-    CHARGE
-    TOP_UP
-    REFUND
+model AiDialogue {
+    illustration_style_id   String                @default("realism")
+    user_scenario_amendment String?
+    mode                    AiDialogueMode        @default(practice)
+    cefr_level              AiDialogueCefrLevel?
+    id                      Int                   @id @default(autoincrement())
+    scenario                AiDialogueScenario    @relation(fields: [scenario_id], references: [id], onDelete: Cascade)
+    scenario_id             Int
+    user                    User                  @relation(fields: [user_id], references: [id], onDelete: Cascade)
+    user_id                 Int
+    source_language_code    LanguageCode
+    target_language_code    LanguageCode
+    summary                 String?
+    summary_up_to           Int                   @default(0)
+    AiDialogueVoice         AiDialogueVoice[]
+    AiDialogueMessage       AiDialogueMessage[]
+    AiDialogueCharacter     AiDialogueCharacter[]
+    created_at              DateTime              @default(now())
+    updated_at              DateTime              @default(now())
+
+    @@index([user_id])
+    @@index([scenario_id])
+    @@index([user_id, created_at, id])
 }
 
-enum PaymentStatus {
-    PENDING
-    SUCCESS
-    FAILED
-    CANCELED
+model AiDialogueMessage {
+    id                 Int                   @id @default(autoincrement())
+    dialogue           AiDialogue            @relation(fields: [dialogue_id], references: [id], onDelete: Cascade)
+    dialogue_id        Int
+    character          AiDialogueCharacter?  @relation(fields: [character_id], references: [id], onDelete: SetNull)
+    character_id       Int?
+    type               AiDialogueMessageType
+    payload            String
+    request_id         String?
+    AiDialogueAudio    AiDialogueAudio[]
+    AiDialogueImage    AiDialogueImage[]
+    ImageGenerationJob ImageGenerationJob[]
+    created_at         DateTime              @default(now())
+
+    @@unique([dialogue_id, request_id])
+    @@index([dialogue_id])
+    @@index([character_id])
+    @@index([dialogue_id, id])
+    @@index([dialogue_id, type, id])
 }
 
-enum PaymentProviderName {
-    YOOKASSA
+model AiDialogueCharacter {
+    id                 Int                  @id @default(autoincrement())
+    dialogue           AiDialogue           @relation(fields: [dialogue_id], references: [id], onDelete: Cascade)
+    dialogue_id        Int
+    npc_id             String
+    name               String?
+    role               String?
+    appearance         String
+    AiDialogueMessage  AiDialogueMessage[]
+    AiDialogueImage    AiDialogueImage[]
+    ImageGenerationJob ImageGenerationJob[]
+    created_at         DateTime             @default(now())
+    updated_at         DateTime             @default(now())
+
+    @@unique([dialogue_id, npc_id])
+}
+
+model AiDialogueImage {
+    id             Int                  @id @default(autoincrement())
+    character      AiDialogueCharacter? @relation(fields: [character_id], references: [id], onDelete: Cascade)
+    character_id   Int?
+    message        AiDialogueMessage?   @relation(fields: [message_id], references: [id], onDelete: Cascade)
+    message_id     Int?
+    type           AiDialogueImageType
+    layout_version String?
+    s3_key         String               @unique
+    mime_type      String
+    width          Int
+    height         Int
+    created_at     DateTime             @default(now())
+
+    @@index([character_id])
+    @@index([message_id])
+}
+
+model ImageGenerationJob {
+    id                    Int                      @id @default(autoincrement())
+    dedup_key             String                   @unique
+    type                  ImageGenerationJobType
+    status                ImageGenerationJobStatus @default(queued)
+    character             AiDialogueCharacter?     @relation(fields: [character_id], references: [id], onDelete: Cascade)
+    character_id          Int?
+    message               AiDialogueMessage?       @relation(fields: [message_id], references: [id], onDelete: Cascade)
+    message_id            Int?
+    input                 String
+    provider_request_id   String?
+    provider_polling_url  String?
+    attempts              Int                      @default(0)
+    error                 String?
+    ImageGenerationOutbox ImageGenerationOutbox?
+    created_at            DateTime                 @default(now())
+    updated_at            DateTime                 @default(now())
+
+    @@index([status])
+}
+
+model ImageGenerationOutbox {
+    id           Int                         @id @default(autoincrement())
+    job          ImageGenerationJob          @relation(fields: [job_id], references: [id], onDelete: Cascade)
+    job_id       Int                         @unique
+    status       ImageGenerationOutboxStatus @default(pending)
+    attempts     Int                         @default(0)
+    error        String?
+    published_at DateTime?
+    created_at   DateTime                    @default(now())
+    updated_at   DateTime                    @default(now())
+
+    @@index([status])
+}
+
+model AiDialogueVoice {
+    id           Int        @id @default(autoincrement())
+    dialogue     AiDialogue @relation(fields: [dialogue_id], references: [id], onDelete: Cascade)
+    dialogue_id  Int
+    npc_id       String
+    voice        String
+    instructions String
+    created_at   DateTime   @default(now())
+
+    @@unique([dialogue_id, npc_id])
+}
+
+model AiDialogueAudio {
+    id           Int                   @id @default(autoincrement())
+    message      AiDialogueMessage     @relation(fields: [message_id], references: [id], onDelete: Cascade)
+    message_id   Int
+    action_index Int
+    s3_key       String                @unique
+    status       AiDialogueAudioStatus @default(generating)
+    created_at   DateTime              @default(now())
+    updated_at   DateTime              @default(now())
+
+    @@unique([message_id, action_index])
+}
+
+enum UserGender {
+    MALE
+    FEMALE
 }
 
 enum MediaType {
@@ -356,6 +489,14 @@ enum UniversalPhraseTranslationStatus {
     error
 }
 
+enum WordSenseImageStatus {
+    none
+    pending
+    generating
+    ready
+    failed
+}
+
 enum SentenceChatMessageRole {
     user
     assistant
@@ -365,5 +506,59 @@ enum SentenceChatMessageStatus {
     streaming
     completed
     canceled
+    failed
+}
+
+enum AiDialogueMode {
+    practice
+    exam
+}
+
+enum AiDialogueCefrLevel {
+    A1
+    A2
+    B1
+    B2
+    C1
+}
+
+enum AiDialogueMessageType {
+    sceneUpdate
+    help
+    npcActions
+    userActions
+    userAvoidsNPC
+    worldEvent
+    examResult
+}
+
+enum AiDialogueImageType {
+    emotionSheet
+    angleSheet
+    scene
+}
+
+enum ImageGenerationJobType {
+    emotionSheet
+    angleSheet
+    scene
+}
+
+enum ImageGenerationJobStatus {
+    queued
+    waitingDependencies
+    generating
+    ready
+    failed
+}
+
+enum ImageGenerationOutboxStatus {
+    pending
+    published
+}
+
+enum AiDialogueAudioStatus {
+    generating
+    ready
     failed
 }

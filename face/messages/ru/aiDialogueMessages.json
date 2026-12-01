@@ -1,0 +1,17 @@
+{
+  "avatar": "Аватар: {name}",
+  "you": "Вы",
+  "participant": "Участник",
+  "sceneIllustration": "Иллюстрация сцены",
+  "illustrationUnavailable": "Иллюстрация недоступна",
+  "retryLoading": "Повторить загрузку",
+  "waitingForReply": "Ожидание ответа",
+  "userLeft": "Вы ушли от разговора.",
+  "showText": "Показать текст",
+  "audio": {
+    "play": "Озвучить",
+    "stop": "Остановить",
+    "failed": "Не удалось озвучить. Повторить",
+    "limitReached": "Озвучка недоступна: дневной лимит ИИ исчерпан"
+  }
+}

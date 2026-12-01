@@ -1,11 +1,17 @@
 'use client'
 
-import DetailsBlock from '@/entities/detailsBlock/DetailsBlock/DetailsBlock'
+import { useTranslations } from 'next-intl'
+import DetailsBlock from '@/entities/detailsBlock/ui/base/DetailsBlock/DetailsBlock'
+import MediaDialogContent from '@/entities/detailsBlock/ui/mediaSpecific/MediaDialogContent/MediaDialogContent'
+import MediaDictionaryContent from '@/entities/detailsBlock/ui/mediaSpecific/MediaDictionaryContent/MediaDictionaryContent'
+import MediaPhrasesContent from '@/entities/detailsBlock/ui/mediaSpecific/MediaPhrasesContent/MediaPhrasesContent'
 import { useMediaTranslations } from '@/entities/media/model/useMediaTranslations'
 import { MediaStoreProvider } from '@/entities/media/store/MediaStoreContext'
 import MediaRoot from '@/entities/media/ui/MediaRoot/MediaRoot'
 import VideoControls from '@/entities/videoControls/VideoControls/VideoControls'
 import ErrorMessage from '@/shared/ui/ErrorMessage/ErrorMessage'
+import SeparatedStack from '@/shared/ui/SeparatedStack/SeparatedStack'
+import ViewportSyncedHeight from '@/shared/ui/ViewportSyncedHeight/ViewportSyncedHeight'
 import { pageUrls } from '@/shared/utils/pageUrls'
 import RecommendedVideos from '@/widgets/video/RecommendedVideos/RecommendedVideos'
 import { getHeader } from './fn/getHeader'
@@ -23,6 +29,7 @@ type VideoRootProps = {
 
 function VideoPage(props: VideoRootProps) {
 	const { videoId } = props
+	const t = useTranslations('pageUrls')
 
 	const { video, refetch, error } = useVideoData(videoId)
 
@@ -54,7 +61,7 @@ function VideoPage(props: VideoRootProps) {
 	return (
 		<MediaStoreProvider store={useMediaStore}>
 			<MediaRoot
-				breadCrumbsConfig={[pageUrls.videos]}
+				breadCrumbsConfig={[{ name: t(pageUrls.videos.nameKey), path: pageUrls.videos.path }]}
 				header={header}
 				leftBlock={
 					<VideoClientWrapper
@@ -71,7 +78,33 @@ function VideoPage(props: VideoRootProps) {
 					/>
 				}
 				rightBlock={
-					<DetailsBlock sentenceId={selectedSentenceId} bottomElem={<VideoControls {...videoControls} />} />
+					<ViewportSyncedHeight gapTop={10} gapBottom={10}>
+						<SeparatedStack>
+							<DetailsBlock
+								tabs={[
+									{
+										id: 'dictionary',
+										label: 'Словарь',
+										ariaLabel: 'Словарь',
+										content: <MediaDictionaryContent />,
+									},
+									{
+										id: 'words',
+										label: 'Фразы',
+										ariaLabel: 'Фразы',
+										content: <MediaPhrasesContent />,
+									},
+									{
+										id: 'ai_dialog',
+										label: 'Диалог',
+										ariaLabel: 'Диалог',
+										content: <MediaDialogContent />,
+									},
+								]}
+							/>
+							<VideoControls {...videoControls} />
+						</SeparatedStack>
+					</ViewportSyncedHeight>
 				}
 				footer={video.youtubeVideoId && <RecommendedVideos videoId={videoId} />}
 			/>

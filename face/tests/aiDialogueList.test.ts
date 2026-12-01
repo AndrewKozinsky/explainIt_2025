@@ -1,0 +1,63 @@
+import assert from 'node:assert/strict'
+import { mock, test } from 'node:test'
+import { InfiniteQueryObserver, QueryClient } from '@tanstack/react-query'
+import { AiDialogueQueryFacade, aiDialogueQueryKeys } from '@/entities/aiDialogue/AiDialogueQueryFacade'
+import { AiDialogueService } from '@/entities/aiDialogue/AiDialogueService'
+import { AiDialogueApi } from '@/entities/aiDialogue/repository/AiDialogueApi'
+
+test('pagination uses Service/API/generated GET and retains earlier pages when loading more', async () => {
+	const original = Object.getOwnPropertyDescriptor(globalThis, 'window')
+	Object.defineProperty(globalThis, 'window', { configurable: true, value: {} })
+
+	const calls: string[] = []
+
+	const fetch = mock.method(globalThis, 'fetch', async (url: RequestInfo | URL, init?: RequestInit) => {
+		calls.push(String(url))
+		assert.equal(init?.credentials, 'include')
+		assert.equal(init?.cache, 'no-store')
+		assert.ok(init?.signal)
+		const page = Number(new URL(String(url), 'http://test').searchParams.get('page'))
+
+		return Response.json({
+			page,
+			pageSize: 10,
+			total: 20,
+			totalPages: 2,
+			items: [
+				{
+					id: page,
+					scenarioTitle: 'At the hotel',
+					mode: 'practice',
+					sourceLanguageCode: 'en',
+					cefrLevel: null,
+					lastMessage: null,
+					sceneImageUrl: null,
+					exam: null,
+				},
+			],
+		})
+	})
+	const client = new QueryClient({ defaultOptions: { queries: { retry: false, gcTime: 0 } } })
+	const facade = new AiDialogueQueryFacade(new AiDialogueService(new AiDialogueApi()))
+	const observer = new InfiniteQueryObserver(client, facade.getUserDialogues(7))
+
+	try {
+		await observer.refetch()
+		assert.equal(observer.getCurrentResult().hasNextPage, true)
+		await observer.fetchNextPage()
+		const result = observer.getCurrentResult()
+		assert.deepEqual(
+			result.data?.pages.map((page) => page.items[0].id),
+			[1, 2],
+		)
+		assert.equal(result.hasNextPage, false)
+		assert.equal(result.data?.pages[0].items[0].scenarioTitle, 'At the hotel')
+		assert.deepEqual(calls, ['/api/ai-dialogue?page=1&pageSize=10', '/api/ai-dialogue?page=2&pageSize=10'])
+		assert.notDeepEqual(aiDialogueQueryKeys.userList(7), aiDialogueQueryKeys.userList(8))
+	} finally {
+		fetch.mock.restore()
+		client.clear()
+		if (original) Object.defineProperty(globalThis, 'window', original)
+		else Reflect.deleteProperty(globalThis, 'window')
+	}
+})

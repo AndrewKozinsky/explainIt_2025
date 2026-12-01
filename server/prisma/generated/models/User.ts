@@ -45,6 +45,9 @@ export type UserMinAggregateOutputType = {
   is_email_confirmed: boolean | null
   is_user_confirmed: boolean | null
   balance: number | null
+  gender: $Enums.UserGender | null
+  avatar_preset_id: string | null
+  avatar_s3_key: string | null
   created_at: Date | null
 }
 
@@ -57,6 +60,9 @@ export type UserMaxAggregateOutputType = {
   is_email_confirmed: boolean | null
   is_user_confirmed: boolean | null
   balance: number | null
+  gender: $Enums.UserGender | null
+  avatar_preset_id: string | null
+  avatar_s3_key: string | null
   created_at: Date | null
 }
 
@@ -69,6 +75,10 @@ export type UserCountAggregateOutputType = {
   is_email_confirmed: number
   is_user_confirmed: number
   balance: number
+  gender: number
+  avatar_preset_id: number
+  avatar_s3_key: number
+  preferences: number
   created_at: number
   _all: number
 }
@@ -93,6 +103,9 @@ export type UserMinAggregateInputType = {
   is_email_confirmed?: true
   is_user_confirmed?: true
   balance?: true
+  gender?: true
+  avatar_preset_id?: true
+  avatar_s3_key?: true
   created_at?: true
 }
 
@@ -105,6 +118,9 @@ export type UserMaxAggregateInputType = {
   is_email_confirmed?: true
   is_user_confirmed?: true
   balance?: true
+  gender?: true
+  avatar_preset_id?: true
+  avatar_s3_key?: true
   created_at?: true
 }
 
@@ -117,6 +133,10 @@ export type UserCountAggregateInputType = {
   is_email_confirmed?: true
   is_user_confirmed?: true
   balance?: true
+  gender?: true
+  avatar_preset_id?: true
+  avatar_s3_key?: true
+  preferences?: true
   created_at?: true
   _all?: true
 }
@@ -216,6 +236,10 @@ export type UserGroupByOutputType = {
   is_email_confirmed: boolean
   is_user_confirmed: boolean
   balance: number
+  gender: $Enums.UserGender
+  avatar_preset_id: string | null
+  avatar_s3_key: string | null
+  preferences: runtime.JsonValue
   created_at: Date
   _count: UserCountAggregateOutputType | null
   _avg: UserAvgAggregateOutputType | null
@@ -251,13 +275,16 @@ export type UserWhereInput = {
   is_email_confirmed?: Prisma.BoolFilter<"User"> | boolean
   is_user_confirmed?: Prisma.BoolFilter<"User"> | boolean
   balance?: Prisma.IntFilter<"User"> | number
+  gender?: Prisma.EnumUserGenderFilter<"User"> | $Enums.UserGender
+  avatar_preset_id?: Prisma.StringNullableFilter<"User"> | string | null
+  avatar_s3_key?: Prisma.StringNullableFilter<"User"> | string | null
+  preferences?: Prisma.JsonFilter<"User">
   created_at?: Prisma.DateTimeFilter<"User"> | Date | string
-  Payment?: Prisma.PaymentListRelationFilter
-  UserBalanceTransaction?: Prisma.UserBalanceTransactionListRelationFilter
   Book?: Prisma.BookListRelationFilter
   Video?: Prisma.VideoListRelationFilter
   SentenceChatThread?: Prisma.SentenceChatThreadListRelationFilter
-  Flashcard?: Prisma.FlashcardListRelationFilter
+  AiDialogueScenario?: Prisma.AiDialogueScenarioListRelationFilter
+  AiDialogue?: Prisma.AiDialogueListRelationFilter
 }
 
 export type UserOrderByWithRelationInput = {
@@ -269,13 +296,16 @@ export type UserOrderByWithRelationInput = {
   is_email_confirmed?: Prisma.SortOrder
   is_user_confirmed?: Prisma.SortOrder
   balance?: Prisma.SortOrder
+  gender?: Prisma.SortOrder
+  avatar_preset_id?: Prisma.SortOrderInput | Prisma.SortOrder
+  avatar_s3_key?: Prisma.SortOrderInput | Prisma.SortOrder
+  preferences?: Prisma.SortOrder
   created_at?: Prisma.SortOrder
-  Payment?: Prisma.PaymentOrderByRelationAggregateInput
-  UserBalanceTransaction?: Prisma.UserBalanceTransactionOrderByRelationAggregateInput
   Book?: Prisma.BookOrderByRelationAggregateInput
   Video?: Prisma.VideoOrderByRelationAggregateInput
   SentenceChatThread?: Prisma.SentenceChatThreadOrderByRelationAggregateInput
-  Flashcard?: Prisma.FlashcardOrderByRelationAggregateInput
+  AiDialogueScenario?: Prisma.AiDialogueScenarioOrderByRelationAggregateInput
+  AiDialogue?: Prisma.AiDialogueOrderByRelationAggregateInput
 }
 
 export type UserWhereUniqueInput = Prisma.AtLeast<{
@@ -290,13 +320,16 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   is_email_confirmed?: Prisma.BoolFilter<"User"> | boolean
   is_user_confirmed?: Prisma.BoolFilter<"User"> | boolean
   balance?: Prisma.IntFilter<"User"> | number
+  gender?: Prisma.EnumUserGenderFilter<"User"> | $Enums.UserGender
+  avatar_preset_id?: Prisma.StringNullableFilter<"User"> | string | null
+  avatar_s3_key?: Prisma.StringNullableFilter<"User"> | string | null
+  preferences?: Prisma.JsonFilter<"User">
   created_at?: Prisma.DateTimeFilter<"User"> | Date | string
-  Payment?: Prisma.PaymentListRelationFilter
-  UserBalanceTransaction?: Prisma.UserBalanceTransactionListRelationFilter
   Book?: Prisma.BookListRelationFilter
   Video?: Prisma.VideoListRelationFilter
   SentenceChatThread?: Prisma.SentenceChatThreadListRelationFilter
-  Flashcard?: Prisma.FlashcardListRelationFilter
+  AiDialogueScenario?: Prisma.AiDialogueScenarioListRelationFilter
+  AiDialogue?: Prisma.AiDialogueListRelationFilter
 }, "id" | "email">
 
 export type UserOrderByWithAggregationInput = {
@@ -308,6 +341,10 @@ export type UserOrderByWithAggregationInput = {
   is_email_confirmed?: Prisma.SortOrder
   is_user_confirmed?: Prisma.SortOrder
   balance?: Prisma.SortOrder
+  gender?: Prisma.SortOrder
+  avatar_preset_id?: Prisma.SortOrderInput | Prisma.SortOrder
+  avatar_s3_key?: Prisma.SortOrderInput | Prisma.SortOrder
+  preferences?: Prisma.SortOrder
   created_at?: Prisma.SortOrder
   _count?: Prisma.UserCountOrderByAggregateInput
   _avg?: Prisma.UserAvgOrderByAggregateInput
@@ -328,6 +365,10 @@ export type UserScalarWhereWithAggregatesInput = {
   is_email_confirmed?: Prisma.BoolWithAggregatesFilter<"User"> | boolean
   is_user_confirmed?: Prisma.BoolWithAggregatesFilter<"User"> | boolean
   balance?: Prisma.IntWithAggregatesFilter<"User"> | number
+  gender?: Prisma.EnumUserGenderWithAggregatesFilter<"User"> | $Enums.UserGender
+  avatar_preset_id?: Prisma.StringNullableWithAggregatesFilter<"User"> | string | null
+  avatar_s3_key?: Prisma.StringNullableWithAggregatesFilter<"User"> | string | null
+  preferences?: Prisma.JsonWithAggregatesFilter<"User">
   created_at?: Prisma.DateTimeWithAggregatesFilter<"User"> | Date | string
 }
 
@@ -339,13 +380,16 @@ export type UserCreateInput = {
   is_email_confirmed?: boolean
   is_user_confirmed?: boolean
   balance?: number
+  gender?: $Enums.UserGender
+  avatar_preset_id?: string | null
+  avatar_s3_key?: string | null
+  preferences?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   created_at?: Date | string
-  Payment?: Prisma.PaymentCreateNestedManyWithoutUserInput
-  UserBalanceTransaction?: Prisma.UserBalanceTransactionCreateNestedManyWithoutUserInput
   Book?: Prisma.BookCreateNestedManyWithoutUserInput
   Video?: Prisma.VideoCreateNestedManyWithoutUserInput
   SentenceChatThread?: Prisma.SentenceChatThreadCreateNestedManyWithoutUserInput
-  Flashcard?: Prisma.FlashcardCreateNestedManyWithoutUserInput
+  AiDialogueScenario?: Prisma.AiDialogueScenarioCreateNestedManyWithoutUserInput
+  AiDialogue?: Prisma.AiDialogueCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateInput = {
@@ -357,13 +401,16 @@ export type UserUncheckedCreateInput = {
   is_email_confirmed?: boolean
   is_user_confirmed?: boolean
   balance?: number
+  gender?: $Enums.UserGender
+  avatar_preset_id?: string | null
+  avatar_s3_key?: string | null
+  preferences?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   created_at?: Date | string
-  Payment?: Prisma.PaymentUncheckedCreateNestedManyWithoutUserInput
-  UserBalanceTransaction?: Prisma.UserBalanceTransactionUncheckedCreateNestedManyWithoutUserInput
   Book?: Prisma.BookUncheckedCreateNestedManyWithoutUserInput
   Video?: Prisma.VideoUncheckedCreateNestedManyWithoutUserInput
   SentenceChatThread?: Prisma.SentenceChatThreadUncheckedCreateNestedManyWithoutUserInput
-  Flashcard?: Prisma.FlashcardUncheckedCreateNestedManyWithoutUserInput
+  AiDialogueScenario?: Prisma.AiDialogueScenarioUncheckedCreateNestedManyWithoutUserInput
+  AiDialogue?: Prisma.AiDialogueUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserUpdateInput = {
@@ -374,13 +421,16 @@ export type UserUpdateInput = {
   is_email_confirmed?: Prisma.BoolFieldUpdateOperationsInput | boolean
   is_user_confirmed?: Prisma.BoolFieldUpdateOperationsInput | boolean
   balance?: Prisma.IntFieldUpdateOperationsInput | number
+  gender?: Prisma.EnumUserGenderFieldUpdateOperationsInput | $Enums.UserGender
+  avatar_preset_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  avatar_s3_key?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  preferences?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  Payment?: Prisma.PaymentUpdateManyWithoutUserNestedInput
-  UserBalanceTransaction?: Prisma.UserBalanceTransactionUpdateManyWithoutUserNestedInput
   Book?: Prisma.BookUpdateManyWithoutUserNestedInput
   Video?: Prisma.VideoUpdateManyWithoutUserNestedInput
   SentenceChatThread?: Prisma.SentenceChatThreadUpdateManyWithoutUserNestedInput
-  Flashcard?: Prisma.FlashcardUpdateManyWithoutUserNestedInput
+  AiDialogueScenario?: Prisma.AiDialogueScenarioUpdateManyWithoutUserNestedInput
+  AiDialogue?: Prisma.AiDialogueUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateInput = {
@@ -392,13 +442,16 @@ export type UserUncheckedUpdateInput = {
   is_email_confirmed?: Prisma.BoolFieldUpdateOperationsInput | boolean
   is_user_confirmed?: Prisma.BoolFieldUpdateOperationsInput | boolean
   balance?: Prisma.IntFieldUpdateOperationsInput | number
+  gender?: Prisma.EnumUserGenderFieldUpdateOperationsInput | $Enums.UserGender
+  avatar_preset_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  avatar_s3_key?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  preferences?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  Payment?: Prisma.PaymentUncheckedUpdateManyWithoutUserNestedInput
-  UserBalanceTransaction?: Prisma.UserBalanceTransactionUncheckedUpdateManyWithoutUserNestedInput
   Book?: Prisma.BookUncheckedUpdateManyWithoutUserNestedInput
   Video?: Prisma.VideoUncheckedUpdateManyWithoutUserNestedInput
   SentenceChatThread?: Prisma.SentenceChatThreadUncheckedUpdateManyWithoutUserNestedInput
-  Flashcard?: Prisma.FlashcardUncheckedUpdateManyWithoutUserNestedInput
+  AiDialogueScenario?: Prisma.AiDialogueScenarioUncheckedUpdateManyWithoutUserNestedInput
+  AiDialogue?: Prisma.AiDialogueUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateManyInput = {
@@ -410,6 +463,10 @@ export type UserCreateManyInput = {
   is_email_confirmed?: boolean
   is_user_confirmed?: boolean
   balance?: number
+  gender?: $Enums.UserGender
+  avatar_preset_id?: string | null
+  avatar_s3_key?: string | null
+  preferences?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   created_at?: Date | string
 }
 
@@ -421,6 +478,10 @@ export type UserUpdateManyMutationInput = {
   is_email_confirmed?: Prisma.BoolFieldUpdateOperationsInput | boolean
   is_user_confirmed?: Prisma.BoolFieldUpdateOperationsInput | boolean
   balance?: Prisma.IntFieldUpdateOperationsInput | number
+  gender?: Prisma.EnumUserGenderFieldUpdateOperationsInput | $Enums.UserGender
+  avatar_preset_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  avatar_s3_key?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  preferences?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -433,6 +494,10 @@ export type UserUncheckedUpdateManyInput = {
   is_email_confirmed?: Prisma.BoolFieldUpdateOperationsInput | boolean
   is_user_confirmed?: Prisma.BoolFieldUpdateOperationsInput | boolean
   balance?: Prisma.IntFieldUpdateOperationsInput | number
+  gender?: Prisma.EnumUserGenderFieldUpdateOperationsInput | $Enums.UserGender
+  avatar_preset_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  avatar_s3_key?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  preferences?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -445,6 +510,10 @@ export type UserCountOrderByAggregateInput = {
   is_email_confirmed?: Prisma.SortOrder
   is_user_confirmed?: Prisma.SortOrder
   balance?: Prisma.SortOrder
+  gender?: Prisma.SortOrder
+  avatar_preset_id?: Prisma.SortOrder
+  avatar_s3_key?: Prisma.SortOrder
+  preferences?: Prisma.SortOrder
   created_at?: Prisma.SortOrder
 }
 
@@ -462,6 +531,9 @@ export type UserMaxOrderByAggregateInput = {
   is_email_confirmed?: Prisma.SortOrder
   is_user_confirmed?: Prisma.SortOrder
   balance?: Prisma.SortOrder
+  gender?: Prisma.SortOrder
+  avatar_preset_id?: Prisma.SortOrder
+  avatar_s3_key?: Prisma.SortOrder
   created_at?: Prisma.SortOrder
 }
 
@@ -474,6 +546,9 @@ export type UserMinOrderByAggregateInput = {
   is_email_confirmed?: Prisma.SortOrder
   is_user_confirmed?: Prisma.SortOrder
   balance?: Prisma.SortOrder
+  gender?: Prisma.SortOrder
+  avatar_preset_id?: Prisma.SortOrder
+  avatar_s3_key?: Prisma.SortOrder
   created_at?: Prisma.SortOrder
 }
 
@@ -482,14 +557,14 @@ export type UserSumOrderByAggregateInput = {
   balance?: Prisma.SortOrder
 }
 
-export type UserScalarRelationFilter = {
-  is?: Prisma.UserWhereInput
-  isNot?: Prisma.UserWhereInput
-}
-
 export type UserNullableScalarRelationFilter = {
   is?: Prisma.UserWhereInput | null
   isNot?: Prisma.UserWhereInput | null
+}
+
+export type UserScalarRelationFilter = {
+  is?: Prisma.UserWhereInput
+  isNot?: Prisma.UserWhereInput
 }
 
 export type StringFieldUpdateOperationsInput = {
@@ -512,36 +587,12 @@ export type IntFieldUpdateOperationsInput = {
   divide?: number
 }
 
+export type EnumUserGenderFieldUpdateOperationsInput = {
+  set?: $Enums.UserGender
+}
+
 export type DateTimeFieldUpdateOperationsInput = {
   set?: Date | string
-}
-
-export type UserCreateNestedOneWithoutUserBalanceTransactionInput = {
-  create?: Prisma.XOR<Prisma.UserCreateWithoutUserBalanceTransactionInput, Prisma.UserUncheckedCreateWithoutUserBalanceTransactionInput>
-  connectOrCreate?: Prisma.UserCreateOrConnectWithoutUserBalanceTransactionInput
-  connect?: Prisma.UserWhereUniqueInput
-}
-
-export type UserUpdateOneRequiredWithoutUserBalanceTransactionNestedInput = {
-  create?: Prisma.XOR<Prisma.UserCreateWithoutUserBalanceTransactionInput, Prisma.UserUncheckedCreateWithoutUserBalanceTransactionInput>
-  connectOrCreate?: Prisma.UserCreateOrConnectWithoutUserBalanceTransactionInput
-  upsert?: Prisma.UserUpsertWithoutUserBalanceTransactionInput
-  connect?: Prisma.UserWhereUniqueInput
-  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutUserBalanceTransactionInput, Prisma.UserUpdateWithoutUserBalanceTransactionInput>, Prisma.UserUncheckedUpdateWithoutUserBalanceTransactionInput>
-}
-
-export type UserCreateNestedOneWithoutPaymentInput = {
-  create?: Prisma.XOR<Prisma.UserCreateWithoutPaymentInput, Prisma.UserUncheckedCreateWithoutPaymentInput>
-  connectOrCreate?: Prisma.UserCreateOrConnectWithoutPaymentInput
-  connect?: Prisma.UserWhereUniqueInput
-}
-
-export type UserUpdateOneRequiredWithoutPaymentNestedInput = {
-  create?: Prisma.XOR<Prisma.UserCreateWithoutPaymentInput, Prisma.UserUncheckedCreateWithoutPaymentInput>
-  connectOrCreate?: Prisma.UserCreateOrConnectWithoutPaymentInput
-  upsert?: Prisma.UserUpsertWithoutPaymentInput
-  connect?: Prisma.UserWhereUniqueInput
-  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutPaymentInput, Prisma.UserUpdateWithoutPaymentInput>, Prisma.UserUncheckedUpdateWithoutPaymentInput>
 }
 
 export type UserCreateNestedOneWithoutBookInput = {
@@ -590,182 +641,34 @@ export type UserUpdateOneRequiredWithoutSentenceChatThreadNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutSentenceChatThreadInput, Prisma.UserUpdateWithoutSentenceChatThreadInput>, Prisma.UserUncheckedUpdateWithoutSentenceChatThreadInput>
 }
 
-export type UserCreateNestedOneWithoutFlashcardInput = {
-  create?: Prisma.XOR<Prisma.UserCreateWithoutFlashcardInput, Prisma.UserUncheckedCreateWithoutFlashcardInput>
-  connectOrCreate?: Prisma.UserCreateOrConnectWithoutFlashcardInput
+export type UserCreateNestedOneWithoutAiDialogueScenarioInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutAiDialogueScenarioInput, Prisma.UserUncheckedCreateWithoutAiDialogueScenarioInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutAiDialogueScenarioInput
   connect?: Prisma.UserWhereUniqueInput
 }
 
-export type UserUpdateOneRequiredWithoutFlashcardNestedInput = {
-  create?: Prisma.XOR<Prisma.UserCreateWithoutFlashcardInput, Prisma.UserUncheckedCreateWithoutFlashcardInput>
-  connectOrCreate?: Prisma.UserCreateOrConnectWithoutFlashcardInput
-  upsert?: Prisma.UserUpsertWithoutFlashcardInput
+export type UserUpdateOneWithoutAiDialogueScenarioNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutAiDialogueScenarioInput, Prisma.UserUncheckedCreateWithoutAiDialogueScenarioInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutAiDialogueScenarioInput
+  upsert?: Prisma.UserUpsertWithoutAiDialogueScenarioInput
+  disconnect?: Prisma.UserWhereInput | boolean
+  delete?: Prisma.UserWhereInput | boolean
   connect?: Prisma.UserWhereUniqueInput
-  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutFlashcardInput, Prisma.UserUpdateWithoutFlashcardInput>, Prisma.UserUncheckedUpdateWithoutFlashcardInput>
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutAiDialogueScenarioInput, Prisma.UserUpdateWithoutAiDialogueScenarioInput>, Prisma.UserUncheckedUpdateWithoutAiDialogueScenarioInput>
 }
 
-export type UserCreateWithoutUserBalanceTransactionInput = {
-  email: string
-  password?: string | null
-  email_confirmation_code?: string | null
-  email_confirmation_code_expiration_date?: string | null
-  is_email_confirmed?: boolean
-  is_user_confirmed?: boolean
-  balance?: number
-  created_at?: Date | string
-  Payment?: Prisma.PaymentCreateNestedManyWithoutUserInput
-  Book?: Prisma.BookCreateNestedManyWithoutUserInput
-  Video?: Prisma.VideoCreateNestedManyWithoutUserInput
-  SentenceChatThread?: Prisma.SentenceChatThreadCreateNestedManyWithoutUserInput
-  Flashcard?: Prisma.FlashcardCreateNestedManyWithoutUserInput
+export type UserCreateNestedOneWithoutAiDialogueInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutAiDialogueInput, Prisma.UserUncheckedCreateWithoutAiDialogueInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutAiDialogueInput
+  connect?: Prisma.UserWhereUniqueInput
 }
 
-export type UserUncheckedCreateWithoutUserBalanceTransactionInput = {
-  id?: number
-  email: string
-  password?: string | null
-  email_confirmation_code?: string | null
-  email_confirmation_code_expiration_date?: string | null
-  is_email_confirmed?: boolean
-  is_user_confirmed?: boolean
-  balance?: number
-  created_at?: Date | string
-  Payment?: Prisma.PaymentUncheckedCreateNestedManyWithoutUserInput
-  Book?: Prisma.BookUncheckedCreateNestedManyWithoutUserInput
-  Video?: Prisma.VideoUncheckedCreateNestedManyWithoutUserInput
-  SentenceChatThread?: Prisma.SentenceChatThreadUncheckedCreateNestedManyWithoutUserInput
-  Flashcard?: Prisma.FlashcardUncheckedCreateNestedManyWithoutUserInput
-}
-
-export type UserCreateOrConnectWithoutUserBalanceTransactionInput = {
-  where: Prisma.UserWhereUniqueInput
-  create: Prisma.XOR<Prisma.UserCreateWithoutUserBalanceTransactionInput, Prisma.UserUncheckedCreateWithoutUserBalanceTransactionInput>
-}
-
-export type UserUpsertWithoutUserBalanceTransactionInput = {
-  update: Prisma.XOR<Prisma.UserUpdateWithoutUserBalanceTransactionInput, Prisma.UserUncheckedUpdateWithoutUserBalanceTransactionInput>
-  create: Prisma.XOR<Prisma.UserCreateWithoutUserBalanceTransactionInput, Prisma.UserUncheckedCreateWithoutUserBalanceTransactionInput>
-  where?: Prisma.UserWhereInput
-}
-
-export type UserUpdateToOneWithWhereWithoutUserBalanceTransactionInput = {
-  where?: Prisma.UserWhereInput
-  data: Prisma.XOR<Prisma.UserUpdateWithoutUserBalanceTransactionInput, Prisma.UserUncheckedUpdateWithoutUserBalanceTransactionInput>
-}
-
-export type UserUpdateWithoutUserBalanceTransactionInput = {
-  email?: Prisma.StringFieldUpdateOperationsInput | string
-  password?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  email_confirmation_code?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  email_confirmation_code_expiration_date?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  is_email_confirmed?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  is_user_confirmed?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  balance?: Prisma.IntFieldUpdateOperationsInput | number
-  created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  Payment?: Prisma.PaymentUpdateManyWithoutUserNestedInput
-  Book?: Prisma.BookUpdateManyWithoutUserNestedInput
-  Video?: Prisma.VideoUpdateManyWithoutUserNestedInput
-  SentenceChatThread?: Prisma.SentenceChatThreadUpdateManyWithoutUserNestedInput
-  Flashcard?: Prisma.FlashcardUpdateManyWithoutUserNestedInput
-}
-
-export type UserUncheckedUpdateWithoutUserBalanceTransactionInput = {
-  id?: Prisma.IntFieldUpdateOperationsInput | number
-  email?: Prisma.StringFieldUpdateOperationsInput | string
-  password?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  email_confirmation_code?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  email_confirmation_code_expiration_date?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  is_email_confirmed?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  is_user_confirmed?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  balance?: Prisma.IntFieldUpdateOperationsInput | number
-  created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  Payment?: Prisma.PaymentUncheckedUpdateManyWithoutUserNestedInput
-  Book?: Prisma.BookUncheckedUpdateManyWithoutUserNestedInput
-  Video?: Prisma.VideoUncheckedUpdateManyWithoutUserNestedInput
-  SentenceChatThread?: Prisma.SentenceChatThreadUncheckedUpdateManyWithoutUserNestedInput
-  Flashcard?: Prisma.FlashcardUncheckedUpdateManyWithoutUserNestedInput
-}
-
-export type UserCreateWithoutPaymentInput = {
-  email: string
-  password?: string | null
-  email_confirmation_code?: string | null
-  email_confirmation_code_expiration_date?: string | null
-  is_email_confirmed?: boolean
-  is_user_confirmed?: boolean
-  balance?: number
-  created_at?: Date | string
-  UserBalanceTransaction?: Prisma.UserBalanceTransactionCreateNestedManyWithoutUserInput
-  Book?: Prisma.BookCreateNestedManyWithoutUserInput
-  Video?: Prisma.VideoCreateNestedManyWithoutUserInput
-  SentenceChatThread?: Prisma.SentenceChatThreadCreateNestedManyWithoutUserInput
-  Flashcard?: Prisma.FlashcardCreateNestedManyWithoutUserInput
-}
-
-export type UserUncheckedCreateWithoutPaymentInput = {
-  id?: number
-  email: string
-  password?: string | null
-  email_confirmation_code?: string | null
-  email_confirmation_code_expiration_date?: string | null
-  is_email_confirmed?: boolean
-  is_user_confirmed?: boolean
-  balance?: number
-  created_at?: Date | string
-  UserBalanceTransaction?: Prisma.UserBalanceTransactionUncheckedCreateNestedManyWithoutUserInput
-  Book?: Prisma.BookUncheckedCreateNestedManyWithoutUserInput
-  Video?: Prisma.VideoUncheckedCreateNestedManyWithoutUserInput
-  SentenceChatThread?: Prisma.SentenceChatThreadUncheckedCreateNestedManyWithoutUserInput
-  Flashcard?: Prisma.FlashcardUncheckedCreateNestedManyWithoutUserInput
-}
-
-export type UserCreateOrConnectWithoutPaymentInput = {
-  where: Prisma.UserWhereUniqueInput
-  create: Prisma.XOR<Prisma.UserCreateWithoutPaymentInput, Prisma.UserUncheckedCreateWithoutPaymentInput>
-}
-
-export type UserUpsertWithoutPaymentInput = {
-  update: Prisma.XOR<Prisma.UserUpdateWithoutPaymentInput, Prisma.UserUncheckedUpdateWithoutPaymentInput>
-  create: Prisma.XOR<Prisma.UserCreateWithoutPaymentInput, Prisma.UserUncheckedCreateWithoutPaymentInput>
-  where?: Prisma.UserWhereInput
-}
-
-export type UserUpdateToOneWithWhereWithoutPaymentInput = {
-  where?: Prisma.UserWhereInput
-  data: Prisma.XOR<Prisma.UserUpdateWithoutPaymentInput, Prisma.UserUncheckedUpdateWithoutPaymentInput>
-}
-
-export type UserUpdateWithoutPaymentInput = {
-  email?: Prisma.StringFieldUpdateOperationsInput | string
-  password?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  email_confirmation_code?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  email_confirmation_code_expiration_date?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  is_email_confirmed?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  is_user_confirmed?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  balance?: Prisma.IntFieldUpdateOperationsInput | number
-  created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  UserBalanceTransaction?: Prisma.UserBalanceTransactionUpdateManyWithoutUserNestedInput
-  Book?: Prisma.BookUpdateManyWithoutUserNestedInput
-  Video?: Prisma.VideoUpdateManyWithoutUserNestedInput
-  SentenceChatThread?: Prisma.SentenceChatThreadUpdateManyWithoutUserNestedInput
-  Flashcard?: Prisma.FlashcardUpdateManyWithoutUserNestedInput
-}
-
-export type UserUncheckedUpdateWithoutPaymentInput = {
-  id?: Prisma.IntFieldUpdateOperationsInput | number
-  email?: Prisma.StringFieldUpdateOperationsInput | string
-  password?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  email_confirmation_code?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  email_confirmation_code_expiration_date?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  is_email_confirmed?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  is_user_confirmed?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  balance?: Prisma.IntFieldUpdateOperationsInput | number
-  created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  UserBalanceTransaction?: Prisma.UserBalanceTransactionUncheckedUpdateManyWithoutUserNestedInput
-  Book?: Prisma.BookUncheckedUpdateManyWithoutUserNestedInput
-  Video?: Prisma.VideoUncheckedUpdateManyWithoutUserNestedInput
-  SentenceChatThread?: Prisma.SentenceChatThreadUncheckedUpdateManyWithoutUserNestedInput
-  Flashcard?: Prisma.FlashcardUncheckedUpdateManyWithoutUserNestedInput
+export type UserUpdateOneRequiredWithoutAiDialogueNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutAiDialogueInput, Prisma.UserUncheckedCreateWithoutAiDialogueInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutAiDialogueInput
+  upsert?: Prisma.UserUpsertWithoutAiDialogueInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutAiDialogueInput, Prisma.UserUpdateWithoutAiDialogueInput>, Prisma.UserUncheckedUpdateWithoutAiDialogueInput>
 }
 
 export type UserCreateWithoutBookInput = {
@@ -776,12 +679,15 @@ export type UserCreateWithoutBookInput = {
   is_email_confirmed?: boolean
   is_user_confirmed?: boolean
   balance?: number
+  gender?: $Enums.UserGender
+  avatar_preset_id?: string | null
+  avatar_s3_key?: string | null
+  preferences?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   created_at?: Date | string
-  Payment?: Prisma.PaymentCreateNestedManyWithoutUserInput
-  UserBalanceTransaction?: Prisma.UserBalanceTransactionCreateNestedManyWithoutUserInput
   Video?: Prisma.VideoCreateNestedManyWithoutUserInput
   SentenceChatThread?: Prisma.SentenceChatThreadCreateNestedManyWithoutUserInput
-  Flashcard?: Prisma.FlashcardCreateNestedManyWithoutUserInput
+  AiDialogueScenario?: Prisma.AiDialogueScenarioCreateNestedManyWithoutUserInput
+  AiDialogue?: Prisma.AiDialogueCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutBookInput = {
@@ -793,12 +699,15 @@ export type UserUncheckedCreateWithoutBookInput = {
   is_email_confirmed?: boolean
   is_user_confirmed?: boolean
   balance?: number
+  gender?: $Enums.UserGender
+  avatar_preset_id?: string | null
+  avatar_s3_key?: string | null
+  preferences?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   created_at?: Date | string
-  Payment?: Prisma.PaymentUncheckedCreateNestedManyWithoutUserInput
-  UserBalanceTransaction?: Prisma.UserBalanceTransactionUncheckedCreateNestedManyWithoutUserInput
   Video?: Prisma.VideoUncheckedCreateNestedManyWithoutUserInput
   SentenceChatThread?: Prisma.SentenceChatThreadUncheckedCreateNestedManyWithoutUserInput
-  Flashcard?: Prisma.FlashcardUncheckedCreateNestedManyWithoutUserInput
+  AiDialogueScenario?: Prisma.AiDialogueScenarioUncheckedCreateNestedManyWithoutUserInput
+  AiDialogue?: Prisma.AiDialogueUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutBookInput = {
@@ -825,12 +734,15 @@ export type UserUpdateWithoutBookInput = {
   is_email_confirmed?: Prisma.BoolFieldUpdateOperationsInput | boolean
   is_user_confirmed?: Prisma.BoolFieldUpdateOperationsInput | boolean
   balance?: Prisma.IntFieldUpdateOperationsInput | number
+  gender?: Prisma.EnumUserGenderFieldUpdateOperationsInput | $Enums.UserGender
+  avatar_preset_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  avatar_s3_key?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  preferences?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  Payment?: Prisma.PaymentUpdateManyWithoutUserNestedInput
-  UserBalanceTransaction?: Prisma.UserBalanceTransactionUpdateManyWithoutUserNestedInput
   Video?: Prisma.VideoUpdateManyWithoutUserNestedInput
   SentenceChatThread?: Prisma.SentenceChatThreadUpdateManyWithoutUserNestedInput
-  Flashcard?: Prisma.FlashcardUpdateManyWithoutUserNestedInput
+  AiDialogueScenario?: Prisma.AiDialogueScenarioUpdateManyWithoutUserNestedInput
+  AiDialogue?: Prisma.AiDialogueUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutBookInput = {
@@ -842,12 +754,15 @@ export type UserUncheckedUpdateWithoutBookInput = {
   is_email_confirmed?: Prisma.BoolFieldUpdateOperationsInput | boolean
   is_user_confirmed?: Prisma.BoolFieldUpdateOperationsInput | boolean
   balance?: Prisma.IntFieldUpdateOperationsInput | number
+  gender?: Prisma.EnumUserGenderFieldUpdateOperationsInput | $Enums.UserGender
+  avatar_preset_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  avatar_s3_key?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  preferences?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  Payment?: Prisma.PaymentUncheckedUpdateManyWithoutUserNestedInput
-  UserBalanceTransaction?: Prisma.UserBalanceTransactionUncheckedUpdateManyWithoutUserNestedInput
   Video?: Prisma.VideoUncheckedUpdateManyWithoutUserNestedInput
   SentenceChatThread?: Prisma.SentenceChatThreadUncheckedUpdateManyWithoutUserNestedInput
-  Flashcard?: Prisma.FlashcardUncheckedUpdateManyWithoutUserNestedInput
+  AiDialogueScenario?: Prisma.AiDialogueScenarioUncheckedUpdateManyWithoutUserNestedInput
+  AiDialogue?: Prisma.AiDialogueUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutVideoInput = {
@@ -858,12 +773,15 @@ export type UserCreateWithoutVideoInput = {
   is_email_confirmed?: boolean
   is_user_confirmed?: boolean
   balance?: number
+  gender?: $Enums.UserGender
+  avatar_preset_id?: string | null
+  avatar_s3_key?: string | null
+  preferences?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   created_at?: Date | string
-  Payment?: Prisma.PaymentCreateNestedManyWithoutUserInput
-  UserBalanceTransaction?: Prisma.UserBalanceTransactionCreateNestedManyWithoutUserInput
   Book?: Prisma.BookCreateNestedManyWithoutUserInput
   SentenceChatThread?: Prisma.SentenceChatThreadCreateNestedManyWithoutUserInput
-  Flashcard?: Prisma.FlashcardCreateNestedManyWithoutUserInput
+  AiDialogueScenario?: Prisma.AiDialogueScenarioCreateNestedManyWithoutUserInput
+  AiDialogue?: Prisma.AiDialogueCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutVideoInput = {
@@ -875,12 +793,15 @@ export type UserUncheckedCreateWithoutVideoInput = {
   is_email_confirmed?: boolean
   is_user_confirmed?: boolean
   balance?: number
+  gender?: $Enums.UserGender
+  avatar_preset_id?: string | null
+  avatar_s3_key?: string | null
+  preferences?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   created_at?: Date | string
-  Payment?: Prisma.PaymentUncheckedCreateNestedManyWithoutUserInput
-  UserBalanceTransaction?: Prisma.UserBalanceTransactionUncheckedCreateNestedManyWithoutUserInput
   Book?: Prisma.BookUncheckedCreateNestedManyWithoutUserInput
   SentenceChatThread?: Prisma.SentenceChatThreadUncheckedCreateNestedManyWithoutUserInput
-  Flashcard?: Prisma.FlashcardUncheckedCreateNestedManyWithoutUserInput
+  AiDialogueScenario?: Prisma.AiDialogueScenarioUncheckedCreateNestedManyWithoutUserInput
+  AiDialogue?: Prisma.AiDialogueUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutVideoInput = {
@@ -907,12 +828,15 @@ export type UserUpdateWithoutVideoInput = {
   is_email_confirmed?: Prisma.BoolFieldUpdateOperationsInput | boolean
   is_user_confirmed?: Prisma.BoolFieldUpdateOperationsInput | boolean
   balance?: Prisma.IntFieldUpdateOperationsInput | number
+  gender?: Prisma.EnumUserGenderFieldUpdateOperationsInput | $Enums.UserGender
+  avatar_preset_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  avatar_s3_key?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  preferences?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  Payment?: Prisma.PaymentUpdateManyWithoutUserNestedInput
-  UserBalanceTransaction?: Prisma.UserBalanceTransactionUpdateManyWithoutUserNestedInput
   Book?: Prisma.BookUpdateManyWithoutUserNestedInput
   SentenceChatThread?: Prisma.SentenceChatThreadUpdateManyWithoutUserNestedInput
-  Flashcard?: Prisma.FlashcardUpdateManyWithoutUserNestedInput
+  AiDialogueScenario?: Prisma.AiDialogueScenarioUpdateManyWithoutUserNestedInput
+  AiDialogue?: Prisma.AiDialogueUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutVideoInput = {
@@ -924,12 +848,15 @@ export type UserUncheckedUpdateWithoutVideoInput = {
   is_email_confirmed?: Prisma.BoolFieldUpdateOperationsInput | boolean
   is_user_confirmed?: Prisma.BoolFieldUpdateOperationsInput | boolean
   balance?: Prisma.IntFieldUpdateOperationsInput | number
+  gender?: Prisma.EnumUserGenderFieldUpdateOperationsInput | $Enums.UserGender
+  avatar_preset_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  avatar_s3_key?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  preferences?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  Payment?: Prisma.PaymentUncheckedUpdateManyWithoutUserNestedInput
-  UserBalanceTransaction?: Prisma.UserBalanceTransactionUncheckedUpdateManyWithoutUserNestedInput
   Book?: Prisma.BookUncheckedUpdateManyWithoutUserNestedInput
   SentenceChatThread?: Prisma.SentenceChatThreadUncheckedUpdateManyWithoutUserNestedInput
-  Flashcard?: Prisma.FlashcardUncheckedUpdateManyWithoutUserNestedInput
+  AiDialogueScenario?: Prisma.AiDialogueScenarioUncheckedUpdateManyWithoutUserNestedInput
+  AiDialogue?: Prisma.AiDialogueUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutSentenceChatThreadInput = {
@@ -940,12 +867,15 @@ export type UserCreateWithoutSentenceChatThreadInput = {
   is_email_confirmed?: boolean
   is_user_confirmed?: boolean
   balance?: number
+  gender?: $Enums.UserGender
+  avatar_preset_id?: string | null
+  avatar_s3_key?: string | null
+  preferences?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   created_at?: Date | string
-  Payment?: Prisma.PaymentCreateNestedManyWithoutUserInput
-  UserBalanceTransaction?: Prisma.UserBalanceTransactionCreateNestedManyWithoutUserInput
   Book?: Prisma.BookCreateNestedManyWithoutUserInput
   Video?: Prisma.VideoCreateNestedManyWithoutUserInput
-  Flashcard?: Prisma.FlashcardCreateNestedManyWithoutUserInput
+  AiDialogueScenario?: Prisma.AiDialogueScenarioCreateNestedManyWithoutUserInput
+  AiDialogue?: Prisma.AiDialogueCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutSentenceChatThreadInput = {
@@ -957,12 +887,15 @@ export type UserUncheckedCreateWithoutSentenceChatThreadInput = {
   is_email_confirmed?: boolean
   is_user_confirmed?: boolean
   balance?: number
+  gender?: $Enums.UserGender
+  avatar_preset_id?: string | null
+  avatar_s3_key?: string | null
+  preferences?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   created_at?: Date | string
-  Payment?: Prisma.PaymentUncheckedCreateNestedManyWithoutUserInput
-  UserBalanceTransaction?: Prisma.UserBalanceTransactionUncheckedCreateNestedManyWithoutUserInput
   Book?: Prisma.BookUncheckedCreateNestedManyWithoutUserInput
   Video?: Prisma.VideoUncheckedCreateNestedManyWithoutUserInput
-  Flashcard?: Prisma.FlashcardUncheckedCreateNestedManyWithoutUserInput
+  AiDialogueScenario?: Prisma.AiDialogueScenarioUncheckedCreateNestedManyWithoutUserInput
+  AiDialogue?: Prisma.AiDialogueUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutSentenceChatThreadInput = {
@@ -989,12 +922,15 @@ export type UserUpdateWithoutSentenceChatThreadInput = {
   is_email_confirmed?: Prisma.BoolFieldUpdateOperationsInput | boolean
   is_user_confirmed?: Prisma.BoolFieldUpdateOperationsInput | boolean
   balance?: Prisma.IntFieldUpdateOperationsInput | number
+  gender?: Prisma.EnumUserGenderFieldUpdateOperationsInput | $Enums.UserGender
+  avatar_preset_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  avatar_s3_key?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  preferences?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  Payment?: Prisma.PaymentUpdateManyWithoutUserNestedInput
-  UserBalanceTransaction?: Prisma.UserBalanceTransactionUpdateManyWithoutUserNestedInput
   Book?: Prisma.BookUpdateManyWithoutUserNestedInput
   Video?: Prisma.VideoUpdateManyWithoutUserNestedInput
-  Flashcard?: Prisma.FlashcardUpdateManyWithoutUserNestedInput
+  AiDialogueScenario?: Prisma.AiDialogueScenarioUpdateManyWithoutUserNestedInput
+  AiDialogue?: Prisma.AiDialogueUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutSentenceChatThreadInput = {
@@ -1006,15 +942,18 @@ export type UserUncheckedUpdateWithoutSentenceChatThreadInput = {
   is_email_confirmed?: Prisma.BoolFieldUpdateOperationsInput | boolean
   is_user_confirmed?: Prisma.BoolFieldUpdateOperationsInput | boolean
   balance?: Prisma.IntFieldUpdateOperationsInput | number
+  gender?: Prisma.EnumUserGenderFieldUpdateOperationsInput | $Enums.UserGender
+  avatar_preset_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  avatar_s3_key?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  preferences?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  Payment?: Prisma.PaymentUncheckedUpdateManyWithoutUserNestedInput
-  UserBalanceTransaction?: Prisma.UserBalanceTransactionUncheckedUpdateManyWithoutUserNestedInput
   Book?: Prisma.BookUncheckedUpdateManyWithoutUserNestedInput
   Video?: Prisma.VideoUncheckedUpdateManyWithoutUserNestedInput
-  Flashcard?: Prisma.FlashcardUncheckedUpdateManyWithoutUserNestedInput
+  AiDialogueScenario?: Prisma.AiDialogueScenarioUncheckedUpdateManyWithoutUserNestedInput
+  AiDialogue?: Prisma.AiDialogueUncheckedUpdateManyWithoutUserNestedInput
 }
 
-export type UserCreateWithoutFlashcardInput = {
+export type UserCreateWithoutAiDialogueScenarioInput = {
   email: string
   password?: string | null
   email_confirmation_code?: string | null
@@ -1022,15 +961,18 @@ export type UserCreateWithoutFlashcardInput = {
   is_email_confirmed?: boolean
   is_user_confirmed?: boolean
   balance?: number
+  gender?: $Enums.UserGender
+  avatar_preset_id?: string | null
+  avatar_s3_key?: string | null
+  preferences?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   created_at?: Date | string
-  Payment?: Prisma.PaymentCreateNestedManyWithoutUserInput
-  UserBalanceTransaction?: Prisma.UserBalanceTransactionCreateNestedManyWithoutUserInput
   Book?: Prisma.BookCreateNestedManyWithoutUserInput
   Video?: Prisma.VideoCreateNestedManyWithoutUserInput
   SentenceChatThread?: Prisma.SentenceChatThreadCreateNestedManyWithoutUserInput
+  AiDialogue?: Prisma.AiDialogueCreateNestedManyWithoutUserInput
 }
 
-export type UserUncheckedCreateWithoutFlashcardInput = {
+export type UserUncheckedCreateWithoutAiDialogueScenarioInput = {
   id?: number
   email: string
   password?: string | null
@@ -1039,31 +981,34 @@ export type UserUncheckedCreateWithoutFlashcardInput = {
   is_email_confirmed?: boolean
   is_user_confirmed?: boolean
   balance?: number
+  gender?: $Enums.UserGender
+  avatar_preset_id?: string | null
+  avatar_s3_key?: string | null
+  preferences?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   created_at?: Date | string
-  Payment?: Prisma.PaymentUncheckedCreateNestedManyWithoutUserInput
-  UserBalanceTransaction?: Prisma.UserBalanceTransactionUncheckedCreateNestedManyWithoutUserInput
   Book?: Prisma.BookUncheckedCreateNestedManyWithoutUserInput
   Video?: Prisma.VideoUncheckedCreateNestedManyWithoutUserInput
   SentenceChatThread?: Prisma.SentenceChatThreadUncheckedCreateNestedManyWithoutUserInput
+  AiDialogue?: Prisma.AiDialogueUncheckedCreateNestedManyWithoutUserInput
 }
 
-export type UserCreateOrConnectWithoutFlashcardInput = {
+export type UserCreateOrConnectWithoutAiDialogueScenarioInput = {
   where: Prisma.UserWhereUniqueInput
-  create: Prisma.XOR<Prisma.UserCreateWithoutFlashcardInput, Prisma.UserUncheckedCreateWithoutFlashcardInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutAiDialogueScenarioInput, Prisma.UserUncheckedCreateWithoutAiDialogueScenarioInput>
 }
 
-export type UserUpsertWithoutFlashcardInput = {
-  update: Prisma.XOR<Prisma.UserUpdateWithoutFlashcardInput, Prisma.UserUncheckedUpdateWithoutFlashcardInput>
-  create: Prisma.XOR<Prisma.UserCreateWithoutFlashcardInput, Prisma.UserUncheckedCreateWithoutFlashcardInput>
+export type UserUpsertWithoutAiDialogueScenarioInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutAiDialogueScenarioInput, Prisma.UserUncheckedUpdateWithoutAiDialogueScenarioInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutAiDialogueScenarioInput, Prisma.UserUncheckedCreateWithoutAiDialogueScenarioInput>
   where?: Prisma.UserWhereInput
 }
 
-export type UserUpdateToOneWithWhereWithoutFlashcardInput = {
+export type UserUpdateToOneWithWhereWithoutAiDialogueScenarioInput = {
   where?: Prisma.UserWhereInput
-  data: Prisma.XOR<Prisma.UserUpdateWithoutFlashcardInput, Prisma.UserUncheckedUpdateWithoutFlashcardInput>
+  data: Prisma.XOR<Prisma.UserUpdateWithoutAiDialogueScenarioInput, Prisma.UserUncheckedUpdateWithoutAiDialogueScenarioInput>
 }
 
-export type UserUpdateWithoutFlashcardInput = {
+export type UserUpdateWithoutAiDialogueScenarioInput = {
   email?: Prisma.StringFieldUpdateOperationsInput | string
   password?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   email_confirmation_code?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1071,15 +1016,18 @@ export type UserUpdateWithoutFlashcardInput = {
   is_email_confirmed?: Prisma.BoolFieldUpdateOperationsInput | boolean
   is_user_confirmed?: Prisma.BoolFieldUpdateOperationsInput | boolean
   balance?: Prisma.IntFieldUpdateOperationsInput | number
+  gender?: Prisma.EnumUserGenderFieldUpdateOperationsInput | $Enums.UserGender
+  avatar_preset_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  avatar_s3_key?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  preferences?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  Payment?: Prisma.PaymentUpdateManyWithoutUserNestedInput
-  UserBalanceTransaction?: Prisma.UserBalanceTransactionUpdateManyWithoutUserNestedInput
   Book?: Prisma.BookUpdateManyWithoutUserNestedInput
   Video?: Prisma.VideoUpdateManyWithoutUserNestedInput
   SentenceChatThread?: Prisma.SentenceChatThreadUpdateManyWithoutUserNestedInput
+  AiDialogue?: Prisma.AiDialogueUpdateManyWithoutUserNestedInput
 }
 
-export type UserUncheckedUpdateWithoutFlashcardInput = {
+export type UserUncheckedUpdateWithoutAiDialogueScenarioInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   email?: Prisma.StringFieldUpdateOperationsInput | string
   password?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1088,12 +1036,109 @@ export type UserUncheckedUpdateWithoutFlashcardInput = {
   is_email_confirmed?: Prisma.BoolFieldUpdateOperationsInput | boolean
   is_user_confirmed?: Prisma.BoolFieldUpdateOperationsInput | boolean
   balance?: Prisma.IntFieldUpdateOperationsInput | number
+  gender?: Prisma.EnumUserGenderFieldUpdateOperationsInput | $Enums.UserGender
+  avatar_preset_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  avatar_s3_key?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  preferences?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  Payment?: Prisma.PaymentUncheckedUpdateManyWithoutUserNestedInput
-  UserBalanceTransaction?: Prisma.UserBalanceTransactionUncheckedUpdateManyWithoutUserNestedInput
   Book?: Prisma.BookUncheckedUpdateManyWithoutUserNestedInput
   Video?: Prisma.VideoUncheckedUpdateManyWithoutUserNestedInput
   SentenceChatThread?: Prisma.SentenceChatThreadUncheckedUpdateManyWithoutUserNestedInput
+  AiDialogue?: Prisma.AiDialogueUncheckedUpdateManyWithoutUserNestedInput
+}
+
+export type UserCreateWithoutAiDialogueInput = {
+  email: string
+  password?: string | null
+  email_confirmation_code?: string | null
+  email_confirmation_code_expiration_date?: string | null
+  is_email_confirmed?: boolean
+  is_user_confirmed?: boolean
+  balance?: number
+  gender?: $Enums.UserGender
+  avatar_preset_id?: string | null
+  avatar_s3_key?: string | null
+  preferences?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  created_at?: Date | string
+  Book?: Prisma.BookCreateNestedManyWithoutUserInput
+  Video?: Prisma.VideoCreateNestedManyWithoutUserInput
+  SentenceChatThread?: Prisma.SentenceChatThreadCreateNestedManyWithoutUserInput
+  AiDialogueScenario?: Prisma.AiDialogueScenarioCreateNestedManyWithoutUserInput
+}
+
+export type UserUncheckedCreateWithoutAiDialogueInput = {
+  id?: number
+  email: string
+  password?: string | null
+  email_confirmation_code?: string | null
+  email_confirmation_code_expiration_date?: string | null
+  is_email_confirmed?: boolean
+  is_user_confirmed?: boolean
+  balance?: number
+  gender?: $Enums.UserGender
+  avatar_preset_id?: string | null
+  avatar_s3_key?: string | null
+  preferences?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  created_at?: Date | string
+  Book?: Prisma.BookUncheckedCreateNestedManyWithoutUserInput
+  Video?: Prisma.VideoUncheckedCreateNestedManyWithoutUserInput
+  SentenceChatThread?: Prisma.SentenceChatThreadUncheckedCreateNestedManyWithoutUserInput
+  AiDialogueScenario?: Prisma.AiDialogueScenarioUncheckedCreateNestedManyWithoutUserInput
+}
+
+export type UserCreateOrConnectWithoutAiDialogueInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutAiDialogueInput, Prisma.UserUncheckedCreateWithoutAiDialogueInput>
+}
+
+export type UserUpsertWithoutAiDialogueInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutAiDialogueInput, Prisma.UserUncheckedUpdateWithoutAiDialogueInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutAiDialogueInput, Prisma.UserUncheckedCreateWithoutAiDialogueInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutAiDialogueInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutAiDialogueInput, Prisma.UserUncheckedUpdateWithoutAiDialogueInput>
+}
+
+export type UserUpdateWithoutAiDialogueInput = {
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  password?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email_confirmation_code?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email_confirmation_code_expiration_date?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  is_email_confirmed?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  is_user_confirmed?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  balance?: Prisma.IntFieldUpdateOperationsInput | number
+  gender?: Prisma.EnumUserGenderFieldUpdateOperationsInput | $Enums.UserGender
+  avatar_preset_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  avatar_s3_key?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  preferences?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  Book?: Prisma.BookUpdateManyWithoutUserNestedInput
+  Video?: Prisma.VideoUpdateManyWithoutUserNestedInput
+  SentenceChatThread?: Prisma.SentenceChatThreadUpdateManyWithoutUserNestedInput
+  AiDialogueScenario?: Prisma.AiDialogueScenarioUpdateManyWithoutUserNestedInput
+}
+
+export type UserUncheckedUpdateWithoutAiDialogueInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  password?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email_confirmation_code?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email_confirmation_code_expiration_date?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  is_email_confirmed?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  is_user_confirmed?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  balance?: Prisma.IntFieldUpdateOperationsInput | number
+  gender?: Prisma.EnumUserGenderFieldUpdateOperationsInput | $Enums.UserGender
+  avatar_preset_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  avatar_s3_key?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  preferences?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  Book?: Prisma.BookUncheckedUpdateManyWithoutUserNestedInput
+  Video?: Prisma.VideoUncheckedUpdateManyWithoutUserNestedInput
+  SentenceChatThread?: Prisma.SentenceChatThreadUncheckedUpdateManyWithoutUserNestedInput
+  AiDialogueScenario?: Prisma.AiDialogueScenarioUncheckedUpdateManyWithoutUserNestedInput
 }
 
 
@@ -1102,21 +1147,19 @@ export type UserUncheckedUpdateWithoutFlashcardInput = {
  */
 
 export type UserCountOutputType = {
-  Payment: number
-  UserBalanceTransaction: number
   Book: number
   Video: number
   SentenceChatThread: number
-  Flashcard: number
+  AiDialogueScenario: number
+  AiDialogue: number
 }
 
 export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  Payment?: boolean | UserCountOutputTypeCountPaymentArgs
-  UserBalanceTransaction?: boolean | UserCountOutputTypeCountUserBalanceTransactionArgs
   Book?: boolean | UserCountOutputTypeCountBookArgs
   Video?: boolean | UserCountOutputTypeCountVideoArgs
   SentenceChatThread?: boolean | UserCountOutputTypeCountSentenceChatThreadArgs
-  Flashcard?: boolean | UserCountOutputTypeCountFlashcardArgs
+  AiDialogueScenario?: boolean | UserCountOutputTypeCountAiDialogueScenarioArgs
+  AiDialogue?: boolean | UserCountOutputTypeCountAiDialogueArgs
 }
 
 /**
@@ -1127,20 +1170,6 @@ export type UserCountOutputTypeDefaultArgs<ExtArgs extends runtime.Types.Extensi
    * Select specific fields to fetch from the UserCountOutputType
    */
   select?: Prisma.UserCountOutputTypeSelect<ExtArgs> | null
-}
-
-/**
- * UserCountOutputType without action
- */
-export type UserCountOutputTypeCountPaymentArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  where?: Prisma.PaymentWhereInput
-}
-
-/**
- * UserCountOutputType without action
- */
-export type UserCountOutputTypeCountUserBalanceTransactionArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  where?: Prisma.UserBalanceTransactionWhereInput
 }
 
 /**
@@ -1167,8 +1196,15 @@ export type UserCountOutputTypeCountSentenceChatThreadArgs<ExtArgs extends runti
 /**
  * UserCountOutputType without action
  */
-export type UserCountOutputTypeCountFlashcardArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  where?: Prisma.FlashcardWhereInput
+export type UserCountOutputTypeCountAiDialogueScenarioArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.AiDialogueScenarioWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountAiDialogueArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.AiDialogueWhereInput
 }
 
 
@@ -1181,13 +1217,16 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   is_email_confirmed?: boolean
   is_user_confirmed?: boolean
   balance?: boolean
+  gender?: boolean
+  avatar_preset_id?: boolean
+  avatar_s3_key?: boolean
+  preferences?: boolean
   created_at?: boolean
-  Payment?: boolean | Prisma.User$PaymentArgs<ExtArgs>
-  UserBalanceTransaction?: boolean | Prisma.User$UserBalanceTransactionArgs<ExtArgs>
   Book?: boolean | Prisma.User$BookArgs<ExtArgs>
   Video?: boolean | Prisma.User$VideoArgs<ExtArgs>
   SentenceChatThread?: boolean | Prisma.User$SentenceChatThreadArgs<ExtArgs>
-  Flashcard?: boolean | Prisma.User$FlashcardArgs<ExtArgs>
+  AiDialogueScenario?: boolean | Prisma.User$AiDialogueScenarioArgs<ExtArgs>
+  AiDialogue?: boolean | Prisma.User$AiDialogueArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["user"]>
 
@@ -1200,6 +1239,10 @@ export type UserSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensio
   is_email_confirmed?: boolean
   is_user_confirmed?: boolean
   balance?: boolean
+  gender?: boolean
+  avatar_preset_id?: boolean
+  avatar_s3_key?: boolean
+  preferences?: boolean
   created_at?: boolean
 }, ExtArgs["result"]["user"]>
 
@@ -1212,6 +1255,10 @@ export type UserSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensio
   is_email_confirmed?: boolean
   is_user_confirmed?: boolean
   balance?: boolean
+  gender?: boolean
+  avatar_preset_id?: boolean
+  avatar_s3_key?: boolean
+  preferences?: boolean
   created_at?: boolean
 }, ExtArgs["result"]["user"]>
 
@@ -1224,17 +1271,20 @@ export type UserSelectScalar = {
   is_email_confirmed?: boolean
   is_user_confirmed?: boolean
   balance?: boolean
+  gender?: boolean
+  avatar_preset_id?: boolean
+  avatar_s3_key?: boolean
+  preferences?: boolean
   created_at?: boolean
 }
 
-export type UserOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "email" | "password" | "email_confirmation_code" | "email_confirmation_code_expiration_date" | "is_email_confirmed" | "is_user_confirmed" | "balance" | "created_at", ExtArgs["result"]["user"]>
+export type UserOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "email" | "password" | "email_confirmation_code" | "email_confirmation_code_expiration_date" | "is_email_confirmed" | "is_user_confirmed" | "balance" | "gender" | "avatar_preset_id" | "avatar_s3_key" | "preferences" | "created_at", ExtArgs["result"]["user"]>
 export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  Payment?: boolean | Prisma.User$PaymentArgs<ExtArgs>
-  UserBalanceTransaction?: boolean | Prisma.User$UserBalanceTransactionArgs<ExtArgs>
   Book?: boolean | Prisma.User$BookArgs<ExtArgs>
   Video?: boolean | Prisma.User$VideoArgs<ExtArgs>
   SentenceChatThread?: boolean | Prisma.User$SentenceChatThreadArgs<ExtArgs>
-  Flashcard?: boolean | Prisma.User$FlashcardArgs<ExtArgs>
+  AiDialogueScenario?: boolean | Prisma.User$AiDialogueScenarioArgs<ExtArgs>
+  AiDialogue?: boolean | Prisma.User$AiDialogueArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type UserIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
@@ -1243,12 +1293,11 @@ export type UserIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensi
 export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "User"
   objects: {
-    Payment: Prisma.$PaymentPayload<ExtArgs>[]
-    UserBalanceTransaction: Prisma.$UserBalanceTransactionPayload<ExtArgs>[]
     Book: Prisma.$BookPayload<ExtArgs>[]
     Video: Prisma.$VideoPayload<ExtArgs>[]
     SentenceChatThread: Prisma.$SentenceChatThreadPayload<ExtArgs>[]
-    Flashcard: Prisma.$FlashcardPayload<ExtArgs>[]
+    AiDialogueScenario: Prisma.$AiDialogueScenarioPayload<ExtArgs>[]
+    AiDialogue: Prisma.$AiDialoguePayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: number
@@ -1259,6 +1308,10 @@ export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     is_email_confirmed: boolean
     is_user_confirmed: boolean
     balance: number
+    gender: $Enums.UserGender
+    avatar_preset_id: string | null
+    avatar_s3_key: string | null
+    preferences: runtime.JsonValue
     created_at: Date
   }, ExtArgs["result"]["user"]>
   composites: {}
@@ -1654,12 +1707,11 @@ readonly fields: UserFieldRefs;
  */
 export interface Prisma__UserClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
-  Payment<T extends Prisma.User$PaymentArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$PaymentArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PaymentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
-  UserBalanceTransaction<T extends Prisma.User$UserBalanceTransactionArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$UserBalanceTransactionArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$UserBalanceTransactionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   Book<T extends Prisma.User$BookArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$BookArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$BookPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   Video<T extends Prisma.User$VideoArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$VideoArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$VideoPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   SentenceChatThread<T extends Prisma.User$SentenceChatThreadArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$SentenceChatThreadArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$SentenceChatThreadPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
-  Flashcard<T extends Prisma.User$FlashcardArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$FlashcardArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$FlashcardPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  AiDialogueScenario<T extends Prisma.User$AiDialogueScenarioArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$AiDialogueScenarioArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AiDialogueScenarioPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  AiDialogue<T extends Prisma.User$AiDialogueArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$AiDialogueArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AiDialoguePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1697,6 +1749,10 @@ export interface UserFieldRefs {
   readonly is_email_confirmed: Prisma.FieldRef<"User", 'Boolean'>
   readonly is_user_confirmed: Prisma.FieldRef<"User", 'Boolean'>
   readonly balance: Prisma.FieldRef<"User", 'Int'>
+  readonly gender: Prisma.FieldRef<"User", 'UserGender'>
+  readonly avatar_preset_id: Prisma.FieldRef<"User", 'String'>
+  readonly avatar_s3_key: Prisma.FieldRef<"User", 'String'>
+  readonly preferences: Prisma.FieldRef<"User", 'Json'>
   readonly created_at: Prisma.FieldRef<"User", 'DateTime'>
 }
     
@@ -2091,54 +2147,6 @@ export type UserDeleteManyArgs<ExtArgs extends runtime.Types.Extensions.Internal
 }
 
 /**
- * User.Payment
- */
-export type User$PaymentArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  /**
-   * Select specific fields to fetch from the Payment
-   */
-  select?: Prisma.PaymentSelect<ExtArgs> | null
-  /**
-   * Omit specific fields from the Payment
-   */
-  omit?: Prisma.PaymentOmit<ExtArgs> | null
-  /**
-   * Choose, which related nodes to fetch as well
-   */
-  include?: Prisma.PaymentInclude<ExtArgs> | null
-  where?: Prisma.PaymentWhereInput
-  orderBy?: Prisma.PaymentOrderByWithRelationInput | Prisma.PaymentOrderByWithRelationInput[]
-  cursor?: Prisma.PaymentWhereUniqueInput
-  take?: number
-  skip?: number
-  distinct?: Prisma.PaymentScalarFieldEnum | Prisma.PaymentScalarFieldEnum[]
-}
-
-/**
- * User.UserBalanceTransaction
- */
-export type User$UserBalanceTransactionArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  /**
-   * Select specific fields to fetch from the UserBalanceTransaction
-   */
-  select?: Prisma.UserBalanceTransactionSelect<ExtArgs> | null
-  /**
-   * Omit specific fields from the UserBalanceTransaction
-   */
-  omit?: Prisma.UserBalanceTransactionOmit<ExtArgs> | null
-  /**
-   * Choose, which related nodes to fetch as well
-   */
-  include?: Prisma.UserBalanceTransactionInclude<ExtArgs> | null
-  where?: Prisma.UserBalanceTransactionWhereInput
-  orderBy?: Prisma.UserBalanceTransactionOrderByWithRelationInput | Prisma.UserBalanceTransactionOrderByWithRelationInput[]
-  cursor?: Prisma.UserBalanceTransactionWhereUniqueInput
-  take?: number
-  skip?: number
-  distinct?: Prisma.UserBalanceTransactionScalarFieldEnum | Prisma.UserBalanceTransactionScalarFieldEnum[]
-}
-
-/**
  * User.Book
  */
 export type User$BookArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -2211,27 +2219,51 @@ export type User$SentenceChatThreadArgs<ExtArgs extends runtime.Types.Extensions
 }
 
 /**
- * User.Flashcard
+ * User.AiDialogueScenario
  */
-export type User$FlashcardArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+export type User$AiDialogueScenarioArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   /**
-   * Select specific fields to fetch from the Flashcard
+   * Select specific fields to fetch from the AiDialogueScenario
    */
-  select?: Prisma.FlashcardSelect<ExtArgs> | null
+  select?: Prisma.AiDialogueScenarioSelect<ExtArgs> | null
   /**
-   * Omit specific fields from the Flashcard
+   * Omit specific fields from the AiDialogueScenario
    */
-  omit?: Prisma.FlashcardOmit<ExtArgs> | null
+  omit?: Prisma.AiDialogueScenarioOmit<ExtArgs> | null
   /**
    * Choose, which related nodes to fetch as well
    */
-  include?: Prisma.FlashcardInclude<ExtArgs> | null
-  where?: Prisma.FlashcardWhereInput
-  orderBy?: Prisma.FlashcardOrderByWithRelationInput | Prisma.FlashcardOrderByWithRelationInput[]
-  cursor?: Prisma.FlashcardWhereUniqueInput
+  include?: Prisma.AiDialogueScenarioInclude<ExtArgs> | null
+  where?: Prisma.AiDialogueScenarioWhereInput
+  orderBy?: Prisma.AiDialogueScenarioOrderByWithRelationInput | Prisma.AiDialogueScenarioOrderByWithRelationInput[]
+  cursor?: Prisma.AiDialogueScenarioWhereUniqueInput
   take?: number
   skip?: number
-  distinct?: Prisma.FlashcardScalarFieldEnum | Prisma.FlashcardScalarFieldEnum[]
+  distinct?: Prisma.AiDialogueScenarioScalarFieldEnum | Prisma.AiDialogueScenarioScalarFieldEnum[]
+}
+
+/**
+ * User.AiDialogue
+ */
+export type User$AiDialogueArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the AiDialogue
+   */
+  select?: Prisma.AiDialogueSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the AiDialogue
+   */
+  omit?: Prisma.AiDialogueOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.AiDialogueInclude<ExtArgs> | null
+  where?: Prisma.AiDialogueWhereInput
+  orderBy?: Prisma.AiDialogueOrderByWithRelationInput | Prisma.AiDialogueOrderByWithRelationInput[]
+  cursor?: Prisma.AiDialogueWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.AiDialogueScalarFieldEnum | Prisma.AiDialogueScalarFieldEnum[]
 }
 
 /**

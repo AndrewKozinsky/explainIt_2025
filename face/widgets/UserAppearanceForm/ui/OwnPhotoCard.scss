@@ -1,0 +1,91 @@
+@use '@/styles/variables' as vars;
+
+.own-photo-card {
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	width: 100%;
+	min-width: 0;
+	box-sizing: border-box;
+	border-radius: vars.$radius-1;
+	background: white;
+	font-size: 1.4rem;
+	line-height: 1.8rem;
+	text-align: center;
+}
+
+.own-photo-card--empty {
+	border: 1px solid vars.$grayColor-2;
+}
+
+.file-dropzone.own-photo-card__media {
+	padding: 0.4rem;
+	border-width: 0;
+	border-radius: 0.5rem 0.5rem 0 0;
+	background-color: vars.$grayColor-1;
+
+	&.file-dropzone--dragging {
+		background-color: vars.$linkColor-1;
+	}
+
+	&.file-dropzone--error {
+		background-color: vars.$dangerColor-4;
+	}
+}
+
+.own-photo-card__select {
+	position: relative;
+	width: 100%;
+	border-radius: inherit;
+	display: flex;
+	flex: 1;
+	flex-direction: column;
+	box-sizing: border-box;
+
+	.own-photo-card__media {
+		border-radius: 0.5rem 0.5rem 0 0;
+	}
+
+	&[aria-pressed='true'] {
+		border-color: vars.$linkColor-2;
+
+		.own-photo-card__caption {
+			background: vars.$linkColor-2;
+			color: white;
+		}
+	}
+}
+
+.own-photo-card__caption {
+	display: grid;
+	flex: 1;
+	place-items: center;
+	width: 100%;
+	min-height: 4.4rem;
+	box-sizing: border-box;
+	padding: 0.4rem;
+	border-radius: 0 0 0.5rem 0.5rem;
+}
+
+.own-photo-card__delete {
+	position: absolute;
+	top: 0.4rem;
+	right: 0.4rem;
+	display: grid;
+	place-items: center;
+	width: 3.8rem;
+	height: 3.8rem;
+	box-sizing: border-box;
+	border-radius: vars.$radius-1;
+}
+
+.own-photo-card__announcement {
+	position: absolute;
+	top: 0;
+	left: 0;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+	clip-path: inset(50%);
+	white-space: nowrap;
+}

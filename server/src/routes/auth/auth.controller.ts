@@ -1,4 +1,4 @@
-import { Body, Controller, Get, HttpCode, HttpStatus, Post, Req, Res, UseGuards } from '@nestjs/common'
+import { Body, Controller, HttpCode, HttpStatus, Post, Req, Res, UseGuards } from '@nestjs/common'
 import { CommandBus } from '@nestjs/cqrs'
 import { ApiTags } from '@nestjs/swagger'
 import { Request, Response } from 'express'
@@ -7,24 +7,24 @@ import { LoginInput } from 'routes/auth/inputs/login.input'
 import { LoginWithOAuthInput } from 'routes/auth/inputs/loginWithOAuth.input'
 import { RegisterUserInput } from 'routes/auth/inputs/registerUser.input'
 import { ResendConfirmationEmailInput } from 'routes/auth/inputs/resendConfirmationEmail.input'
+import { Language } from 'utils/languages'
 import { ConfirmEmailCommand } from 'features/auth/ConfirmEmail.command'
 import { CreateUserWithEmailAndPasswordCommand } from 'features/auth/CreateUserWithEmailAndPassword.command'
-import { GetUserByIdCommand } from 'features/auth/GetUserById.command'
 import { LoginCommand } from 'features/auth/Login.command'
 import { LoginWithOAuthCommand } from 'features/auth/LoginWithOAuth.command'
 import { LogoutCommand } from 'features/auth/Logout.command'
 import { ResendConfirmationEmailCommand } from 'features/auth/ResendConfirmationEmail.command'
 import { BrowserService } from 'infrastructure/browserService/browser.service'
 import { CheckSessionCookieGuard } from 'infrastructure/guards/checkSessionCookie.guard'
+import { RequestLocale } from 'infrastructure/requestLocale/requestLocale.decorator'
 import { UserOutModel } from 'models/user/user.out.model'
 import {
-	ApiLogin,
-	ApiGetMe,
-	ApiLoginWithOAuth,
-	ApiRegister,
 	ApiConfirmEmail,
-	ApiResendConfirmationEmail,
+	ApiLogin,
+	ApiLoginWithOAuth,
 	ApiLogout,
+	ApiRegister,
+	ApiResendConfirmationEmail,
 } from './openAPI.decorators'
 
 @ApiTags('Auth')
@@ -48,8 +48,8 @@ export class AuthController {
 	@ApiRegister()
 	@HttpCode(HttpStatus.CREATED)
 	@Post('register')
-	async register(@Body() input: RegisterUserInput): Promise<UserOutModel> {
-		return await this.commandBus.execute(new CreateUserWithEmailAndPasswordCommand(input))
+	async register(@Body() input: RegisterUserInput, @RequestLocale() locale: Language): Promise<UserOutModel> {
+		return await this.commandBus.execute(new CreateUserWithEmailAndPasswordCommand(input, locale))
 	}
 
 	@ApiConfirmEmail()
@@ -62,8 +62,11 @@ export class AuthController {
 	@ApiResendConfirmationEmail()
 	@HttpCode(HttpStatus.OK)
 	@Post('resend-confirmation-email')
-	async resendConfirmationEmail(@Body() input: ResendConfirmationEmailInput): Promise<boolean> {
-		return await this.commandBus.execute(new ResendConfirmationEmailCommand(input.email))
+	async resendConfirmationEmail(
+		@Body() input: ResendConfirmationEmailInput,
+		@RequestLocale() locale: Language,
+	): Promise<boolean> {
+		return await this.commandBus.execute(new ResendConfirmationEmailCommand(input.email, locale))
 	}
 
 	@ApiLogout()
@@ -72,13 +75,6 @@ export class AuthController {
 	@Post('logout')
 	async logout(@Req() request: Request, @Res({ passthrough: true }) response: Response): Promise<boolean> {
 		return await this.commandBus.execute(new LogoutCommand(request, response))
-	}
-
-	@ApiGetMe()
-	@UseGuards(CheckSessionCookieGuard)
-	@Get('me')
-	async getMe(@Req() request: Request): Promise<UserOutModel> {
-		return await this.commandBus.execute(new GetUserByIdCommand(request.session.userId!))
 	}
 
 	@ApiLoginWithOAuth()

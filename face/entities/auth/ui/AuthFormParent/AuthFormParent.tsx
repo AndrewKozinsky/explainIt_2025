@@ -1,17 +1,21 @@
 import React from 'react'
+import { useTranslations } from 'next-intl'
 import { Link } from '@/i18n/routing'
+import mainConfig from '@/shared/consts/mainConfig'
 import Header from '@/shared/ui/Header/Header'
-import mainConfig from '@/shared/сonsts/mainConfig'
+import { PageNameKey } from '@/shared/utils/pageUrls'
 import './AuthFormParent.scss'
 
 type AuthPageLayoutProps = {
 	pageTitle: string
 	form: React.ReactNode
-	afterFormLinks: { path: string; name: string }[]
+	afterFormLinks: { path: string; nameKey: PageNameKey }[]
 }
 
 export function AuthFormParent(props: AuthPageLayoutProps) {
 	const { pageTitle, form, afterFormLinks } = props
+	const t = useTranslations('pageUrls')
+	const tAuth = useTranslations('auth')
 
 	return (
 		<section className='auth-page-layout'>
@@ -24,16 +28,19 @@ export function AuthFormParent(props: AuthPageLayoutProps) {
 			<p className='auth-page-layout__after-form-links'>
 				{afterFormLinks.map((link) => (
 					<Link className='link' key={link.path} href={link.path}>
-						{link.name}
+						{t(link.nameKey)}
 					</Link>
 				))}
 			</p>
 			<p className='auth-page-layout__problems-info'>
-				В случае технических проблем обращайтесь на{' '}
-				<a className='link' href={'mailto:' + mainConfig.supportEmail}>
-					{mainConfig.supportEmail}
-				</a>
-				.
+				{tAuth.rich('problemsInfo', {
+					email: mainConfig.supportEmail,
+					link: (chunks) => (
+						<a className='link' href={'mailto:' + mainConfig.supportEmail}>
+							{chunks}
+						</a>
+					),
+				})}
 			</p>
 		</section>
 	)

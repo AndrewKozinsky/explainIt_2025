@@ -52,8 +52,6 @@ export const AnyNull = runtime.AnyNull
 
 export const ModelName = {
   User: 'User',
-  UserBalanceTransaction: 'UserBalanceTransaction',
-  Payment: 'Payment',
   Book: 'Book',
   BookChapter: 'BookChapter',
   Video: 'Video',
@@ -66,9 +64,19 @@ export const ModelName = {
   UniversalTranscription: 'UniversalTranscription',
   UniversalAudioPronunciation: 'UniversalAudioPronunciation',
   UniversalPhraseTranslation: 'UniversalPhraseTranslation',
+  WordSense: 'WordSense',
   SentenceChatThread: 'SentenceChatThread',
   SentenceChatMessage: 'SentenceChatMessage',
-  Flashcard: 'Flashcard'
+  AiDialogueScenarioGroup: 'AiDialogueScenarioGroup',
+  AiDialogueScenario: 'AiDialogueScenario',
+  AiDialogue: 'AiDialogue',
+  AiDialogueMessage: 'AiDialogueMessage',
+  AiDialogueCharacter: 'AiDialogueCharacter',
+  AiDialogueImage: 'AiDialogueImage',
+  ImageGenerationJob: 'ImageGenerationJob',
+  ImageGenerationOutbox: 'ImageGenerationOutbox',
+  AiDialogueVoice: 'AiDialogueVoice',
+  AiDialogueAudio: 'AiDialogueAudio'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -96,36 +104,14 @@ export const UserScalarFieldEnum = {
   is_email_confirmed: 'is_email_confirmed',
   is_user_confirmed: 'is_user_confirmed',
   balance: 'balance',
+  gender: 'gender',
+  avatar_preset_id: 'avatar_preset_id',
+  avatar_s3_key: 'avatar_s3_key',
+  preferences: 'preferences',
   created_at: 'created_at'
 } as const
 
 export type UserScalarFieldEnum = (typeof UserScalarFieldEnum)[keyof typeof UserScalarFieldEnum]
-
-
-export const UserBalanceTransactionScalarFieldEnum = {
-  id: 'id',
-  user_id: 'user_id',
-  type: 'type',
-  amount: 'amount',
-  payment_id: 'payment_id',
-  created_at: 'created_at'
-} as const
-
-export type UserBalanceTransactionScalarFieldEnum = (typeof UserBalanceTransactionScalarFieldEnum)[keyof typeof UserBalanceTransactionScalarFieldEnum]
-
-
-export const PaymentScalarFieldEnum = {
-  id: 'id',
-  user_id: 'user_id',
-  amount: 'amount',
-  status: 'status',
-  provider_name: 'provider_name',
-  external_id: 'external_id',
-  created_at: 'created_at',
-  updated_at: 'updated_at'
-} as const
-
-export type PaymentScalarFieldEnum = (typeof PaymentScalarFieldEnum)[keyof typeof PaymentScalarFieldEnum]
 
 
 export const BookScalarFieldEnum = {
@@ -174,7 +160,6 @@ export const VideoScalarFieldEnum = {
   is_file_uploaded: 'is_file_uploaded',
   file_size_mb: 'file_size_mb',
   duration_sec: 'duration_sec',
-  file_duration_sec: 'file_duration_sec',
   original_content: 'original_content',
   processed_content: 'processed_content',
   content_type: 'content_type',
@@ -301,10 +286,28 @@ export const UniversalPhraseTranslationScalarFieldEnum = {
   status: 'status',
   error_code: 'error_code',
   non_existent_word: 'non_existent_word',
+  lemmas: 'lemmas',
+  deep_sections: 'deep_sections',
   created_at: 'created_at'
 } as const
 
 export type UniversalPhraseTranslationScalarFieldEnum = (typeof UniversalPhraseTranslationScalarFieldEnum)[keyof typeof UniversalPhraseTranslationScalarFieldEnum]
+
+
+export const WordSenseScalarFieldEnum = {
+  id: 'id',
+  source_language_code: 'source_language_code',
+  lemma: 'lemma',
+  gloss: 'gloss',
+  visual_kind: 'visual_kind',
+  visual_aspect: 'visual_aspect',
+  visual_prompt: 'visual_prompt',
+  image_s3_key: 'image_s3_key',
+  image_status: 'image_status',
+  created_at: 'created_at'
+} as const
+
+export type WordSenseScalarFieldEnum = (typeof WordSenseScalarFieldEnum)[keyof typeof WordSenseScalarFieldEnum]
 
 
 export const SentenceChatThreadScalarFieldEnum = {
@@ -332,24 +335,156 @@ export const SentenceChatMessageScalarFieldEnum = {
 export type SentenceChatMessageScalarFieldEnum = (typeof SentenceChatMessageScalarFieldEnum)[keyof typeof SentenceChatMessageScalarFieldEnum]
 
 
-export const FlashcardScalarFieldEnum = {
+export const AiDialogueScenarioGroupScalarFieldEnum = {
   id: 'id',
-  user_id: 'user_id',
-  language_code: 'language_code',
-  sentence_text: 'sentence_text',
-  sentence_translation: 'sentence_translation',
-  phrase: 'phrase',
-  phrase_start_offset: 'phrase_start_offset',
-  phrase_end_offset: 'phrase_end_offset',
-  phrase_translation: 'phrase_translation',
-  examples: 'examples',
-  book_id: 'book_id',
-  video_id: 'video_id',
-  sentence_phrase_translation_id: 'sentence_phrase_translation_id',
+  slug: 'slug',
+  title: 'title',
+  description: 'description',
+  position: 'position',
   created_at: 'created_at'
 } as const
 
-export type FlashcardScalarFieldEnum = (typeof FlashcardScalarFieldEnum)[keyof typeof FlashcardScalarFieldEnum]
+export type AiDialogueScenarioGroupScalarFieldEnum = (typeof AiDialogueScenarioGroupScalarFieldEnum)[keyof typeof AiDialogueScenarioGroupScalarFieldEnum]
+
+
+export const AiDialogueScenarioScalarFieldEnum = {
+  id: 'id',
+  slug: 'slug',
+  title: 'title',
+  description: 'description',
+  system_prompt: 'system_prompt',
+  user_scenario_amendment_hint: 'user_scenario_amendment_hint',
+  conversation_goals: 'conversation_goals',
+  medal_s3_keys: 'medal_s3_keys',
+  trained_skills: 'trained_skills',
+  position: 'position',
+  group_id: 'group_id',
+  cover_s3_key: 'cover_s3_key',
+  user_id: 'user_id',
+  created_at: 'created_at'
+} as const
+
+export type AiDialogueScenarioScalarFieldEnum = (typeof AiDialogueScenarioScalarFieldEnum)[keyof typeof AiDialogueScenarioScalarFieldEnum]
+
+
+export const AiDialogueScalarFieldEnum = {
+  illustration_style_id: 'illustration_style_id',
+  user_scenario_amendment: 'user_scenario_amendment',
+  mode: 'mode',
+  cefr_level: 'cefr_level',
+  id: 'id',
+  scenario_id: 'scenario_id',
+  user_id: 'user_id',
+  source_language_code: 'source_language_code',
+  target_language_code: 'target_language_code',
+  summary: 'summary',
+  summary_up_to: 'summary_up_to',
+  created_at: 'created_at',
+  updated_at: 'updated_at'
+} as const
+
+export type AiDialogueScalarFieldEnum = (typeof AiDialogueScalarFieldEnum)[keyof typeof AiDialogueScalarFieldEnum]
+
+
+export const AiDialogueMessageScalarFieldEnum = {
+  id: 'id',
+  dialogue_id: 'dialogue_id',
+  character_id: 'character_id',
+  type: 'type',
+  payload: 'payload',
+  request_id: 'request_id',
+  created_at: 'created_at'
+} as const
+
+export type AiDialogueMessageScalarFieldEnum = (typeof AiDialogueMessageScalarFieldEnum)[keyof typeof AiDialogueMessageScalarFieldEnum]
+
+
+export const AiDialogueCharacterScalarFieldEnum = {
+  id: 'id',
+  dialogue_id: 'dialogue_id',
+  npc_id: 'npc_id',
+  name: 'name',
+  role: 'role',
+  appearance: 'appearance',
+  created_at: 'created_at',
+  updated_at: 'updated_at'
+} as const
+
+export type AiDialogueCharacterScalarFieldEnum = (typeof AiDialogueCharacterScalarFieldEnum)[keyof typeof AiDialogueCharacterScalarFieldEnum]
+
+
+export const AiDialogueImageScalarFieldEnum = {
+  id: 'id',
+  character_id: 'character_id',
+  message_id: 'message_id',
+  type: 'type',
+  layout_version: 'layout_version',
+  s3_key: 's3_key',
+  mime_type: 'mime_type',
+  width: 'width',
+  height: 'height',
+  created_at: 'created_at'
+} as const
+
+export type AiDialogueImageScalarFieldEnum = (typeof AiDialogueImageScalarFieldEnum)[keyof typeof AiDialogueImageScalarFieldEnum]
+
+
+export const ImageGenerationJobScalarFieldEnum = {
+  id: 'id',
+  dedup_key: 'dedup_key',
+  type: 'type',
+  status: 'status',
+  character_id: 'character_id',
+  message_id: 'message_id',
+  input: 'input',
+  provider_request_id: 'provider_request_id',
+  provider_polling_url: 'provider_polling_url',
+  attempts: 'attempts',
+  error: 'error',
+  created_at: 'created_at',
+  updated_at: 'updated_at'
+} as const
+
+export type ImageGenerationJobScalarFieldEnum = (typeof ImageGenerationJobScalarFieldEnum)[keyof typeof ImageGenerationJobScalarFieldEnum]
+
+
+export const ImageGenerationOutboxScalarFieldEnum = {
+  id: 'id',
+  job_id: 'job_id',
+  status: 'status',
+  attempts: 'attempts',
+  error: 'error',
+  published_at: 'published_at',
+  created_at: 'created_at',
+  updated_at: 'updated_at'
+} as const
+
+export type ImageGenerationOutboxScalarFieldEnum = (typeof ImageGenerationOutboxScalarFieldEnum)[keyof typeof ImageGenerationOutboxScalarFieldEnum]
+
+
+export const AiDialogueVoiceScalarFieldEnum = {
+  id: 'id',
+  dialogue_id: 'dialogue_id',
+  npc_id: 'npc_id',
+  voice: 'voice',
+  instructions: 'instructions',
+  created_at: 'created_at'
+} as const
+
+export type AiDialogueVoiceScalarFieldEnum = (typeof AiDialogueVoiceScalarFieldEnum)[keyof typeof AiDialogueVoiceScalarFieldEnum]
+
+
+export const AiDialogueAudioScalarFieldEnum = {
+  id: 'id',
+  message_id: 'message_id',
+  action_index: 'action_index',
+  s3_key: 's3_key',
+  status: 'status',
+  created_at: 'created_at',
+  updated_at: 'updated_at'
+} as const
+
+export type AiDialogueAudioScalarFieldEnum = (typeof AiDialogueAudioScalarFieldEnum)[keyof typeof AiDialogueAudioScalarFieldEnum]
 
 
 export const SortOrder = {
@@ -360,12 +495,28 @@ export const SortOrder = {
 export type SortOrder = (typeof SortOrder)[keyof typeof SortOrder]
 
 
+export const JsonNullValueInput = {
+  JsonNull: JsonNull
+} as const
+
+export type JsonNullValueInput = (typeof JsonNullValueInput)[keyof typeof JsonNullValueInput]
+
+
 export const QueryMode = {
   default: 'default',
   insensitive: 'insensitive'
 } as const
 
 export type QueryMode = (typeof QueryMode)[keyof typeof QueryMode]
+
+
+export const JsonNullValueFilter = {
+  DbNull: DbNull,
+  JsonNull: JsonNull,
+  AnyNull: AnyNull
+} as const
+
+export type JsonNullValueFilter = (typeof JsonNullValueFilter)[keyof typeof JsonNullValueFilter]
 
 
 export const NullsOrder = {

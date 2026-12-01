@@ -1,0 +1,8 @@
+@use '@/styles/variables' as vars;
+
+.public-scenario-card {
+	.media-card-button__cover {
+		aspect-ratio: 2 / 1;
+		background-color: vars.$grayColor-1;
+	}
+}

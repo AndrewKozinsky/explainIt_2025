@@ -1,0 +1,51 @@
+{
+  "loading": "Sohbet yükleniyor…",
+  "tabs": {
+    "exam": "Sınav hakkında",
+    "dictionary": "Sözlük",
+    "dialogue": "Sohbet",
+    "settings": "Ayarlar",
+    "message": "Mesaj"
+  },
+  "messageReview": {
+    "empty": "Mesajın yanındaki not sayısına tıklayın…",
+    "original": "Yanıtınız",
+    "corrected": "Düzeltilmiş metin",
+    "noCorrections": "Düzeltme yok",
+    "critical": "Hatalar",
+    "suggestions": "Öneriler",
+    "issueCount": "{count} not"
+  },
+  "exam": {
+    "availableAfter": "Değerlendirme {count} yanıt sonra açılacak",
+    "check": "Sonucu değerlendir",
+    "checking": "Değerlendiriliyor…",
+    "result": "Sınav sonucu",
+    "attemptNotPassed": "Deneme geçerli sayılmadı",
+    "achievedLevel": "{level} seviyesine ulaştınız",
+    "strengths": "Güçlü yönler",
+    "errors": "Neleri düzeltmeli",
+    "recommendations": "Sırada neyi çalışmalı",
+    "failed": "Sonuç değerlendirilemedi. Tekrar deneyin.",
+    "medal": "{level} düzeyi madalyası"
+  },
+  "examInfo": {
+    "title": "Sınav: {scenarioTitle}",
+    "introduction": "Bu senaryoda ne kadar bağımsız iletişim kurabildiğinizi görün. Sınava bu senaryoda pratik yaptıktan sonra girmenizi öneririz.",
+    "realLife": "Sınav gerçek hayatı canlandırır:",
+    "speech": "Karakterin söylediklerini yalnızca dinleyebilir, eylemlerini ise okuyabilirsiniz.",
+    "translation": "Çeviri kullanılamaz.",
+    "corrections": "Yanıtlarınız gönderildikten sonra düzeltilmez.",
+    "processTitle": "Sınav nasıl işler",
+    "detailedAnswers": "Bilginizi göstermek için konuşmayı sürdürün ve ayrıntılı yanıtlar verin.",
+    "minimumAnswers": "“{checkButton}” düğmesinin etkinleşmesi için en az 10 yanıt verin. Değerlendirme için yeterli içerik yoksa konuşmaya devam edin ve sonucu tekrar kontrol edin.",
+    "assessment": "Yeterli içerik olduğunda uygulama yanıtlarınızı değerlendirir ve sonucu gösterir. En azından en düşük düzeye ulaşırsanız bu senaryoya özel bir madalya alırsınız.",
+    "recommendations": "Değerlendirmeden sonra becerilerinizi geliştirip bir sonraki sefer daha yüksek bir düzey göstermenize yardımcı olacak öneriler alırsınız. Sınavı geçseniz de geçmeseniz de öneriler sunulur."
+  },
+  "conversationGoals": {
+    "title": "Konuşmanın hedefleri",
+    "beYourself": "En kolay yol, farklı bir kimlik uydurmak yerine kendiniz olmak ve normalde nasıl yanıt verecekseniz öyle yanıt vermektir.",
+    "goalsIntroduction": "Bu konuşmada ulaşabileceğiniz bazı hedefler şunlardır.",
+    "ownGoal": "Kendi hedefinizi de belirleyebilirsiniz."
+  }
+}

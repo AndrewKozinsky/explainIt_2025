@@ -1,0 +1,19 @@
+@use '@/styles/variables' as vars;
+
+.user-appearance-form {
+	display: flex;
+	flex-direction: column;
+	gap: 2.4rem;
+	width: 100%;
+	font-size: 1.6rem;
+	line-height: 2.2rem;
+}
+
+.user-appearance-form__status {
+	min-height: 2.2rem;
+	color: vars.$grayColor-5;
+}
+
+.user-appearance-form__status--error {
+	color: vars.$dangerColor-1;
+}

@@ -1,7 +1,12 @@
 import { PageWrapper } from '@/shared/ui/pageRelated/PageWrapper/PageWrapper'
+import MainPageAnyLevel from '@/widgets/mainPage/mainPageAnyLevel/MainPageAnyLevel/MainPageAnyLevel'
+import MainPageBanner from '@/widgets/mainPage/MainPageBanner/MainPageBanner/MainPageBanner'
+import MainPageCallToAction from '@/widgets/mainPage/MainPageCallToAction/MainPageCallToAction'
+import MainPageDemoVideo from '@/widgets/mainPage/MainPageDemoVideo/MainPageDemoVideo/MainPageDemoVideo'
 import MainPageFaq from '@/widgets/mainPage/MainPageFaq/MainPageFaq'
-import MainPageTop from '@/widgets/mainPage/MainPageTop/MainPageTop'
-import VideosCollection from '@/widgets/videosCollection/ui/VideosCollection/VideosCollection'
+import MainPageFeatures from '@/widgets/mainPage/mainPageFeatures/MainPageFeatures/MainPageFeatures'
+import MainPageNoTrip from '@/widgets/mainPage/mainPageNoTrip/MainPageNoTrip/MainPageNoTrip'
+import MainPageScenarios from '@/widgets/mainPage/mainPageScenarios/MainPageScenarios/MainPageScenarios'
 import './MainPage.scss'
 
 function MainPage() {
@@ -9,8 +14,13 @@ function MainPage() {
 		<PageWrapper withTop withBottom>
 			<main className='main-page'>
 				{/* Do not forget to use STATE MACHINE FOR COMPONENTS !!! https://zagjs.com/ */}
-				<MainPageTop />
-				<VideosCollection withInfiniteScroll={false} />
+				<MainPageBanner />
+				<MainPageScenarios />
+				<MainPageAnyLevel />
+				<MainPageDemoVideo />
+				<MainPageFeatures />
+				<MainPageNoTrip />
+				<MainPageCallToAction />
 				<MainPageFaq />
 			</main>
 		</PageWrapper>

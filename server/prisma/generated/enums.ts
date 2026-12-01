@@ -9,30 +9,12 @@
 * 🟢 You can import this file directly.
 */
 
-export const BalanceTransactionType = {
-  CHARGE: 'CHARGE',
-  TOP_UP: 'TOP_UP',
-  REFUND: 'REFUND'
+export const UserGender = {
+  MALE: 'MALE',
+  FEMALE: 'FEMALE'
 } as const
 
-export type BalanceTransactionType = (typeof BalanceTransactionType)[keyof typeof BalanceTransactionType]
-
-
-export const PaymentStatus = {
-  PENDING: 'PENDING',
-  SUCCESS: 'SUCCESS',
-  FAILED: 'FAILED',
-  CANCELED: 'CANCELED'
-} as const
-
-export type PaymentStatus = (typeof PaymentStatus)[keyof typeof PaymentStatus]
-
-
-export const PaymentProviderName = {
-  YOOKASSA: 'YOOKASSA'
-} as const
-
-export type PaymentProviderName = (typeof PaymentProviderName)[keyof typeof PaymentProviderName]
+export type UserGender = (typeof UserGender)[keyof typeof UserGender]
 
 
 export const MediaType = {
@@ -109,6 +91,17 @@ export const UniversalPhraseTranslationStatus = {
 export type UniversalPhraseTranslationStatus = (typeof UniversalPhraseTranslationStatus)[keyof typeof UniversalPhraseTranslationStatus]
 
 
+export const WordSenseImageStatus = {
+  none: 'none',
+  pending: 'pending',
+  generating: 'generating',
+  ready: 'ready',
+  failed: 'failed'
+} as const
+
+export type WordSenseImageStatus = (typeof WordSenseImageStatus)[keyof typeof WordSenseImageStatus]
+
+
 export const SentenceChatMessageRole = {
   user: 'user',
   assistant: 'assistant'
@@ -125,3 +118,81 @@ export const SentenceChatMessageStatus = {
 } as const
 
 export type SentenceChatMessageStatus = (typeof SentenceChatMessageStatus)[keyof typeof SentenceChatMessageStatus]
+
+
+export const AiDialogueMode = {
+  practice: 'practice',
+  exam: 'exam'
+} as const
+
+export type AiDialogueMode = (typeof AiDialogueMode)[keyof typeof AiDialogueMode]
+
+
+export const AiDialogueCefrLevel = {
+  A1: 'A1',
+  A2: 'A2',
+  B1: 'B1',
+  B2: 'B2',
+  C1: 'C1'
+} as const
+
+export type AiDialogueCefrLevel = (typeof AiDialogueCefrLevel)[keyof typeof AiDialogueCefrLevel]
+
+
+export const AiDialogueMessageType = {
+  sceneUpdate: 'sceneUpdate',
+  help: 'help',
+  npcActions: 'npcActions',
+  userActions: 'userActions',
+  userAvoidsNPC: 'userAvoidsNPC',
+  worldEvent: 'worldEvent',
+  examResult: 'examResult'
+} as const
+
+export type AiDialogueMessageType = (typeof AiDialogueMessageType)[keyof typeof AiDialogueMessageType]
+
+
+export const AiDialogueImageType = {
+  emotionSheet: 'emotionSheet',
+  angleSheet: 'angleSheet',
+  scene: 'scene'
+} as const
+
+export type AiDialogueImageType = (typeof AiDialogueImageType)[keyof typeof AiDialogueImageType]
+
+
+export const ImageGenerationJobType = {
+  emotionSheet: 'emotionSheet',
+  angleSheet: 'angleSheet',
+  scene: 'scene'
+} as const
+
+export type ImageGenerationJobType = (typeof ImageGenerationJobType)[keyof typeof ImageGenerationJobType]
+
+
+export const ImageGenerationJobStatus = {
+  queued: 'queued',
+  waitingDependencies: 'waitingDependencies',
+  generating: 'generating',
+  ready: 'ready',
+  failed: 'failed'
+} as const
+
+export type ImageGenerationJobStatus = (typeof ImageGenerationJobStatus)[keyof typeof ImageGenerationJobStatus]
+
+
+export const ImageGenerationOutboxStatus = {
+  pending: 'pending',
+  published: 'published'
+} as const
+
+export type ImageGenerationOutboxStatus = (typeof ImageGenerationOutboxStatus)[keyof typeof ImageGenerationOutboxStatus]
+
+
+export const AiDialogueAudioStatus = {
+  generating: 'generating',
+  ready: 'ready',
+  failed: 'failed'
+} as const
+
+export type AiDialogueAudioStatus = (typeof AiDialogueAudioStatus)[keyof typeof AiDialogueAudioStatus]

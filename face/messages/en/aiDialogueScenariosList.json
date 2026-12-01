@@ -1,0 +1,35 @@
+{
+  "loading": "Loading scenarios…",
+  "loadError": "Could not load scenarios.",
+  "retry": "Retry",
+  "empty": "No scenarios available yet.",
+  "emptyScenarioName": "Untitled…",
+  "creatingDialogue": "Creating conversation",
+  "startModal": {
+    "appearance": {
+      "title": "Your appearance",
+      "genderLabel": "The characters will take your selected gender into account during the conversation.",
+      "photoHint": "Add a photo to see yourself in the very first illustration."
+    },
+    "practiceLanguage": "Practice language",
+    "textLevelDescription": "You can change it during the conversation",
+    "userScenarioAmendment": "Scene wishes",
+    "defaultUserScenarioAmendmentHint": "For example, where the action takes place and who you are talking to",
+    "start": "Start conversation",
+    "conversationGoals": "Conversation goals",
+    "trainedSkills": "What it trains",
+    "mode": "Mode",
+    "practice": "Practice",
+    "practiceDescription": "Have a conversation with translations and explanations of your mistakes. Your answers are corrected automatically. You can change the difficulty.",
+    "exam": "Exam",
+    "examDescription": "Test yourself in this situation: the dialogue is audio-only, and your answers won’t be corrected. You can’t change the level you choose.",
+    "initialTextLevel": "Starting difficulty",
+    "initialTextLevelDescription": "Choose the difficulty at the start of the conversation"
+  },
+  "loginModal": {
+    "header": "Sign in to your account",
+    "text": "Sign in to start a conversation with AI characters.",
+    "login": "Log in",
+    "register": "Sign up"
+  }
+}

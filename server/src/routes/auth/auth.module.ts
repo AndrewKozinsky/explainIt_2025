@@ -6,22 +6,20 @@ import { UserRepository } from 'repo/user.repository'
 import { PrismaService } from 'db/prisma.service'
 import { ConfirmEmailHandler } from 'features/auth/ConfirmEmail.command'
 import { CreateUserWithEmailAndPasswordHandler } from 'features/auth/CreateUserWithEmailAndPassword.command'
-import { GetUserByIdHandler } from 'features/auth/GetUserById.command'
 import { LoginHandler } from 'features/auth/Login.command'
 import { LoginWithOAuthHandler } from 'features/auth/LoginWithOAuth.command'
 import { LogoutHandler } from 'features/auth/Logout.command'
 import { ResendConfirmationEmailHandler } from 'features/auth/ResendConfirmationEmail.command'
 import { BrowserService } from 'infrastructure/browserService/browser.service'
-import { EmailAdapterService } from 'infrastructure/emailAdapter/email-adapter.service'
+import { AuthEmailService } from 'infrastructure/emails/authEmail.service'
 import { CheckSessionCookieGuard } from 'infrastructure/guards/checkSessionCookie.guard'
 import { AuthController } from './auth.controller'
 
-const services = [PrismaService, EmailAdapterService, BrowserService]
+const services = [PrismaService, AuthEmailService, BrowserService]
 const commandHandlers = [
 	CreateUserWithEmailAndPasswordHandler,
 	LoginHandler,
 	LoginWithOAuthHandler,
-	GetUserByIdHandler,
 	ConfirmEmailHandler,
 	ResendConfirmationEmailHandler,
 	LogoutHandler,

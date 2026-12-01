@@ -1,0 +1,30 @@
+{
+  "logout": "Sign out",
+  "profile": {
+    "ariaLabel": "Profile settings",
+    "saveError": "Could not save the profile. Please try again.",
+    "status": {
+      "idle": "Changes are saved automatically",
+      "saving": "Saving changes…",
+      "saved": "Changes saved",
+      "error": "Could not save changes"
+    }
+  },
+  "gender": {
+    "label": "Gender",
+    "male": "Male",
+    "female": "Female"
+  },
+  "avatar": {
+    "label": "Portrait",
+    "loading": "Loading ready-made avatars…",
+    "loadError": "Could not load ready-made avatars.",
+    "retry": "Retry",
+    "presetLabel": "{gender, select, MALE {Male portrait} other {Female portrait}}",
+    "imageUnavailable": "Image unavailable",
+    "ownPhoto": "Your photo",
+    "deleteOwnPhoto": "Delete your photo",
+    "processingPhoto": "Processing photo…",
+    "deleting": "Deleting photo…"
+  }
+}

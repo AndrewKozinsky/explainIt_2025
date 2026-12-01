@@ -5,8 +5,8 @@
 	justify-content: space-between;
 	gap: .8rem;
 	flex-wrap: wrap;
-	background-color: vars.$grayColor-1;
-	padding: 1.5rem;
+	padding: 1.2rem;
+	border: 1px solid vars.$grayColor-1;
 	border-radius: vars.$radius-2;
 }
 

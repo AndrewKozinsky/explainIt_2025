@@ -1,8 +1,9 @@
 /**
  * Уровни владения языком по шкале CEFR (Common European Framework of Reference).
- * Сервер хранит числа 1–6, клиент отображает лейблы A1–C2.
+ * Метаданные видео хранят числа 1–6; настройки адаптации текста используют CEFR-коды.
  */
-export type ProficiencyLevel = 'A1' | 'A2' | 'B1' | 'B2' | 'C1' | 'C2'
+export const PROFICIENCY_LEVELS = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'] as const
+export type ProficiencyLevel = (typeof PROFICIENCY_LEVELS)[number]
 
 /** Маппинг серверных чисел (1–6) → CEFR-лейблы */
 export const PROFICIENCY_LEVEL_MAP: Record<number, ProficiencyLevel> = {

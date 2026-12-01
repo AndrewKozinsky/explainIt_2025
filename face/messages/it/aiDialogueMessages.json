@@ -1,0 +1,17 @@
+{
+  "avatar": "Avatar: {name}",
+  "you": "Tu",
+  "participant": "Partecipante",
+  "sceneIllustration": "Illustrazione della scena",
+  "illustrationUnavailable": "Illustrazione non disponibile",
+  "retryLoading": "Ricarica",
+  "waitingForReply": "In attesa di risposta",
+  "userLeft": "Hai lasciato la conversazione.",
+  "showText": "Mostra il testo",
+  "audio": {
+    "play": "Ascolta",
+    "stop": "Ferma",
+    "failed": "Impossibile riprodurre. Riprova",
+    "limitReached": "Audio non disponibile: limite giornaliero di IA raggiunto"
+  }
+}

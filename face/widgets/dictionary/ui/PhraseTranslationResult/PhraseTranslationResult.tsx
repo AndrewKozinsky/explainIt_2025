@@ -1,130 +1,34 @@
-import type { ComponentType } from 'react'
-import { createContext, useContext } from 'react'
-import type {
-	BlockBlockModel,
-	ExampleBlockModel,
-	PaperBlockModel,
-	TextBlockModel,
-	TranslationBlockModel,
-	UseCaseBlockModel,
-} from '@/entities/universalPhrase/repository/PhraseTranslationRepository'
-import StyledMarkdown from '@/shared/ui/StyledMarkdown/StyledMarkdown'
 import { usePhraseDictionaryStore } from '../phraseDictionaryStore'
+import ArticleBlockTree from './ArticleBlockTree/ArticleBlockTree'
+import { numberSenses, SenseNumbersContext } from './senseNumbers'
+import WordFormsCard from './WordFormsCard/WordFormsCard'
 import './PhraseTranslationResult.scss'
 
-// ─── Component Registry ──────────────────────────────────────────────────────
-
-type BlockComponent<P extends TranslationBlockModel = TranslationBlockModel> = ComponentType<{
-	block: P
-	index: number
-}>
-
-const blockComponents: Record<TranslationBlockModel['type'], BlockComponent<any>> = {
-	block: BlockRenderer,
-	useCase: UseCaseRenderer,
-	paper: PaperRenderer,
-	example: ExampleRenderer,
-	text: TextRenderer,
-}
-
-// ─── Entry Point ─────────────────────────────────────────────────────────────
-
-function BlockTree({ blocks }: { blocks: TranslationBlockModel[] }) {
-	return (
-		<>
-			{blocks.map((block, i) => {
-				const Component = blockComponents[block.type]
-				if (!Component) return null
-				return <Component key={i} block={block} index={i} />
-			})}
-		</>
-	)
-}
-
-// ─── PhraseTranslationResult ─────────────────────────────────────────────────
-
-const UseCaseNumbersContext = createContext<WeakMap<TranslationBlockModel, number> | null>(null)
-
-function numberUseCases(blocks: TranslationBlockModel[]): WeakMap<TranslationBlockModel, number> {
-	const numbers = new WeakMap<TranslationBlockModel, number>()
-	let counter = 0
-
-	const visit = (list: TranslationBlockModel[]) => {
-		for (const block of list) {
-			if (block.type === 'useCase') {
-				counter += 1
-				numbers.set(block, counter)
-			}
-			if ('children' in block) visit(block.children)
-		}
-	}
-
-	visit(blocks)
-	return numbers
-}
-
+/** Словарная статья: значения, формы слова и дополнительные разделы. */
 function PhraseTranslationResult() {
 	const status = usePhraseDictionaryStore((s) => s.status)
 	const translation = usePhraseDictionaryStore((s) => s.translation)
+	const inputText = usePhraseDictionaryStore((s) => s.inputText)
+	const languageCode = usePhraseDictionaryStore((s) => s.languageCode)
 
-	if (status !== 'ready' || !translation || !Array.isArray(translation) || translation.length === 0) return null
-
-	const useCaseNumbers = numberUseCases(translation)
+	if (status !== 'ready' || !translation || translation.blocks.length === 0) return null
 
 	return (
 		<div className='phrase-translation-result'>
-			<UseCaseNumbersContext.Provider value={useCaseNumbers}>
-				<BlockTree blocks={translation} />
-			</UseCaseNumbersContext.Provider>
+			<SenseNumbersContext.Provider value={numberSenses(translation.blocks)}>
+				<ArticleBlockTree blocks={translation.blocks} />
+			</SenseNumbersContext.Provider>
+			{translation.wordForms.map((wordForms) => (
+				<WordFormsCard
+					key={JSON.stringify([wordForms.kind, wordForms.forms])}
+					wordForms={wordForms}
+					lookedUpText={inputText}
+					languageCode={languageCode}
+				/>
+			))}
+			<ArticleBlockTree blocks={translation.deepSections} />
 		</div>
 	)
-}
-
-// ─── Block Renderers ─────────────────────────────────────────────────────────
-
-function BlockRenderer({ block }: { block: BlockBlockModel }) {
-	return (
-		<section className='translation-block'>
-			<h3 className='translation-block__header'>{block.header}</h3>
-			<BlockTree blocks={block.children} />
-		</section>
-	)
-}
-
-function UseCaseRenderer({ block }: { block: UseCaseBlockModel }) {
-	const useCaseNumbers = useContext(UseCaseNumbersContext)
-	const number = useCaseNumbers?.get(block)
-
-	return (
-		<div className='translation-use-case'>
-			<h4 className='translation-use-case__header'>
-				<span className='translation-use-case__number'>{number}</span>
-				{block.header}
-			</h4>
-			<BlockTree blocks={block.children} />
-		</div>
-	)
-}
-
-function PaperRenderer({ block }: { block: PaperBlockModel }) {
-	return (
-		<div className='translation-paper'>
-			<BlockTree blocks={block.children} />
-		</div>
-	)
-}
-
-function ExampleRenderer({ block }: { block: ExampleBlockModel }) {
-	return (
-		<div className='translation-example'>
-			<p className='translation-example__sentence'>{block.sentence}</p>
-			<p className='translation-example__translation'>{block.translation}</p>
-		</div>
-	)
-}
-
-function TextRenderer({ block }: { block: TextBlockModel }) {
-	return <StyledMarkdown content={block.text} />
 }
 
 export default PhraseTranslationResult

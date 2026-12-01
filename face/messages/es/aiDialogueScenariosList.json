@@ -1,0 +1,35 @@
+{
+  "loading": "Cargando escenarios…",
+  "loadError": "No se pudieron cargar los escenarios.",
+  "retry": "Reintentar",
+  "empty": "Todavía no hay escenarios disponibles.",
+  "emptyScenarioName": "Sin título…",
+  "creatingDialogue": "Creando la conversación",
+  "startModal": {
+    "appearance": {
+      "title": "Tu aspecto",
+      "genderLabel": "Los personajes tendrán en cuenta el género que elijas durante la conversación.",
+      "photoHint": "Añade una foto para verte en la primera ilustración."
+    },
+    "practiceLanguage": "Idioma de práctica",
+    "textLevelDescription": "Puedes cambiarlo durante la conversación",
+    "userScenarioAmendment": "Preferencias para la escena",
+    "defaultUserScenarioAmendmentHint": "Por ejemplo, dónde ocurre la acción y quién es tu interlocutor",
+    "start": "Empezar la conversación",
+    "conversationGoals": "Objetivos de la conversación",
+    "trainedSkills": "Qué entrena",
+    "mode": "Modo",
+    "practice": "Práctica",
+    "practiceDescription": "Conversa con traducciones y explicaciones de tus errores. Tus respuestas se corrigen automáticamente. Puedes cambiar la dificultad.",
+    "exam": "Examen",
+    "examDescription": "Ponte a prueba en esta situación: solo podrás escuchar las intervenciones del diálogo y tus respuestas no se corregirán. No puedes cambiar el nivel elegido.",
+    "initialTextLevel": "Dificultad inicial",
+    "initialTextLevelDescription": "Elige la dificultad al comenzar la conversación"
+  },
+  "loginModal": {
+    "header": "Inicia sesión en tu cuenta",
+    "text": "Inicia sesión para empezar una conversación con personajes de IA.",
+    "login": "Iniciar sesión",
+    "register": "Registrarse"
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "illustrationStyles": {
+    "realism": "Realismo",
+    "drawing": "Dibujo",
+    "watercolor": "Acuarela"
+  },
+  "illustrationStyleSelector": {
+    "label": "Estilo de ilustración",
+    "loading": "Cargando estilos…",
+    "error": "No se pudieron cargar los estilos.",
+    "empty": "No hay estilos disponibles.",
+    "retry": "Reintentar"
+  },
+  "textLevelSwitcher": {
+    "label": "Dificultad",
+    "anyLevel": "Cualquiera"
+  },
+  "replySettings": {
+    "autoVoice": "Voz automática",
+    "replyText": "Texto de las réplicas"
+  },
+  "characterAvatars": {
+    "participants": "Participantes de la conversación",
+    "moreParticipants": "Más participantes: {count}"
+  }
+}

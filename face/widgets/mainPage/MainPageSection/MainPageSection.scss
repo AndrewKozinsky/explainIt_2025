@@ -1,0 +1,22 @@
+@use '@/styles/variables' as vars;
+@use '@/styles/mixins' as mix;
+
+// Содержимое блока подстраивается под ширину блока, а не окна
+.main-page-section {
+	container-type: inline-size;
+	display: flex;
+	flex-direction: column;
+	gap: 2.4rem;
+}
+
+.main-page-section__top {
+	display: flex;
+	flex-direction: column;
+	gap: 1.2rem;
+}
+
+.main-page-section__text {
+	font-size: 1.8rem;
+	line-height: 1.45;
+	color: vars.$grayColor-6;
+}

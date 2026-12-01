@@ -1,0 +1,26 @@
+{
+  "illustrationStyles": {
+    "realism": "Realism",
+    "drawing": "Drawing",
+    "watercolor": "Watercolor"
+  },
+  "illustrationStyleSelector": {
+    "label": "Illustration style",
+    "loading": "Loading styles…",
+    "error": "Could not load styles.",
+    "empty": "No styles available.",
+    "retry": "Retry"
+  },
+  "textLevelSwitcher": {
+    "label": "Difficulty",
+    "anyLevel": "Any"
+  },
+  "replySettings": {
+    "autoVoice": "Auto voice-over",
+    "replyText": "Reply text"
+  },
+  "characterAvatars": {
+    "participants": "Conversation participants",
+    "moreParticipants": "More participants: {count}"
+  }
+}

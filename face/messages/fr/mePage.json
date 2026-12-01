@@ -1,0 +1,30 @@
+{
+  "logout": "Se déconnecter",
+  "profile": {
+    "ariaLabel": "Paramètres du profil",
+    "saveError": "Impossible d’enregistrer le profil. Réessayez.",
+    "status": {
+      "idle": "Les modifications sont enregistrées automatiquement",
+      "saving": "Enregistrement des modifications…",
+      "saved": "Modifications enregistrées",
+      "error": "Impossible d’enregistrer les modifications"
+    }
+  },
+  "gender": {
+    "label": "Genre",
+    "male": "Masculin",
+    "female": "Féminin"
+  },
+  "avatar": {
+    "label": "Portrait",
+    "loading": "Chargement des avatars prêts à l’emploi…",
+    "loadError": "Impossible de charger les avatars prêts à l’emploi.",
+    "retry": "Réessayer",
+    "presetLabel": "{gender, select, MALE {Portrait masculin} other {Portrait féminin}}",
+    "imageUnavailable": "Image indisponible",
+    "ownPhoto": "Votre photo",
+    "deleteOwnPhoto": "Supprimer votre photo",
+    "processingPhoto": "Traitement de la photo…",
+    "deleting": "Suppression de la photo…"
+  }
+}

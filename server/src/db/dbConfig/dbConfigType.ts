@@ -24,6 +24,7 @@ export namespace BdConfig {
 		| DateTimeField
 		| TimeStringField
 		| BooleanField
+		| JsonField
 		| EmailField
 		| NumberField
 		| ArrayField
@@ -126,6 +127,13 @@ export namespace BdConfig {
 		example?: boolean
 	}
 
+	export type JsonField = {
+		type: 'json'
+		required: boolean
+		default?: string
+		unique?: boolean
+	}
+
 	export type EmailField = {
 		type: 'email'
 
@@ -217,6 +225,7 @@ export namespace BdConfig {
 
 	export type ChildOneToOneField = {
 		type: 'childOneToOne'
+		description?: string
 		thisField: string // Name of the column of this table that refers to another table
 		foreignTable: string // Name of the table that this column refers to
 		foreignField: string // Name of the column of foreign table that this column refers to

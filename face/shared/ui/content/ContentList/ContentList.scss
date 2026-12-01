@@ -1,0 +1,50 @@
+@use '@/styles/mixins' as mix;
+
+.content-list {
+	margin: 0;
+	padding: 0;
+
+	> li {
+		display: list-item;
+		padding: 0;
+	}
+
+	> li + li {
+		margin-top: 0.6rem;
+	}
+}
+
+.content-list--dots > li {
+	list-style: disc outside;
+}
+
+.content-list--numbers > li {
+	list-style: decimal outside;
+}
+
+.content-list--checkMarks > li {
+	position: relative;
+	list-style: none;
+
+	&::before {
+		@include mix.check-mark($size: 1.2rem);
+		content: '';
+		position: absolute;
+		inset-block-start: .5lh;
+		inset-inline-start: -1.9rem;
+		transform: translateY(-50%);
+		pointer-events: none;
+	}
+}
+
+.content-list--middle {
+	padding-inline-start: 2.8rem;
+	font-size: 1.6rem;
+	line-height: 2.4rem;
+}
+
+.content-list--small {
+	padding-inline-start: 2.6rem;
+	font-size: 1.5rem;
+	line-height: 2.2rem;
+}

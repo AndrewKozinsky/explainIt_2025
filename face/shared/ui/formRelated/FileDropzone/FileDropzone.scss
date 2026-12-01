@@ -1,83 +1,130 @@
-@use "@/styles/variables" as vars;
+@use '@/styles/variables' as vars;
 
 .file-dropzone__wrapper {
+	position: relative;
 	width: 100%;
+	min-width: 0;
 }
 
 .file-dropzone {
+	position: relative;
 	display: flex;
+	flex-direction: column;
 	align-items: center;
-	gap: 2rem;
-	min-height: 9rem;
+	justify-content: center;
+	gap: 0.6rem;
+	width: 100%;
+	min-height: 10rem;
 	box-sizing: border-box;
-	padding: 1.2rem 2rem;
+	padding: 1.1rem 1.2rem;
 	overflow: hidden;
-	border: 1px solid transparent;
 	border-radius: vars.$radius-1;
-	transition: all .2s ease-in-out;
+	background-color: #fff;
+	text-align: center;
 }
 
-.file-dropzone--idle {
-	cursor: pointer;
-	border-color: vars.$grayColor-2;
+.file-dropzone--dragging,
+.file-dropzone--uploading:disabled {
+	color: vars.$linkColor-2;
+}
 
+.file-dropzone--dragging {
+	background-color: vars.$linkColor-1;
+}
+
+.file-dropzone.file-dropzone--uploading:disabled {
+	&,
 	&:hover {
-		border-color: vars.$grayColor-3;
+		background-color: #fff;
 	}
 }
 
-.file-dropzone--file-dragging {
-	justify-content: center;
-	background-color: vars.$linkColor-1;
-	border-color: vars.$linkColor-2;
+.file-dropzone--error {
+	color: vars.$dangerColor-1;
 }
 
-.file-dropzone--file-uploading {
+.file-dropzone--dragging:not(:focus, :hover),
+.file-dropzone--uploading:not(:focus),
+.file-dropzone--error:not(:focus, :hover) {
+	border-color: currentColor;
+}
+
+.file-dropzone__icon {
 	position: relative;
-	border-color: vars.$linkColor-2;
-}
-
-.file-dropzone--file-uploading-content {
-	position: relative;
-	z-index: 2;
-	display: flex;
-	align-items: center;
-	gap: 2rem;
-}
-
-.file-dropzone__content {
-	display: flex;
-	flex-direction: column;
-	gap: .4rem;
-}
-
-.file-dropzone__text {
-	font-size: 1.6rem;
-	line-height: 2rem;
-}
-.file-dropzone__text--idle {
+	flex: none;
+	width: 4rem;
+	height: 5.1rem;
 	color: vars.$grayColor-5;
+
+	.file-dropzone--dragging &,
+	.file-dropzone--uploading &,
+	.file-dropzone--error & {
+		color: inherit;
+	}
 }
-.file-dropzone__text--dragging {
-	font-size: 2.2rem;
-	line-height: 2.6rem;
-	color: vars.$linkColor-2;
+
+.file-dropzone__message,
+.file-dropzone__caption {
+	margin: 0;
+	overflow-wrap: anywhere;
 }
-.file-dropzone__sub-text {
+
+.file-dropzone__message {
+	position: relative;
+	max-width: 100%;
 	font-size: 1.4rem;
 	line-height: 1.8rem;
 }
-.file-dropzone__sub-text--idle {
+
+.file-dropzone__caption {
+	margin-top: 0.5rem;
 	color: vars.$grayColor-4;
-}
-.file-dropzone__sub-text--uploading {
-	color: vars.$linkColor-2;
+	font-size: 1.3rem;
+	line-height: 1.7rem;
+	text-align: center;
 }
 
-.file-dropzone__file-uploading-progress {
+.file-dropzone__caption--filename {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.file-dropzone__progress {
 	position: absolute;
-	top: 0;
-	left: 0;
-	height: 100%;
+	inset: 0 auto 0 0;
 	background-color: vars.$linkColor-1;
+}
+
+.file-dropzone__progress--indeterminate {
+	width: 35%;
+	animation: file-dropzone-upload 1.4s ease-in-out infinite alternate;
+}
+
+.file-dropzone__announcement {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+	clip-path: inset(50%);
+	white-space: nowrap;
+}
+
+@keyframes file-dropzone-upload {
+	from {
+		transform: translateX(0);
+	}
+	to {
+		transform: translateX(185%);
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.file-dropzone {
+		transition: none;
+	}
+
+	.file-dropzone__progress--indeterminate {
+		animation: none;
+	}
 }
