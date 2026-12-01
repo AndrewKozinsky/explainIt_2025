@@ -46,7 +46,7 @@ export const filesUrls = {
 		banner: Object.fromEntries(
 			languageKeys.map((locale) => [
 				locale,
-				r2PublicUrl + 'mainPageBanner/' + mainPageFilesMode + '/main-banner-' + locale + '.webp',
+				r2PublicUrl + 'main-page-banner/' + mainPageFilesMode + '/main-banner-' + locale + '.webp',
 			]),
 		) as Record<LanguageCode, string>,
 		// Персонажи сценариев
@@ -76,7 +76,7 @@ export const filesUrls = {
 		},
 		// Видео с примером диалога и его постер на языке интерфейса
 		demoVideo: (() => {
-			const mainPageVideosUrl = r2PublicUrl + 'mainPageVideo/' + mainPageFilesMode + '/'
+			const mainPageVideosUrl = r2PublicUrl + 'main-page-video/' + mainPageFilesMode + '/'
 
 			return Object.fromEntries(
 				languageKeys.map(function (locale) {

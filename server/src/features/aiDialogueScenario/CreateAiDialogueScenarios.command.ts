@@ -6,12 +6,10 @@ import { MainConfigService } from 'infrastructure/mainConfig/mainConfig.service'
 import { AiDialogueScenarioGroupSeedData, AiDialogueScenarioSeedData } from './common'
 import { aiDialogueScenarioGroups } from './groups'
 import { getPublicScenarioCoverKey } from './publicScenarioCoverKey'
-import { doorKnocksScenarios } from './scenarios/doorKnocksScenarios'
+// import { doorKnocksScenarios } from './scenarios/doorKnocksScenarios'
 import { foodAndShoppingScenarios } from './scenarios/foodAndShoppingScenarios'
 import { homeAndEverydayLifeScenarios } from './scenarios/homeAndEverydayLifeScenarios'
 import { immigrationScenarios } from './scenarios/immigrationScenarios'
-import { kidsFamilyScenarios } from './scenarios/kidsFamilyScenarios'
-import { travelScenarios } from './scenarios/travelScenarios'
 import { unexpectedEncountersScenarios } from './scenarios/unexpectedEncountersScenarios'
 
 export class CreateAiDialogueScenariosCommand implements ICommand {
@@ -61,11 +59,11 @@ export class CreateAiDialogueScenariosHandler implements ICommandHandler<CreateA
 	/** Все публичные сценарии в порядке вывода на странице: порядок групп и сценариев внутри них. */
 	getScenariosData(): AiDialogueScenarioSeedData[] {
 		return [
-			...travelScenarios,
+			// ...travelScenarios,
 			...foodAndShoppingScenarios,
 			// ...cityAndServicesScenarios,
 			...homeAndEverydayLifeScenarios,
-			...doorKnocksScenarios,
+			// ...doorKnocksScenarios,
 			...immigrationScenarios,
 			// ...relationshipsScenarios,
 			// ...misunderstandingsAndConflictsScenarios,
@@ -75,7 +73,7 @@ export class CreateAiDialogueScenariosHandler implements ICommandHandler<CreateA
 			// ...transportCarScenarios,
 			// ...moneyBankingScenarios,
 			// ...studyScenarios,
-			...kidsFamilyScenarios,
+			// ...kidsFamilyScenarios,
 			// ...techServicesScenarios,
 			// ...localServicesScenarios,
 			// ...sportsLeisureScenarios,

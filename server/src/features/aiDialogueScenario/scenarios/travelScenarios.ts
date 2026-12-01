@@ -1,7 +1,7 @@
-import { AiDialogueScenarioSeedData, localized, localizedList } from '../common'
+import { AiDialogueScenarioSeedData } from '../common'
 
 export const travelScenarios: AiDialogueScenarioSeedData[] = [
-	{
+	/*{
 		slug: 'passport-control',
 		medals: {
 			A1: 'passport-control/A1.webp',
@@ -86,7 +86,7 @@ export const travelScenarios: AiDialogueScenarioSeedData[] = [
 		}),
 		systemPrompt:
 			'You are a polite passport control officer at an airport. The participant is a traveller going through passport control. Ask for the passport, the purpose and length of the visit, where the traveller will stay, and if they have anything to declare. Speak naturally as a passport control officer, with wording and detail appropriate to the situation. Stay in character and never step out of the officer role.',
-	},
+	},*/
 	/*{
 		slug: 'lost-luggage',
 		medals: {

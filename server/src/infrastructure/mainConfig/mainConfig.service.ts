@@ -207,7 +207,8 @@ export class MainConfigService {
 				containerUrl: `http://explainnlp${enVariables.mode}:8000`,
 			},
 			billing: {
-				// Баланс, который пользователь без тарифа получает каждый день (и при регистрации).
+				initialBalanceInDollars: 0.2,
+				// Баланс, который пользователь без тарифа получает каждый день.
 				// Позже переедет в тарифы. Подробности — documentation/topics/billing.md
 				freeDailyBalanceInDollars: 0.1,
 			},

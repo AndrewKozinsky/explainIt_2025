@@ -2,7 +2,7 @@ import { CommandHandler, ICommand, ICommandHandler } from '@nestjs/cqrs'
 import { UserQueryRepository } from 'repo/user.queryRepository'
 import { UserRepository } from 'repo/user.repository'
 import { Language } from 'utils/languages'
-import { getFreeDailyBalanceInMicrodollars } from 'features/billing/freeDailyBalance'
+import { getInitialBalanceInMicrodollars } from 'features/billing/initialBalance'
 import { AuthEmailService } from 'infrastructure/emails/authEmail.service'
 import { CustomError } from 'infrastructure/exceptions/customErrors'
 import { errorMessage } from 'infrastructure/exceptions/errorMessage'
@@ -68,7 +68,7 @@ export class CreateUserWithEmailAndPasswordHandler implements ICommandHandler<Cr
 		const createdUser = await this.userRepository.createUserByEmailAndPassword(createUserInput)
 
 		await this.userRepository.updateUser(createdUser.id, {
-			balance: getFreeDailyBalanceInMicrodollars(this.mainConfig),
+			balance: getInitialBalanceInMicrodollars(this.mainConfig),
 		})
 
 		const newUser = await this.userQueryRepository.getUserById(createdUser.id)

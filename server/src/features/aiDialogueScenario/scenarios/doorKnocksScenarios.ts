@@ -1,4 +1,4 @@
-import { AiDialogueScenarioSeedData, localized, localizedList } from '../common'
+import { AiDialogueScenarioSeedData } from '../common'
 
 /**
  * Добавляет перед промптом общую завязку группы: стук в дверь, участник открывает и видит гостя снаружи.
@@ -9,7 +9,7 @@ function withDoorOpening(visitorPrompt: string): string {
 }
 
 export const doorKnocksScenarios: AiDialogueScenarioSeedData[] = [
-	{
+	/*{
 		slug: 'knock-at-the-door',
 		medals: {
 			A1: 'knock-at-the-door/A1.webp',
@@ -87,7 +87,7 @@ export const doorKnocksScenarios: AiDialogueScenarioSeedData[] = [
 		}),
 		systemPrompt:
 			"The participant is at home in their own apartment. The predefined opening is: they hear a knock at the front door, open it, and see what is outside. Narrate this brief sequence in the opening sceneUpdate without waiting for a separate participant action to open the door. You choose who is at the door and why they have come; no visitor identity, role, appearance or purpose is prescribed. Give the visitor a consistent personality and a plausible reason for being there, and let the participant discover more through the encounter. The opening sceneUpdate's visual must depict the final moment of this sequence: the door is already open, the participant remains inside their apartment at the threshold, and the visitor is visible outside. Include the visible visitor's npcId in participants. Begin the visitor's natural reaction or greeting, then leave the participant free to respond. Opening the door is the only predefined participant action; do not invent further speech, decisions, invitations or consent for them. Respond naturally to their choices and stay in character.",
-	},
+	},*/
 	/*{
 		slug: 'plumber-visit',
 		medals: {
