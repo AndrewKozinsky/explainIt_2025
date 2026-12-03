@@ -27,6 +27,7 @@ const messageNamespaces = [
 	'mainPageNoTrip',
 	'mainPageScenarios',
 	'mePage',
+	'mediaUi',
 	'pricingPage',
 	'pageUrls',
 	'siteMeta',

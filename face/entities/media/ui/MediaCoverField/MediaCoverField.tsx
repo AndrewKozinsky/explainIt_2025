@@ -1,4 +1,5 @@
 import React, { useCallback, useContext, useState } from 'react'
+import { useTranslations } from 'next-intl'
 import FileDropzone from '@/shared/ui/formRelated/FileDropzone/FileDropzone'
 import LabelWithField from '@/shared/ui/formRelated/LabelWithField/LabelWithField'
 import { NotificationContext } from '@/shared/ui/Notification/fn/context'
@@ -19,6 +20,7 @@ export type MediaCoverFieldProps = {
 }
 
 function MediaCoverField(props: MediaCoverFieldProps) {
+	const tMedia = useTranslations('mediaUi')
 	const { coverUrl, coverFileS3Key, isCoverFileUploaded, onGetUploadUrl, onUploadComplete, onDeleteCover } = props
 	const { notify } = useContext(NotificationContext)
 
@@ -40,19 +42,18 @@ function MediaCoverField(props: MediaCoverFieldProps) {
 			} catch (error) {
 				notify({
 					type: 'error',
-					message:
-						'Не удалось удалить обложку. Попробуйте ещё раз или сообщите о проблеме в форме обратной связи.',
+					message: tMedia('coverDeleteError'),
 				})
 			} finally {
 				setIsDeleting(false)
 			}
 		},
-		[onDeleteCover, notify],
+		[onDeleteCover, notify, tMedia],
 	)
 
 	if (isPreviewVisible) {
 		return (
-			<LabelWithField label='Обложка' block>
+			<LabelWithField label={tMedia('cover')} block>
 				<div className='media-cover-field__preview' style={{ backgroundImage: `url(${stableCoverUrl})` }}>
 					<DeleteCoverButton isLoading={isDeleting} onDelete={handleDelete} />
 				</div>
@@ -63,7 +64,7 @@ function MediaCoverField(props: MediaCoverFieldProps) {
 	return (
 		<FileDropzone
 			block
-			label='Обложка'
+			label={tMedia('cover')}
 			accept={coverFormats.accept}
 			supportedFormatsStr={coverFormats.description}
 			visible={true}

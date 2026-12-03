@@ -1,6 +1,7 @@
 'use client'
 
 import React, { useState, useEffect } from 'react'
+import { useTranslations } from 'next-intl'
 import Button from '@/shared/ui/formRelated/buttons/Button/Button'
 import Modal from '@/shared/ui/Modal/Modal'
 import ModalHeaderAndContent from '@/shared/ui/Modal/ModalHeaderAndContent'
@@ -9,6 +10,7 @@ import { localStorageManager } from '@/shared/utils/localStorageManager'
 import './OnboardingModal.scss'
 
 function OnboardingModal() {
+	const tMedia = useTranslations('mediaUi')
 	const [isModalOpen, setIsModalOpen] = useState(false)
 
 	useEffect(() => {
@@ -28,9 +30,9 @@ function OnboardingModal() {
 
 	return (
 		<Modal isOpen={isModalOpen} close={handleClose} extraClass='onboarding-modal'>
-			<ModalHeaderAndContent header='Перевод слов'>
+			<ModalHeaderAndContent header={tMedia('wordTranslation')}>
 				<div>
-					<p>Для просмотра перевода нажмите на незнакомое слово.</p>
+					<p>{tMedia('onboardingHint')}</p>
 					<video
 						src={filesUrls.onboardingModal.selectedWord}
 						className='onboarding-modal__video'
@@ -39,7 +41,7 @@ function OnboardingModal() {
 						loop
 					/>
 					<Button onClick={handleDoNotShowAgain} extraClass='mt-20'>
-						Больше не показывать
+						{tMedia('hideAgain')}
 					</Button>
 				</div>
 			</ModalHeaderAndContent>

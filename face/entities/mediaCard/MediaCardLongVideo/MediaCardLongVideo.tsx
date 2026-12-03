@@ -1,3 +1,4 @@
+import { useTranslations } from 'next-intl'
 import { HideIcon } from '@/shared/ui/icons/common/HideIcon'
 import './MediaCardLongVideo.scss'
 
@@ -7,13 +8,14 @@ type MediaCardProps = {
 }
 
 function MediaCardLongVideo(props: MediaCardProps) {
+	const tMedia = useTranslations('mediaUi')
 	const { title, duration } = props
 
 	return (
 		<div className='media-card-button-long-video'>
 			<div className='media-card-button-long-video__cover'>
 				<HideIcon />
-				<p>Видео больше 60 минут пока не&nbsp;поддерживаются</p>
+				<p>{tMedia('longVideo')}</p>
 				<div className='media-card-button-long-video__cover-shelf'>
 					<span className='media-card-button-long-video__brick'>{duration}</span>
 				</div>

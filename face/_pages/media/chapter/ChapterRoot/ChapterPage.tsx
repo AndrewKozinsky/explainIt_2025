@@ -27,6 +27,7 @@ type ChapterRootProps = {
 }
 
 function ChapterPage(props: ChapterRootProps) {
+	const tMedia = useTranslations('mediaUi')
 	const { chapterId, bookId } = props
 	const t = useTranslations('pageUrls')
 	const tStatus = useTranslations('statusMessages')
@@ -94,11 +95,16 @@ function ChapterPage(props: ChapterRootProps) {
 							tabs={[
 								{
 									id: 'dictionary',
-									label: 'Словарь',
-									ariaLabel: 'Словарь',
+									label: tMedia('dictionary'),
+									ariaLabel: tMedia('dictionary'),
 									content: <MediaDictionaryContent />,
 								},
-								{ id: 'words', label: 'Фразы', ariaLabel: 'Фразы', content: <MediaPhrasesContent /> },
+								{
+									id: 'words',
+									label: tMedia('phrases'),
+									ariaLabel: tMedia('phrases'),
+									content: <MediaPhrasesContent />,
+								},
 							]}
 						/>
 					</ViewportSyncedHeight>

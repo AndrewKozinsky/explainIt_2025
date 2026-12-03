@@ -28,6 +28,7 @@ type VideoRootProps = {
 }
 
 function VideoPage(props: VideoRootProps) {
+	const tMedia = useTranslations('mediaUi')
 	const { videoId } = props
 	const t = useTranslations('pageUrls')
 
@@ -84,20 +85,20 @@ function VideoPage(props: VideoRootProps) {
 								tabs={[
 									{
 										id: 'dictionary',
-										label: 'Словарь',
-										ariaLabel: 'Словарь',
+										label: tMedia('dictionary'),
+										ariaLabel: tMedia('dictionary'),
 										content: <MediaDictionaryContent />,
 									},
 									{
 										id: 'words',
-										label: 'Фразы',
-										ariaLabel: 'Фразы',
+										label: tMedia('phrases'),
+										ariaLabel: tMedia('phrases'),
 										content: <MediaPhrasesContent />,
 									},
 									{
 										id: 'ai_dialog',
-										label: 'Диалог',
-										ariaLabel: 'Диалог',
+										label: tMedia('dialogue'),
+										ariaLabel: tMedia('dialogue'),
 										content: <MediaDialogContent />,
 									},
 								]}

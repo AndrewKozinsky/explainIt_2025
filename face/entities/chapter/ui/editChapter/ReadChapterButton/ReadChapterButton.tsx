@@ -1,3 +1,4 @@
+import { useTranslations } from 'next-intl'
 import Button from '@/shared/ui/formRelated/buttons/Button/Button'
 import { useGetOnReadButtonClick, useIsReadButtonDisabled } from './fn/buttonLogic'
 
@@ -8,6 +9,7 @@ type ReadChapterButtonProps = {
 }
 
 function ReadChapterButton(props: ReadChapterButtonProps) {
+	const tMedia = useTranslations('mediaUi')
 	const { bookId, chapterId, hasContent } = props
 
 	const isButtonDisabled = useIsReadButtonDisabled(hasContent)
@@ -15,7 +17,7 @@ function ReadChapterButton(props: ReadChapterButtonProps) {
 
 	return (
 		<Button onClick={onButtonClick} disabled={isButtonDisabled}>
-			Читать
+			{tMedia('read')}
 		</Button>
 	)
 }

@@ -11,6 +11,7 @@ import YouTubeVideosSearch from '@/widgets/youTubeVideosSearch/ui/YouTubeVideosS
 import { useVideosPageTabs } from './fn/useVideosPageTabs'
 
 export default function VideosPage() {
+	const tMedia = useTranslations('mediaUi')
 	const t = useTranslations('pageUrls')
 	const { defaultTab, onTabChange } = useVideosPageTabs()
 
@@ -18,9 +19,9 @@ export default function VideosPage() {
 		<MediaPageContentWrapper breadCrumbs={<BreadCrumbs items={[]} />} header={t(pageUrls.videos.nameKey)}>
 			<MediaPageContentTabs
 				tabs={[
-					{ key: 'saved', label: 'Подборка', content: <VideosCollection /> },
-					{ key: 'youtube', label: 'Поиск', content: <YouTubeVideosSearch /> },
-					{ key: 'user', label: 'Мои видео', content: <PrivateVideosListWithAdd /> },
+					{ key: 'saved', label: tMedia('collection'), content: <VideosCollection /> },
+					{ key: 'youtube', label: tMedia('search'), content: <YouTubeVideosSearch /> },
+					{ key: 'user', label: tMedia('myVideos'), content: <PrivateVideosListWithAdd /> },
 				]}
 				defaultTab={defaultTab}
 				onTabChange={onTabChange}
