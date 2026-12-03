@@ -1,6 +1,6 @@
 import { useTranslations } from 'next-intl'
 import Button from '@/shared/ui/formRelated/buttons/Button/Button'
-import StatusBlock from '@/shared/ui/StatusBlock/StatusBlock'
+import StatusMessage from '@/shared/ui/StatusMessage/StatusMessage'
 import './AiDialoguesLoadError.scss'
 
 type AiDialoguesLoadErrorProps = {
@@ -13,7 +13,7 @@ export default function AiDialoguesLoadError({ onRetry }: AiDialoguesLoadErrorPr
 
 	return (
 		<div role='alert' className='ai-dialogues-load-error'>
-			<StatusBlock type='error'>{t('loadError')}</StatusBlock>
+			<StatusMessage type='error' text={t('loadError')} />
 			<Button onClick={onRetry}>{t('retry')}</Button>
 		</div>
 	)

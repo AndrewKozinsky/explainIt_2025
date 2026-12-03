@@ -1,12 +1,5 @@
-import Paragraph from '@/shared/ui/Paragraph/Paragraph'
-import StatusBlock from '@/shared/ui/StatusBlock/StatusBlock'
+import StatusMessage from '@/shared/ui/StatusMessage/StatusMessage'
 
 export function IdleSubtitles() {
-	return (
-		<StatusBlock type='info'>
-			<Paragraph fontSize={16} lineHeight={20}>
-				Генерация субтитров не начата.
-			</Paragraph>
-		</StatusBlock>
-	)
+	return <StatusMessage type='info' text='Генерация субтитров не начата.' />
 }

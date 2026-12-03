@@ -1,4 +1,4 @@
-import StatusBlock from '@/shared/ui/StatusBlock/StatusBlock'
+import StatusMessage from '@/shared/ui/StatusMessage/StatusMessage'
 
 type YouWillLosePhrasesWarningProps = {
 	hasOriginalContent: boolean
@@ -9,7 +9,7 @@ function YouWillLosePhrasesWarning(props: YouWillLosePhrasesWarningProps) {
 
 	if (!hasOriginalContent) return null
 
-	return <StatusBlock type='warning'>При обновлении текста главы все переводы будут потеряны.</StatusBlock>
+	return <StatusMessage type='warning' text='При обновлении текста главы все переводы будут потеряны.' />
 }
 
 export default YouWillLosePhrasesWarning

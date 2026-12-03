@@ -9,7 +9,6 @@ import FormError from '@/shared/ui/formRelated/FormError/FormError'
 import FormFieldsWrapper from '@/shared/ui/formRelated/FormFieldsWrapper/FormFieldsWrapper'
 import TextInput from '@/shared/ui/formRelated/TextInput/TextInput'
 import OAuthButtons from '@/shared/ui/OAuthButtons/OAuthButtons'
-import StatusBlock from '@/shared/ui/StatusBlock/StatusBlock'
 import StatusMessage from '@/shared/ui/StatusMessage/StatusMessage'
 import { FormStatus } from '@/shared/utils/forms'
 import { useAuthValidationTexts } from '../fn/useAuthValidationTexts'
@@ -71,12 +70,7 @@ function AuthRegisterForm() {
 						{t('register.submit')}
 					</Button>
 					<FormError text={formError} />
-					{formSuccess && <StatusBlock type='success'>{formSuccess}</StatusBlock>}
-					<StatusBlock type='success'>123</StatusBlock>
-					<StatusMessage type='error' text='error' />
-					<StatusMessage type='info' text='info' />
-					<StatusMessage type='warning' text='warning' />
-					<StatusMessage type='success' text='success' />
+					{formSuccess && <StatusMessage type='success' text={formSuccess} />}
 				</FormFieldsWrapper>
 			</form>
 		</div>

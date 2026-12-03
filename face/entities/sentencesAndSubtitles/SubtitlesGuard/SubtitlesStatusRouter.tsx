@@ -1,7 +1,7 @@
 import { SubtitlesStatusModelType } from '@/entities/video/repository/VideosRepository'
+import StatusMessage from '@/shared/ui/StatusMessage/StatusMessage'
 import { FailedSubtitles } from './FailedSubtitles'
 import { IdleSubtitles } from './IdleSubtitles'
-import { PendingSubtitles } from './PendingSubtitles'
 import { ProcessedSubtitles } from './ProcessedSubtitles'
 import './SubtitlesStatusRouter.scss'
 
@@ -20,7 +20,7 @@ function SubtitlesStatusRouter(props: SubtitlesGuardProps) {
 	}
 
 	if (subtitlesStatus === 'pending') {
-		return <PendingSubtitles />
+		return <StatusMessage type='info' text='Субтитры добавлены в очередь на генерацию.' />
 	}
 
 	if (subtitlesStatus === 'processing') {

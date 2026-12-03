@@ -4,7 +4,7 @@ import React from 'react'
 import { useLocale, useTranslations } from 'next-intl'
 import DeleteEntityModal from '@/shared/ui/DeleteEntityButtonAndModal/DeleteEntityModal'
 import Button from '@/shared/ui/formRelated/buttons/Button/Button'
-import StatusBlock from '@/shared/ui/StatusBlock/StatusBlock'
+import StatusMessage from '@/shared/ui/StatusMessage/StatusMessage'
 import AiDialogueCard from '../AiDialogueCard/AiDialogueCard'
 import { useAiDialogueDelete } from './fn/useAiDialogueDelete'
 import { useUserAiDialogues } from './fn/useUserAiDialogues'
@@ -42,7 +42,7 @@ export default function UserAiDialoguesList({ userId }: Props) {
 			</div>
 			{query.isError && (
 				<div role='alert'>
-					<StatusBlock type='error'>{t('refreshError')}</StatusBlock>
+					<StatusMessage type='error' text={t('refreshError')} />
 				</div>
 			)}
 			{query.hasMore && (

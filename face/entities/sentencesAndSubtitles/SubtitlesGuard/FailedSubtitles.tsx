@@ -1,4 +1,3 @@
-import StatusBlock from '@/shared/ui/StatusBlock/StatusBlock'
 import StatusMessage from '@/shared/ui/StatusMessage/StatusMessage'
 
 type FailedSubtitlesProps = {
@@ -8,9 +7,5 @@ type FailedSubtitlesProps = {
 export function FailedSubtitles(props: FailedSubtitlesProps) {
 	const { errorCode = 'Ошибка при генерации субтитров' } = props
 
-	return (
-		<StatusBlock type='error'>
-			<StatusMessage type='error' text={errorCode} />
-		</StatusBlock>
-	)
+	return <StatusMessage type='error' text={errorCode} />
 }

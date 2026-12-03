@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react'
 import CheckButtonIcon from '@/shared/ui/icons/buttonIcons/standard/CheckButtonIcon'
 import { ErrorButtonIcon } from '@/shared/ui/icons/buttonIcons/standard/ErrorButtonIcon'
 import { InfoButtonIcon } from '@/shared/ui/icons/buttonIcons/standard/InfoButtonIcon'
@@ -6,7 +7,7 @@ import './StatusMessage.scss'
 
 type StatusMessageProps = {
 	type: 'error' | 'warning' | 'info' | 'success'
-	text: null | string
+	text: ReactNode
 }
 
 const icons = {
