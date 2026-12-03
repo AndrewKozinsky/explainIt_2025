@@ -1,5 +1,5 @@
 import BalanceExhaustedNotice from '@/entities/user/ui/BalanceExhaustedNotice/BalanceExhaustedNotice'
-import ErrorMessage from '@/shared/ui/ErrorMessage/ErrorMessage'
+import StatusMessage from '@/shared/ui/StatusMessage/StatusMessage'
 import ChatInput from '../ChatInput/ChatInput'
 import MessageList from '../MessageList/MessageList'
 import { useSentenceChat } from './fn/useSentenceChat'
@@ -19,7 +19,7 @@ function SentenceChat(props: SentenceChatProps) {
 		<div className='sentence-chat'>
 			<div className='sentence-chat__messages'>
 				{!isLoadingThread && !threadError && <MessageList messages={messages} />}
-				{threadError && <ErrorMessage text={threadError} />}
+				{threadError && <StatusMessage type='error' text={threadError} />}
 			</div>
 
 			<BalanceExhaustedNotice placement='sentence_chat' />

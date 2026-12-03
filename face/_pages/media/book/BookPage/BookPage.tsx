@@ -1,8 +1,8 @@
 import { getTranslations } from 'next-intl/server'
 import { booksService } from '@/entities/book/BooksService'
-import ErrorMessage from '@/shared/ui/ErrorMessage/ErrorMessage'
 import MediaPageContentWrapper from '@/shared/ui/media/MediaPageContentWrapper/MediaPageContentWrapper'
 import { BreadCrumbs } from '@/shared/ui/pageRelated/BreadCrumbs/BreadCrumbs'
+import StatusMessage from '@/shared/ui/StatusMessage/StatusMessage'
 import { pageUrls } from '@/shared/utils/pageUrls'
 import PrivateBook from '@/widgets/privateBook/ui/PrivateBook/PrivateBook'
 import PublicBook from '@/widgets/PublicBook/PublicBook'
@@ -18,11 +18,11 @@ export default async function BookPage({ bookId }: Props) {
 	const { error, data: book } = await booksService.getBook(Number(bookId))
 
 	if (error) {
-		return <ErrorMessage text={error} />
+		return <StatusMessage type='error' text={error} />
 	}
 
 	if (!book) {
-		return <ErrorMessage text='Книга не найдена' />
+		return <StatusMessage type='error' text='Книга не найдена' />
 	}
 
 	const { header, subHeader } = getHeaderAndSubHeader(book)

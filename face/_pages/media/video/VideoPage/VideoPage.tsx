@@ -9,8 +9,8 @@ import { useMediaTranslations } from '@/entities/media/model/useMediaTranslation
 import { MediaStoreProvider } from '@/entities/media/store/MediaStoreContext'
 import MediaRoot from '@/entities/media/ui/MediaRoot/MediaRoot'
 import VideoControls from '@/entities/videoControls/VideoControls/VideoControls'
-import ErrorMessage from '@/shared/ui/ErrorMessage/ErrorMessage'
 import SeparatedStack from '@/shared/ui/SeparatedStack/SeparatedStack'
+import StatusMessage from '@/shared/ui/StatusMessage/StatusMessage'
 import ViewportSyncedHeight from '@/shared/ui/ViewportSyncedHeight/ViewportSyncedHeight'
 import { pageUrls } from '@/shared/utils/pageUrls'
 import RecommendedVideos from '@/widgets/video/RecommendedVideos/RecommendedVideos'
@@ -49,7 +49,7 @@ function VideoPage(props: VideoRootProps) {
 	const videoControls = useVideoControls()
 
 	if (error) {
-		return <ErrorMessage text={error} />
+		return <StatusMessage type='error' text={error} />
 	}
 
 	if (!video) {

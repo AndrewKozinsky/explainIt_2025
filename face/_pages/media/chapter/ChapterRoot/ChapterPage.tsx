@@ -10,7 +10,7 @@ import { MediaStoreProvider } from '@/entities/media/store/MediaStoreContext'
 import MediaNavigation from '@/entities/media/ui/MediaNavigation/MediaNavigation'
 import MediaRoot from '@/entities/media/ui/MediaRoot/MediaRoot'
 import Sentences from '@/entities/sentencesAndSubtitles/ui/Sentences/Sentences'
-import ErrorMessage from '@/shared/ui/ErrorMessage/ErrorMessage'
+import StatusMessage from '@/shared/ui/StatusMessage/StatusMessage'
 import ViewportSyncedHeight from '@/shared/ui/ViewportSyncedHeight/ViewportSyncedHeight'
 import { pageUrls } from '@/shared/utils/pageUrls'
 import { getChapterBreadCrumbsConfig } from './fn/getChapterBreadCrumbsItems'
@@ -49,19 +49,19 @@ function ChapterPage(props: ChapterRootProps) {
 	}
 
 	if (bookError) {
-		return <ErrorMessage text={bookError} />
+		return <StatusMessage type='error' text={bookError} />
 	}
 
 	if (!book) {
-		return <ErrorMessage text='Книга не найдена' />
+		return <StatusMessage type='error' text='Книга не найдена' />
 	}
 
 	if (chapterError) {
-		return <ErrorMessage text={chapterError} />
+		return <StatusMessage type='error' text={chapterError} />
 	}
 
 	if (!chapter) {
-		return <ErrorMessage text='Глава не найдена' />
+		return <StatusMessage type='error' text='Глава не найдена' />
 	}
 
 	const { header, subHeader } = getHeaderAndSubHeader(chapter)

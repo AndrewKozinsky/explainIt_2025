@@ -1,5 +1,5 @@
-import ErrorMessage from '@/shared/ui/ErrorMessage/ErrorMessage'
 import StatusBlock from '@/shared/ui/StatusBlock/StatusBlock'
+import StatusMessage from '@/shared/ui/StatusMessage/StatusMessage'
 
 type FailedSubtitlesProps = {
 	errorCode: null | string
@@ -10,7 +10,7 @@ export function FailedSubtitles(props: FailedSubtitlesProps) {
 
 	return (
 		<StatusBlock type='error'>
-			<ErrorMessage text={errorCode} />
+			<StatusMessage type='error' text={errorCode} />
 		</StatusBlock>
 	)
 }

@@ -21,7 +21,11 @@ export function WarningButtonIcon({ extraClass }: ButtonIconProps) {
 				fill='currentColor'
 				fillRule='nonzero'
 			/>
-			<rect fill='currentColor' x='9.35' y='5' width='1.3' height='6.5' rx='0.65' />
+			<path
+				d='M10,5 C10.3589851,5 10.65,5.29101491 10.65,5.65 L10.65,10.85 C10.65,11.2089851 10.3589851,11.5 10,11.5 C9.64101491,11.5 9.35,11.2089851 9.35,10.85 L9.35,5.65 C9.35,5.29101491 9.64101491,5 10,5 Z'
+				fill='currentColor'
+				fillRule='evenodd'
+			/>
 		</svg>
 	)
 }

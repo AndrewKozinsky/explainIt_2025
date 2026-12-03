@@ -1,10 +1,10 @@
 'use client'
 
 import { useState } from 'react'
-import ErrorMessage from '@/shared/ui/ErrorMessage/ErrorMessage'
 import BaseButton from '@/shared/ui/formRelated/buttons/BaseButton/BaseButton'
 import { BigPlusIcon } from '@/shared/ui/icons/common/BigPlusIcon'
 import Spinner from '@/shared/ui/Spinner/Spinner'
+import StatusMessage from '@/shared/ui/StatusMessage/StatusMessage'
 import type { ApiResult } from '@/shared/utils/fetchData/executeApiCall'
 import './MediaGridAddButton.scss'
 
@@ -19,7 +19,7 @@ type MediaGridAddButtonProps = {
  * загрузки и ошибок. Показывает:
  * - {@link BigPlusIcon} — в обычном состоянии
  * - {@link Spinner} — во время выполнения `addAction`
- * - {@link ErrorMessage} — если `addAction` вернул ошибку
+ * - {@link StatusMessage} — если `addAction` вернул ошибку
  */
 export function MediaGridAddButton(props: MediaGridAddButtonProps) {
 	const { addAction } = props
@@ -42,7 +42,7 @@ export function MediaGridAddButton(props: MediaGridAddButtonProps) {
 	let content = <BigPlusIcon />
 
 	if (loading) content = <Spinner size='small' />
-	if (errorMessage) content = <ErrorMessage text={errorMessage} />
+	if (errorMessage) content = <StatusMessage type='error' text={errorMessage} />
 
 	return (
 		<BaseButton

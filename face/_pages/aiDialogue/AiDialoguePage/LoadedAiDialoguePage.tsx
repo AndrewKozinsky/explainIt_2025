@@ -7,7 +7,7 @@ import type { AiDialogueModel } from '@/entities/aiDialogue/repository/AiDialogu
 import DetailsBlock from '@/entities/detailsBlock/ui/base/DetailsBlock/DetailsBlock'
 import MediaRoot from '@/entities/media/ui/MediaRoot/MediaRoot'
 import { useIsBalanceExhausted } from '@/entities/user/fn/useIsBalanceExhausted'
-import ErrorMessage from '@/shared/ui/ErrorMessage/ErrorMessage'
+import StatusMessage from '@/shared/ui/StatusMessage/StatusMessage'
 import ViewportSyncedHeight from '@/shared/ui/ViewportSyncedHeight/ViewportSyncedHeight'
 import { pageUrls } from '@/shared/utils/pageUrls'
 import AiDialogueExamSubmission from '@/widgets/aiDialogue/aiDialogueExam/AiDialogueExamSubmission'
@@ -80,7 +80,9 @@ export default function LoadedAiDialoguePage({ dialogueId, dialogue }: Props) {
 					leftBlock={
 						<AiDialogueLeftWrapper lastMessageId={messages.at(-1)?.id}>
 							<>
-								{turnError && <ErrorMessage text={resolveAiDialogueTurnError(turnError, locale)} />}
+								{turnError && (
+									<StatusMessage type='error' text={resolveAiDialogueTurnError(turnError, locale)} />
+								)}
 								<AiDialogueMessageList
 									key={dialogueId}
 									messages={messages}
