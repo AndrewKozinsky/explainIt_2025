@@ -4,6 +4,7 @@ import React, { useMemo, useState } from 'react'
 import { yupResolver } from '@hookform/resolvers/yup'
 import { useTranslations } from 'next-intl'
 import { useForm } from 'react-hook-form'
+import ErrorMessage from '@/shared/ui/ErrorMessage/ErrorMessage'
 import Button from '@/shared/ui/formRelated/buttons/Button/Button'
 import FormError from '@/shared/ui/formRelated/FormError/FormError'
 import FormFieldsWrapper from '@/shared/ui/formRelated/FormFieldsWrapper/FormFieldsWrapper'
@@ -71,6 +72,8 @@ function AuthRegisterForm() {
 					</Button>
 					<FormError text={formError} />
 					{formSuccess && <StatusBlock type='success'>{formSuccess}</StatusBlock>}
+					<StatusBlock type='success'>123</StatusBlock>
+					<ErrorMessage text='333' />
 				</FormFieldsWrapper>
 			</form>
 		</div>

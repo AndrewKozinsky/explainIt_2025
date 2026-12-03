@@ -9,6 +9,7 @@ import DeepseekButtonIcon from './DeepseekButtonIcon'
 import DeepseekLiteButtonIcon from './DeepseekLiteButtonIcon'
 import { DictionaryButtonIcon } from './DictionaryButtonIcon'
 import { EditButtonIcon } from './EditButtonIcon'
+import { ErrorButtonIcon } from './ErrorButtonIcon'
 import { ExitButtonIcon } from './ExitButtonIcon'
 import { FullScreenButtonIcon } from './FullScreenButtonIcon'
 import GeminiButtonIcon from './GeminiButtonIcon'
@@ -26,6 +27,7 @@ import SquareButtonIcon from './SquareButtonIcon'
 import StopRecordingButtonIcon from './StopRecordingButtonIcon'
 import { TrashButtonIcon } from './TrashButtonIcon'
 import { WalletButtonIcon } from './WalletButtonIcon'
+import { WarningButtonIcon } from './WarningButtonIcon'
 import { YandexButtonIcon } from './YandexButtonIcon'
 import type { IconStoryArgs } from '../../../../../.storybook/iconStories'
 import type { Meta, StoryObj } from '@storybook/nextjs-vite'
@@ -54,6 +56,7 @@ export const Gallery: Story = {
 		DeepseekLiteButtonIcon,
 		DictionaryButtonIcon,
 		EditButtonIcon,
+		ErrorButtonIcon,
 		ExitButtonIcon,
 		FullScreenButtonIcon,
 		GeminiButtonIcon,
@@ -71,6 +74,7 @@ export const Gallery: Story = {
 		StopRecordingButtonIcon,
 		TrashButtonIcon,
 		WalletButtonIcon,
+		WarningButtonIcon,
 		YandexButtonIcon,
 	}),
 }
@@ -113,6 +117,11 @@ export const DeepseekLite: Story = {
 export const Edit: Story = {
 	name: 'EditButtonIcon',
 	render: renderIcon(EditButtonIcon),
+}
+
+export const Error: Story = {
+	name: 'ErrorButtonIcon',
+	render: renderIcon(ErrorButtonIcon),
 }
 
 export const Exit: Story = {
@@ -178,6 +187,11 @@ export const Yandex: Story = {
 export const Wallet: Story = {
 	name: 'WalletButtonIcon',
 	render: renderIcon(WalletButtonIcon),
+}
+
+export const Warning: Story = {
+	name: 'WarningButtonIcon',
+	render: renderIcon(WarningButtonIcon),
 }
 
 export const FullScreen: Story = {
