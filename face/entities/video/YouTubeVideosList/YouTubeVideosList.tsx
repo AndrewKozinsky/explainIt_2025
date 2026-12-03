@@ -1,3 +1,4 @@
+import { useTranslations } from 'next-intl'
 import MediaCardButton from '@/entities/mediaCard/MediaCard/MediaCardButton'
 import MediaCardLongVideo from '@/entities/mediaCard/MediaCardLongVideo/MediaCardLongVideo'
 import { videoConfig } from '@/entities/video/lib/videoConfig'
@@ -29,6 +30,7 @@ type YouTubeVideosListProps = {
 }
 
 function YouTubeVideosList(props: YouTubeVideosListProps) {
+	const tStatus = useTranslations('statusMessages')
 	const { items, loading, loadingMore = false, hasMore = false, onLoadMore, error } = props
 
 	if (loading) {
@@ -50,7 +52,7 @@ function YouTubeVideosList(props: YouTubeVideosListProps) {
 	if (items.length === 0) {
 		return (
 			<YouTubeVideosCenterWrapper>
-				<StatusMessage type='error' text='Нет видео по заданным критериям' />
+				<StatusMessage type='error' text={tStatus('noMatchingVideos')} />
 			</YouTubeVideosCenterWrapper>
 		)
 	}

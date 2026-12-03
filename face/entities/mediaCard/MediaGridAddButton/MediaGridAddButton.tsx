@@ -34,6 +34,7 @@ export function MediaGridAddButton(props: MediaGridAddButtonProps) {
 		const result = await addAction()
 
 		setLoading(false)
+
 		if (result.error) {
 			setErrorMessage(result.error)
 		}

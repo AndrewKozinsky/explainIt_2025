@@ -30,6 +30,7 @@ const messageNamespaces = [
 	'pricingPage',
 	'pageUrls',
 	'siteMeta',
+	'statusMessages',
 	'userAiDialogues',
 ] as const
 

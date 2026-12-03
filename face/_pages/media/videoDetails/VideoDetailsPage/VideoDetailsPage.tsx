@@ -13,6 +13,7 @@ type VideoDetailsPageProps = {
 
 export default async function VideoDetailsPage({ videoId }: VideoDetailsPageProps) {
 	const t = await getTranslations('pageUrls')
+	const tStatus = await getTranslations('statusMessages')
 	const { error, data: video } = await videosService.getVideo(videoId)
 
 	if (error) {
@@ -20,7 +21,7 @@ export default async function VideoDetailsPage({ videoId }: VideoDetailsPageProp
 	}
 
 	if (!video) {
-		return <StatusMessage type='error' text='Видео не найдено' />
+		return <StatusMessage type='error' text={tStatus('videoNotFound')} />
 	}
 
 	const { header } = getHeaderAndSubHeader(video)

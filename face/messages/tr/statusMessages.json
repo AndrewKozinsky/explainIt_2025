@@ -1,0 +1,13 @@
+{
+	"noMatchingVideos": "Seçilen ölçütlere uygun video bulunamadı",
+	"bookNotFound": "Kitap bulunamadı",
+	"chapterNotFound": "Bölüm bulunamadı",
+	"videoNotFound": "Video bulunamadı",
+	"chapterTranslationsLost": "Bölüm metni güncellendiğinde tüm çeviriler kaybolacak.",
+	"subtitlesQueued": "Altyazılar oluşturulmak üzere sıraya alındı.",
+	"subtitlesNotStarted": "Altyazı oluşturma henüz başlamadı.",
+	"subtitlesError": "Altyazılar oluşturulurken hata oluştu",
+	"subtitlesPreparing": "Altyazılar hazırlanıyor",
+	"subtitlesAutomatically": "Altyazılar otomatik olarak görünecek. Onlar olmadan izlemeye başlayabilir veya başka bir sayfaya geçebilirsiniz.",
+	"confirmationCodeInvalid": "Doğrulama kodu bulunamadı veya süresi doldu."
+}

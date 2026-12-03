@@ -15,6 +15,7 @@ type Props = {
 
 export default async function BookPage({ bookId }: Props) {
 	const t = await getTranslations('pageUrls')
+	const tStatus = await getTranslations('statusMessages')
 	const { error, data: book } = await booksService.getBook(Number(bookId))
 
 	if (error) {
@@ -22,7 +23,7 @@ export default async function BookPage({ bookId }: Props) {
 	}
 
 	if (!book) {
-		return <StatusMessage type='error' text='Книга не найдена' />
+		return <StatusMessage type='error' text={tStatus('bookNotFound')} />
 	}
 
 	const { header, subHeader } = getHeaderAndSubHeader(book)

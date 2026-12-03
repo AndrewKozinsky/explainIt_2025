@@ -29,6 +29,7 @@ type ChapterRootProps = {
 function ChapterPage(props: ChapterRootProps) {
 	const { chapterId, bookId } = props
 	const t = useTranslations('pageUrls')
+	const tStatus = useTranslations('statusMessages')
 
 	const { book, chapter, loading, bookError, chapterError } = useChapterData(Number(bookId), Number(chapterId))
 
@@ -53,7 +54,7 @@ function ChapterPage(props: ChapterRootProps) {
 	}
 
 	if (!book) {
-		return <StatusMessage type='error' text='Книга не найдена' />
+		return <StatusMessage type='error' text={tStatus('bookNotFound')} />
 	}
 
 	if (chapterError) {
@@ -61,7 +62,7 @@ function ChapterPage(props: ChapterRootProps) {
 	}
 
 	if (!chapter) {
-		return <StatusMessage type='error' text='Глава не найдена' />
+		return <StatusMessage type='error' text={tStatus('chapterNotFound')} />
 	}
 
 	const { header, subHeader } = getHeaderAndSubHeader(chapter)

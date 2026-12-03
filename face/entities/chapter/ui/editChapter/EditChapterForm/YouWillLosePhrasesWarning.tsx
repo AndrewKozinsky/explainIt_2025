@@ -1,3 +1,4 @@
+import { useTranslations } from 'next-intl'
 import StatusMessage from '@/shared/ui/StatusMessage/StatusMessage'
 
 type YouWillLosePhrasesWarningProps = {
@@ -5,11 +6,12 @@ type YouWillLosePhrasesWarningProps = {
 }
 
 function YouWillLosePhrasesWarning(props: YouWillLosePhrasesWarningProps) {
+	const tStatus = useTranslations('statusMessages')
 	const { hasOriginalContent } = props
 
 	if (!hasOriginalContent) return null
 
-	return <StatusMessage type='warning' text='При обновлении текста главы все переводы будут потеряны.' />
+	return <StatusMessage type='warning' text={tStatus('chapterTranslationsLost')} />
 }
 
 export default YouWillLosePhrasesWarning
