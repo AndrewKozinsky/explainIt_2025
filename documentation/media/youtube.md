@@ -94,7 +94,6 @@ YouTube Data API требует параметр `q` (поисковый зап�
 | Метод                                 | Описание                                                                  |
 |---------------------------------------|---------------------------------------------------------------------------|
 | `getVideos(params)`                   | Основной метод: поиск → детали → логотипы → сборка                        |
-| `downloadAudio(videoId)`              | Скачивает аудиодорожку видео через `yt-dlp` и возвращает `Readable`-поток |
 | `getVideoById(videoId)`               | Получает данные одного видео по его ID                                    |
 | `searchVideos(apiKey, params)`        | Шаг 1: `GET /youtube/v3/search`                                           |
 | `getVideoDetails(apiKey, videoIds)`   | Шаг 2: `GET /youtube/v3/videos`                                           |

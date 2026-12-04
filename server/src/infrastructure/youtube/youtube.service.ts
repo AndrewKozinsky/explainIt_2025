@@ -1,4 +1,3 @@
-import { Readable } from 'stream'
 import { Injectable } from '@nestjs/common'
 import axios from 'axios'
 import { parseIso8601Duration } from 'utils/parseIso8601Duration'
@@ -6,14 +5,11 @@ import { CustomError } from 'infrastructure/exceptions/customErrors'
 import { errorMessage } from 'infrastructure/exceptions/errorMessage'
 import { ErrorStatusCode } from 'infrastructure/exceptions/errorStatusCode'
 import { MainConfigService } from 'infrastructure/mainConfig/mainConfig.service'
-import { downloadAudio as downloadAudioFn } from './fn/downloadAudio'
-import { getSubtitles as getSubtitlesFn } from './fn/getSubtitles'
 import type {
 	SearchVideosParams,
 	YoutubeChannelsResponse,
 	YoutubeSearchItem,
 	YoutubeSearchResponse,
-	YoutubeSubtitleResult,
 	YoutubeVideoData,
 	YoutubeVideoItem,
 	YoutubeVideosResponse,
@@ -53,18 +49,6 @@ export class YoutubeService {
 			defaultAudioLanguage: details.snippet.defaultAudioLanguage ?? null,
 			ratio: `${details.player?.embedWidth ?? 1280} / ${details.player?.embedHeight ?? 720}`,
 		}
-	}
-
-	/**
-	 * Скачать аудиодорожку YouTube-видео в виде читаемого потока.
-	 * Использует yt-dlp (через youtube-dl-exec) для получения лучшего аудиоформата
-	 * и отдаёт stdout как Readable.
-	 *
-	 * @param videoId — идентификатор видео на YouTube (например, "dQw4w9WgXcQ")
-	 * @returns поток с аудиоданными в лучшем доступном формате
-	 */
-	downloadAudio(videoId: string): Promise<Readable> {
-		return downloadAudioFn(videoId)
 	}
 
 	/** Получить список видео с YouTube для указанного языка и поискового запроса. */
@@ -153,21 +137,6 @@ export class YoutubeService {
 		} catch {
 			return new Map()
 		}
-	}
-
-	// ─── Субтитры ───────────────────────────────────────────────────────────
-
-	/**
-	 * Получить субтитры YouTube-видео на указанном языке.
-	 *
-	 * Приоритет: ручные субтитры → автосгенерированные → null.
-	 *
-	 * @param videoId — идентификатор видео на YouTube (например, "dQw4w9WgXcQ")
-	 * @param language — код языка (например, "en", "ru", "de")
-	 * @returns субтитры в формате SRT или null, если субтитры не найдены
-	 */
-	async getSubtitles(videoId: string, language: string): Promise<YoutubeSubtitleResult | null> {
-		return getSubtitlesFn(videoId, language)
 	}
 
 	// ─── Шаг 4: сборка результата ──────────────────────────────────────────
