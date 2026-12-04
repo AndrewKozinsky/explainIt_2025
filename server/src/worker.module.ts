@@ -29,6 +29,7 @@ import { UpdateVideoHandler } from 'features/video/UpdateVideo.command'
 import { CloudflareS3Module } from 'infrastructure/cloudflareS3/cloudflareS3.module'
 import { DeepgramSttModule } from 'infrastructure/deepgramStt/deepgramStt.module'
 import { DeepSeekModule } from 'infrastructure/deepSeek/deepSeek.module'
+import { FlashDataYouTubeDownloaderModule } from 'infrastructure/flashdataYouTubeDownloader/flashdataYouTubeDownloader.module'
 import { GoogleGeminiModule } from 'infrastructure/googleGemini/googleGemini.module'
 import { ImageGenerationProviderModule } from 'infrastructure/imageGenerationProviderAdapter/imageGenerationProvider.module'
 import { ImageProcessingService } from 'infrastructure/imageProcessing/imageProcessing.service'
@@ -71,6 +72,7 @@ import { ZaiModule } from 'infrastructure/zai/zai.module'
 		LlmProviderModule,
 		ImageGenerationProviderModule,
 		CloudflareS3Module,
+		FlashDataYouTubeDownloaderModule,
 		AiDialogueVisualNotificationsModule,
 		DeepgramSttModule,
 		SubtitlesModule,

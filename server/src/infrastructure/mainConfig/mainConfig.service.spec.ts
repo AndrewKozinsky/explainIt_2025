@@ -4,6 +4,14 @@ jest.mock('@nestjs/config', () => ({ ConfigService: class {} }))
 import { ConfigService } from '@nestjs/config'
 import { MainConfigService } from './mainConfig.service'
 
+it.each([undefined, '', '   '])('rejects a missing FlashData API key (%s)', (apiKey) => {
+	const config = new MainConfigService({
+		get: (name: string) => (name === 'FLASHDATA_API_KEY' ? apiKey : 'configured'),
+	} as unknown as ConfigService)
+
+	expect(() => config.get()).toThrow('Env variable flashdataApiKey is empty!')
+})
+
 describe('Black Forest Labs configuration', () => {
 	function createConfig(apiKey?: string) {
 		const env = {

@@ -219,6 +219,9 @@ export class MainConfigService {
 			youTube: {
 				apiKey: enVariables.youTube.apiKey,
 			},
+			flashdataYouTubeDownloader: {
+				apiKey: enVariables.flashdataApiKey,
+			},
 			// Продуктовая аналитика. Токен публичный; null — PostHog не настроен
 			posthog: {
 				projectToken: enVariables.posthog.projectToken,
@@ -321,6 +324,7 @@ export class MainConfigService {
 			youTube: {
 				apiKey: this.configService.get<string>('YOUTUBE_API_KEY') as string,
 			},
+			flashdataApiKey: this.configService.get<string>('FLASHDATA_API_KEY')?.trim() ?? '',
 		}
 	}
 }
