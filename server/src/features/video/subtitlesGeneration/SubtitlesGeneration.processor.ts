@@ -30,6 +30,7 @@ export class SubtitlesGenerationProcessor extends WorkerHost {
 
 	async process(
 		job: Job<SubtitlesGenerationJobData, SubtitlesGenerationJobResult>,
+		token?: string,
 	): Promise<SubtitlesGenerationJobResult> {
 		if (job.name !== SUBTITLES_GENERATION_JOB_NAME) {
 			throw new Error(`Unexpected job name ${job.name} in ${QueueNames.SUBTITLES_GENERATION} queue`)
@@ -39,7 +40,7 @@ export class SubtitlesGenerationProcessor extends WorkerHost {
 		this.logger.log(`Starting subtitles job ${job.id} for video ${videoId} (source=${source})`)
 
 		if (source === 'youTube') {
-			return this.youtubeStrategy.process(job)
+			return this.youtubeStrategy.process(job, token)
 		}
 
 		return this.s3Strategy.process(job)

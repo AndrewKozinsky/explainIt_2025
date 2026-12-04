@@ -43,7 +43,6 @@ import { buildBullmqConnection } from 'infrastructure/queues/bullmq.connection'
 import { QueueNames } from 'infrastructure/queues/queueNames'
 import { AiDialogueVisualNotificationsModule } from 'infrastructure/redis/aiDialogueVisualNotifications.module'
 import { SubtitlesModule } from 'infrastructure/subtitles/subtitles.module'
-import { YoutubeService } from 'infrastructure/youtube/youtube.service'
 import { ZaiModule } from 'infrastructure/zai/zai.module'
 
 /**
@@ -97,7 +96,6 @@ import { ZaiModule } from 'infrastructure/zai/zai.module'
 		SentenceRepository,
 		SubtitleSentenceInitRepository,
 		UpdateVideoHandler,
-		YoutubeService,
 		S3SubtitlesStrategy,
 		YoutubeSubtitlesStrategy,
 		SubtitlesGenerationProcessor,
