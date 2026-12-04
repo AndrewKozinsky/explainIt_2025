@@ -221,6 +221,7 @@ export class MainConfigService {
 			},
 			flashdataYouTubeDownloader: {
 				apiKey: enVariables.flashdataApiKey,
+				storage: enVariables.flashdataStorage,
 			},
 			// Продуктовая аналитика. Токен публичный; null — PostHog не настроен
 			posthog: {
@@ -325,6 +326,13 @@ export class MainConfigService {
 				apiKey: this.configService.get<string>('YOUTUBE_API_KEY') as string,
 			},
 			flashdataApiKey: this.configService.get<string>('FLASHDATA_API_KEY')?.trim() ?? '',
+			flashdataStorage: {
+				bucketName: this.configService.get<string>('FLASHDATA_STORAGE_BUCKET')?.trim(),
+				endpointUrl: this.configService.get<string>('FLASHDATA_STORAGE_ENDPOINT')?.trim(),
+				region: this.configService.get<string>('FLASHDATA_STORAGE_REGION')?.trim() || 'auto',
+				accessKeyId: this.configService.get<string>('FLASHDATA_STORAGE_ACCESS_KEY_ID')?.trim(),
+				secretAccessKey: this.configService.get<string>('FLASHDATA_STORAGE_SECRET_ACCESS_KEY')?.trim(),
+			},
 		}
 	}
 }

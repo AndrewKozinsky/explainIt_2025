@@ -8,6 +8,7 @@ import {
 	FlashDataYouTubeDownloaderHttpError,
 	FlashDataYouTubeDownloaderService,
 } from './flashdataYouTubeDownloader.service'
+import { FlashDataYouTubeDownloaderStorageService } from './flashdataYouTubeDownloaderStorage.service'
 
 const apiKey = 'test-api-key'
 const receipt = { id: 'job_test', source: 'youtube_download' }
@@ -17,7 +18,7 @@ const mediaResult = {
 }
 const destination = {
 	bucketName: 'media-bucket',
-	objectPrefix: 'downloads',
+	objectPrefix: 'youtube-downloads/localtest/video-youtube-1-123',
 	region: 'auto',
 	accessKeyId: 'test-storage-key',
 	secretAccessKey: 'test-storage-secret',
@@ -29,10 +30,23 @@ function createService(configuredApiKey: string) {
 		get: (name: string) => {
 			if (name === 'FLASHDATA_API_KEY') return configuredApiKey
 			if (name === 'GOOGLE_AI_SERVICE_ACCOUNT_JSON') return Buffer.from('{}').toString('base64')
-			return 'configured'
+			return (
+				(
+					{
+						REGION: 'intl',
+						MODE: 'localtest',
+						FLASHDATA_STORAGE_BUCKET: destination.bucketName,
+						FLASHDATA_STORAGE_ENDPOINT: destination.endpointUrl,
+						FLASHDATA_STORAGE_REGION: destination.region,
+						FLASHDATA_STORAGE_ACCESS_KEY_ID: destination.accessKeyId,
+						FLASHDATA_STORAGE_SECRET_ACCESS_KEY: destination.secretAccessKey,
+					} as Record<string, string>
+				)[name] ?? 'configured'
+			)
 		},
 	}
-	return new FlashDataYouTubeDownloaderService(new MainConfigService(config as unknown as ConfigService))
+	const mainConfig = new MainConfigService(config as unknown as ConfigService)
+	return new FlashDataYouTubeDownloaderService(mainConfig, new FlashDataYouTubeDownloaderStorageService(mainConfig))
 }
 
 describe(FlashDataYouTubeDownloaderService.name, () => {
@@ -51,7 +65,7 @@ describe(FlashDataYouTubeDownloaderService.name, () => {
 	] as const)('uses the expected FlashData format for %s', async (method, downloadType, format) => {
 		request.mockResolvedValue({ data: receipt })
 
-		await expect(service[method]('6gTda-OvE9c', destination)).resolves.toBe(receipt.id)
+		await expect(service[method]('6gTda-OvE9c', 'video-youtube-1-123')).resolves.toBe(receipt.id)
 		expect(request).toHaveBeenCalledWith(
 			expect.objectContaining({
 				method: 'POST',

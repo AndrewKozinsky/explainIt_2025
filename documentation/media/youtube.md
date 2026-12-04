@@ -120,6 +120,31 @@ YouTube Data API требует параметр `q` (поисковый зап�
   включён YouTube Data API v3.
 - Ключ читается в `mainConfig.service.ts` → `youTube.apiKey`.
 
+### Временное хранилище для FlashData
+
+Для доставки аудио и видео используйте отдельный приватный S3-совместимый бакет своего окружения.
+Ключ хранилища передаётся FlashData и используется воркером для чтения и удаления. Ограничьте его права
+этим бакетом.
+
+В консоли FlashData откройте **API Keys** и создайте ключ с доступом к источнику **YouTube Download**
+(`youtube_download`). Существующий ключ с этим доступом тоже подходит. Значение ключа укажите
+в `FLASHDATA_API_KEY`. [Настройка ключа FlashData](https://flashdata.dev/docs/guides/agent-access)
+
+| Переменная | Значение |
+|---|---|
+| `FLASHDATA_API_KEY` | Ключ API FlashData |
+| `FLASHDATA_STORAGE_BUCKET` | Имя временного бакета |
+| `FLASHDATA_STORAGE_ENDPOINT` | HTTPS-адрес S3 API. Для R2 используйте `https://<account-id>.r2.cloudflarestorage.com` |
+| `FLASHDATA_STORAGE_REGION` | Регион хранилища. Для R2 используйте `auto` |
+| `FLASHDATA_STORAGE_ACCESS_KEY_ID` | Идентификатор ключа временного бакета |
+| `FLASHDATA_STORAGE_SECRET_ACCESS_KEY` | Секрет ключа временного бакета |
+
+У каждой загрузки свой префикс `youtube-downloads/<MODE>/<id задачи>/` внутри бакета. Префикс входит
+в имя объекта и создаётся при записи файла. Для отдельного временного бакета правило удаления объектов
+и прерывания незавершённых multipart-загрузок через сутки можно применить ко всему бакету, оставив фильтр
+по префиксу пустым. Это подстрахует очистку при сбое воркера или поздней доставке файла.
+[Правила жизненного цикла R2](https://developers.cloudflare.com/r2/buckets/object-lifecycles/)
+
 ### Ошибки
 
 Ключи из `errorMessage.youtube`:

@@ -2,6 +2,7 @@ import { Injectable } from '@nestjs/common'
 import axios, { AxiosRequestConfig } from 'axios'
 import { z } from 'zod'
 import { MainConfigService } from 'infrastructure/mainConfig/mainConfig.service'
+import { FlashDataYouTubeDownloaderStorageService } from './flashdataYouTubeDownloaderStorage.service'
 
 const SUBMIT_URL = 'https://data.flashdata.dev/v1/queries'
 const JOBS_URL = 'https://api.flashdata.dev/v2/jobs'
@@ -32,16 +33,6 @@ const mediaResultSchema = z.object({
 		.nonempty(),
 })
 
-export type FlashDataDownloadDestination = {
-	bucketName: string
-	objectPrefix: string
-	region: string
-	accessKeyId: string
-	secretAccessKey: string
-	endpointUrl?: string
-	sessionToken?: string
-}
-
 export type FlashDataYouTubeDownloadStatus =
 	| { status: 'pending' | 'processing'; retryAfterMs?: number }
 	| { status: 'failed' }
@@ -59,14 +50,17 @@ export class FlashDataYouTubeDownloaderHttpError extends Error {
 
 @Injectable()
 export class FlashDataYouTubeDownloaderService {
-	constructor(private readonly mainConfig: MainConfigService) {}
+	constructor(
+		private readonly mainConfig: MainConfigService,
+		private readonly storage: FlashDataYouTubeDownloaderStorageService,
+	) {}
 
-	startAudioDownload(videoId: string, destination: FlashDataDownloadDestination): Promise<string> {
-		return this.submit(videoId, destination, { download_type: 'audio', output_format: 'm4a' })
+	startAudioDownload(videoId: string, downloadId: string): Promise<string> {
+		return this.submit(videoId, downloadId, { download_type: 'audio', output_format: 'm4a' })
 	}
 
-	startVideoDownload(videoId: string, destination: FlashDataDownloadDestination): Promise<string> {
-		return this.submit(videoId, destination, { download_type: 'audio_video', output_format: 'mp4' })
+	startVideoDownload(videoId: string, downloadId: string): Promise<string> {
+		return this.submit(videoId, downloadId, { download_type: 'audio_video', output_format: 'mp4' })
 	}
 
 	async getDownloadStatus(jobId: string): Promise<FlashDataYouTubeDownloadStatus> {
@@ -102,10 +96,11 @@ export class FlashDataYouTubeDownloaderService {
 
 	private async submit(
 		videoId: string,
-		destination: FlashDataDownloadDestination,
+		downloadId: string,
 		format:
 			{ download_type: 'audio'; output_format: 'm4a' } | { download_type: 'audio_video'; output_format: 'mp4' },
 	): Promise<string> {
+		const destination = this.storage.getDestination(downloadId)
 		const response = await this.request('submit', {
 			method: 'POST',
 			url: SUBMIT_URL,
@@ -116,14 +111,13 @@ export class FlashDataYouTubeDownloaderService {
 				params: {
 					...format,
 					storage: {
-						storage_type: destination.endpointUrl ? 's3_compatible' : 's3',
+						storage_type: 's3_compatible',
 						storage_url: destination.bucketName,
 						object_prefix: destination.objectPrefix,
 						region: destination.region,
 						access_key: destination.accessKeyId,
 						secret_key: destination.secretAccessKey,
 						endpoint_url: destination.endpointUrl,
-						session_token: destination.sessionToken,
 					},
 				},
 			},
