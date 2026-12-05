@@ -15,7 +15,7 @@
     "textLevelDescription": "You can change it during the conversation",
     "userScenarioAmendment": "Scene wishes",
     "defaultUserScenarioAmendmentHint": "For example, where the action takes place and who you are talking to",
-    "start": "Start conversation",
+    "start": "Start conversation{language, select, en { in English} es { in Spanish} fr { in French} de { in German} it { in Italian} tr { in Turkish} ru { in Russian} other {}}",
     "conversationGoals": "Conversation goals",
     "trainedSkills": "What it trains",
     "mode": "Mode",

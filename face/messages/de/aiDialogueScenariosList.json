@@ -15,7 +15,7 @@
     "textLevelDescription": "Kann während des Gesprächs geändert werden",
     "userScenarioAmendment": "Wünsche zur Szene",
     "defaultUserScenarioAmendmentHint": "Zum Beispiel, wo die Handlung spielt und wer Ihr Gesprächspartner ist",
-    "start": "Gespräch starten",
+    "start": "Gespräch{language, select, en { auf Englisch} es { auf Spanisch} fr { auf Französisch} de { auf Deutsch} it { auf Italienisch} tr { auf Türkisch} ru { auf Russisch} other {}} starten",
     "conversationGoals": "Gesprächsziele",
     "trainedSkills": "Was trainiert wird",
     "mode": "Modus",

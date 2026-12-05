@@ -15,7 +15,7 @@
     "textLevelDescription": "Konuşma sırasında değiştirebilirsiniz",
     "userScenarioAmendment": "Sahne için istekler",
     "defaultUserScenarioAmendmentHint": "Örneğin, olayın nerede geçtiği ve kiminle konuştuğunuz",
-    "start": "Sohbeti başlat",
+    "start": "{language, select, en {İngilizce sohbeti} es {İspanyolca sohbeti} fr {Fransızca sohbeti} de {Almanca sohbeti} it {İtalyanca sohbeti} tr {Türkçe sohbeti} ru {Rusça sohbeti} other {Sohbeti}} başlat",
     "conversationGoals": "Konuşmanın hedefleri",
     "trainedSkills": "Neleri geliştirir",
     "mode": "Mod",

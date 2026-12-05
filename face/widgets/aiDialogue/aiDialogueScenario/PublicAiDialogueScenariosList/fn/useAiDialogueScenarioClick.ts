@@ -132,6 +132,7 @@ export function useAiDialogueScenarioClick() {
 	)
 
 	return {
+		practiceLanguage,
 		onScenarioClick,
 		selectedScenarioId,
 		closeScenarioModal,

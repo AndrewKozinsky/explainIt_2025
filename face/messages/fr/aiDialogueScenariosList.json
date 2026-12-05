@@ -15,7 +15,7 @@
     "textLevelDescription": "Modifiable pendant la conversation",
     "userScenarioAmendment": "Souhaits pour la scène",
     "defaultUserScenarioAmendmentHint": "Par exemple, où se déroule l’action et qui est votre interlocuteur",
-    "start": "Commencer la conversation",
+    "start": "Commencer la conversation{language, select, en { en anglais} es { en espagnol} fr { en français} de { en allemand} it { en italien} tr { en turc} ru { en russe} other {}}",
     "conversationGoals": "Objectifs de la conversation",
     "trainedSkills": "Ce que vous travaillez",
     "mode": "Mode",

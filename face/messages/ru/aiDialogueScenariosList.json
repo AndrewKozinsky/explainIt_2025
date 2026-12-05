@@ -15,7 +15,7 @@
     "textLevelDescription": "Можно изменить во время разговора",
     "userScenarioAmendment": "Пожелания к сцене",
     "defaultUserScenarioAmendmentHint": "Например, где происходит действие и кто ваш собеседник",
-    "start": "Начать диалог",
+    "start": "Начать диалог{language, select, en { на английском} es { на испанском} fr { на французском} de { на немецком} it { на итальянском} tr { на турецком} ru { на русском} other {}}",
     "conversationGoals": "Цели диалога",
     "trainedSkills": "Что тренирует",
     "mode": "Режим",

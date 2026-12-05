@@ -3,6 +3,7 @@ import { expect, type Page, test } from '@playwright/test'
 import type { UserModel } from '@/entities/user/UserService'
 import { EXAM_MIN_REPLIES } from '@/widgets/aiDialogue/aiDialogueExam/fn/examProgress'
 
+const startInEnglish = /Начать диалог на английском$/
 const titles = [
 	'Паспортный контроль',
 	'Заселение в отель',
@@ -286,7 +287,7 @@ test('mobile cards stay within the viewport and keep their cover slot after imag
 	await page.screenshot({ path: testInfo.outputPath('scenario-groups-mobile.png'), fullPage: true })
 	await cards.first().click()
 	await expect(page.getByRole('radiogroup', { name: 'Стиль иллюстраций' }).getByRole('radio')).toHaveCount(3)
-	await expect(page.getByRole('button', { name: /Начать диалог$/ })).toBeVisible()
+	await expect(page.getByRole('button', { name: startInEnglish })).toBeVisible()
 	const modal = (await page.locator('.start-dialogue-modal').boundingBox())!
 	expect(modal.x).toBeGreaterThanOrEqual(0)
 	expect(modal.x + modal.width).toBeLessThanOrEqual(390)
@@ -316,7 +317,7 @@ test('authenticated creation blocks duplicate clicks, recovers from errors and n
 	await languageSwitch.getByRole('button', { name: 'fr', exact: true }).click()
 	const card = page.getByRole('button', { name: titles[0], exact: true })
 	await card.click()
-	const start = page.getByRole('button', { name: /Начать диалог$/ })
+	const start = page.getByRole('button', { name: /Начать диалог на французском$/ })
 	await expect(start).toBeVisible()
 	expect(h.posts).toHaveLength(0)
 	await page.locator('.modal__close-button').click()
@@ -462,7 +463,7 @@ test('the appearance section saves gender and portraits and supports uploading a
 	await page.getByRole('button', { name: titles[0], exact: true }).click()
 	await expect(page.locator('.start-dialogue-modal')).toBeVisible()
 	await expect(appearance).toHaveCount(0)
-	await expect(page.getByRole('button', { name: /Начать диалог$/ })).toBeEnabled()
+	await expect(page.getByRole('button', { name: startInEnglish })).toBeEnabled()
 	expect(photoRequests).toEqual(['POST', 'DELETE', 'POST'])
 	expect(h.posts).toHaveLength(0)
 	expect(h.errors).toEqual([])
@@ -505,7 +506,7 @@ test('language and level persist independently of video filters; Any persists an
 	await card.click()
 	await expect(page.locator('.modal').getByRole('button', { name: 'Любой', exact: true })).toBeDisabled()
 	expect(await page.evaluate(() => localStorage.getItem('lastVideoProficiency'))).toBe('C1')
-	await page.getByRole('button', { name: /Начать диалог$/ }).click()
+	await page.getByRole('button', { name: /Начать диалог на немецком$/ }).click()
 	await expect.poll(() => h.posts.length).toBe(1)
 	expect(h.posts).toEqual([
 		{
@@ -545,7 +546,7 @@ test('style selection supports keyboard input, persists across reloads and sends
 	await card.click()
 	await expect(page.getByRole('radio', { name: 'Акварель', exact: true })).toBeChecked()
 	await page.getByText('pastel', { exact: true }).click()
-	await page.getByRole('button', { name: /Начать диалог$/ }).click()
+	await page.getByRole('button', { name: startInEnglish }).click()
 	await expect.poll(() => h.posts.length).toBe(1)
 	expect(h.posts[0]).toMatchObject({ illustrationStyleId: 'pastel' })
 	for (const radio of await page.getByRole('radio').all()) await expect(radio).toBeDisabled()
@@ -567,7 +568,7 @@ test('a failed catalog can be retried and creation waits for a valid style', asy
 	const h = await setup(page, { authenticated: true, failStyles: true })
 	await page.getByRole('button', { name: titles[0], exact: true }).click()
 	await expect(page.getByText('Не удалось загрузить стили.', { exact: true })).toBeVisible()
-	const start = page.getByRole('button', { name: /Начать диалог$/ })
+	const start = page.getByRole('button', { name: startInEnglish })
 	await expect(start).toBeDisabled()
 	await page.getByRole('button', { name: 'Повторить', exact: true }).click()
 	await expect(page.getByRole('radio', { name: 'Реализм', exact: true })).toBeChecked()
@@ -580,7 +581,7 @@ test('an empty style catalog keeps creation disabled', async ({ page }) => {
 	const h = await setup(page, { authenticated: true, emptyStyles: true })
 	await page.getByRole('button', { name: titles[0], exact: true }).click()
 	await expect(page.getByText('Нет доступных стилей.', { exact: true })).toBeVisible()
-	await expect(page.getByRole('button', { name: /Начать диалог$/ })).toBeDisabled()
+	await expect(page.getByRole('button', { name: startInEnglish })).toBeDisabled()
 	expect(h.posts).toHaveLength(0)
 })
 
@@ -590,7 +591,7 @@ test('broken previews preserve their slots and allow choosing a style by its lab
 	await expect(page.getByRole('radiogroup').getByRole('radio')).toHaveCount(3)
 	await expect(page.locator('.illustration-style-switcher__preview img')).toHaveCount(0)
 	await page.getByText('Рисунок', { exact: true }).click()
-	await page.getByRole('button', { name: /Начать диалог$/ }).click()
+	await page.getByRole('button', { name: startInEnglish }).click()
 	await expect.poll(() => h.posts.length).toBe(1)
 	expect(h.posts[0]).toMatchObject({ illustrationStyleId: 'drawing' })
 	h.finishCreation()
@@ -632,7 +633,7 @@ test('English UI defaults to Spanish and creates a dialogue in that language', a
 	await expect(languageSwitch.getByRole('button', { name: 'es', exact: true })).toBeDisabled()
 	await expect(languageSwitch.getByRole('button', { name: 'en', exact: true })).toHaveCount(0)
 	await page.getByRole('button', { name: titles[0], exact: true }).click()
-	await page.getByRole('button', { name: /Start conversation$/ }).click()
+	await page.getByRole('button', { name: /Start conversation in Spanish$/ }).click()
 	await expect.poll(() => h.posts.length).toBe(1)
 	expect(h.posts[0]).toMatchObject({ sourceLanguageCode: 'es', targetLanguageCode: 'en' })
 	h.finishCreation()
@@ -662,7 +663,7 @@ test('exam offers A1–C1, restores unrestricted practice and sends the selected
 	await exam.click()
 	await modal.getByRole('button', { name: 'C1', exact: true }).click()
 	await modal.screenshot({ path: testInfo.outputPath('scenario-exam-start.png') })
-	await modal.getByRole('button', { name: /Начать диалог$/ }).click()
+	await modal.getByRole('button', { name: startInEnglish }).click()
 	await expect.poll(() => h.posts.length).toBe(1)
 	expect(h.posts[0]).toMatchObject({ mode: 'exam', cefrLevel: 'C1' })
 	await expect(practice).toBeEnabled()
