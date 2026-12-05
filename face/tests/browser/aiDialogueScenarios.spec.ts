@@ -187,6 +187,13 @@ test('desktop groups preserve server order and have four equal columns, counts a
 	const first = (await cards.nth(0).boundingBox())!
 	const third = (await cards.nth(2).boundingBox())!
 	const sixth = (await cards.nth(5).boundingBox())!
+	const scenariosHeading = (await page
+		.getByRole('heading', { name: 'Сценарии диалогов', exact: true })
+		.boundingBox())!
+	await expect(page.getByText('Изучаемый язык', { exact: true })).toBeVisible()
+	const languageSwitch = (await page.locator('.language-switch').boundingBox())!
+	expect(languageSwitch.y).toBeGreaterThan(scenariosHeading.y + scenariosHeading.height)
+	expect(first.y).toBeGreaterThan(languageSwitch.y + languageSwitch.height)
 	expect(first.width).toBe(third.width)
 	expect(third.y).toBe(sixth.y)
 	const cover = (await cards.first().locator('.media-card-button__cover').boundingBox())!
@@ -240,6 +247,9 @@ test('desktop groups preserve server order and have four equal columns, counts a
 
 test('a guest opens the sign-in prompt directly from a scenario card', async ({ page }) => {
 	const h = await setup(page)
+	const languageSwitch = page.locator('.language-switch')
+	await expect(languageSwitch.getByRole('button', { name: 'en', exact: true })).toBeDisabled()
+	await languageSwitch.getByRole('button', { name: 'es', exact: true }).click()
 	const card = page.getByRole('button', { name: titles[0], exact: true })
 	await card.click()
 	await expect(page.getByRole('heading', { name: 'Войдите в учётную запись' })).toBeVisible()
@@ -263,6 +273,7 @@ test('mobile cards stay within the viewport and keep their cover slot after imag
 }, testInfo) => {
 	await page.setViewportSize({ width: 390, height: 844 })
 	const h = await setup(page, { authenticated: true, brokenCover: true })
+	await expect(page.locator('.language-switch')).toHaveCSS('flex-wrap', 'wrap')
 	await expect(page.locator('.public-scenario-card')).toHaveCount(6)
 	await expect.poll(() => h.coverRequests()).toBeGreaterThan(0)
 	const cards = page.locator('.public-scenario-card')
@@ -301,6 +312,8 @@ test('authenticated creation blocks duplicate clicks, recovers from errors and n
 }) => {
 	const h = await setup(page, { authenticated: true })
 	await expect(page.getByRole('heading', { name: 'Мои диалоги' })).toBeVisible()
+	const languageSwitch = page.locator('.language-switch')
+	await languageSwitch.getByRole('button', { name: 'fr', exact: true }).click()
 	const card = page.getByRole('button', { name: titles[0], exact: true })
 	await card.click()
 	const start = page.getByRole('button', { name: /Начать диалог$/ })
@@ -315,12 +328,12 @@ test('authenticated creation blocks duplicate clicks, recovers from errors and n
 	await page.locator('.modal__close-button').click()
 	await card.click()
 	await expect(page.locator('.modal').getByRole('heading', { name: titles[0], exact: true })).toBeVisible()
-	await page.locator('.modal').getByRole('button', { name: /^fr$/i }).click()
+	await expect(page.locator('.modal .language-switch')).toHaveCount(0)
 	await page.locator('.modal').getByRole('button', { name: 'B1', exact: true }).click()
 	await start.click()
 	await expect(start).toBeDisabled()
 
-	const settingsButtons = page.locator('.start-dialogue-modal :is(.language-switch, .switcher) button')
+	const settingsButtons = page.locator('.start-dialogue-modal .switcher button')
 	expect(await settingsButtons.count()).toBeGreaterThan(0)
 	for (const control of await settingsButtons.all()) await expect(control).toBeDisabled()
 	for (const radio of await page.getByRole('radio').all()) await expect(radio).toBeDisabled()
@@ -344,7 +357,7 @@ test('authenticated creation blocks duplicate clicks, recovers from errors and n
 	await expect(page.getByRole('alert')).toBeVisible()
 	await expect(card).toBeEnabled()
 	await expect(start).toBeEnabled()
-	await expect(page.locator('.modal').getByRole('button', { name: /^fr$/i })).toBeDisabled()
+	await expect(languageSwitch.getByRole('button', { name: 'fr', exact: true })).toBeDisabled()
 	await expect(page.locator('.modal').getByRole('button', { name: 'B1', exact: true })).toBeDisabled()
 	await start.click()
 	await expect.poll(() => h.posts.length).toBe(2)
@@ -458,28 +471,32 @@ test('the appearance section saves gender and portraits and supports uploading a
 test('language and level persist independently of video filters; Any persists and sends null', async ({ page }) => {
 	const h = await setup(page, { authenticated: true })
 
-	await page.evaluate(() => localStorage.setItem('lastLanguage', 'ru'))
 	await page.evaluate(() => {
+		localStorage.setItem('lastLanguage', 'fr')
+		localStorage.setItem('lastAiDialogueLanguage', 'ru')
 		localStorage.setItem('lastVideoProficiency', 'C1')
 		localStorage.setItem('lastAiDialogProficiency', 'C2')
 	})
+	await page.reload()
+	const languageSwitch = page.locator('.language-switch')
+	await expect(languageSwitch.getByRole('button', { name: 'en', exact: true })).toBeDisabled()
+	await expect(languageSwitch.getByRole('button', { name: 'ru', exact: true })).toHaveCount(0)
+	expect(await page.evaluate(() => localStorage.getItem('lastAiDialogueLanguage'))).toBe('ru')
+	await languageSwitch.getByRole('button', { name: 'de', exact: true }).click()
+	expect(await page.evaluate(() => localStorage.getItem('lastAiDialogueLanguage'))).toBe('de')
+	expect(await page.evaluate(() => localStorage.getItem('lastLanguage'))).toBe('fr')
 
 	const card = page.getByRole('button', { name: titles[0], exact: true })
 	await card.click()
-	await expect(page.locator('.modal').getByRole('button', { name: /^en$/i })).toBeDisabled()
 	await expect(page.locator('.modal').getByRole('button', { name: 'Любой', exact: true })).toBeDisabled()
-	expect(await page.evaluate(() => localStorage.getItem('lastLanguage'))).toBe('ru')
-	await page.locator('.modal').getByRole('button', { name: /^de$/i }).click()
-	expect(await page.evaluate(() => localStorage.getItem('lastLanguage'))).toBe('de')
 	await page.locator('.modal').getByRole('button', { name: 'A2', exact: true }).click()
 	expect(await page.evaluate(() => localStorage.getItem('lastAiDialogProficiency'))).toBe('A2')
 	await page.locator('.modal__close-button').click()
 	await card.click()
-	await expect(page.locator('.modal').getByRole('button', { name: /^de$/i })).toBeDisabled()
 	await expect(page.locator('.modal').getByRole('button', { name: 'A2', exact: true })).toBeDisabled()
 	await page.reload()
+	await expect(languageSwitch.getByRole('button', { name: 'de', exact: true })).toBeDisabled()
 	await card.click()
-	await expect(page.locator('.modal').getByRole('button', { name: /^de$/i })).toBeDisabled()
 	await expect(page.locator('.modal').getByRole('button', { name: 'A2', exact: true })).toBeDisabled()
 	await page.locator('.modal').getByRole('button', { name: 'A1', exact: true }).click()
 	await page.locator('.modal').getByRole('button', { name: 'Любой', exact: true }).click()
@@ -605,6 +622,21 @@ test('style titles and the selector label are translated on the client', async (
 	await expect(styles.getByRole('radio')).toHaveCount(3)
 	await expect(page.getByRole('radio', { name: 'Realism', exact: true })).toBeChecked()
 	await expect(page.getByRole('radio', { name: 'Watercolor', exact: true })).toBeVisible()
+	expect(h.errors).toEqual([])
+})
+
+test('English UI defaults to Spanish and creates a dialogue in that language', async ({ page }) => {
+	const h = await setup(page, { authenticated: true, locale: 'en' })
+	const languageSwitch = page.locator('.language-switch')
+	await expect(page.getByText('Language to learn', { exact: true })).toBeVisible()
+	await expect(languageSwitch.getByRole('button', { name: 'es', exact: true })).toBeDisabled()
+	await expect(languageSwitch.getByRole('button', { name: 'en', exact: true })).toHaveCount(0)
+	await page.getByRole('button', { name: titles[0], exact: true }).click()
+	await page.getByRole('button', { name: /Start conversation$/ }).click()
+	await expect.poll(() => h.posts.length).toBe(1)
+	expect(h.posts[0]).toMatchObject({ sourceLanguageCode: 'es', targetLanguageCode: 'en' })
+	h.finishCreation()
+	await expect(page.locator('.start-dialogue-modal')).toHaveCount(0)
 	expect(h.errors).toEqual([])
 })
 

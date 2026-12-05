@@ -5,13 +5,13 @@
   "empty": "Aucun scénario disponible pour le moment.",
   "emptyScenarioName": "Sans titre…",
   "creatingDialogue": "Création de la conversation",
+  "learningLanguage": "Langue étudiée",
   "startModal": {
     "appearance": {
       "title": "Votre apparence",
       "genderLabel": "Les personnages tiendront compte du genre que vous avez choisi pendant la conversation.",
       "photoHint": "Ajoutez une photo pour vous voir dès la première illustration."
     },
-    "practiceLanguage": "Langue à pratiquer",
     "textLevelDescription": "Modifiable pendant la conversation",
     "userScenarioAmendment": "Souhaits pour la scène",
     "defaultUserScenarioAmendmentHint": "Par exemple, où se déroule l’action et qui est votre interlocuteur",

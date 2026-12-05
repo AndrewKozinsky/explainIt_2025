@@ -9,7 +9,6 @@ import Button from '@/shared/ui/formRelated/buttons/Button/Button'
 import LabelWithField from '@/shared/ui/formRelated/LabelWithField/LabelWithField'
 import TextInput from '@/shared/ui/formRelated/TextInput/TextInput'
 import ArrowRightPureButtonIcon from '@/shared/ui/icons/buttonIcons/standard/ArrowRightPureButtonIcon'
-import LanguageSwitch from '@/shared/ui/LanguageSwitch/LanguageSwitch'
 import Modal from '@/shared/ui/Modal/Modal'
 import { type StartDialogueOptions, useStartDialogueOptions } from '../../fn/useStartDialogueOptions'
 import ScenarioConversationGoals from './ScenarioConversationGoals'
@@ -50,14 +49,6 @@ export default function StartDialogueModal({ scenario, groupTitle, loading, onCl
 							selected: settings.mode === mode,
 							onClick: () => settings.changeMode(mode),
 						}))}
-					/>
-				</LabelWithField>
-				<LabelWithField label={t('practiceLanguage')}>
-					<LanguageSwitch
-						languages={settings.practiceLanguages}
-						currentLang={settings.practiceLanguage}
-						onChange={settings.changePracticeLanguage}
-						disabled={loading}
 					/>
 				</LabelWithField>
 				<TextLevelSwitcher

@@ -5,13 +5,13 @@
   "empty": "Todavía no hay escenarios disponibles.",
   "emptyScenarioName": "Sin título…",
   "creatingDialogue": "Creando la conversación",
+  "learningLanguage": "Idioma que estás aprendiendo",
   "startModal": {
     "appearance": {
       "title": "Tu aspecto",
       "genderLabel": "Los personajes tendrán en cuenta el género que elijas durante la conversación.",
       "photoHint": "Añade una foto para verte en la primera ilustración."
     },
-    "practiceLanguage": "Idioma de práctica",
     "textLevelDescription": "Puedes cambiarlo durante la conversación",
     "userScenarioAmendment": "Preferencias para la escena",
     "defaultUserScenarioAmendmentHint": "Por ejemplo, dónde ocurre la acción y quién es tu interlocutor",

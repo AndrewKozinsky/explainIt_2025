@@ -5,13 +5,13 @@
   "empty": "Пока нет доступных сценариев.",
   "emptyScenarioName": "Без названия...",
   "creatingDialogue": "Создаю диалог",
+  "learningLanguage": "Изучаемый язык",
   "startModal": {
     "appearance": {
       "title": "Ваш облик",
       "genderLabel": "Персонажи будут учитывать выбранный пол в разговоре.",
       "photoHint": "Добавьте фото, чтобы увидеть себя уже на первой иллюстрации."
     },
-    "practiceLanguage": "Язык практики",
     "textLevelDescription": "Можно изменить во время разговора",
     "userScenarioAmendment": "Пожелания к сцене",
     "defaultUserScenarioAmendmentHint": "Например, где происходит действие и кто ваш собеседник",

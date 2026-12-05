@@ -6,6 +6,7 @@ import Header from '@/shared/ui/Header/Header'
 import MediaPageContentWrapper from '@/shared/ui/media/MediaPageContentWrapper/MediaPageContentWrapper'
 import { BreadCrumbs } from '@/shared/ui/pageRelated/BreadCrumbs/BreadCrumbs'
 import { pageUrls } from '@/shared/utils/pageUrls'
+import AiDialogueLanguageSwitch from '@/widgets/aiDialogue/aiDialogueScenario/AiDialogueLanguageSwitch/AiDialogueLanguageSwitch'
 import PublicAiDialogueScenariosList from '@/widgets/aiDialogue/aiDialogueScenario/PublicAiDialogueScenariosList/PublicAiDialogueScenariosList'
 import MyAiDialogues from '@/widgets/aiUserDialogues/ui/MyAiDialogues/MyAiDialogues'
 import './AiDialoguesPage.scss'
@@ -30,6 +31,7 @@ export default function AiDialoguesPage() {
 					<Header hTag={2} hStyle={3}>
 						{t('scenariosHeader')}
 					</Header>
+					<AiDialogueLanguageSwitch />
 					<PublicAiDialogueScenariosList />
 				</div>
 			</div>

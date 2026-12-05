@@ -2,6 +2,7 @@ import { aiDialogueReplySettings } from './aiDialogueReplySettings'
 import { cookieBannerIntl } from './cookieBannerIntl'
 import { lastAiDialogProficiency } from './lastAiDialogProficiency'
 import { lastAiDialogueIllustrationStyle } from './lastAiDialogueIllustrationStyle'
+import { lastAiDialogueLanguage } from './lastAiDialogueLanguage'
 import { lastBookChapter } from './lastBookChapter'
 import { lastMediaTab } from './lastMediaTab'
 import { oauth } from './oauth'
@@ -19,6 +20,7 @@ export const localStorageManager = {
 	lastVideoProficiency,
 	lastAiDialogProficiency,
 	lastAiDialogueIllustrationStyle,
+	lastAiDialogueLanguage,
 	lastTopic,
 	lastSort,
 	lastLanguage,
