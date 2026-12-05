@@ -32,6 +32,7 @@ export * from './aiDialogueOutModelCefrLevel';
 export * from './aiDialogueOutModelMode';
 export * from './aiDialogueOutModelSourceLanguageCode';
 export * from './aiDialogueOutModelTargetLanguageCode';
+export * from './aiDialogueScenarioArticleOutModel';
 export * from './aiDialogueScenarioGroupOutModel';
 export * from './aiDialogueScenarioOutModel';
 export * from './aiDialogueSceneVisualOutModel';

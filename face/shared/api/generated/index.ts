@@ -1,4 +1,5 @@
 export * from './ai-dialogue/ai-dialogue';
+export * from './ai-dialogue-scenario-article/ai-dialogue-scenario-article';
 export * from './ai-dialogue-scenario-group/ai-dialogue-scenario-group';
 export * from './auth/auth';
 export * from './book/book';
