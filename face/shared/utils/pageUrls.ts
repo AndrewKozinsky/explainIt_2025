@@ -1,5 +1,6 @@
 import { ParamValue } from 'next/dist/server/request/params'
 import pageNameMessages from '@/messages/en/pageUrls.json'
+import type { LanguageCode } from '@/shared/utils/languages'
 
 /** Ключ названия страницы в разделе переводов pageUrls (messages/{locale}/pageUrls.json) */
 export type PageNameKey = keyof typeof pageNameMessages
@@ -89,6 +90,11 @@ export const pageUrls = {
 			return {
 				nameKey: 'aiDialogue' as const satisfies PageNameKey,
 				path: '/dialogues/' + dialogId,
+			}
+		},
+		article(learningLanguage: LanguageCode, scenarioSlug: string) {
+			return {
+				path: `/dialogues/articles/${learningLanguage}/${encodeURIComponent(scenarioSlug)}`,
 			}
 		},
 	},
