@@ -1,8 +1,8 @@
 import { notFound } from 'next/navigation'
 import { hasLocale } from 'next-intl'
+import { aiDialogueScenarioService } from '@/entities/aiDialogueScenario/AiDialogueScenarioService'
 import { routing } from '@/i18n/routing'
-import { aiDialogueScenarioArticleControllerGetArticle } from '@/shared/api/generated/ai-dialogue-scenario-article/ai-dialogue-scenario-article'
-import { ApiError } from '@/shared/api/mutator'
+import { unwrapApiResult } from '@/shared/utils/fetchData/unwrapApiResult'
 import AiDialogueScenarioArticlePage from '_pages/aiDialogueScenarioArticle/AiDialogueScenarioArticlePage/AiDialogueScenarioArticlePage'
 
 type Props = {
@@ -11,20 +11,18 @@ type Props = {
 
 export default async function Page({ params }: Props) {
 	const { locale, learningLanguage, scenarioSlug } = await params
-	if (!hasLocale(routing.locales, locale) || !hasLocale(routing.locales, learningLanguage)) notFound()
 
-	const article = await aiDialogueScenarioArticleControllerGetArticle(
-		encodeURIComponent(scenarioSlug),
-		learningLanguage,
-		{
-			headers: { 'Accept-Language': locale },
-		},
-	).catch((error: unknown) => {
-		if (error instanceof ApiError && error.status === 404) notFound()
-		throw error
-	})
+	if (!hasLocale(routing.locales, locale) || !hasLocale(routing.locales, learningLanguage)) {
+		notFound()
+	}
 
-	if (article.status === 404) notFound()
+	const article = await unwrapApiResult(
+		aiDialogueScenarioService.getPublicScenarioArticle({ scenarioSlug, learningLanguage, locale }),
+	)
 
-	return <AiDialogueScenarioArticlePage text={article.data.text} />
+	if (article === null) {
+		notFound()
+	}
+
+	return <AiDialogueScenarioArticlePage scenarioName={article.scenarioName} articleData={article.articleData} />
 }

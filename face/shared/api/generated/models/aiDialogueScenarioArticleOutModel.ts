@@ -7,6 +7,8 @@
  */
 
 export interface AiDialogueScenarioArticleOutModel {
+  /** Public scenario title in the interface language */
+  scenarioName: string;
   /** Article text for the selected language pair */
-  text: string;
+  articleData: string;
 }

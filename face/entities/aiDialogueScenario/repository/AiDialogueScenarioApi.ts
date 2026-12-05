@@ -3,8 +3,11 @@ import type {
 	AiDialogueScenarioGroupRepository,
 	PublicAiDialogueScenarioModel,
 } from '@/entities/aiDialogueScenarioGroup/repository/AiDialogueScenarioGroupRepository'
-import type { ApiResult } from '@/shared/utils/fetchData/executeApiCall'
-import type { AiDialogueScenarioRepository } from './AiDialogueScenarioRepository'
+import { aiDialogueScenarioArticleControllerGetArticle } from '@/shared/api/generated/ai-dialogue-scenario-article/ai-dialogue-scenario-article'
+import { ApiError } from '@/shared/api/mutator'
+import { type ApiResult, executeApiCall } from '@/shared/utils/fetchData/executeApiCall'
+import type { AiDialogueScenarioArticleModel } from '../AiDialogueScenarioModel'
+import type { AiDialogueScenarioRepository, GetAiDialogueScenarioArticleParams } from './AiDialogueScenarioRepository'
 
 /** Публичные сценарии доступны через существующий API групп. */
 export class AiDialogueScenarioApi implements AiDialogueScenarioRepository {
@@ -22,5 +25,26 @@ export class AiDialogueScenarioApi implements AiDialogueScenarioRepository {
 		}
 
 		return { error: null, errors: null, data: result.data.flatMap((group) => group.scenarios) }
+	}
+
+	getPublicScenarioArticle({
+		scenarioSlug,
+		learningLanguage,
+		locale,
+	}: GetAiDialogueScenarioArticleParams): Promise<ApiResult<AiDialogueScenarioArticleModel | null>> {
+		return executeApiCall(async () => {
+			try {
+				const response = await aiDialogueScenarioArticleControllerGetArticle(
+					encodeURIComponent(scenarioSlug),
+					learningLanguage,
+					{ headers: { 'Accept-Language': locale } },
+				)
+
+				return { data: response.data ?? null }
+			} catch (error) {
+				if (error instanceof ApiError && error.status === 404) return { data: null }
+				throw error
+			}
+		})
 	}
 }

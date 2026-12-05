@@ -1,6 +1,9 @@
 import type { ApiResult } from '@/shared/utils/fetchData/executeApiCall'
 import { AiDialogueScenarioApi } from './repository/AiDialogueScenarioApi'
-import type { AiDialogueScenarioRepository } from './repository/AiDialogueScenarioRepository'
+import type {
+	AiDialogueScenarioRepository,
+	GetAiDialogueScenarioArticleParams,
+} from './repository/AiDialogueScenarioRepository'
 
 /** Доменный сервис сценариев с подменяемым источником данных. */
 export class AiDialogueScenarioService {
@@ -14,6 +17,10 @@ export class AiDialogueScenarioService {
 		}
 
 		return { error: null, errors: null, data: result.data.length }
+	}
+
+	getPublicScenarioArticle(params: GetAiDialogueScenarioArticleParams) {
+		return this.repository.getPublicScenarioArticle(params)
 	}
 }
 

@@ -99,6 +99,11 @@ export class AiDialogueScenarioRepository {
 		return this.prisma.aiDialogueScenario.findUnique({ where: { id } })
 	}
 
+	@CatchDbError()
+	async getPublicScenarioBySlug(slug: string) {
+		return this.prisma.aiDialogueScenario.findUnique({ where: { slug, user_id: null } })
+	}
+
 	/** Создаёт группу либо обновляет её тексты и позицию в переданной транзакции, сохраняя ID и created_at. */
 	private upsertGroup(tx: Prisma.TransactionClient, group: AiDialogueScenarioGroupSeedData, position: number) {
 		const groupFields = { title: group.title, description: group.description, position }
