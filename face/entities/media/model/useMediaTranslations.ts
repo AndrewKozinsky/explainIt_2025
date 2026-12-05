@@ -14,8 +14,12 @@ export function useMediaTranslations(input: MediaTranslationContext): void {
 	const locale = useLocale()
 
 	useEffect(() => {
-		mediaStore.getState().setTranslationContext({ languageCode: languageCode ?? null, sentences: sentences ?? [] })
-	}, [mediaStore, languageCode, sentences])
+		mediaStore.getState().setTranslationContext({
+			languageCode: languageCode ?? null,
+			targetLanguageCode: locale,
+			sentences: sentences ?? [],
+		})
+	}, [mediaStore, languageCode, locale, sentences])
 
 	useFetchSentenceTranslation(input)
 

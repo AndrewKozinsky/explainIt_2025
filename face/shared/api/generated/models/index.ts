@@ -110,6 +110,7 @@ export * from './sentenceChatThreadOutModel';
 export * from './sentenceOutModel';
 export * from './sentencePhraseTranslationOutModel';
 export * from './sentenceTranslationLiteOutModel';
+export * from './sentenceTranslationLiteOutModelTargetLanguageCode';
 export * from './subtitleSentenceInitOutModel';
 export * from './transcriptionOutModel';
 export * from './translatePhraseInput';

@@ -1,3 +1,5 @@
+import type { LanguageCode } from '@/shared/utils/languages'
+
 /** Перевод всего предложения. */
 export type SentenceTranslationModel = {
 	id: number
@@ -32,6 +34,8 @@ export type SentencePhraseTranslationModel = {
 export type SentenceModel = {
 	id: number
 	sentence: string
-	sentenceTranslation: SentenceTranslationModel | null
 	sentencePhraseTranslations: SentencePhraseTranslationModel[] | null
-}
+} & (
+	| { sentenceTranslation: SentenceTranslationModel | null }
+	| { sentenceTranslations: (SentenceTranslationModel & { targetLanguageCode: LanguageCode })[] }
+)

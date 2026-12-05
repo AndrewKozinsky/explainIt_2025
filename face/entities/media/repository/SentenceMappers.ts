@@ -1,3 +1,4 @@
+import type { VideoSentenceOutModel } from '@/shared/api/generated/models'
 import type {
 	SentenceModel,
 	SentenceTranslationModel,
@@ -36,37 +37,23 @@ export function mapRawSentencesToModels(
 	})
 }
 
-/**
- * Маппит сырые предложения видео в унифицированные {@link SentenceModel}.
- * Отличается от {@link mapRawSentencesToModels} тем, что видео API возвращает
- * `sentenceTranslations` (массив), а не `sentenceTranslation` (один объект).
- * Берёт первый элемент массива как перевод предложения.
- */
+/** Сохраняет переводы видео с кодами языков для выбора по текущей локали. */
 export function mapVideoSentencesToModels(
 	processedContent: string,
-	rawSentences: Record<string, unknown>[] | null | undefined,
-): SentenceModel[] | null {
-	if (!rawSentences || rawSentences.length === 0) return null
-
+	rawSentences: VideoSentenceOutModel[],
+): SentenceModel[] {
 	return rawSentences.map((raw) => {
-		const startOffset = Math.max(0, (raw.startOffset as number) ?? 0)
-		const endOffset = Math.min(processedContent.length, startOffset + Math.max(0, (raw.length as number) ?? 0))
-
-		const translations = raw.sentenceTranslations as Record<string, unknown>[] | null | undefined
-		const firstTranslation = translations?.[0] ?? null
+		const startOffset = Math.max(0, raw.startOffset ?? 0)
+		const endOffset = Math.min(processedContent.length, startOffset + Math.max(0, raw.length ?? 0))
 
 		return {
-			id: raw.id as number,
+			id: raw.id,
 			sentence: processedContent.slice(startOffset, endOffset),
-			sentenceTranslation: firstTranslation
-				? {
-						id: firstTranslation.id as number,
-						sentenceId: raw.id as number,
-						translation: firstTranslation.translation as string,
-					}
-				: null,
+			sentenceTranslations: (raw.sentenceTranslations ?? [])
+				.filter((translation) => translation.translation)
+				.map((translation) => ({ ...translation, sentenceId: raw.id })),
 			sentencePhraseTranslations: raw.sentencePhraseTranslations
-				? (raw.sentencePhraseTranslations as Record<string, unknown>[]).map(mapToSentencePhraseTranslation)
+				? raw.sentencePhraseTranslations.map(mapToSentencePhraseTranslation)
 				: null,
 		}
 	})

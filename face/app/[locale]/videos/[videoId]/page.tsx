@@ -5,10 +5,10 @@ export default async function Page({
 	params,
 	searchParams,
 }: {
-	params: Promise<{ videoId: string }>
+	params: Promise<{ locale: string; videoId: string }>
 	searchParams: Promise<{ [key: string]: string | string[] | undefined }>
 }) {
-	const { videoId } = await params
+	const { locale, videoId } = await params
 	const sp = await searchParams
 
 	if (sp.details !== undefined) {
@@ -16,5 +16,5 @@ export default async function Page({
 		return <VideoDetailsPage videoId={videoId} />
 	}
 
-	return <VideoPage videoId={videoId} />
+	return <VideoPage key={`${locale}/${videoId}`} videoId={videoId} />
 }

@@ -1,5 +1,6 @@
 'use client'
 
+import { useState } from 'react'
 import { useTranslations } from 'next-intl'
 import DetailsBlock from '@/entities/detailsBlock/ui/base/DetailsBlock/DetailsBlock'
 import MediaDialogContent from '@/entities/detailsBlock/ui/mediaSpecific/MediaDialogContent/MediaDialogContent'
@@ -21,13 +22,12 @@ import { useVideoControls } from './fn/useVideoControls'
 import { useVideoData } from './fn/useVideoData'
 import VideoClientWrapper from './VideoClientWrapper'
 
-const { useMediaStore } = setupDeps()
-
 type VideoRootProps = {
 	videoId: string
 }
 
 function VideoPage(props: VideoRootProps) {
+	const [{ useMediaStore }] = useState(setupDeps)
 	const tMedia = useTranslations('mediaUi')
 	const { videoId } = props
 	const t = useTranslations('pageUrls')

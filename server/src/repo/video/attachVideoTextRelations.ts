@@ -37,6 +37,7 @@ export function attachVideoTextRelations<TBase extends { contentType: 'text' | '
 		id: s.id,
 		sentenceTranslations: (s.SentenceTranslation ?? []).map((t) => ({
 			id: t.id,
+			targetLanguageCode: t.target_language_code,
 			translation: t.translation,
 		})),
 		sentencePhraseTranslations: mapSentencePhraseTranslations(

@@ -5,10 +5,12 @@
  * REST API for ExplainIt — language learning platform
  * OpenAPI spec version: 1.0
  */
+import type { SentenceTranslationLiteOutModelTargetLanguageCode } from './sentenceTranslationLiteOutModelTargetLanguageCode';
 
 export interface SentenceTranslationLiteOutModel {
   /** Translation ID */
   id: number;
+  targetLanguageCode: SentenceTranslationLiteOutModelTargetLanguageCode;
   /** Translated text */
   translation: string;
 }

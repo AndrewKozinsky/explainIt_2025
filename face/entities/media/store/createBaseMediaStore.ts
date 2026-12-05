@@ -17,7 +17,11 @@ export type BaseMediaStore = {
 		sentenceText: string
 	}[]
 	selectWord: (input: { sentenceId: number; wordId: number }) => void
-	setTranslationContext: (input: { languageCode: null | LanguageCode; sentences: SentenceModel[] }) => void
+	setTranslationContext: (input: {
+		languageCode: null | LanguageCode
+		targetLanguageCode: LanguageCode
+		sentences: SentenceModel[]
+	}) => void
 	clearMediaData: () => void
 	patchSentenceTranslation: (input: { sentenceId: number; patch: Partial<SentenceTranslation> }) => void
 	upsertPhraseTranslation: (input: { sentenceId: number; phrase: SentencePhraseType }) => void
@@ -45,24 +49,33 @@ export function createBaseMediaStore() {
 		retryFetchSentenceTranslationQueue: [],
 		retryFetchPhraseQueue: [],
 		selectWord: ({ sentenceId, wordId }) => set({ selectedSentenceId: sentenceId, selectedWordId: wordId }),
-		setTranslationContext: ({ languageCode, sentences }) =>
+		setTranslationContext: ({ languageCode, targetLanguageCode: locale, sentences }) =>
 			set({
 				languageCode,
-				sentences: sentences.map((sentence) => ({
-					sentenceId: sentence.id,
-					sentenceText: sentence.sentence,
-					selectedPhraseId: null,
-					data: {
-						translation: {
-							text: sentence.sentenceTranslation?.translation ?? '',
-							loading: false,
-							error: null,
-							translation: sentence.sentenceTranslation?.translation ?? null,
-							visible: false,
+				sentences: sentences.map((sentence) => {
+					const savedTranslation =
+						'sentenceTranslation' in sentence
+							? sentence.sentenceTranslation
+							: sentence.sentenceTranslations.find((item) => item.targetLanguageCode === locale)
+
+					const translation = savedTranslation?.translation ?? null
+
+					return {
+						sentenceId: sentence.id,
+						sentenceText: sentence.sentence,
+						selectedPhraseId: null,
+						data: {
+							translation: {
+								text: translation ?? '',
+								loading: false,
+								error: null,
+								translation,
+								visible: false,
+							},
+							phrases: [],
 						},
-						phrases: [],
-					},
-				})),
+					}
+				}),
 			}),
 		clearMediaData: () =>
 			set({
@@ -106,7 +119,9 @@ export function createBaseMediaStore() {
 						.find((item) => item.sentenceId === sentenceId)
 						?.data.phrases.find((item) => item.randomGeneratedPhraseId === phraseId)
 
-					if (phrase) Object.assign(phrase, patch)
+					if (phrase) {
+						Object.assign(phrase, patch)
+					}
 				}),
 			),
 		finalizePhraseTranslation: ({ sentenceId, placeholderPhraseId, phrase }) =>
@@ -119,25 +134,29 @@ export function createBaseMediaStore() {
 						(item) => item.randomGeneratedPhraseId === placeholderPhraseId,
 					)
 
-					if (index >= 0)
+					if (index >= 0) {
 						entry.data.phrases[index] = { ...phrase, randomGeneratedPhraseId: placeholderPhraseId }
-					else entry.data.phrases.push({ ...phrase, randomGeneratedPhraseId: placeholderPhraseId })
+					} else {
+						entry.data.phrases.push({ ...phrase, randomGeneratedPhraseId: placeholderPhraseId })
+					}
 				}),
 			),
 		setSelectedPhraseId: ({ sentenceId, phraseId }) =>
 			set(
 				produce((state: BaseMediaStore) => {
 					const entry = state.sentences.find((item) => item.sentenceId === sentenceId)
-					if (entry) entry.selectedPhraseId = phraseId
+					if (entry) {
+						entry.selectedPhraseId = phraseId
+					}
 				}),
 			),
 		retrySentenceTranslation: (sentenceId) =>
 			set(
 				produce((state: BaseMediaStore) => {
-					const index = state.sentences.findIndex((item) => item.sentenceId === sentenceId)
-					if (index < 0) return
-					const entry = state.sentences[index]
-					state.sentences.splice(index, 1)
+					const entry = state.sentences.find((item) => item.sentenceId === sentenceId)
+					if (!entry || entry.data.translation.loading) return
+					entry.data.translation.loading = true
+					entry.data.translation.error = null
 					state.retryFetchSentenceTranslationQueue.push({
 						sentenceId: entry.sentenceId,
 						sentenceText: entry.sentenceText,

@@ -2,6 +2,7 @@ import { ApiProperty } from '@nestjs/swagger'
 import { bdConfig } from 'db/dbConfig/dbConfig'
 import { getApiPropertyOptions } from 'db/dtoFieldDecorators'
 import { SentencePhraseTranslationOutModel } from 'models/sentenceTranslation/sentencePhraseTranslation.out.model'
+import { LanguageCode } from 'prisma/generated/enums'
 
 const $ = bdConfig.Video.dbFields
 const $$ = bdConfig.Video.dtoProps
@@ -48,6 +49,9 @@ export class VideoSubtitleOutModel {
 export class SentenceTranslationLiteOutModel {
 	@ApiProperty({ description: 'Translation ID', example: 1 })
 	id: number
+
+	@ApiProperty(getApiPropertyOptions(bdConfig.SentenceTranslation.dbFields.target_language_code))
+	targetLanguageCode: LanguageCode
 
 	@ApiProperty({ description: 'Translated text', example: 'Hello' })
 	translation: string
