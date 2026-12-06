@@ -1,4 +1,6 @@
 {
+  "readArticle": "Mots et expressions",
+  "openDialogue": "Commencer...",
   "loading": "Chargement des scénarios…",
   "loadError": "Impossible de charger les scénarios.",
   "retry": "Réessayer",

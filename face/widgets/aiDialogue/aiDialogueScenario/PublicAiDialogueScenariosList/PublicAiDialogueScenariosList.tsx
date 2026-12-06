@@ -56,6 +56,7 @@ export default function PublicAiDialogueScenariosList() {
 				<PublicScenarioGroup
 					key={group.id}
 					group={group}
+					practiceLanguage={practiceLanguage}
 					creatingScenarioId={creatingScenarioId}
 					onScenarioClick={onScenarioClick}
 				/>

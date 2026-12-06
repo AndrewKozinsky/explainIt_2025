@@ -1,4 +1,6 @@
 {
+  "readArticle": "Words and phrases",
+  "openDialogue": "Start...",
   "loading": "Loading scenarios…",
   "loadError": "Could not load scenarios.",
   "retry": "Retry",

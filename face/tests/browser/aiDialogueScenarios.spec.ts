@@ -36,6 +36,10 @@ function scenarios(start: number, end: number) {
 	}))
 }
 
+function scenarioStart(page: Page, title: string) {
+	return page.getByRole('article', { name: title, exact: true }).getByRole('button')
+}
+
 async function setup(
 	page: Page,
 	options: {
@@ -183,7 +187,7 @@ test('desktop groups preserve server order and have four equal columns, counts a
 	await expect(page.locator('.public-scenario-card')).toHaveCount(6)
 	await expect(page.locator('.public-scenario-group__heading')).toHaveText(['Поездка за границу2', 'Еда и покупки4'])
 	await expect(page.locator('.public-scenario-group__description')).toHaveText(['Пригодится перед поездкой.'])
-	await expect(page.locator('.public-scenario-card .media-card-button__title')).toHaveText(titles)
+	await expect(page.locator('.public-scenario-card .public-scenario-card__title')).toHaveText(titles)
 	const cards = page.locator('.public-scenario-card')
 	const first = (await cards.nth(0).boundingBox())!
 	const third = (await cards.nth(2).boundingBox())!
@@ -197,10 +201,10 @@ test('desktop groups preserve server order and have four equal columns, counts a
 	expect(first.y).toBeGreaterThan(languageSwitch.y + languageSwitch.height)
 	expect(first.width).toBe(third.width)
 	expect(third.y).toBe(sixth.y)
-	const cover = (await cards.first().locator('.media-card-button__cover').boundingBox())!
+	const cover = (await cards.first().locator('.public-scenario-card__cover').boundingBox())!
 	expect(cover.width / cover.height).toBeCloseTo(2)
 
-	await cards.first().focus()
+	await cards.first().getByRole('button').focus()
 	await page.keyboard.press('Enter')
 	await expect(page.locator('.modal').getByRole('heading', { name: titles[0], exact: true })).toBeVisible()
 	await expect(page.locator('.modal').getByText('Поездка за границу', { exact: true })).toBeVisible()
@@ -251,7 +255,8 @@ test('a guest opens the sign-in prompt directly from a scenario card', async ({ 
 	const languageSwitch = page.locator('.language-switch')
 	await expect(languageSwitch.getByRole('button', { name: 'en', exact: true })).toBeDisabled()
 	await languageSwitch.getByRole('button', { name: 'es', exact: true }).click()
-	const card = page.getByRole('button', { name: titles[0], exact: true })
+	const card = scenarioStart(page, titles[0])
+	await expect(card).toHaveAccessibleName('Начать...')
 	await card.click()
 	await expect(page.getByRole('heading', { name: 'Войдите в учётную запись' })).toBeVisible()
 	await expect(page.getByRole('button', { name: 'Войти', exact: true })).toBeVisible()
@@ -269,6 +274,20 @@ test('a guest opens the sign-in prompt directly from a scenario card', async ({ 
 	expect(h.errors).toEqual([])
 })
 
+test('every scenario links to its article for the selected language', async ({ page }) => {
+	await setup(page)
+	const articleLinks = page.getByRole('link', { name: 'Слова и фразы' })
+	await expect(articleLinks).toHaveCount(titles.length)
+	const articleLink = page.getByRole('article', { name: 'Заказ в кафе' }).getByRole('link', { name: 'Слова и фразы' })
+	await expect(articleLink).toHaveAttribute('href', '/ru/dialogues/articles/en/scenario-2')
+	await page.locator('.language-switch').getByRole('button', { name: 'fr', exact: true }).click()
+	await expect(articleLinks).toHaveCount(titles.length)
+	await expect(articleLink).toHaveAttribute('href', '/ru/dialogues/articles/fr/scenario-2')
+	await page.route('**/ru/dialogues/articles/fr/scenario-2', (route) => route.fulfill({ body: 'Article' }))
+	await articleLink.click()
+	await expect(page).toHaveURL(/\/ru\/dialogues\/articles\/fr\/scenario-2$/)
+})
+
 test('mobile cards stay within the viewport and keep their cover slot after image errors', async ({
 	page,
 }, testInfo) => {
@@ -282,10 +301,10 @@ test('mobile cards stay within the viewport and keep their cover slot after imag
 	const second = (await cards.nth(1).boundingBox())!
 	expect(second.y).toBeGreaterThan(first.y + first.height)
 	expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(390)
-	const cover = (await cards.first().locator('.media-card-button__cover').boundingBox())!
+	const cover = (await cards.first().locator('.public-scenario-card__cover').boundingBox())!
 	expect(cover.width / cover.height).toBeCloseTo(2)
 	await page.screenshot({ path: testInfo.outputPath('scenario-groups-mobile.png'), fullPage: true })
-	await cards.first().click()
+	await cards.first().getByRole('button').click()
 	await expect(page.getByRole('radiogroup', { name: 'Стиль иллюстраций' }).getByRole('radio')).toHaveCount(3)
 	await expect(page.getByRole('button', { name: startInEnglish })).toBeVisible()
 	const modal = (await page.locator('.start-dialogue-modal').boundingBox())!
@@ -315,7 +334,7 @@ test('authenticated creation blocks duplicate clicks, recovers from errors and n
 	await expect(page.getByRole('heading', { name: 'Мои диалоги' })).toBeVisible()
 	const languageSwitch = page.locator('.language-switch')
 	await languageSwitch.getByRole('button', { name: 'fr', exact: true }).click()
-	const card = page.getByRole('button', { name: titles[0], exact: true })
+	const card = scenarioStart(page, titles[0])
 	await card.click()
 	const start = page.getByRole('button', { name: /Начать диалог на французском$/ })
 	await expect(start).toBeVisible()
@@ -324,7 +343,7 @@ test('authenticated creation blocks duplicate clicks, recovers from errors and n
 
 	await expect(page.locator('.modal')).toHaveCount(0)
 	expect(h.posts).toHaveLength(0)
-	await page.getByRole('button', { name: titles[1], exact: true }).click()
+	await scenarioStart(page, titles[1]).click()
 	await expect(page.locator('.modal').getByRole('heading', { name: titles[1], exact: true })).toBeVisible()
 	await page.locator('.modal__close-button').click()
 	await card.click()
@@ -342,7 +361,8 @@ test('authenticated creation blocks duplicate clicks, recovers from errors and n
 
 	await expect(page.getByRole('status', { name: 'Создаю диалог' })).toBeVisible()
 
-	for (const button of await page.locator('.public-scenario-card').all()) await expect(button).toBeDisabled()
+	for (const button of await page.locator('.public-scenario-card').getByRole('button').all())
+		await expect(button).toBeDisabled()
 	expect(h.posts).toEqual([
 		{
 			scenarioId: 1,
@@ -413,7 +433,7 @@ test('the appearance section saves gender and portraits and supports uploading a
 		return route.fulfill({ json: profile })
 	})
 	await page.route('**/test-uploaded-avatar.png', (route) => route.fulfill({ body: photo, contentType: 'image/png' }))
-	await page.getByRole('button', { name: titles[0], exact: true }).click()
+	await scenarioStart(page, titles[0]).click()
 	const appearance = page.getByRole('region', { name: 'Ваш облик' })
 	await expect(appearance.getByText('Персонажи будут учитывать выбранный пол в разговоре.')).toBeVisible()
 	await expect(appearance.getByText('Добавьте фото, чтобы увидеть себя уже на первой иллюстрации.')).toBeVisible()
@@ -451,7 +471,7 @@ test('the appearance section saves gender and portraits and supports uploading a
 	await expect(appearance.getByRole('radio', { name: 'Мужской' })).toBeChecked()
 
 	await page.locator('.modal__close-button').click()
-	await page.getByRole('button', { name: titles[0], exact: true }).click()
+	await scenarioStart(page, titles[0]).click()
 	await expect(upload).toBeEnabled()
 	await appearance
 		.locator('input[type="file"]')
@@ -460,7 +480,7 @@ test('the appearance section saves gender and portraits and supports uploading a
 	await expect(ownPhoto).toHaveAttribute('aria-pressed', 'true')
 	await expect(malePortrait).toHaveAttribute('aria-pressed', 'false')
 	await page.locator('.modal__close-button').click()
-	await page.getByRole('button', { name: titles[0], exact: true }).click()
+	await scenarioStart(page, titles[0]).click()
 	await expect(page.locator('.start-dialogue-modal')).toBeVisible()
 	await expect(appearance).toHaveCount(0)
 	await expect(page.getByRole('button', { name: startInEnglish })).toBeEnabled()
@@ -487,7 +507,7 @@ test('language and level persist independently of video filters; Any persists an
 	expect(await page.evaluate(() => localStorage.getItem('lastAiDialogueLanguage'))).toBe('de')
 	expect(await page.evaluate(() => localStorage.getItem('lastLanguage'))).toBe('fr')
 
-	const card = page.getByRole('button', { name: titles[0], exact: true })
+	const card = scenarioStart(page, titles[0])
 	await card.click()
 	await expect(page.locator('.modal').getByRole('button', { name: 'Любой', exact: true })).toBeDisabled()
 	await page.locator('.modal').getByRole('button', { name: 'A2', exact: true }).click()
@@ -528,7 +548,7 @@ test('style selection supports keyboard input, persists across reloads and sends
 	page,
 }) => {
 	const h = await setup(page, { authenticated: true, extraStyle: true })
-	const card = page.getByRole('button', { name: titles[0], exact: true })
+	const card = scenarioStart(page, titles[0])
 	await card.click()
 	const realism = page.getByRole('radio', { name: 'Реализм', exact: true })
 	await expect(realism).toBeChecked()
@@ -558,7 +578,7 @@ test('style selection supports keyboard input, persists across reloads and sends
 test('an unavailable saved style falls back to the server default without overwriting storage', async ({ page }) => {
 	const h = await setup(page, { authenticated: true, defaultStyleId: 'drawing' })
 	await page.evaluate(() => localStorage.setItem('lastAiDialogueIllustrationStyle', 'removed-style'))
-	await page.getByRole('button', { name: titles[0], exact: true }).click()
+	await scenarioStart(page, titles[0]).click()
 	await expect(page.getByRole('radio', { name: 'Рисунок', exact: true })).toBeChecked()
 	expect(await page.evaluate(() => localStorage.getItem('lastAiDialogueIllustrationStyle'))).toBe('removed-style')
 	expect(h.errors).toEqual([])
@@ -566,7 +586,7 @@ test('an unavailable saved style falls back to the server default without overwr
 
 test('a failed catalog can be retried and creation waits for a valid style', async ({ page }) => {
 	const h = await setup(page, { authenticated: true, failStyles: true })
-	await page.getByRole('button', { name: titles[0], exact: true }).click()
+	await scenarioStart(page, titles[0]).click()
 	await expect(page.getByText('Не удалось загрузить стили.', { exact: true })).toBeVisible()
 	const start = page.getByRole('button', { name: startInEnglish })
 	await expect(start).toBeDisabled()
@@ -579,7 +599,7 @@ test('a failed catalog can be retried and creation waits for a valid style', asy
 
 test('an empty style catalog keeps creation disabled', async ({ page }) => {
 	const h = await setup(page, { authenticated: true, emptyStyles: true })
-	await page.getByRole('button', { name: titles[0], exact: true }).click()
+	await scenarioStart(page, titles[0]).click()
 	await expect(page.getByText('Нет доступных стилей.', { exact: true })).toBeVisible()
 	await expect(page.getByRole('button', { name: startInEnglish })).toBeDisabled()
 	expect(h.posts).toHaveLength(0)
@@ -587,7 +607,7 @@ test('an empty style catalog keeps creation disabled', async ({ page }) => {
 
 test('broken previews preserve their slots and allow choosing a style by its label', async ({ page }) => {
 	const h = await setup(page, { brokenStyle: true, authenticated: true })
-	await page.getByRole('button', { name: titles[0], exact: true }).click()
+	await scenarioStart(page, titles[0]).click()
 	await expect(page.getByRole('radiogroup').getByRole('radio')).toHaveCount(3)
 	await expect(page.locator('.illustration-style-switcher__preview img')).toHaveCount(0)
 	await page.getByText('Рисунок', { exact: true }).click()
@@ -603,7 +623,7 @@ test('an open selector does not automatically reload the catalog', async ({ page
 	const now = new Date()
 	await page.clock.install({ time: now })
 	const h = await setup(page, { authenticated: true })
-	await page.getByRole('button', { name: titles[0], exact: true }).click()
+	await scenarioStart(page, titles[0]).click()
 	await expect(page.getByRole('radiogroup', { name: 'Стиль иллюстраций' }).getByRole('radio')).toHaveCount(3)
 	await page.getByText('Акварель', { exact: true }).click()
 	await expect(page.locator('.illustration-style-switcher__preview img').first()).toHaveAttribute('src', /revision=1/)
@@ -617,7 +637,7 @@ test('an open selector does not automatically reload the catalog', async ({ page
 
 test('style titles and the selector label are translated on the client', async ({ page }) => {
 	const h = await setup(page, { authenticated: true, locale: 'en' })
-	await page.locator('.public-scenario-card').first().click()
+	await scenarioStart(page, titles[0]).click()
 	const styles = page.getByRole('radiogroup', { name: 'Illustration style' })
 	await expect(styles).toBeVisible()
 	await expect(styles.getByRole('radio')).toHaveCount(3)
@@ -632,7 +652,7 @@ test('English UI defaults to Spanish and creates a dialogue in that language', a
 	await expect(page.getByText('Language to learn', { exact: true })).toBeVisible()
 	await expect(languageSwitch.getByRole('button', { name: 'es', exact: true })).toBeDisabled()
 	await expect(languageSwitch.getByRole('button', { name: 'en', exact: true })).toHaveCount(0)
-	await page.getByRole('button', { name: titles[0], exact: true }).click()
+	await scenarioStart(page, titles[0]).click()
 	await page.getByRole('button', { name: /Start conversation in Spanish$/ }).click()
 	await expect.poll(() => h.posts.length).toBe(1)
 	expect(h.posts[0]).toMatchObject({ sourceLanguageCode: 'es', targetLanguageCode: 'en' })
@@ -643,7 +663,7 @@ test('English UI defaults to Spanish and creates a dialogue in that language', a
 
 test('exam offers A1–C1, restores unrestricted practice and sends the selected mode', async ({ page }, testInfo) => {
 	const h = await setup(page, { authenticated: true })
-	await page.getByRole('button', { name: titles[0], exact: true }).click()
+	await scenarioStart(page, titles[0]).click()
 	const modal = page.locator('.start-dialogue-modal')
 	const currentMode = modal.locator('.content-card-grid [aria-current="true"]')
 	const practice = modal.getByRole('button', { name: 'Практика', exact: true })

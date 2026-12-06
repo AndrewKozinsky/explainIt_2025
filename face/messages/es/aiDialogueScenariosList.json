@@ -1,4 +1,6 @@
 {
+  "readArticle": "Palabras y frases",
+  "openDialogue": "Empezar...",
   "loading": "Cargando escenarios…",
   "loadError": "No se pudieron cargar los escenarios.",
   "retry": "Reintentar",
