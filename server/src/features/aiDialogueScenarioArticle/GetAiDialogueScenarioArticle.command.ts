@@ -21,6 +21,7 @@ export class GetAiDialogueScenarioArticleHandler implements ICommandHandler<GetA
 
 	async execute(command: GetAiDialogueScenarioArticleCommand): Promise<AiDialogueScenarioArticleOutModel> {
 		const { scenarioSlug, learningLanguage, locale } = command
+
 		if (learningLanguage === locale || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(scenarioSlug)) {
 			throw new NotFoundException('Article not found')
 		}
@@ -31,7 +32,7 @@ export class GetAiDialogueScenarioArticleHandler implements ICommandHandler<GetA
 			? join(process.cwd(), 'src', 'features', 'aiDialogueScenarioArticle', 'articles')
 			: join(__dirname, 'articles')
 
-		const articleFilePath = join(articlesDirectory, scenarioSlug, `${locale}-${learningLanguage}.txt`)
+		const articleFilePath = join(articlesDirectory, scenarioSlug, `${locale}-${learningLanguage}.md`)
 		let articleContents: string
 
 		try {
@@ -48,6 +49,7 @@ export class GetAiDialogueScenarioArticleHandler implements ICommandHandler<GetA
 		if (!publicScenario) throw new NotFoundException('Article not found')
 
 		const scenarioName = pickLocalized(publicScenario.title, locale)
+
 		return { scenarioName, articleData: articleContents.trim() }
 	}
 }
