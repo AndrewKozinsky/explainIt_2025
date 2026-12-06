@@ -26,6 +26,7 @@
 }
 
 .public-scenario-card__body {
+	flex-grow: 1;
 	display: flex;
 	flex-direction: column;
 	gap: .5rem;
@@ -46,5 +47,6 @@
 .public-scenario-card__actions {
 	display: flex;
 	gap: .8rem;
-	margin-top: .5rem;
+	padding-top: .5rem;
+	margin-top: auto;
 }
