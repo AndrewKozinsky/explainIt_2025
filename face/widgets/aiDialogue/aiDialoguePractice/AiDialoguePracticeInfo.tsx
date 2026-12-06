@@ -6,5 +6,10 @@ type Props = {
 }
 
 export default function AiDialoguePracticeInfo({ scenario }: Props) {
-	return <AiDialogueConversationGoals conversationGoals={scenario.conversationGoals} />
+	return (
+		<div>
+			<AiDialogueConversationGoals conversationGoals={scenario.conversationGoals} />
+			<p>AiDialogueScenarioArticleContent</p>
+		</div>
+	)
 }
