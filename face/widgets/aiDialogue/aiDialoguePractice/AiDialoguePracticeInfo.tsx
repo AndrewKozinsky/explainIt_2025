@@ -1,6 +1,7 @@
 import { useTranslations } from 'next-intl'
 import type { AiDialogueModel } from '@/entities/aiDialogue/repository/AiDialogueRepository'
 import ContentHeaderWithChildren from '@/shared/ui/content/ContentHeaderWithChildren/ContentHeaderWithChildren'
+import Divider from '@/shared/ui/Divider/Divider'
 import AiDialogueConversationGoals from '@/widgets/aiDialogue/aiDialogueConversationGoals/AiDialogueConversationGoals'
 import AiDialoguePracticeArticle from './AiDialoguePracticeArticle'
 import './AiDialoguePracticeInfo.scss'
@@ -16,6 +17,7 @@ export default function AiDialoguePracticeInfo({ dialogue }: Props) {
 	return (
 		<div className='ai-dialogue-practice-info'>
 			<AiDialogueConversationGoals conversationGoals={scenario.conversationGoals} />
+			<Divider />
 			<ContentHeaderWithChildren title={t('title')} hTag={4}>
 				<AiDialoguePracticeArticle
 					scenarioSlug={scenario.slug}
