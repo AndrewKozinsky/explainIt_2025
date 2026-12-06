@@ -18,6 +18,7 @@ type Props = {
 
 export default function IllustrationStyleSwitcher(props: Props) {
 	const { styles, selectedStyleId, onChange, disabled, isPending, isError, isFetching, onRetry } = props
+
 	const t = useTranslations('aiDialogue.illustrationStyleSelector')
 	const groupName = useId()
 

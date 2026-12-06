@@ -1,8 +1,8 @@
 {
   "illustrationStyles": {
     "realism": "Realism",
-    "drawing": "Drawing",
-    "watercolor": "Watercolor"
+    "drawing": "Colored Pencil",
+    "watercolor": "Black and White"
   },
   "illustrationStyleSelector": {
     "label": "Illustration style",

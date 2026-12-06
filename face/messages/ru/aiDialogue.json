@@ -1,8 +1,8 @@
 {
 	"illustrationStyles": {
 		"realism": "Реализм",
-		"drawing": "Рисунок",
-		"watercolor": "Акварель"
+		"drawing": "Цветной карандаш",
+		"watercolor": "Чёрно-белый"
 	},
 	"illustrationStyleSelector": {
 		"label": "Стиль иллюстраций",

@@ -1,8 +1,8 @@
 {
   "illustrationStyles": {
     "realism": "Realismo",
-    "drawing": "Dibujo",
-    "watercolor": "Acuarela"
+    "drawing": "Lápices de color",
+    "watercolor": "Blanco y negro"
   },
   "illustrationStyleSelector": {
     "label": "Estilo de ilustración",

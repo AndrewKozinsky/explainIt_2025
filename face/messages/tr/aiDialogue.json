@@ -1,8 +1,8 @@
 {
   "illustrationStyles": {
     "realism": "Gerçekçilik",
-    "drawing": "Çizim",
-    "watercolor": "Suluboya"
+    "drawing": "Renkli kalem",
+    "watercolor": "Siyah beyaz"
   },
   "illustrationStyleSelector": {
     "label": "Görsel stili",
