@@ -3,7 +3,7 @@
 .public-scenario-card {
 	display: flex;
 	flex-direction: column;
-	gap: .8rem;
+	gap: 1.2rem;
 	width: 100%;
 	background-color: white;
 	box-sizing: border-box;
@@ -46,5 +46,5 @@
 .public-scenario-card__actions {
 	display: flex;
 	gap: .8rem;
-	margin-top: .4rem;
+	margin-top: .5rem;
 }

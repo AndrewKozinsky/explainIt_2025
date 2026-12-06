@@ -22,16 +22,14 @@ export default function AiDialoguesPage() {
 			header={tPageUrls(pageUrls.aiDialogues.nameKey)}
 		>
 			<div className='ai-dialogues-page'>
-				{user && (
-					<div className='ai-dialogues-page__part'>
-						<MyAiDialogues userId={user.id} />
-					</div>
-				)}
+				{user && <MyAiDialogues userId={user.id} />}
 				<div className='ai-dialogues-page__part'>
-					<Header hTag={2} hStyle={3}>
-						{t('scenariosHeader')}
-					</Header>
-					<AiDialogueLanguageSwitch />
+					<div className='ai-dialogues-page__scenarios-header'>
+						<Header hTag={2} hStyle={3}>
+							{t('scenariosHeader')}
+						</Header>
+						<AiDialogueLanguageSwitch />
+					</div>
 					<PublicAiDialogueScenariosList />
 				</div>
 			</div>

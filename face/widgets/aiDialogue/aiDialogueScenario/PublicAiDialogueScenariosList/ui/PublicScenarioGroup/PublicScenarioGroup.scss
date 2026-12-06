@@ -1,9 +1,6 @@
 @use '@/styles/variables' as vars;
 
 .public-scenario-group {
-	display: flex;
-	flex-direction: column;
-	gap: 1.2rem;
 	min-width: 0;
 }
 
@@ -37,11 +34,13 @@
 	font-size: 1.6rem;
 	line-height: 2.2rem;
 	color: vars.$grayColor-5;
+	margin-top: 1rem;
 }
 
 .public-scenario-group__grid {
 	display: grid;
 	grid-template-columns: repeat(auto-fill, minmax(min(100%, 28rem), 1fr));
 	align-items: start;
-	gap: 4rem;
+	gap: 3.8rem;
+	margin-top: 1.8rem;
 }
