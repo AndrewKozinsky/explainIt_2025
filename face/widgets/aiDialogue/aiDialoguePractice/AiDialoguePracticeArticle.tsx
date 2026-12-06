@@ -4,6 +4,7 @@ import { aiDialogueScenarioQueries } from '@/entities/aiDialogueScenario/AiDialo
 import StatusMessage from '@/shared/ui/StatusMessage/StatusMessage'
 import type { LanguageCode } from '@/shared/utils/languages'
 import AiDialogueScenarioArticleContent from '@/widgets/aiDialogue/aiDialogueScenario/AiDialogueScenarioArticleContent/AiDialogueScenarioArticleContent'
+import './AiDialoguePracticeArticle.scss'
 
 type Props = {
 	scenarioSlug: string | null
@@ -24,5 +25,5 @@ export default function AiDialoguePracticeArticle({ scenarioSlug, sourceLanguage
 
 	if (!article) return <StatusMessage type='error' text={error?.message} />
 
-	return <AiDialogueScenarioArticleContent content={article.articleData} />
+	return <AiDialogueScenarioArticleContent content={article.articleData} className='ai-dialogue-practice-article' />
 }

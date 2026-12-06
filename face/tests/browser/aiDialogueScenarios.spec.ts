@@ -876,7 +876,7 @@ test('practice info shows the article for the current scenario and learning lang
 			json: {
 				scenarioName: titles[0],
 				articleData:
-					'## Фразы на паспортном контроле\n\n- **Je suis ici pour les vacances.** — Я здесь в отпуске.',
+					'## Фразы на паспортном контроле\n\n### Объяснить цель визита\n\n- **Je suis ici pour les vacances.** — Я здесь в отпуске.',
 			},
 		}),
 	)
@@ -885,9 +885,20 @@ test('practice info shows the article for the current scenario and learning lang
 	const response = await articleResponse
 	expect(response.request().headers()['accept-language']).toBe('ru')
 	await expect(page.getByText('Объяснить цель поездки')).toBeVisible()
-	await expect(page.getByRole('heading', { name: 'Фразы для этого диалога', level: 4 })).toBeVisible()
-	await expect(page.getByRole('heading', { name: 'Фразы на паспортном контроле' })).toBeVisible()
+	const panelHeading = page.getByRole('heading', { name: 'Фразы для этого диалога', level: 4 })
+	const articleHeading = page.getByRole('heading', { name: 'Фразы на паспортном контроле' })
+	const articleSubheading = page.getByRole('heading', { name: 'Объяснить цель визита' })
+	await expect(panelHeading).toBeVisible()
+	await expect(articleHeading).toBeVisible()
+	await expect(articleSubheading).toBeVisible()
 	await expect(page.locator('.styled-markdown strong')).toHaveText('Je suis ici pour les vacances.')
+	const [panelFontSize, articleFontSize, subheadingFontSize] = await Promise.all(
+		[panelHeading, articleHeading, articleSubheading].map((heading) =>
+			heading.evaluate((element) => Number.parseFloat(getComputedStyle(element).fontSize)),
+		),
+	)
+	expect(panelFontSize).toBeGreaterThan(articleFontSize)
+	expect(articleFontSize).toBeGreaterThan(subheadingFontSize)
 })
 
 for (const mode of ['practice', 'exam'] as const) {
