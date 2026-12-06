@@ -20,6 +20,7 @@ export default function ContentCardGrid({ items }: ContentCardGridProps) {
 			{items.map(({ id, title, description, onClick, selected }, index) => {
 				const titleId = `${gridId}-title-${index}`
 				const descriptionId = description != null ? `${gridId}-description-${index}` : undefined
+
 				const content = (
 					<ContentCardBody
 						title={title}
