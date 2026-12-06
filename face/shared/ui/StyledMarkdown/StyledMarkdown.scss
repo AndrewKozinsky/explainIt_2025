@@ -5,41 +5,48 @@
 	line-height: 1.6em;
 	word-break: break-word;
 
-	h1,
-	h2,
-	h3,
-	h4 {
-		margin: 0.75em 0 0.5em;
-		line-height: 1.2;
+	h1, h2, h3, h4, h5, h6 {
+		margin-block: 1.2em 0.4em;
+		line-height: 1.25;
+		font-weight: 600;
 	}
 
-	h1 {
-		font-size: 2em;
+	h1 { font-size: 1.875em; }
+	h2 { font-size: 1.5em; }
+	h3 { font-size: 1.2em; }
+	h4 { font-size: 1.1em; }
+	h5, h6 { font-size: 1em; }
+
+	h3, h4, h6 {
+		font-weight: 500;
 	}
 
-	h2 {
-		font-size: 1.8em;
+	> :first-child {
+		margin-block-start: 0;
 	}
 
-	h3 {
-		font-size: 1.6em;
+	ul, ol {
+		padding-inline-start: 1.5em;
 	}
 
-	p {
-
+	ul > li {
+		list-style: disc outside;
 	}
 
-	ul ul {
-		padding-left: 1.25em;
+	ul ul > li {
+		list-style-type: circle;
 	}
 
-	ul {
-		display: grid;
-		gap: .6em;
+	ol > li {
+		list-style: decimal outside;
 	}
 
-	li > ul {
-		margin-top: .4em;
+	li + li, li > :is(ul, ol) {
+		margin-block-start: 0.4em;
+	}
+
+	:is(p, ul, ol) + p {
+		margin-block-start: 0.75em;
 	}
 
 	a {
