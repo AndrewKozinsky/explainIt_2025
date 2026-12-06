@@ -840,6 +840,56 @@ for (const medalCase of ['A0', 'A1', 'A2', 'B1', 'B2', 'C1', 'missing-file'] as 
 	})
 }
 
+test('practice info shows the article for the current scenario and learning language', async ({ page }) => {
+	await setup(page, { authenticated: true })
+	const date = '2026-11-22T00:00:00Z'
+	const articlePath = '**/api/ai-dialogue-scenario/passport-control/articles/fr'
+	await page.route('**/api/ai-dialogue/42', (route) =>
+		route.fulfill({
+			json: {
+				id: 42,
+				mode: 'practice',
+				cefrLevel: null,
+				sourceLanguageCode: 'fr',
+				targetLanguageCode: 'en',
+				illustrationStyleId: 'realism',
+				scenario: {
+					id: 1,
+					slug: 'passport-control',
+					title: titles[0],
+					description: 'Airport',
+					conversationGoals: ['Объяснить цель поездки'],
+				},
+				createdAt: date,
+				updatedAt: date,
+			},
+		}),
+	)
+	await page.route('**/api/ai-dialogue/42/visuals', (route) =>
+		route.fulfill({ json: { dialogueId: 42, userAvatarUrl: '', scenes: [], characters: [] } }),
+	)
+	await page.route('**/api/ai-dialogue/42/stream', (route) =>
+		route.fulfill({ contentType: 'text/event-stream', body: 'data: {"type":"turnDone"}\n\n' }),
+	)
+	await page.route(articlePath, (route) =>
+		route.fulfill({
+			json: {
+				scenarioName: titles[0],
+				articleData:
+					'## Фразы на паспортном контроле\n\n- **Je suis ici pour les vacances.** — Я здесь в отпуске.',
+			},
+		}),
+	)
+	const articleResponse = page.waitForResponse(articlePath)
+	await page.goto('/?scenarios&authenticated&exam-page')
+	const response = await articleResponse
+	expect(response.request().headers()['accept-language']).toBe('ru')
+	await expect(page.getByText('Объяснить цель поездки')).toBeVisible()
+	await expect(page.getByRole('heading', { name: 'Фразы для этого диалога', level: 4 })).toBeVisible()
+	await expect(page.getByRole('heading', { name: 'Фразы на паспортном контроле' })).toBeVisible()
+	await expect(page.locator('.styled-markdown strong')).toHaveText('Je suis ici pour les vacances.')
+})
+
 for (const mode of ['practice', 'exam'] as const) {
 	test(`${mode} applies its autoplay policy and saves the scene image preference to the user profile`, async ({
 		page,

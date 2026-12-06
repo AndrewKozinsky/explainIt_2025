@@ -42,6 +42,9 @@
     "assessment": "Sobald genügend Material vorliegt, bewertet die Anwendung Ihre Antworten und zeigt das Ergebnis an. Wenn Sie mindestens das niedrigste Niveau erreichen, erhalten Sie eine Medaille für dieses Szenario.",
     "recommendations": "Nach der Bewertung erhalten Sie Empfehlungen, wie Sie Ihre Fähigkeiten verbessern und beim nächsten Mal ein höheres Niveau zeigen können. Sie erhalten diese Empfehlungen unabhängig davon, ob Sie die Prüfung bestehen."
   },
+  "practiceArticle": {
+    "title": "Formulierungen für dieses Gespräch"
+  },
   "conversationGoals": {
     "title": "Gesprächsziele",
     "beYourself": "Am einfachsten ist es, Sie selbst zu bleiben und so zu antworten, wie Sie es normalerweise tun würden, statt sich eine andere Identität auszudenken.",

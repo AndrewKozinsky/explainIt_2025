@@ -42,6 +42,9 @@
     "assessment": "Quando il materiale è sufficiente, l’applicazione valuta le tue risposte e mostra il risultato. Se raggiungi almeno il livello minimo, riceverai una medaglia per questo specifico scenario.",
     "recommendations": "Dopo la valutazione riceverai consigli per migliorare le tue competenze e dimostrare un livello più alto la prossima volta. Riceverai i consigli indipendentemente dal superamento dell’esame."
   },
+  "practiceArticle": {
+    "title": "Frasi per questo dialogo"
+  },
   "conversationGoals": {
     "title": "Obiettivi della conversazione",
     "beYourself": "La soluzione più semplice è essere te stesso e rispondere come faresti normalmente, senza inventarti un’altra identità.",

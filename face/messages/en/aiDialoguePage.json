@@ -42,6 +42,9 @@
     "assessment": "When there is enough material, the app will assess your answers and show the result. If you achieve at least the minimum level, you will receive a medal for this specific scenario.",
     "recommendations": "After the assessment, you will receive recommendations on how to improve your skills and demonstrate a higher level next time. You will receive recommendations whether you pass the exam or not."
   },
+  "practiceArticle": {
+    "title": "Phrases for this dialogue"
+  },
   "conversationGoals": {
     "title": "Conversation goals",
     "beYourself": "The easiest approach is to be yourself and answer as you normally would, rather than inventing a different identity.",
