@@ -13,11 +13,7 @@ export function getAiDialogueIllustrationStyleCatalog(
 	const ids = catalog.styles.map((style) => style.id)
 
 	const invalid = catalog.styles.some(
-		(style) =>
-			!styleIdPattern.test(style.id) ||
-			style.id.length > 64 ||
-			!style.stylePrompt.trim() ||
-			!style.titleKey.trim(),
+		(style) => !styleIdPattern.test(style.id) || style.id.length > 64 || !style.titleKey.trim(),
 	)
 
 	if (invalid || new Set(ids).size !== ids.length || !ids.includes(catalog.defaultStyleId)) {
@@ -53,7 +49,6 @@ export function getAiDialogueIllustrationStyleKey(
 
 export type AiDialogueImageStyleSnapshot = {
 	illustrationStyleId: string
-	stylePrompt: string
 	styleAvatarReferenceS3Key: string
 	styleSceneReferenceS3Key: string
 }
@@ -78,7 +73,6 @@ export function getAiDialogueImageStyleSnapshot(
 
 	return {
 		illustrationStyleId: style.id,
-		stylePrompt: style.stylePrompt,
 		styleAvatarReferenceS3Key: styleReferenceS3Key,
 		styleSceneReferenceS3Key: styleReferenceS3Key,
 	}

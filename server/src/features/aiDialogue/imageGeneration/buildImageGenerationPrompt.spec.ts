@@ -16,12 +16,13 @@ const common = {
 
 describe('image generation prompts', () => {
 	it.each(aiDialogueIllustrationStyleCatalog.styles)(
-		'uses the selected $id medium without adding the previous drawing style',
+		'uses the selected $id reference for a new emotion sheet without a style prompt',
 		(style) => {
 			const snapshot = parseImageGenerationSnapshot(
 				'emotionSheet',
 				JSON.stringify({
 					...common,
+					stylePrompt: undefined,
 					...getAiDialogueImageStyleSnapshot(style.id, 'localdev'),
 					appearance: 'Adult wearing a green coat',
 					aspectRatio: '4:3',
@@ -30,41 +31,30 @@ describe('image generation prompts', () => {
 			)
 
 			const reference = `data:image/webp;base64,${Buffer.from('style').toString('base64')}`
-			const { prompt } = buildImageGenerationInput(snapshot, [reference])
-			expect(prompt).toContain(style.stylePrompt)
-			expect(prompt.split(style.stylePrompt)).toHaveLength(2)
-			expect(prompt).not.toContain('Modern editorial illustration with subtle graphic-novel influence.')
-
-			if (style.id === 'realism') expect(prompt).not.toContain('No photorealism')
-
+			const { prompt, references } = buildImageGenerationInput(snapshot, [reference])
+			expect(references?.[0].bytes).toEqual(Buffer.from('style'))
+			expect(prompt).toContain('Use Image 1 as the visual style reference for every portrait.')
 			expect(prompt).toContain('4 columns and 3 rows')
 			expect(prompt).toContain('Top row: neutral | happy | sad | angry')
 		},
 	)
 
-	it('retains an already saved style snapshot when the catalog changes', () => {
-		const style = aiDialogueIllustrationStyleCatalog.styles[0]
-		const savedStylePrompt = style.stylePrompt
-		const savedSnapshot = JSON.stringify({
-			...common,
-			...getAiDialogueImageStyleSnapshot(style.id, 'localdev'),
-			appearance: 'Adult',
-			aspectRatio: '4:3',
-			layoutVersion: AI_DIALOGUE_EMOTION_LAYOUT_VERSION,
-		})
-
-		try {
-			style.stylePrompt = 'Changed catalog style'
-
-			const snapshot = parseImageGenerationSnapshot('emotionSheet', savedSnapshot)
-			const { prompt } = buildImageGenerationInput(snapshot, ['data:image/png;base64,c3R5bGU='])
-
-			expect(snapshot.styleAvatarReferenceS3Key).toBe('ai-dialogue-styles/localdev/style-1.webp')
-			expect(prompt).toContain(savedStylePrompt)
-			expect(prompt).not.toContain('Changed catalog style')
-		} finally {
-			style.stylePrompt = savedStylePrompt
-		}
+	it('uses a saved emotion sheet reference in preference to the legacy style text', () => {
+		const snapshot = parseImageGenerationSnapshot(
+			'emotionSheet',
+			JSON.stringify({
+				...common,
+				illustrationStyleId: 'archived-style',
+				styleAvatarReferenceS3Key: 'archived-style.webp',
+				appearance: 'Adult',
+				aspectRatio: '4:3',
+				layoutVersion: AI_DIALOGUE_EMOTION_LAYOUT_VERSION,
+			}),
+		)
+		const { prompt } = buildImageGenerationInput(snapshot, ['data:image/webp;base64,c3R5bGU='])
+		expect(snapshot.styleAvatarReferenceS3Key).toBe('archived-style.webp')
+		expect(prompt).toContain('Use Image 1 as the visual style reference for every portrait.')
+		expect(prompt).not.toContain(common.stylePrompt)
 	})
 
 	it('rejects inconsistent saved geometry before submitting a paid request', () => {
@@ -106,11 +96,12 @@ describe('image generation prompts', () => {
 		expect(prompt).toContain('Adult wearing a green coat')
 	})
 
-	it('describes the saved scene and maps reference positions to the saved participants', () => {
+	it.each([undefined, common.stylePrompt])('maps scene references with legacy style text %j', (stylePrompt) => {
 		const snapshot = parseImageGenerationSnapshot(
 			'scene',
 			JSON.stringify({
 				...common,
+				stylePrompt,
 				visualDescription: 'Dentist greets learner',
 				size: { width: 1152, height: 576 },
 				aspectRatio: '2:1',
@@ -135,6 +126,7 @@ describe('image generation prompts', () => {
 		expect(input).not.toHaveProperty('compression')
 		expect(input.prompt).toContain('Image 2 is NPC dentist')
 		expect(input.prompt).toContain('Image 3 supplies visual style only')
+		expect(input.prompt).not.toContain(common.stylePrompt)
 		expect(input.prompt).toContain('Dentist greets learner')
 		expect(input.prompt).toContain('never through mirrors, reflections or screens')
 	})

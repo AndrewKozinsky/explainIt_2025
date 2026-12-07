@@ -1,8 +1,54 @@
 @use '@/styles/variables' as vars;
 
 .public-scenario-card {
-	.media-card-button__cover {
-		aspect-ratio: 2 / 1;
-		background-color: vars.$grayColor-1;
-	}
+	display: flex;
+	flex-direction: column;
+	gap: 1.2rem;
+	width: 100%;
+	background-color: white;
+	box-sizing: border-box;
+}
+
+.public-scenario-card__cover {
+	position: relative;
+	aspect-ratio: 2 / 1;
+	overflow: hidden;
+	border-radius: vars.$radius-1;
+	background: vars.$grayColor-1 center / cover;
+}
+
+.public-scenario-card__loading {
+	position: absolute;
+	inset: 0;
+	display: grid;
+	place-items: center;
+	background-color: rgba(white, .6);
+}
+
+.public-scenario-card__body {
+	flex-grow: 1;
+	display: flex;
+	flex-direction: column;
+	gap: .5rem;
+}
+
+.public-scenario-card__title {
+	font-size: 1.8rem;
+	line-height: 2.4rem;
+	font-weight: 400;
+}
+
+.public-scenario-card__description {
+	font-size: 1.4rem;
+	line-height: 2rem;
+	color: vars.$grayColor-5;
+}
+
+.public-scenario-card__actions {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	gap: .8rem;
+	padding-top: .5rem;
+	margin-top: auto;
 }

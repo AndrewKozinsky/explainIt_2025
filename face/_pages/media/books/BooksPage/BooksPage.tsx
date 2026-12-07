@@ -12,6 +12,7 @@ import PublicBooksList from '@/widgets/book/PublicBooksList/PublicBooksList'
 import { useBooksPageTabs } from './fn/useBooksPageTabs'
 
 export default function BooksPage() {
+	const tMedia = useTranslations('mediaUi')
 	const t = useTranslations('pageUrls')
 	const { data: allBooks } = useQuery(booksQueries.getBooks())
 
@@ -23,12 +24,12 @@ export default function BooksPage() {
 				tabs={[
 					{
 						key: 'library',
-						label: 'Библиотека',
+						label: tMedia('library'),
 						content: <PublicBooksList books={allBooks?.public ?? []} />,
 					},
 					{
 						key: 'private',
-						label: 'Мои книги',
+						label: tMedia('myBooks'),
 						content: <PrivateBooksListWithAdd books={allBooks?.private ?? []} />,
 					},
 				]}

@@ -27,9 +27,11 @@ const messageNamespaces = [
 	'mainPageNoTrip',
 	'mainPageScenarios',
 	'mePage',
+	'mediaUi',
 	'pricingPage',
 	'pageUrls',
 	'siteMeta',
+	'statusMessages',
 	'userAiDialogues',
 ] as const
 

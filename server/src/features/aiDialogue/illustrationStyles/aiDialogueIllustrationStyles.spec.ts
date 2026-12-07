@@ -11,7 +11,6 @@ describe('AI dialogue illustration style catalog', () => {
 		for (const [index, style] of aiDialogueIllustrationStyleCatalog.styles.entries()) {
 			expect(getAiDialogueImageStyleSnapshot(style.id, mode)).toEqual({
 				illustrationStyleId: style.id,
-				stylePrompt: style.stylePrompt,
 				styleAvatarReferenceS3Key: `ai-dialogue-styles/${mode}/style-${index + 1}.webp`,
 				styleSceneReferenceS3Key: `ai-dialogue-styles/${mode}/style-${index + 1}.webp`,
 			})
@@ -72,7 +71,6 @@ describe('AI dialogue illustration style catalog', () => {
 			defaultStyleId: 'invalid style',
 			styles: [{ ...aiDialogueIllustrationStyleCatalog.styles[0], id: 'invalid style' }],
 		},
-		{ defaultStyleId: 'realism', styles: [{ ...aiDialogueIllustrationStyleCatalog.styles[0], stylePrompt: ' ' }] },
 		{
 			defaultStyleId: 'realism',
 			styles: [{ ...aiDialogueIllustrationStyleCatalog.styles[0], titleKey: ' ' }],

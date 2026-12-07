@@ -3,6 +3,7 @@ import { APP_FILTER } from '@nestjs/core'
 import { CqrsModule } from '@nestjs/cqrs'
 import { ScheduleModule } from '@nestjs/schedule'
 import { AiDialogueModule } from 'routes/aiDialogue/aiDialogue.module'
+import { AiDialogueScenarioArticleModule } from 'routes/aiDialogueScenarioArticle/aiDialogueScenarioArticle.module'
 import { AiDialogueScenarioGroupModule } from 'routes/aiDialogueScenarioGroup/aiDialogueScenarioGroup.module'
 import { AuthModule } from 'routes/auth/auth.module'
 import { BookModule } from 'routes/book/book.module'
@@ -71,6 +72,7 @@ import { ZaiModule } from 'infrastructure/zai/zai.module'
 		QueuesModule,
 		BillingModule,
 		DailyBalanceRefillModule,
+		AiDialogueScenarioArticleModule,
 		AiDialogueScenarioGroupModule,
 		AiDialogueModule,
 		BookModule,

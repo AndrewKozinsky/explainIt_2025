@@ -60,6 +60,7 @@ function Button(props: ButtonProps) {
 			type={buttonType}
 			title={restProps.title}
 			aria-label={restProps['aria-label']}
+			aria-describedby={restProps['aria-describedby']}
 			aria-pressed={restProps['aria-pressed']}
 		>
 			<ButtonIcon icon={icon} disabled={disabled} />

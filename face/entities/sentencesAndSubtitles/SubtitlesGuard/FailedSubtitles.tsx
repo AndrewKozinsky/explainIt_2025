@@ -1,16 +1,13 @@
-import ErrorMessage from '@/shared/ui/ErrorMessage/ErrorMessage'
-import StatusBlock from '@/shared/ui/StatusBlock/StatusBlock'
+import { useTranslations } from 'next-intl'
+import StatusMessage from '@/shared/ui/StatusMessage/StatusMessage'
 
 type FailedSubtitlesProps = {
 	errorCode: null | string
 }
 
 export function FailedSubtitles(props: FailedSubtitlesProps) {
-	const { errorCode = 'Ошибка при генерации субтитров' } = props
+	const tStatus = useTranslations('statusMessages')
+	const { errorCode = tStatus('subtitlesError') } = props
 
-	return (
-		<StatusBlock type='error'>
-			<ErrorMessage text={errorCode} />
-		</StatusBlock>
-	)
+	return <StatusMessage type='error' text={errorCode} />
 }

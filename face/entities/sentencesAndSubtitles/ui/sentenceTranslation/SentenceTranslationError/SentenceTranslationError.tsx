@@ -1,6 +1,6 @@
 import { useMediaStoreContext } from '@/entities/media/store/MediaStoreContext'
-import ErrorMessage from '@/shared/ui/ErrorMessage/ErrorMessage'
 import Button from '@/shared/ui/formRelated/buttons/Button/Button'
+import StatusMessage from '@/shared/ui/StatusMessage/StatusMessage'
 import './SentenceTranslationError.scss'
 
 type SentenceTranslationErrorProps = {
@@ -23,7 +23,7 @@ function SentenceTranslationError(props: SentenceTranslationErrorProps) {
 	return (
 		<div className='sentence-translation-error'>
 			<div className='sentence-translation-error__message'>
-				<ErrorMessage text={error} />
+				<StatusMessage type='error' text={error} />
 			</div>
 			<Button onClick={handleRetry} type='button' size='small' theme='plain'>
 				Retry

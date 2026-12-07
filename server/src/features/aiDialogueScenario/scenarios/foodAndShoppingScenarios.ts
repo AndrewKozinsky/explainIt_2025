@@ -398,6 +398,92 @@ export const foodAndShoppingScenarios: AiDialogueScenarioSeedData[] = [
 			'The participant is standing at a fruit and vegetable stall in an outdoor market. You play the vendor, with a consistent personality and a small believable selection of seasonal produce. Greet them and ask what they are looking for. Discuss freshness, taste, prices, quantities, weighing or payment as the conversation develops. Keep stock and prices consistent, and handle bargaining in a way appropriate to the vendor. Do not decide what the participant buys, invent their payment or pack an order they have not agreed to. Stay in character.',
 	},
 	/*{
+		slug: 'hardware-store',
+		medals: {
+			A1: 'hardware-store/A1.webp',
+			A2: 'hardware-store/A2.webp',
+			B1: 'hardware-store/B1.webp',
+			B2: 'hardware-store/B2.webp',
+			C1: 'hardware-store/C1.webp',
+		},
+		groupSlug: 'food-and-shopping',
+		title: localized({
+			en: 'At the Hardware Store',
+			es: 'En la tienda de bricolaje',
+			fr: 'Au magasin de bricolage',
+			de: 'Im Baumarkt',
+			it: 'Al negozio di bricolage',
+			tr: 'Yapı markette',
+			ru: 'В строительном магазине',
+		}),
+		description: localized({
+			en: 'A hardware store clerk approaches you in the aisle and asks what you’re working on and what you need.',
+			es: 'Un dependiente se acerca en un pasillo de la tienda de bricolaje y te pregunta qué quieres hacer y qué necesitas.',
+			fr: 'Dans un rayon du magasin de bricolage, un vendeur vient vous demander ce que vous voulez faire et ce dont vous avez besoin.',
+			de: 'Ein Mitarbeiter im Baumarkt spricht Sie am Regal an und fragt, was Sie vorhaben und was Sie dafür brauchen.',
+			it: 'Un commesso del negozio di bricolage si avvicina tra gli scaffali e ti chiede che lavoro vuoi fare e di cosa hai bisogno.',
+			tr: 'Yapı markette bir görevli yanınıza gelip ne yapmak istediğinizi ve neye ihtiyacınız olduğunu soruyor.',
+			ru: 'К вам подходит продавец строительного магазина и спрашивает, что вы собираетесь сделать и что вам для этого нужно.',
+		}),
+		userScenarioAmendmentHint: localized({
+			en: 'For example: You want to repaint a small bathroom and need paint suitable for a damp room',
+			es: 'Por ejemplo: quieres pintar un baño pequeño y necesitas pintura apta para espacios húmedos',
+			fr: 'Par exemple : vous voulez repeindre une petite salle de bains et cherchez une peinture adaptée aux pièces humides',
+			de: 'Zum Beispiel: Sie möchten ein kleines Bad streichen und brauchen Farbe für Feuchträume',
+			it: 'Per esempio: vuoi ridipingere un piccolo bagno e cerchi una pittura adatta agli ambienti umidi',
+			tr: 'Örneğin: küçük bir banyoyu yeniden boyamak istiyorsunuz ve neme dayanıklı boya arıyorsunuz',
+			ru: 'Например: вы хотите перекрасить небольшую ванную и ищете краску для влажных помещений',
+		}),
+		conversationGoals: localizedList({
+			en: [
+				'Find the right wall plugs and screws to hang a shelf on a concrete wall.',
+				'Work out how much paint you need for a small bathroom.',
+				'Choose a cordless drill within your budget for occasional use at home.',
+			],
+			es: [
+				'Encontrar los tacos y tornillos adecuados para colgar una balda en una pared de hormigón.',
+				'Averiguar cuánta pintura necesitas para un baño pequeño.',
+				'Elegir un taladro a batería que se ajuste a tu presupuesto para usarlo de vez en cuando en casa.',
+			],
+			fr: [
+				'Trouver les chevilles et les vis adaptées pour fixer une étagère sur un mur en béton.',
+				'Calculer la quantité de peinture nécessaire pour une petite salle de bains.',
+				'Choisir une perceuse sans fil dans votre budget pour des travaux occasionnels à la maison.',
+			],
+			de: [
+				'Passende Dübel und Schrauben finden, um ein Regal an einer Betonwand zu befestigen.',
+				'Herausfinden, wie viel Farbe Sie für ein kleines Bad brauchen.',
+				'Eine Akku-Bohrmaschine für gelegentliche Arbeiten zu Hause finden, die in Ihr Budget passt.',
+			],
+			it: [
+				'Trovare i tasselli e le viti adatti per fissare una mensola a una parete di cemento.',
+				'Capire quanta pittura serve per un piccolo bagno.',
+				'Scegliere un trapano a batteria per un uso occasionale in casa, restando nel tuo budget.',
+			],
+			tr: [
+				'Beton duvara raf takmak için uygun dübel ve vidaları bulmak.',
+				'Küçük bir banyo için ne kadar boya gerektiğini öğrenmek.',
+				'Evde ara sıra kullanmak üzere bütçenize uygun bir akülü matkap seçmek.',
+			],
+			ru: [
+				'Подобрать дюбели и шурупы, чтобы повесить полку на бетонную стену.',
+				'Узнать, сколько краски нужно для небольшой ванной.',
+				'Выбрать аккумуляторную дрель для редких работ по дому и уложиться в бюджет.',
+			],
+		}),
+		trainedSkills: localized({
+			en: 'Describe a DIY project, ask about sizes and quantities, and compare options by price',
+			es: 'Explicar qué quieres arreglar, preguntar por medidas y cantidades y comparar precios',
+			fr: 'Décrire un projet de bricolage, demander des précisions sur les dimensions et les quantités, et comparer les prix',
+			de: 'Ein Heimwerkerprojekt beschreiben, nach Maßen und Mengen fragen und Preise vergleichen',
+			it: 'Descrivere un lavoro di bricolage, chiedere informazioni su misure e quantità e confrontare i prezzi',
+			tr: 'Evde yapacağınız bir işi anlatmak, ölçü ve miktar sormak ve fiyatları karşılaştırmak',
+			ru: 'Описывать работу по дому, уточнять размеры и количество и сравнивать варианты по цене',
+		}),
+		systemPrompt:
+			'You play a clerk in a hardware store. The participant is in a store aisle. Approach them, greet them, and ask what they are working on or what they need. Let the participant explain their project. Ask about details such as the surface, dimensions, or budget as they become relevant. If the participant is unsure, explain product differences in practical terms and offer suitable options based on what they know. Use realistic stock and prices and keep them consistent. Let the participant decide what to buy, if anything. Stay in character.',
+	},*/
+	/*{
 		slug: 'flea-market',
 		medals: {
 			A1: 'flea-market/A1.webp',

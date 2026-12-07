@@ -1,21 +1,23 @@
 {
+  "readArticle": "Palabras y frases",
+  "openDialogue": "Empezar...",
   "loading": "Cargando escenarios…",
   "loadError": "No se pudieron cargar los escenarios.",
   "retry": "Reintentar",
   "empty": "Todavía no hay escenarios disponibles.",
   "emptyScenarioName": "Sin título…",
   "creatingDialogue": "Creando la conversación",
+  "learningLanguage": "Idioma que estás aprendiendo",
   "startModal": {
     "appearance": {
       "title": "Tu aspecto",
       "genderLabel": "Los personajes tendrán en cuenta el género que elijas durante la conversación.",
       "photoHint": "Añade una foto para verte en la primera ilustración."
     },
-    "practiceLanguage": "Idioma de práctica",
     "textLevelDescription": "Puedes cambiarlo durante la conversación",
     "userScenarioAmendment": "Preferencias para la escena",
     "defaultUserScenarioAmendmentHint": "Por ejemplo, dónde ocurre la acción y quién es tu interlocutor",
-    "start": "Empezar la conversación",
+    "start": "Empezar la conversación{language, select, en { en inglés} es { en español} fr { en francés} de { en alemán} it { en italiano} tr { en turco} ru { en ruso} other {}}",
     "conversationGoals": "Objetivos de la conversación",
     "trainedSkills": "Qué entrena",
     "mode": "Modo",

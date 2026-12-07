@@ -22,9 +22,6 @@ export function classifyError(message: string): string {
 	if (message.includes('no language code')) return errorMessage.video.subtitlesGenerationLanguageRequired.code
 	if (message.includes('no youtube_video_id')) return errorMessage.youtube.videoNotFound.code
 
-	// YouTube audio download errors (yt-dlp failures, etc.)
-	if (message.includes('yt-dlp') || message.includes('youtube')) return errorMessage.youtube.audioDownloadFailed.code
-
 	// FFmpeg / ffprobe processing errors
 	if (message.includes('ffmpeg') || message.includes('ffprobe')) return errorMessage.video.subtitlesGenerationFailed.code
 

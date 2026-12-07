@@ -1,11 +1,12 @@
+import { useTranslations } from 'next-intl'
 import MediaCardButton from '@/entities/mediaCard/MediaCard/MediaCardButton'
 import MediaCardLongVideo from '@/entities/mediaCard/MediaCardLongVideo/MediaCardLongVideo'
 import { videoConfig } from '@/entities/video/lib/videoConfig'
 import YouTubeVideosCenterWrapper from '@/entities/video/YouTubeVideosCenterWrapper/YouTubeVideosCenterWrapper'
-import ErrorMessage from '@/shared/ui/ErrorMessage/ErrorMessage'
 import InfiniteScrollTrigger from '@/shared/ui/InfiniteScrollTrigger/InfiniteScrollTrigger'
 import ItemsGrid from '@/shared/ui/media/ItemsGrid/ItemsGrid'
 import Spinner from '@/shared/ui/Spinner/Spinner'
+import StatusMessage from '@/shared/ui/StatusMessage/StatusMessage'
 
 export type YouTubeVideoCardData = {
 	id: number | string
@@ -29,6 +30,7 @@ type YouTubeVideosListProps = {
 }
 
 function YouTubeVideosList(props: YouTubeVideosListProps) {
+	const tStatus = useTranslations('statusMessages')
 	const { items, loading, loadingMore = false, hasMore = false, onLoadMore, error } = props
 
 	if (loading) {
@@ -42,7 +44,7 @@ function YouTubeVideosList(props: YouTubeVideosListProps) {
 	if (error) {
 		return (
 			<YouTubeVideosCenterWrapper>
-				<ErrorMessage text={error} />
+				<StatusMessage type='error' text={error} />
 			</YouTubeVideosCenterWrapper>
 		)
 	}
@@ -50,7 +52,7 @@ function YouTubeVideosList(props: YouTubeVideosListProps) {
 	if (items.length === 0) {
 		return (
 			<YouTubeVideosCenterWrapper>
-				<ErrorMessage text='Нет видео по заданным критериям' />
+				<StatusMessage type='error' text={tStatus('noMatchingVideos')} />
 			</YouTubeVideosCenterWrapper>
 		)
 	}

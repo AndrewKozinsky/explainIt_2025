@@ -3,8 +3,8 @@
 import { useQuery } from '@tanstack/react-query'
 import { useTranslations } from 'next-intl'
 import { aiDialogueQueries } from '@/entities/aiDialogue/AiDialogueQueryFacade'
-import ErrorMessage from '@/shared/ui/ErrorMessage/ErrorMessage'
 import LoadingMessage from '@/shared/ui/LoadingMessage/LoadingMessage'
+import StatusMessage from '@/shared/ui/StatusMessage/StatusMessage'
 import LoadedAiDialoguePage from './LoadedAiDialoguePage'
 
 type Props = {
@@ -16,7 +16,7 @@ export default function AiDialoguePage({ dialogueId }: Props) {
 	const { data: dialogue, error, isPending } = useQuery(aiDialogueQueries.getDialogue(Number(dialogueId)))
 
 	if (error) {
-		return <ErrorMessage text={error.message} />
+		return <StatusMessage type='error' text={error.message} />
 	}
 
 	if (isPending || !dialogue) {

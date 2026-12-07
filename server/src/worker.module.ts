@@ -29,6 +29,7 @@ import { UpdateVideoHandler } from 'features/video/UpdateVideo.command'
 import { CloudflareS3Module } from 'infrastructure/cloudflareS3/cloudflareS3.module'
 import { DeepgramSttModule } from 'infrastructure/deepgramStt/deepgramStt.module'
 import { DeepSeekModule } from 'infrastructure/deepSeek/deepSeek.module'
+import { FlashDataYouTubeDownloaderModule } from 'infrastructure/flashdataYouTubeDownloader/flashdataYouTubeDownloader.module'
 import { GoogleGeminiModule } from 'infrastructure/googleGemini/googleGemini.module'
 import { ImageGenerationProviderModule } from 'infrastructure/imageGenerationProviderAdapter/imageGenerationProvider.module'
 import { ImageProcessingService } from 'infrastructure/imageProcessing/imageProcessing.service'
@@ -42,7 +43,6 @@ import { buildBullmqConnection } from 'infrastructure/queues/bullmq.connection'
 import { QueueNames } from 'infrastructure/queues/queueNames'
 import { AiDialogueVisualNotificationsModule } from 'infrastructure/redis/aiDialogueVisualNotifications.module'
 import { SubtitlesModule } from 'infrastructure/subtitles/subtitles.module'
-import { YoutubeService } from 'infrastructure/youtube/youtube.service'
 import { ZaiModule } from 'infrastructure/zai/zai.module'
 
 /**
@@ -71,6 +71,7 @@ import { ZaiModule } from 'infrastructure/zai/zai.module'
 		LlmProviderModule,
 		ImageGenerationProviderModule,
 		CloudflareS3Module,
+		FlashDataYouTubeDownloaderModule,
 		AiDialogueVisualNotificationsModule,
 		DeepgramSttModule,
 		SubtitlesModule,
@@ -95,7 +96,6 @@ import { ZaiModule } from 'infrastructure/zai/zai.module'
 		SentenceRepository,
 		SubtitleSentenceInitRepository,
 		UpdateVideoHandler,
-		YoutubeService,
 		S3SubtitlesStrategy,
 		YoutubeSubtitlesStrategy,
 		SubtitlesGenerationProcessor,

@@ -1,21 +1,23 @@
 {
+  "readArticle": "Kelimeler ve ifadeler",
+  "openDialogue": "Başlat...",
   "loading": "Senaryolar yükleniyor…",
   "loadError": "Senaryolar yüklenemedi.",
   "retry": "Tekrar dene",
   "empty": "Henüz kullanılabilir senaryo yok.",
   "emptyScenarioName": "Başlıksız…",
   "creatingDialogue": "Sohbet oluşturuluyor",
+  "learningLanguage": "Öğrenilen dil",
   "startModal": {
     "appearance": {
       "title": "Görünümünüz",
       "genderLabel": "Karakterler sohbet sırasında seçtiğiniz cinsiyeti dikkate alır.",
       "photoHint": "Kendinizi ilk çizimde görmek için bir fotoğraf ekleyin."
     },
-    "practiceLanguage": "Pratik dili",
     "textLevelDescription": "Konuşma sırasında değiştirebilirsiniz",
     "userScenarioAmendment": "Sahne için istekler",
     "defaultUserScenarioAmendmentHint": "Örneğin, olayın nerede geçtiği ve kiminle konuştuğunuz",
-    "start": "Sohbeti başlat",
+    "start": "{language, select, en {İngilizce sohbeti} es {İspanyolca sohbeti} fr {Fransızca sohbeti} de {Almanca sohbeti} it {İtalyanca sohbeti} tr {Türkçe sohbeti} ru {Rusça sohbeti} other {Sohbeti}} başlat",
     "conversationGoals": "Konuşmanın hedefleri",
     "trainedSkills": "Neleri geliştirir",
     "mode": "Mod",

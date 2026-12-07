@@ -5,6 +5,7 @@ import { useQueryClient } from '@tanstack/react-query'
 import { useLocale } from 'next-intl'
 import { aiDialogueQueryKeys } from '@/entities/aiDialogue/AiDialogueQueryFacade'
 import { aiDialogueService } from '@/entities/aiDialogue/AiDialogueService'
+import { useAiDialogueLearningLanguage } from '@/entities/aiDialogueScenario/lib/useAiDialogueLearningLanguage'
 import { useRouter } from '@/i18n/routing'
 import { useUser } from '@/shared/api/auth/UserProvider'
 import { capturePosthogEvent } from '@/shared/posthog/posthogEvents'
@@ -23,6 +24,7 @@ export function useAiDialogueScenarioClick() {
 	const router = useRouter()
 	const user = useUser()
 	const locale = useLocale()
+	const { language: practiceLanguage } = useAiDialogueLearningLanguage()
 	const { notify } = useContext(NotificationContext)
 	const queryClient = useQueryClient()
 
@@ -70,7 +72,7 @@ export function useAiDialogueScenarioClick() {
 			try {
 				const result = await aiDialogueService.createDialogue({
 					scenarioId: selectedScenarioId,
-					sourceLanguageCode: options.sourceLanguageCode,
+					sourceLanguageCode: practiceLanguage,
 					cefrLevel: options.cefrLevel,
 					mode: options.mode,
 					illustrationStyleId: options.illustrationStyleId,
@@ -94,7 +96,7 @@ export function useAiDialogueScenarioClick() {
 						name: 'dialogue_started',
 						dialogue_id: result.data.id,
 						scenario_id: selectedScenarioId,
-						practice_language: options.sourceLanguageCode,
+						practice_language: practiceLanguage,
 						cefr_level: options.cefrLevel ?? null,
 						illustration_style_id: options.illustrationStyleId,
 						has_scenario_amendment: Boolean(options.userScenarioAmendment?.trim()),
@@ -110,7 +112,7 @@ export function useAiDialogueScenarioClick() {
 				setCreatingScenarioId(null)
 			}
 		},
-		[selectedScenarioId, user, locale, notify, queryClient, router],
+		[selectedScenarioId, user, locale, practiceLanguage, notify, queryClient, router],
 	)
 
 	const onLoginClick = useCallback(
@@ -130,6 +132,7 @@ export function useAiDialogueScenarioClick() {
 	)
 
 	return {
+		practiceLanguage,
 		onScenarioClick,
 		selectedScenarioId,
 		closeScenarioModal,

@@ -12,7 +12,6 @@
   },
   "text": "Sprechen und handeln Sie, wie Sie möchten. Die Figuren reagieren, die Ereignisse entwickeln sich. Ganz wie im echten Leben. Und Sie wollen unbedingt wissen, wie es weitergeht.",
   "button": "Handlung wählen",
-  "note": "Völlig kostenlos.",
   "caption": "Ihr {language} hilft Ihnen schon in der ersten Szene.",
   "captionLanguages": {
     "en": "Englisch",
@@ -25,32 +24,32 @@
   },
   "scenes": {
     "en": {
-      "place": "Café in London · Abend",
-      "alt": "Ein junger Mann mit Kaffee spricht mit einer Barista in einem gemütlichen Café"
+      "place": "Café in Bristol · regnerischer Abend",
+      "alt": "Eine Kundin im Regenmantel spricht mit einem Barista an der Theke"
     },
     "de": {
-      "place": "Weihnachtsmarkt in Nürnberg · Abend",
-      "alt": "Ein junger Mann kauft auf dem Weihnachtsmarkt Glühwein bei einer Verkäuferin"
+      "place": "Berliner U-Bahn",
+      "alt": "Ein Fahrgast fragt eine Mitarbeiterin der U-Bahn, wo er umsteigen muss"
     },
     "fr": {
       "place": "Seine-Ufer in Paris · Morgen",
-      "alt": "Ein junger Mann unterhält sich mit einem Bouquinisten am Seine-Ufer"
+      "alt": "Eine Kundin fragt einen Buchhändler am Seine-Ufer nach alten Postkarten"
     },
     "it": {
       "place": "Markt in Rom · Mittag",
-      "alt": "Eine Marktverkäuferin in Rom reicht einem jungen Mann eine Zitrone"
+      "alt": "Ein Kunde bittet eine Händlerin auf einem römischen Markt, Zitronen abzuwiegen"
     },
     "es": {
-      "place": "Patio in Sevilla · Sonnenuntergang",
-      "alt": "Die Wirtin einer Pension überreicht einem jungen Mann im Innenhof einen Schlüssel"
+      "place": "Schuhladen in Valencia · Nachmittag",
+      "alt": "Eine Kundin probiert Espadrilles an und bittet um eine Nummer größer"
     },
     "tr": {
-      "place": "Großer Basar in Istanbul · Tag",
-      "alt": "Ein Lampenhändler auf dem Basar bietet einem jungen Mann Tee an"
+      "place": "Blaue Moschee in Istanbul · Nachmittag",
+      "alt": "Eine Besucherin spricht mit einem Mitarbeiter am Eingang der Blauen Moschee"
     },
     "ru": {
       "place": "Zug Moskau — St. Petersburg · Nacht",
-      "alt": "Eine Mitreisende im Zugabteil stellt einem jungen Mann ein Glas Tee im Metallhalter hin"
+      "alt": "Eine Zugbegleiterin serviert einer Reisenden Tee in einem Glas mit Metallhalter"
     }
   }
 }

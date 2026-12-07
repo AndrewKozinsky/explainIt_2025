@@ -42,6 +42,9 @@
     "assessment": "Lorsque le contenu est suffisant, l’application évalue vos réponses et affiche le résultat. Si vous atteignez au moins le niveau minimum, vous recevrez une médaille pour ce scénario précis.",
     "recommendations": "Après l’évaluation, vous recevrez des recommandations pour améliorer vos compétences et démontrer un niveau plus élevé la prochaine fois. Vous recevrez ces recommandations que vous réussissiez l’examen ou non."
   },
+  "practiceArticle": {
+    "title": "Phrases pour ce dialogue"
+  },
   "conversationGoals": {
     "title": "Objectifs de la conversation",
     "beYourself": "Le plus simple est de rester vous-même et de répondre comme vous le feriez normalement, sans vous inventer une autre identité.",

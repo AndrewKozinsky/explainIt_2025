@@ -1,5 +1,6 @@
 'use client'
 
+import { useState } from 'react'
 import { useTranslations } from 'next-intl'
 import DetailsBlock from '@/entities/detailsBlock/ui/base/DetailsBlock/DetailsBlock'
 import MediaDialogContent from '@/entities/detailsBlock/ui/mediaSpecific/MediaDialogContent/MediaDialogContent'
@@ -9,8 +10,8 @@ import { useMediaTranslations } from '@/entities/media/model/useMediaTranslation
 import { MediaStoreProvider } from '@/entities/media/store/MediaStoreContext'
 import MediaRoot from '@/entities/media/ui/MediaRoot/MediaRoot'
 import VideoControls from '@/entities/videoControls/VideoControls/VideoControls'
-import ErrorMessage from '@/shared/ui/ErrorMessage/ErrorMessage'
 import SeparatedStack from '@/shared/ui/SeparatedStack/SeparatedStack'
+import StatusMessage from '@/shared/ui/StatusMessage/StatusMessage'
 import ViewportSyncedHeight from '@/shared/ui/ViewportSyncedHeight/ViewportSyncedHeight'
 import { pageUrls } from '@/shared/utils/pageUrls'
 import RecommendedVideos from '@/widgets/video/RecommendedVideos/RecommendedVideos'
@@ -21,13 +22,13 @@ import { useVideoControls } from './fn/useVideoControls'
 import { useVideoData } from './fn/useVideoData'
 import VideoClientWrapper from './VideoClientWrapper'
 
-const { useMediaStore } = setupDeps()
-
 type VideoRootProps = {
 	videoId: string
 }
 
 function VideoPage(props: VideoRootProps) {
+	const [{ useMediaStore }] = useState(setupDeps)
+	const tMedia = useTranslations('mediaUi')
 	const { videoId } = props
 	const t = useTranslations('pageUrls')
 
@@ -49,7 +50,7 @@ function VideoPage(props: VideoRootProps) {
 	const videoControls = useVideoControls()
 
 	if (error) {
-		return <ErrorMessage text={error} />
+		return <StatusMessage type='error' text={error} />
 	}
 
 	if (!video) {
@@ -84,20 +85,20 @@ function VideoPage(props: VideoRootProps) {
 								tabs={[
 									{
 										id: 'dictionary',
-										label: 'Словарь',
-										ariaLabel: 'Словарь',
+										label: tMedia('dictionary'),
+										ariaLabel: tMedia('dictionary'),
 										content: <MediaDictionaryContent />,
 									},
 									{
 										id: 'words',
-										label: 'Фразы',
-										ariaLabel: 'Фразы',
+										label: tMedia('phrases'),
+										ariaLabel: tMedia('phrases'),
 										content: <MediaPhrasesContent />,
 									},
 									{
 										id: 'ai_dialog',
-										label: 'Диалог',
-										ariaLabel: 'Диалог',
+										label: tMedia('dialogue'),
+										ariaLabel: tMedia('dialogue'),
 										content: <MediaDialogContent />,
 									},
 								]}

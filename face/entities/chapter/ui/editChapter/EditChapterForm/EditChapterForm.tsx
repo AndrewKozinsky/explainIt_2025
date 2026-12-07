@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react'
 import { yupResolver } from '@hookform/resolvers/yup'
+import { useTranslations } from 'next-intl'
 import { useForm } from 'react-hook-form'
 import * as yup from 'yup'
 import { chaptersService } from '@/entities/chapter/ChaptersService'
@@ -25,6 +26,7 @@ type EditChapterFormProps = {
 }
 
 export default function EditChapterForm(props: EditChapterFormProps) {
+	const tMedia = useTranslations('mediaUi')
 	const { chapterLite, bookId, onChapterUpdated, onChapterDeleted } = props
 
 	const [formStatus, setFormStatus] = useState<FormStatus>('idle')
@@ -99,7 +101,7 @@ export default function EditChapterForm(props: EditChapterFormProps) {
 		return (
 			<MediaFormSurface leftBottomButtons={[]} rightBottomButtons={[]}>
 				<FormFieldsWrapper gap='big'>
-					<div>Загрузка главы...</div>
+					<div>{tMedia('loadingChapter')}</div>
 				</FormFieldsWrapper>
 			</MediaFormSurface>
 		)
@@ -124,7 +126,7 @@ export default function EditChapterForm(props: EditChapterFormProps) {
 						loading={formStatus === 'submitting'}
 						key='save'
 					>
-						Сохранить
+						{tMedia('save')}
 					</Button>,
 					<ReadChapterButton
 						key='reading'
@@ -137,7 +139,7 @@ export default function EditChapterForm(props: EditChapterFormProps) {
 				<FormFieldsWrapper gap='big'>
 					<TextInput
 						block
-						label='Номер'
+						label={tMedia('number')}
 						error={errors.name?.message}
 						inputProps={{
 							...register('name'),
@@ -147,7 +149,7 @@ export default function EditChapterForm(props: EditChapterFormProps) {
 					/>
 					<TextInput
 						block
-						label='Заголовок'
+						label={tMedia('title')}
 						error={errors.header?.message}
 						inputProps={{
 							...register('header'),
@@ -157,7 +159,7 @@ export default function EditChapterForm(props: EditChapterFormProps) {
 					/>
 					<TextInput
 						block
-						label='Текст'
+						label={tMedia('text')}
 						error={errors.content?.message}
 						textareaProps={{
 							...register('content'),

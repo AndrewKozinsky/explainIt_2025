@@ -1,0 +1,13 @@
+{
+	"noMatchingVideos": "No hay vídeos que coincidan con los criterios seleccionados",
+	"bookNotFound": "Libro no encontrado",
+	"chapterNotFound": "Capítulo no encontrado",
+	"videoNotFound": "Vídeo no encontrado",
+	"chapterTranslationsLost": "Al actualizar el texto del capítulo se perderán todas las traducciones.",
+	"subtitlesQueued": "Los subtítulos se han añadido a la cola de generación.",
+	"subtitlesNotStarted": "La generación de subtítulos aún no ha comenzado.",
+	"subtitlesError": "Error al generar los subtítulos",
+	"subtitlesPreparing": "Preparando subtítulos",
+	"subtitlesAutomatically": "Aparecerán automáticamente. Puedes empezar a ver el vídeo sin ellos o ir a otra página.",
+	"confirmationCodeInvalid": "El código de confirmación no se encontró o ha caducado."
+}

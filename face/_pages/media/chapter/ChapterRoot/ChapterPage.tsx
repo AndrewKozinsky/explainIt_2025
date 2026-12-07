@@ -10,7 +10,7 @@ import { MediaStoreProvider } from '@/entities/media/store/MediaStoreContext'
 import MediaNavigation from '@/entities/media/ui/MediaNavigation/MediaNavigation'
 import MediaRoot from '@/entities/media/ui/MediaRoot/MediaRoot'
 import Sentences from '@/entities/sentencesAndSubtitles/ui/Sentences/Sentences'
-import ErrorMessage from '@/shared/ui/ErrorMessage/ErrorMessage'
+import StatusMessage from '@/shared/ui/StatusMessage/StatusMessage'
 import ViewportSyncedHeight from '@/shared/ui/ViewportSyncedHeight/ViewportSyncedHeight'
 import { pageUrls } from '@/shared/utils/pageUrls'
 import { getChapterBreadCrumbsConfig } from './fn/getChapterBreadCrumbsItems'
@@ -27,8 +27,10 @@ type ChapterRootProps = {
 }
 
 function ChapterPage(props: ChapterRootProps) {
+	const tMedia = useTranslations('mediaUi')
 	const { chapterId, bookId } = props
 	const t = useTranslations('pageUrls')
+	const tStatus = useTranslations('statusMessages')
 
 	const { book, chapter, loading, bookError, chapterError } = useChapterData(Number(bookId), Number(chapterId))
 
@@ -49,19 +51,19 @@ function ChapterPage(props: ChapterRootProps) {
 	}
 
 	if (bookError) {
-		return <ErrorMessage text={bookError} />
+		return <StatusMessage type='error' text={bookError} />
 	}
 
 	if (!book) {
-		return <ErrorMessage text='Книга не найдена' />
+		return <StatusMessage type='error' text={tStatus('bookNotFound')} />
 	}
 
 	if (chapterError) {
-		return <ErrorMessage text={chapterError} />
+		return <StatusMessage type='error' text={chapterError} />
 	}
 
 	if (!chapter) {
-		return <ErrorMessage text='Глава не найдена' />
+		return <StatusMessage type='error' text={tStatus('chapterNotFound')} />
 	}
 
 	const { header, subHeader } = getHeaderAndSubHeader(chapter)
@@ -93,11 +95,16 @@ function ChapterPage(props: ChapterRootProps) {
 							tabs={[
 								{
 									id: 'dictionary',
-									label: 'Словарь',
-									ariaLabel: 'Словарь',
+									label: tMedia('dictionary'),
+									ariaLabel: tMedia('dictionary'),
 									content: <MediaDictionaryContent />,
 								},
-								{ id: 'words', label: 'Фразы', ariaLabel: 'Фразы', content: <MediaPhrasesContent /> },
+								{
+									id: 'words',
+									label: tMedia('phrases'),
+									ariaLabel: tMedia('phrases'),
+									content: <MediaPhrasesContent />,
+								},
 							]}
 						/>
 					</ViewportSyncedHeight>

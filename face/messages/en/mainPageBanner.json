@@ -12,7 +12,6 @@
   },
   "text": "Speak and act however you like. Characters react, events unfold. Just like in real life. And you can't wait to see what happens next.",
   "button": "Choose a storyline",
-  "note": "Completely free.",
   "caption": "Your {language} will come in handy from the very first scene.",
   "captionLanguages": {
     "en": "English",
@@ -25,32 +24,32 @@
   },
   "scenes": {
     "en": {
-      "place": "Café in London · evening",
-      "alt": "A young man with a coffee talks to a barista in a cozy café"
+      "place": "Café in Bristol · rainy evening",
+      "alt": "A customer in a raincoat talks to a barista at the café counter"
     },
     "de": {
-      "place": "Christmas market in Nuremberg · evening",
-      "alt": "A young man buys mulled wine from a vendor at a Christmas market"
+      "place": "Berlin U-Bahn",
+      "alt": "A passenger asks a station employee where to change trains"
     },
     "fr": {
       "place": "Banks of the Seine in Paris · morning",
-      "alt": "A young man talks to a bookseller on the banks of the Seine"
+      "alt": "A customer asks a bookseller on the banks of the Seine about old postcards"
     },
     "it": {
       "place": "Market in Rome · noon",
-      "alt": "A vendor at a Roman market hands a young man a lemon"
+      "alt": "A customer asks a vendor at a Roman market to weigh some lemons"
     },
     "es": {
-      "place": "Patio in Seville · sunset",
-      "alt": "A guesthouse owner hands a young man a key in an inner courtyard"
+      "place": "Shoe shop in Valencia · afternoon",
+      "alt": "A customer tries on espadrilles and asks for a pair one size up"
     },
     "tr": {
-      "place": "Grand Bazaar in Istanbul · day",
-      "alt": "A lamp seller at the bazaar offers a young man tea"
+      "place": "Blue Mosque in Istanbul · afternoon",
+      "alt": "A visitor talks to a staff member at the entrance to the Blue Mosque"
     },
     "ru": {
       "place": "Moscow — St. Petersburg train · night",
-      "alt": "A fellow passenger in a train compartment puts a glass of tea in a metal holder in front of a young man"
+      "alt": "A train attendant serves a passenger tea in a glass with a metal holder"
     }
   }
 }

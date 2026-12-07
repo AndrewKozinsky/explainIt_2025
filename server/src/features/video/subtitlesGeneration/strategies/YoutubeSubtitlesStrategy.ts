@@ -2,11 +2,19 @@ import { mkdir, rm, stat } from 'fs/promises'
 import { join } from 'path'
 import { Injectable, Logger } from '@nestjs/common'
 import { CommandBus } from '@nestjs/cqrs'
-import { Job } from 'bullmq'
+import { DelayedError, Job, UnrecoverableError } from 'bullmq'
 import { VideoRepository } from 'repo/video/video.repository'
 import { Language } from 'utils/languages'
 import { UpdateVideoCommand } from 'features/video/UpdateVideo.command'
 import { DeepgramSttService } from 'infrastructure/deepgramStt/deepgramStt.service'
+import { CustomError } from 'infrastructure/exceptions/customErrors'
+import { errorMessage } from 'infrastructure/exceptions/errorMessage'
+import { ErrorStatusCode } from 'infrastructure/exceptions/errorStatusCode'
+import {
+	FlashDataYouTubeDownloaderHttpError,
+	FlashDataYouTubeDownloaderService,
+} from 'infrastructure/flashdataYouTubeDownloader/flashdataYouTubeDownloader.service'
+import { FlashDataYouTubeDownloaderStorageService } from 'infrastructure/flashdataYouTubeDownloader/flashdataYouTubeDownloaderStorage.service'
 import { LlmAdapterService } from 'infrastructure/llmProviderAdapter/LlmAdapter.service'
 import { MainConfigService } from 'infrastructure/mainConfig/mainConfig.service'
 import {
@@ -14,7 +22,6 @@ import {
 	SubtitlesGenerationJobResult,
 } from 'infrastructure/queues/subtitlesGeneration.types'
 import { SubtitlesService } from 'infrastructure/subtitles/SubtitlesService'
-import { YoutubeService } from 'infrastructure/youtube/youtube.service'
 import { SubtitlesStatus } from 'prisma/generated/client'
 import { analyzeVideoMetadata } from '../shared/analyzeVideoMetadata'
 import { extractMonoWav16k, probeDurationSec } from '../shared/ffmpeg.utils'
@@ -24,10 +31,16 @@ import { saveStreamToFile } from '../utils/saveStreamToFile'
 // ─── Types ────────────────────────────────────────────────────────────────────
 
 type YoutubeVideoState = {
-	userId: number | null
 	youtubeVideoId: string
 	languageCode: Language
+	status: SubtitlesStatus
 }
+
+type YoutubeSubtitlesJob = Job<SubtitlesGenerationJobData, SubtitlesGenerationJobResult>
+
+const flashDataPollIntervalMs = 5_000
+const flashDataRetryIntervalMs = 30_000
+const flashDataDownloadTimeoutMs = 30 * 60_000
 
 /**
  * YouTube subtitles generation flow:
@@ -43,7 +56,8 @@ export class YoutubeSubtitlesStrategy {
 
 	constructor(
 		private readonly videoRepository: VideoRepository,
-		private readonly youtubeService: YoutubeService,
+		private readonly downloader: FlashDataYouTubeDownloaderService,
+		private readonly downloadStorage: FlashDataYouTubeDownloaderStorageService,
 		private readonly deepgramSttService: DeepgramSttService,
 		private readonly subtitlesService: SubtitlesService,
 		private readonly mainConfig: MainConfigService,
@@ -51,39 +65,61 @@ export class YoutubeSubtitlesStrategy {
 		private readonly llmAdapter: LlmAdapterService,
 	) {}
 
-	async process(
-		job: Job<SubtitlesGenerationJobData, SubtitlesGenerationJobResult>,
-	): Promise<SubtitlesGenerationJobResult> {
+	async process(job: YoutubeSubtitlesJob, token?: string): Promise<SubtitlesGenerationJobResult> {
 		const { videoId } = job.data
-		// Скорее всего эту проверку нужно удалить
+		const downloadId = job.id
+		if (!downloadId) throw new UnrecoverableError('YouTube subtitles job requires an ID')
+
 		let videoExists = false
+		let deferred = false
+		let checkingDownload = false
+		let srt: string
 
 		try {
 			const state = await this.validateYoutubeVideoState(videoId)
 			videoExists = true
+			if (state.status === SubtitlesStatus.done) return { videoId, status: 'done' }
+			if (state.status !== SubtitlesStatus.processing) {
+				await this.videoRepository.setSubtitlesStatus(videoId, SubtitlesStatus.processing, { errorCode: null })
+			}
 
-			await this.videoRepository.setSubtitlesStatus(videoId, SubtitlesStatus.processing, {
-				errorCode: null,
-			})
-
-			const srt = await this.transcribeViaDeepgram(videoId, state, job.id)
+			checkingDownload = true
+			await this.waitForFlashDataAudio(job, downloadId, state.youtubeVideoId, token)
+			checkingDownload = false
+			srt = await this.transcribeViaDeepgram(videoId, state, downloadId)
 			await this.saveVideoSubtitles(videoId, srt)
-			await this.analyzeAndSaveMetadata(videoId, srt)
-
-			this.logger.log(`Finished YouTube subtitles job ${job.id} for video ${videoId}`)
-			return { videoId, status: 'done' }
 		} catch (err) {
+			if (err instanceof DelayedError) {
+				deferred = true
+				throw err
+			}
+
 			const message = err instanceof Error ? err.message : String(err)
-			const errorCode = classifyError(message)
-			this.logger.error(`YouTube subtitles job ${job.id} for video ${videoId} failed: ${message}`, err)
+			const errorCode = checkingDownload
+				? errorMessage.youtube.audioDownloadFailed.code
+				: err instanceof CustomError
+					? err.errorMessage.code
+					: classifyError(message)
+			this.logger.error(`YouTube subtitles job ${downloadId} for video ${videoId} failed: ${message}`, err)
 
 			if (videoExists) {
-				await this.videoRepository.setSubtitlesStatus(videoId, SubtitlesStatus.failed, {
-					errorCode,
+				await this.videoRepository.setSubtitlesStatus(videoId, SubtitlesStatus.failed, { errorCode })
+			}
+			// A terminal attempt releases the audio, so an automatic retry cannot reuse it.
+			if (job.data.flashdataAudio) throw new UnrecoverableError(message)
+			throw err
+		} finally {
+			if (!deferred && job.data.flashdataAudio) {
+				await this.downloadStorage.deleteFiles(downloadId).catch((error: unknown) => {
+					const message = error instanceof Error ? error.message : String(error)
+					this.logger.warn(`Could not delete FlashData files for job ${downloadId}: ${message}`)
 				})
 			}
-			throw err
 		}
+
+		await this.analyzeAndSaveMetadata(videoId, srt)
+		this.logger.log(`Finished YouTube subtitles job ${downloadId} for video ${videoId}`)
+		return { videoId, status: 'done' }
 	}
 
 	// ─── Step 0: State validation ────────────────────────────────────────────
@@ -96,10 +132,78 @@ export class YoutubeSubtitlesStrategy {
 		if (!state.languageCode) throw new Error('Video has no language code')
 
 		return {
-			userId: state.userId ?? null,
 			youtubeVideoId: state.youtubeVideoId,
 			languageCode: state.languageCode as Language,
+			status: state.status,
 		}
+	}
+
+	private async waitForFlashDataAudio(
+		job: YoutubeSubtitlesJob,
+		downloadId: string,
+		youtubeVideoId: string,
+		token?: string,
+	): Promise<void> {
+		const download = job.data.flashdataAudio
+		const startedAt = download?.startedAt ?? Date.now()
+		if (Date.now() - startedAt >= flashDataDownloadTimeoutMs) {
+			throw new Error('FlashData audio download timed out')
+		}
+		if (download?.phase === 'submitting') {
+			throw new Error(
+				'FlashData audio submission may have succeeded. Check the FlashData job history before retrying.',
+			)
+		}
+		if (download?.phase !== 'submitted') {
+			// Persist before the POST so a stalled worker cannot submit a second billable download.
+			await job.updateData({ ...job.data, flashdataAudio: { phase: 'submitting', startedAt } })
+			let flashDataJobId: string
+			try {
+				flashDataJobId = await this.downloader.startAudioDownload(youtubeVideoId, downloadId)
+			} catch (err) {
+				if (!(err instanceof FlashDataYouTubeDownloaderHttpError) || err.statusCode !== 429) throw err
+				await job.updateData({ ...job.data, flashdataAudio: { phase: 'readyToSubmit', startedAt } })
+				return this.deferFlashDataPoll(job, startedAt, err.retryAfterMs ?? flashDataRetryIntervalMs, token)
+			}
+			await job.updateData({
+				...job.data,
+				flashdataAudio: { phase: 'submitted', startedAt, jobId: flashDataJobId },
+			})
+			return this.deferFlashDataPoll(job, startedAt, flashDataPollIntervalMs, token)
+		}
+
+		let status
+		try {
+			status = await this.downloader.getDownloadStatus(download.jobId)
+		} catch (err) {
+			if (
+				err instanceof FlashDataYouTubeDownloaderHttpError &&
+				(err.statusCode === undefined ||
+					err.statusCode === 429 ||
+					err.statusCode >= 500 ||
+					(err.operation === 'result' && err.statusCode === 409))
+			) {
+				return this.deferFlashDataPoll(job, startedAt, err.retryAfterMs ?? flashDataRetryIntervalMs, token)
+			}
+			throw err
+		}
+		if (status.status === 'pending' || status.status === 'processing') {
+			return this.deferFlashDataPoll(job, startedAt, status.retryAfterMs ?? flashDataPollIntervalMs, token)
+		}
+		if (status.status !== 'completed' || status.file.format !== 'm4a') {
+			throw new Error(`FlashData job ${download.jobId} did not deliver YouTube audio`)
+		}
+	}
+
+	private async deferFlashDataPoll(
+		job: YoutubeSubtitlesJob,
+		startedAt: number,
+		delayMs: number,
+		token?: string,
+	): Promise<never> {
+		const nextPollAt = Math.min(Date.now() + Math.max(1_000, delayMs), startedAt + flashDataDownloadTimeoutMs)
+		await job.moveToDelayed(nextPollAt, token)
+		throw new DelayedError()
 	}
 
 	// ─── Step 1: Deepgram transcription ─── ──────────────────────────────────
@@ -108,11 +212,7 @@ export class YoutubeSubtitlesStrategy {
 	 * Download YouTube audio, transcribe via Deepgram, and convert utterances to SRT.
 	 * Tmp artifacts are cleaned up on both success and failure.
 	 */
-	private async transcribeViaDeepgram(
-		videoId: number,
-		state: YoutubeVideoState,
-		jobId: string | undefined,
-	): Promise<string> {
+	private async transcribeViaDeepgram(videoId: number, state: YoutubeVideoState, jobId: string): Promise<string> {
 		const { tmpDir } = this.mainConfig.get().generateSubtitles
 		const jobTmpDir = join(tmpDir, `video-youtube-${videoId}-${jobId}`)
 
@@ -120,7 +220,7 @@ export class YoutubeSubtitlesStrategy {
 			await mkdir(jobTmpDir, { recursive: true })
 			const audioPath = join(jobTmpDir, 'audio.wav')
 
-			await this.downloadAndConvertAudio(state.youtubeVideoId, jobTmpDir, jobId)
+			await this.downloadAndConvertAudio(jobTmpDir, jobId)
 
 			this.logger.log(`Job ${jobId}: sending audio to Deepgram`)
 			const result = await this.deepgramSttService.transcribe({
@@ -152,18 +252,20 @@ export class YoutubeSubtitlesStrategy {
 	 * Download YouTube audio stream, save to disk, validate, and convert to
 	 * mono 16kHz WAV. Validates both the raw audio and the converted WAV.
 	 */
-	private async downloadAndConvertAudio(
-		youtubeVideoId: string,
-		tmpDir: string,
-		jobId: string | undefined,
-	): Promise<void> {
-		const rawAudioPath = join(tmpDir, 'raw_audio.bin')
+	private async downloadAndConvertAudio(tmpDir: string, jobId: string): Promise<void> {
+		const rawAudioPath = join(tmpDir, 'raw_audio.m4a')
 		const audioPath = join(tmpDir, 'audio.wav')
 
 		// Download
 		this.logger.log(`Job ${jobId}: downloading YouTube audio`)
-		const audioStream = await this.youtubeService.downloadAudio(youtubeVideoId)
-		await saveStreamToFile(audioStream, rawAudioPath)
+		try {
+			const audioStream = await this.downloadStorage.openFile(jobId, 'm4a')
+			await saveStreamToFile(audioStream, rawAudioPath)
+		} catch (err) {
+			const message = err instanceof Error ? err.message : String(err)
+			this.logger.error(`Failed to read FlashData audio for job ${jobId}: ${message}`)
+			throw new CustomError(errorMessage.youtube.audioDownloadFailed, ErrorStatusCode.InternalServerError_500)
+		}
 
 		// Validate raw audio
 		const rawStat = await stat(rawAudioPath)

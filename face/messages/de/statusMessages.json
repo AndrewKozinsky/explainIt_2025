@@ -1,0 +1,13 @@
+{
+	"noMatchingVideos": "Keine Videos entsprechen den ausgewählten Kriterien",
+	"bookNotFound": "Buch nicht gefunden",
+	"chapterNotFound": "Kapitel nicht gefunden",
+	"videoNotFound": "Video nicht gefunden",
+	"chapterTranslationsLost": "Beim Aktualisieren des Kapiteltexts gehen alle Übersetzungen verloren.",
+	"subtitlesQueued": "Die Untertitel wurden zur Generierung in die Warteschlange gestellt.",
+	"subtitlesNotStarted": "Die Untertitelgenerierung wurde noch nicht gestartet.",
+	"subtitlesError": "Fehler bei der Untertitelgenerierung",
+	"subtitlesPreparing": "Untertitel werden vorbereitet",
+	"subtitlesAutomatically": "Sie erscheinen automatisch. Du kannst ohne sie mit dem Ansehen beginnen oder zu einer anderen Seite wechseln.",
+	"confirmationCodeInvalid": "Der Bestätigungscode wurde nicht gefunden oder ist abgelaufen."
+}

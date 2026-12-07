@@ -1,0 +1,13 @@
+{
+	"noMatchingVideos": "Aucune vidéo ne correspond aux critères sélectionnés",
+	"bookNotFound": "Livre introuvable",
+	"chapterNotFound": "Chapitre introuvable",
+	"videoNotFound": "Vidéo introuvable",
+	"chapterTranslationsLost": "La mise à jour du texte du chapitre entraînera la perte de toutes les traductions.",
+	"subtitlesQueued": "Les sous-titres ont été ajoutés à la file de génération.",
+	"subtitlesNotStarted": "La génération des sous-titres n’a pas encore commencé.",
+	"subtitlesError": "Erreur lors de la génération des sous-titres",
+	"subtitlesPreparing": "Préparation des sous-titres",
+	"subtitlesAutomatically": "Ils apparaîtront automatiquement. Vous pouvez commencer à regarder sans eux ou accéder à une autre page.",
+	"confirmationCodeInvalid": "Le code de confirmation est introuvable ou a expiré."
+}

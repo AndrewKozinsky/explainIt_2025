@@ -1,4 +1,4 @@
-import ErrorMessage from '@/shared/ui/ErrorMessage/ErrorMessage'
+import StatusMessage from '@/shared/ui/StatusMessage/StatusMessage'
 import StyledMarkdown from '@/shared/ui/StyledMarkdown/StyledMarkdown'
 
 type UserMessageProps = {
@@ -13,7 +13,7 @@ export function AssistantMessage(props: UserMessageProps) {
 	return (
 		<div className='chat-message__assistance'>
 			<StyledMarkdown content={content} />
-			{errorMessage && <ErrorMessage text={errorMessage} />}
+			{errorMessage && <StatusMessage type='error' text={errorMessage} />}
 			{isStreaming && <span className='chat-message__cursor' aria-hidden />}
 		</div>
 	)

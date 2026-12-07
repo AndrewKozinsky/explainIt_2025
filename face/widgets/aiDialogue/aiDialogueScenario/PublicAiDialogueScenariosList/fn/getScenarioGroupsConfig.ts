@@ -14,6 +14,7 @@ export function getScenarioGroupsConfig(groups: AiDialogueScenarioGroupModel[], 
 		description: group.description,
 		scenarios: group.scenarios.map((scenario) => ({
 			id: scenario.id,
+			slug: scenario.slug,
 			title: scenario.title || fallbackTexts.emptyScenarioName,
 			description: scenario.description,
 			userScenarioAmendmentHint:

@@ -1,4 +1,5 @@
 import { forwardRef, KeyboardEvent, useImperativeHandle, useRef } from 'react'
+import { useTranslations } from 'next-intl'
 import { useUser } from '@/shared/api/auth/UserProvider'
 import { handleEnterToSend } from '../ChatInput/fn/handleEnterToSend'
 import { applyCaret, computeInsertAtCaret } from '../ChatInput/fn/insertAtCaret'
@@ -16,6 +17,7 @@ type PromptTextareaProps = {
 }
 
 const PromptTextarea = forwardRef<PromptTextareaHandle, PromptTextareaProps>(function PromptTextarea(props, ref) {
+	const tMedia = useTranslations('mediaUi')
 	const { onSend } = props
 
 	const prompt = useSentenceChatStore((s) => s.prompt)
@@ -70,7 +72,7 @@ const PromptTextarea = forwardRef<PromptTextareaHandle, PromptTextareaProps>(fun
 			onKeyDown={handleKeyDown}
 			onFocus={() => setIsTextAreaFocused(true)}
 			onBlur={() => setIsTextAreaFocused(false)}
-			placeholder='Любой вопрос про предложение: грамматика, смысл, похожие конструкции…'
+			placeholder={tMedia('chatPlaceholder')}
 			rows={2}
 			disabled={!hasBalance}
 		/>

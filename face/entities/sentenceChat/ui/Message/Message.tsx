@@ -1,3 +1,4 @@
+import { useTranslations } from 'next-intl'
 import { ChatUiMessage } from '../types/sseTypes'
 import AssistantMessage from './AssistantMessage'
 import GenerationIsCancelled from './GenerationIsCancelled'
@@ -9,6 +10,7 @@ type MessageProps = {
 }
 
 function Message(props: MessageProps) {
+	const tMedia = useTranslations('mediaUi')
 	const { message } = props
 
 	const isUser = message.role === 'user'
@@ -27,7 +29,7 @@ function Message(props: MessageProps) {
 	}
 
 	if (!message.content && isStreaming) {
-		return <span className='chat-message__cursor' aria-label='Ассистент печатает' />
+		return <span className='chat-message__cursor' aria-label={tMedia('assistantTyping')} />
 	}
 
 	return <AssistantMessage content={message.content} errorMessage={message.errorMessage} isStreaming={isStreaming} />

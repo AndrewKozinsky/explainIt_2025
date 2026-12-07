@@ -1,26 +1,27 @@
 import { getTranslations } from 'next-intl/server'
 import { videosService } from '@/entities/video/VideosService'
-import ErrorMessage from '@/shared/ui/ErrorMessage/ErrorMessage'
 import MediaPageContentWrapper from '@/shared/ui/media/MediaPageContentWrapper/MediaPageContentWrapper'
 import { BreadCrumbs } from '@/shared/ui/pageRelated/BreadCrumbs/BreadCrumbs'
+import StatusMessage from '@/shared/ui/StatusMessage/StatusMessage'
 import { pageUrls } from '@/shared/utils/pageUrls'
 import PrivateVideo from '@/widgets/privateVideo/PrivateVideo/PrivateVideo'
 import { getHeaderAndSubHeader } from './fn/getHeaderAndSubHeader'
 
-type Props = {
+type VideoDetailsPageProps = {
 	videoId: number | string
 }
 
-export default async function VideoDetailsPage({ videoId }: Props) {
+export default async function VideoDetailsPage({ videoId }: VideoDetailsPageProps) {
 	const t = await getTranslations('pageUrls')
+	const tStatus = await getTranslations('statusMessages')
 	const { error, data: video } = await videosService.getVideo(videoId)
 
 	if (error) {
-		return <ErrorMessage text={error} />
+		return <StatusMessage type='error' text={error} />
 	}
 
 	if (!video) {
-		return <ErrorMessage text='Видео не найдено' />
+		return <StatusMessage type='error' text={tStatus('videoNotFound')} />
 	}
 
 	const { header } = getHeaderAndSubHeader(video)

@@ -15,6 +15,7 @@ export default function StartDialogueAppearance({ disabled }: Props) {
 function AppearanceForUser({ disabled, hasUploadedPhoto }: Props & { hasUploadedPhoto: boolean }) {
 	const t = useTranslations('aiDialogueScenariosList.startModal.appearance')
 	const titleId = useId()
+
 	// Reevaluate on the next opening so a successful upload stays visible in the current modal.
 	const [showAppearance] = useState(() => !hasUploadedPhoto)
 	if (!showAppearance) return null

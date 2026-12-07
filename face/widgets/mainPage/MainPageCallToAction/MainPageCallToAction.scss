@@ -157,24 +157,9 @@ $collapsed-padding-block: 1rem;
 	}
 }
 
-.call-to-action__link-texts {
-	display: flex;
-	flex-direction: column;
-}
-
 .call-to-action__link-text {
 	font-size: 1.8rem;
 	line-height: 2.4rem;
-}
-
-.call-to-action__link-note {
-	font-size: 1.4rem;
-	line-height: 2rem;
-	opacity: 0.7;
-
-	.call-to-action__card:not(.call-to-action__card--expanded) & {
-		opacity: 0;
-	}
 }
 
 // При наведении на кнопку стрелка плавно отъезжает вправо, при уводе возвращается
@@ -216,8 +201,7 @@ $collapsed-padding-block: 1rem;
 		line-height $duration ease;
 	}
 
-	.call-to-action__text,
-	.call-to-action__link-note {
+	.call-to-action__text {
 		transition: opacity $duration ease;
 	}
 }

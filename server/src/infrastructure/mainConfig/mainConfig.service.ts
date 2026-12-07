@@ -155,7 +155,6 @@ export class MainConfigService {
 			oauth: {
 				github: {
 					clientId: enVariables.oauth.github.clientId,
-					redirectUrl: enVariables.oauth.github.redirectUrl,
 					clientSecret: enVariables.oauth.github.clientSecret,
 				},
 				google: {
@@ -220,6 +219,10 @@ export class MainConfigService {
 			youTube: {
 				apiKey: enVariables.youTube.apiKey,
 			},
+			flashdataYouTubeDownloader: {
+				apiKey: enVariables.flashdataApiKey,
+				storage: enVariables.flashdataStorage,
+			},
 			// Продуктовая аналитика. Токен публичный; null — PostHog не настроен
 			posthog: {
 				projectToken: enVariables.posthog.projectToken,
@@ -273,7 +276,6 @@ export class MainConfigService {
 			oauth: {
 				github: {
 					clientId: this.configService.get<string>('NEXT_PUBLIC_OAUTH_GITHUB_CLIENT_ID'),
-					redirectUrl: this.configService.get<string>('NEXT_PUBLIC_OAUTH_GITHUB_REDIRECT_URL'),
 					clientSecret: this.configService.get<string>('OAUTH_GITHUB_CLIENT_SECRET'),
 				},
 				google: {
@@ -322,6 +324,14 @@ export class MainConfigService {
 			},
 			youTube: {
 				apiKey: this.configService.get<string>('YOUTUBE_API_KEY') as string,
+			},
+			flashdataApiKey: this.configService.get<string>('FLASHDATA_API_KEY')?.trim() ?? '',
+			flashdataStorage: {
+				bucketName: this.configService.get<string>('FLASHDATA_STORAGE_BUCKET')?.trim(),
+				endpointUrl: this.configService.get<string>('FLASHDATA_STORAGE_ENDPOINT')?.trim(),
+				region: this.configService.get<string>('FLASHDATA_STORAGE_REGION')?.trim() || 'auto',
+				accessKeyId: this.configService.get<string>('FLASHDATA_STORAGE_ACCESS_KEY_ID')?.trim(),
+				secretAccessKey: this.configService.get<string>('FLASHDATA_STORAGE_SECRET_ACCESS_KEY')?.trim(),
 			},
 		}
 	}

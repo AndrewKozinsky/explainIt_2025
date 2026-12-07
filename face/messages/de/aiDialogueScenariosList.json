@@ -1,21 +1,23 @@
 {
+  "readArticle": "Wörter und Wendungen",
+  "openDialogue": "Starten...",
   "loading": "Szenarien werden geladen…",
   "loadError": "Szenarien konnten nicht geladen werden.",
   "retry": "Erneut versuchen",
   "empty": "Noch keine Szenarien verfügbar.",
   "emptyScenarioName": "Ohne Titel…",
   "creatingDialogue": "Gespräch wird erstellt",
+  "learningLanguage": "Lernsprache",
   "startModal": {
     "appearance": {
       "title": "Dein Aussehen",
       "genderLabel": "Die Figuren berücksichtigen im Gespräch das von dir gewählte Geschlecht.",
       "photoHint": "Füge ein Foto hinzu, um dich schon auf der ersten Illustration zu sehen."
     },
-    "practiceLanguage": "Übungssprache",
     "textLevelDescription": "Kann während des Gesprächs geändert werden",
     "userScenarioAmendment": "Wünsche zur Szene",
     "defaultUserScenarioAmendmentHint": "Zum Beispiel, wo die Handlung spielt und wer Ihr Gesprächspartner ist",
-    "start": "Gespräch starten",
+    "start": "Gespräch{language, select, en { auf Englisch} es { auf Spanisch} fr { auf Französisch} de { auf Deutsch} it { auf Italienisch} tr { auf Türkisch} ru { auf Russisch} other {}} starten",
     "conversationGoals": "Gesprächsziele",
     "trainedSkills": "Was trainiert wird",
     "mode": "Modus",

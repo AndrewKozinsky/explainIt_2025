@@ -10,13 +10,14 @@ type LanguageSwitchProps = {
 	onChange: (lang: LanguageCode) => void
 	className?: string
 	disabled?: boolean
+	wrap?: boolean
 }
 
 function LanguageSwitch(props: LanguageSwitchProps) {
-	const { languages, currentLang, onChange, className, disabled } = props
+	const { languages, currentLang, onChange, className, disabled, wrap } = props
 
 	return (
-		<div className={cn('language-switch', className)}>
+		<div className={cn('language-switch', className, wrap && 'language-switch--wrap')}>
 			{languages.map((lang) => {
 				// @ts-ignore
 				return (

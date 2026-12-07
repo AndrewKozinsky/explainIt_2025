@@ -1,6 +1,6 @@
 import { useTranslations } from 'next-intl'
-import ErrorMessage from '@/shared/ui/ErrorMessage/ErrorMessage'
 import Button from '@/shared/ui/formRelated/buttons/Button/Button'
+import StatusMessage from '@/shared/ui/StatusMessage/StatusMessage'
 import { usePhraseDictionaryStore } from '@/widgets/dictionary/ui/phraseDictionaryStore'
 import './PhraseDictionaryError.scss'
 
@@ -20,7 +20,7 @@ function PhraseDictionaryError() {
 	return (
 		<div className='phrase-dictionary-error'>
 			<div className='phrase-dictionary-error__message'>
-				<ErrorMessage text={error ?? t('loadError')} />
+				<StatusMessage type='error' text={error ?? t('loadError')} />
 			</div>
 			<Button type='button' size='small' theme='outline' onClick={handleRetry}>
 				{t('retry')}

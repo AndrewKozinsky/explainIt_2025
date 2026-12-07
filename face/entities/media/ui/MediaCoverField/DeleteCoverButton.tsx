@@ -1,4 +1,5 @@
 import React from 'react'
+import { useTranslations } from 'next-intl'
 import DeleteEntityButtonAndModal from '@/shared/ui/DeleteEntityButtonAndModal/DeleteEntityButtonAndModal'
 import { TrashButtonIcon } from '@/shared/ui/icons/buttonIcons/standard/TrashButtonIcon'
 
@@ -8,6 +9,7 @@ type DeleteCoverButtonProps = {
 }
 
 function DeleteCoverButton(props: DeleteCoverButtonProps) {
+	const tMedia = useTranslations('mediaUi')
 	const { isLoading, onDelete } = props
 
 	return (
@@ -16,9 +18,9 @@ function DeleteCoverButton(props: DeleteCoverButtonProps) {
 			onDeleteButtonClick={onDelete}
 			isDeleteButtonLoading={isLoading}
 			modal={{
-				header: 'Удаление обложки',
-				content: 'Вы уверены, что хотите удалить обложку?',
-				confirmButtonText: 'Удалить обложку',
+				header: tMedia('deleteCoverTitle'),
+				content: tMedia('deleteCoverConfirm'),
+				confirmButtonText: tMedia('deleteCover'),
 			}}
 		/>
 	)

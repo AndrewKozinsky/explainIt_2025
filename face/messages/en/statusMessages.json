@@ -1,0 +1,13 @@
+{
+	"noMatchingVideos": "No videos match the selected criteria",
+	"bookNotFound": "Book not found",
+	"chapterNotFound": "Chapter not found",
+	"videoNotFound": "Video not found",
+	"chapterTranslationsLost": "Updating the chapter text will cause all translations to be lost.",
+	"subtitlesQueued": "Subtitles have been queued for generation.",
+	"subtitlesNotStarted": "Subtitle generation has not started.",
+	"subtitlesError": "Error generating subtitles",
+	"subtitlesPreparing": "Subtitles are being prepared",
+	"subtitlesAutomatically": "They will appear automatically. You can start watching without them or navigate to another page.",
+	"confirmationCodeInvalid": "The confirmation code was not found or has expired."
+}

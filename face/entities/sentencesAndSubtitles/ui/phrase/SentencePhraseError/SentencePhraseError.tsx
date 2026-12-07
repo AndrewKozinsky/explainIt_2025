@@ -1,7 +1,7 @@
 import { useMediaStoreContext } from '@/entities/media/store/MediaStoreContext'
 import type { SentencePhraseType } from '@/entities/media/store/translationTypes'
-import ErrorMessage from '@/shared/ui/ErrorMessage/ErrorMessage'
 import Button from '@/shared/ui/formRelated/buttons/Button/Button'
+import StatusMessage from '@/shared/ui/StatusMessage/StatusMessage'
 import './SentencePhraseError.scss'
 
 type SentencePhraseErrorProps = {
@@ -28,7 +28,7 @@ function SentencePhraseError(props: SentencePhraseErrorProps) {
 	return (
 		<div className='sentence-phrase-error'>
 			<div className='sentence-phrase-error__message'>
-				<ErrorMessage text={phraseAnalysis.error} />
+				<StatusMessage type='error' text={phraseAnalysis.error} />
 			</div>
 			<Button type='button' size='small' theme='outline' onClick={handleRetry}>
 				Повторить

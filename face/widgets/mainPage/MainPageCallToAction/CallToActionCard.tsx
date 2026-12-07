@@ -34,14 +34,7 @@ function CallToActionCard(props: CallToActionCardProps) {
 				</div>
 			</div>
 			<BaseButton theme='accent' href={pageUrls.aiDialogues.path} extraClass='call-to-action__link'>
-				<span className='call-to-action__link-texts'>
-					<span className='call-to-action__link-text'>{t('button')}</span>
-					<span className='call-to-action__collapse' inert={!isExpanded}>
-						<span className='call-to-action__collapse-inner'>
-							<span className='call-to-action__link-note'>{t('note')}</span>
-						</span>
-					</span>
-				</span>
+				<span className='call-to-action__link-text'>{t('button')}</span>
 				<CircleArrowRightIcon extraClass='call-to-action__link-icon' />
 			</BaseButton>
 		</div>

@@ -1,21 +1,23 @@
 {
+  "readArticle": "Words and phrases",
+  "openDialogue": "Start...",
   "loading": "Loading scenarios…",
   "loadError": "Could not load scenarios.",
   "retry": "Retry",
   "empty": "No scenarios available yet.",
   "emptyScenarioName": "Untitled…",
   "creatingDialogue": "Creating conversation",
+  "learningLanguage": "Language to learn",
   "startModal": {
     "appearance": {
       "title": "Your appearance",
       "genderLabel": "The characters will take your selected gender into account during the conversation.",
       "photoHint": "Add a photo to see yourself in the very first illustration."
     },
-    "practiceLanguage": "Practice language",
     "textLevelDescription": "You can change it during the conversation",
     "userScenarioAmendment": "Scene wishes",
     "defaultUserScenarioAmendmentHint": "For example, where the action takes place and who you are talking to",
-    "start": "Start conversation",
+    "start": "Start conversation{language, select, en { in English} es { in Spanish} fr { in French} de { in German} it { in Italian} tr { in Turkish} ru { in Russian} other {}}",
     "conversationGoals": "Conversation goals",
     "trainedSkills": "What it trains",
     "mode": "Mode",

@@ -55,7 +55,6 @@ function MainPageBanner() {
 						>
 							{t('button')}
 						</Button>
-						<p className='main-page-banner__note'>{t('note')}</p>
 					</div>
 				</div>
 				<BannerFigure

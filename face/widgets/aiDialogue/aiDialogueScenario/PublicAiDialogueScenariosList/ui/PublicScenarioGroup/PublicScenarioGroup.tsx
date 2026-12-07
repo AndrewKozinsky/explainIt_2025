@@ -1,15 +1,17 @@
 import { useId } from 'react'
+import type { LanguageCode } from '@/shared/utils/languages'
 import PublicScenarioCard from '../PublicScenarioCard/PublicScenarioCard'
 import type { ScenarioGroupConfig } from '../../fn/getScenarioGroupsConfig'
 import './PublicScenarioGroup.scss'
 
 type Props = {
 	group: ScenarioGroupConfig
+	practiceLanguage: LanguageCode
 	creatingScenarioId: number | null
 	onScenarioClick: (scenarioId: number) => void
 }
 
-export default function PublicScenarioGroup({ group, creatingScenarioId, onScenarioClick }: Props) {
+export default function PublicScenarioGroup({ group, practiceLanguage, creatingScenarioId, onScenarioClick }: Props) {
 	const headingId = useId()
 
 	return (
@@ -24,6 +26,7 @@ export default function PublicScenarioGroup({ group, creatingScenarioId, onScena
 					<PublicScenarioCard
 						key={scenario.id}
 						scenario={scenario}
+						practiceLanguage={practiceLanguage}
 						creatingScenarioId={creatingScenarioId}
 						onScenarioClick={onScenarioClick}
 					/>

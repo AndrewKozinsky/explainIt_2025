@@ -58,7 +58,7 @@ export function useAiDialoguePracticeTabs({ dialogueId, dialogue, messages, audi
 			id: 'practice',
 			label: <InfoButtonIcon />,
 			ariaLabel: 'О практике',
-			content: <AiDialoguePracticeInfo scenario={dialogue.scenario} />,
+			content: <AiDialoguePracticeInfo dialogue={dialogue} />,
 		},
 		{
 			id: 'dictionary',

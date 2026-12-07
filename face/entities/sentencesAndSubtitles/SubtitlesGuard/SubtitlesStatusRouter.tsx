@@ -1,7 +1,8 @@
+import { useTranslations } from 'next-intl'
 import { SubtitlesStatusModelType } from '@/entities/video/repository/VideosRepository'
+import StatusMessage from '@/shared/ui/StatusMessage/StatusMessage'
 import { FailedSubtitles } from './FailedSubtitles'
 import { IdleSubtitles } from './IdleSubtitles'
-import { PendingSubtitles } from './PendingSubtitles'
 import { ProcessedSubtitles } from './ProcessedSubtitles'
 import './SubtitlesStatusRouter.scss'
 
@@ -13,6 +14,7 @@ type SubtitlesGuardProps = {
 }
 
 function SubtitlesStatusRouter(props: SubtitlesGuardProps) {
+	const tStatus = useTranslations('statusMessages')
 	const { children, subtitlesStatus, subtitlesErrorCode, durationSeconds } = props
 
 	if (subtitlesStatus === 'idle') {
@@ -20,7 +22,7 @@ function SubtitlesStatusRouter(props: SubtitlesGuardProps) {
 	}
 
 	if (subtitlesStatus === 'pending') {
-		return <PendingSubtitles />
+		return <StatusMessage type='info' text={tStatus('subtitlesQueued')} />
 	}
 
 	if (subtitlesStatus === 'processing') {

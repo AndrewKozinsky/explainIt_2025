@@ -1,0 +1,13 @@
+{
+	"noMatchingVideos": "Нет видео по заданным критериям",
+	"bookNotFound": "Книга не найдена",
+	"chapterNotFound": "Глава не найдена",
+	"videoNotFound": "Видео не найдено",
+	"chapterTranslationsLost": "При обновлении текста главы все переводы будут потеряны.",
+	"subtitlesQueued": "Субтитры добавлены в очередь на генерацию.",
+	"subtitlesNotStarted": "Генерация субтитров не начата.",
+	"subtitlesError": "Ошибка при генерации субтитров",
+	"subtitlesPreparing": "Субтитры готовятся",
+	"subtitlesAutomatically": "Они появятся автоматически. Вы можете начать смотреть без них или перейти на другую страницу.",
+	"confirmationCodeInvalid": "Код подтверждения не найден или истёк."
+}

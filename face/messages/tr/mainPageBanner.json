@@ -12,7 +12,6 @@
   },
   "text": "İstediğiniz gibi konuşun ve davranın. Karakterler tepki verir, olaylar gelişir. Tıpkı gerçek hayattaki gibi. Ve sonra ne olacağını merak edersiniz.",
   "button": "Senaryo seç",
-  "note": "Tamamen ücretsiz.",
   "caption": "{language} daha ilk sahnede işinize yarayacak.",
   "captionLanguages": {
     "en": "İngilizceniz",
@@ -25,32 +24,32 @@
   },
   "scenes": {
     "en": {
-      "place": "Londra'da bir kafe · akşam",
-      "alt": "Elinde kahvesiyle genç bir adam, sıcak bir kafede baristayla konuşuyor"
+      "place": "Bristol'da bir kafe · yağmurlu akşam",
+      "alt": "Yağmurluklu bir müşteri kafenin tezgâhında baristayla konuşuyor"
     },
     "de": {
-      "place": "Nürnberg'de Noel pazarı · akşam",
-      "alt": "Genç bir adam Noel pazarında bir satıcıdan sıcak şarap alıyor"
+      "place": "Berlin metrosu",
+      "alt": "Bir yolcu metro görevlisine nerede aktarma yapacağını soruyor"
     },
     "fr": {
       "place": "Paris'te Sen Nehri kıyısı · sabah",
-      "alt": "Genç bir adam Sen Nehri kıyısında bir sahafla sohbet ediyor"
+      "alt": "Bir müşteri Sen Nehri kıyısındaki bir sahafa eski kartpostallar olup olmadığını soruyor"
     },
     "it": {
       "place": "Roma'da bir pazar · öğle",
-      "alt": "Roma'daki bir pazarda satıcı kadın genç bir adama limon uzatıyor"
+      "alt": "Roma'daki bir pazarda bir müşteri satıcıdan limon tartmasını istiyor"
     },
     "es": {
-      "place": "Sevilla'da bir avlu · gün batımı",
-      "alt": "Bir pansiyon sahibi, iç avluda genç bir adama anahtar veriyor"
+      "place": "Valensiya'da bir ayakkabı dükkânı · öğleden sonra",
+      "alt": "Espadril deneyen bir müşteri bir numara büyüğünü istiyor"
     },
     "tr": {
-      "place": "İstanbul Kapalıçarşı · gündüz",
-      "alt": "Çarşıdaki bir lamba satıcısı genç bir adama çay ikram ediyor"
+      "place": "İstanbul'da Sultanahmet Camii · öğleden sonra",
+      "alt": "Bir ziyaretçi Sultanahmet Camii'nin girişinde bir görevliyle konuşuyor"
     },
     "ru": {
       "place": "Moskova — St. Petersburg treni · gece",
-      "alt": "Tren kompartımanındaki bir yolcu, genç bir adamın önüne zarf içinde bir bardak çay koyuyor"
+      "alt": "Bir tren görevlisi, yolcuya metal tutacaklı bardakta çay servis ediyor"
     }
   }
 }

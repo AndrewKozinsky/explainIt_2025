@@ -16,6 +16,7 @@ export default function PublicAiDialogueScenariosList() {
 	const query = useQuery(aiDialogueScenarioGroupQueries.getAiDialogueScenarioGroups())
 
 	const {
+		practiceLanguage,
 		onScenarioClick,
 		selectedScenarioId,
 		closeScenarioModal,
@@ -55,6 +56,7 @@ export default function PublicAiDialogueScenariosList() {
 				<PublicScenarioGroup
 					key={group.id}
 					group={group}
+					practiceLanguage={practiceLanguage}
 					creatingScenarioId={creatingScenarioId}
 					onScenarioClick={onScenarioClick}
 				/>
@@ -63,6 +65,7 @@ export default function PublicAiDialogueScenariosList() {
 				<StartDialogueModal
 					scenario={selectedScenario}
 					groupTitle={selectedGroup.title}
+					practiceLanguage={practiceLanguage}
 					loading={creatingScenarioId !== null}
 					onClose={closeScenarioModal}
 					onStart={onStartDialogue}

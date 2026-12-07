@@ -3,8 +3,8 @@
 import React from 'react'
 import { redirect } from 'next/navigation'
 import { useLocale } from 'next-intl'
-import ErrorMessage from '@/shared/ui/ErrorMessage/ErrorMessage'
 import Spinner from '@/shared/ui/Spinner/Spinner'
+import StatusMessage from '@/shared/ui/StatusMessage/StatusMessage'
 import { localizePath, pageUrls } from '@/shared/utils/pageUrls'
 import { useAuthorizeUser } from './fn/authorizeUser'
 
@@ -21,7 +21,7 @@ function OAuthPage(props: OAuthPageProps) {
 	if (authorizationStatus === 'loading') {
 		return <Spinner size='small' />
 	} else if (authorizationStatus === 'error') {
-		return <ErrorMessage text={error} />
+		return <StatusMessage type='error' text={error} />
 	}
 
 	redirect(localizePath(locale, pageUrls.aiDialogues.path))

@@ -7,17 +7,17 @@ import type { AiDialogueModel } from '@/entities/aiDialogue/repository/AiDialogu
 import DetailsBlock from '@/entities/detailsBlock/ui/base/DetailsBlock/DetailsBlock'
 import MediaRoot from '@/entities/media/ui/MediaRoot/MediaRoot'
 import { useIsBalanceExhausted } from '@/entities/user/fn/useIsBalanceExhausted'
-import ErrorMessage from '@/shared/ui/ErrorMessage/ErrorMessage'
+import StatusMessage from '@/shared/ui/StatusMessage/StatusMessage'
 import ViewportSyncedHeight from '@/shared/ui/ViewportSyncedHeight/ViewportSyncedHeight'
 import { pageUrls } from '@/shared/utils/pageUrls'
 import AiDialogueExamSubmission from '@/widgets/aiDialogue/aiDialogueExam/AiDialogueExamSubmission'
 import { getExamProgress } from '@/widgets/aiDialogue/aiDialogueExam/fn/examProgress'
 import { useExamSubmission } from '@/widgets/aiDialogue/aiDialogueExam/fn/useExamSubmission'
 import AiDialogueInput from '@/widgets/aiDialogue/aiDialogueForm/AiDialogueForm/AiDialogueInput'
+import AiDialogueLeftWrapper from '@/widgets/aiDialogue/AiDialogueLeftWrapper/AiDialogueLeftWrapper'
 import AiDialogueMessageList from '@/widgets/aiDialogue/aiDialogueMessages/ui/AiDialogueMessageList/AiDialogueMessageList'
 import { DialogueAudioProvider } from '@/widgets/aiDialogue/aiDialogueMessages/ui/audio/DialogueAudioContext'
 import { DialogueModeContext } from '@/widgets/aiDialogue/aiDialogueMessages/ui/DialogueModeContext'
-import AiDialogueLeftWrapper from '@/widgets/AiDialogueLeftWrapper/AiDialogueLeftWrapper'
 import { resolveAiDialogueTurnError } from '_pages/aiDialogue/AiDialoguePage/fn/resolveTurnError'
 import { useAiDialogueStream } from '_pages/aiDialogue/AiDialoguePage/fn/useAiDialogueStream'
 import { useAiDialogueStore } from '../aiDialogueStore'
@@ -80,7 +80,9 @@ export default function LoadedAiDialoguePage({ dialogueId, dialogue }: Props) {
 					leftBlock={
 						<AiDialogueLeftWrapper lastMessageId={messages.at(-1)?.id}>
 							<>
-								{turnError && <ErrorMessage text={resolveAiDialogueTurnError(turnError, locale)} />}
+								{turnError && (
+									<StatusMessage type='error' text={resolveAiDialogueTurnError(turnError, locale)} />
+								)}
 								<AiDialogueMessageList
 									key={dialogueId}
 									messages={messages}

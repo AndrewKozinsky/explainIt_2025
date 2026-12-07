@@ -6,3 +6,8 @@ export type AiDialogueScenarioModel = {
 	description: string
 	conversationGoals: string[]
 }
+
+export type AiDialogueScenarioArticleModel = {
+	scenarioName: string
+	articleData: string
+}

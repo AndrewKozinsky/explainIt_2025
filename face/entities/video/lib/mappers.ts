@@ -78,7 +78,7 @@ export function createPopulatedPlainText(videoData: VideoOutModel): SentenceMode
 	const text = videoData.processedContent as unknown as string
 	const sortedSentences = [...videoData.sentences].sort((a, b) => a.orderIndex - b.orderIndex)
 
-	return mapVideoSentencesToModels(text, sortedSentences as unknown as Record<string, unknown>[]) ?? []
+	return mapVideoSentencesToModels(text, sortedSentences)
 }
 
 /**
@@ -102,8 +102,7 @@ export function createPopulatedSubtitles(videoData: VideoOutModel): VideoSubtitl
 	const sentencesSorted = [...videoData.sentences].sort((a, b) => a.orderIndex - b.orderIndex)
 	const subtitlesSorted = [...videoData.subtitles].sort((a, b) => a.orderIndex - b.orderIndex)
 
-	const sentences: SentenceModel[] =
-		mapVideoSentencesToModels(text, sentencesSorted as unknown as Record<string, unknown>[]) ?? []
+	const sentences = mapVideoSentencesToModels(text, sentencesSorted)
 
 	type InitItem = NonNullable<VideoOutModel['subtitleSentenceInit']>[number]
 

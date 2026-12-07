@@ -4,6 +4,7 @@
 	"sourceRoot": "src",
 	"compilerOptions": {
 		"deleteOutDir": true,
+		"assets": ["features/aiDialogueScenarioArticle/articles/**/*.md"],
 		"plugins": [
 			{
 				"name": "@nestjs/swagger",

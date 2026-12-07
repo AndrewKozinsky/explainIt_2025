@@ -107,10 +107,10 @@ describe('AiDialogueTurnRepository', () => {
 				const snapshot = parseImageGenerationSnapshot(job.data.type, job.data.input)
 				expect(snapshot).toMatchObject({
 					illustrationStyleId: style.id,
-					stylePrompt: style.stylePrompt,
 					styleAvatarReferenceS3Key: `ai-dialogue-styles/${mode}/style-${index + 1}.webp`,
 					styleSceneReferenceS3Key: `ai-dialogue-styles/${mode}/style-${index + 1}.webp`,
 				})
+				expect(snapshot).not.toHaveProperty('stylePrompt')
 				if (job.data.type === 'scene') {
 					expect(snapshot).toHaveProperty('userAvatarS3Key', `user-avatars-shared/${mode}/female-1.jpg`)
 				}

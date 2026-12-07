@@ -3,6 +3,7 @@ import { expect, type Page, test } from '@playwright/test'
 import type { UserModel } from '@/entities/user/UserService'
 import { EXAM_MIN_REPLIES } from '@/widgets/aiDialogue/aiDialogueExam/fn/examProgress'
 
+const startInEnglish = /Начать диалог на английском$/
 const titles = [
 	'Паспортный контроль',
 	'Заселение в отель',
@@ -33,6 +34,10 @@ function scenarios(start: number, end: number) {
 		trainedSkills: start + index === 1 ? '' : 'Уточнять детали и договариваться',
 		coverUrl: '/test-cover.svg',
 	}))
+}
+
+function scenarioStart(page: Page, title: string) {
+	return page.getByRole('article', { name: title, exact: true }).getByRole('button')
 }
 
 async function setup(
@@ -182,17 +187,24 @@ test('desktop groups preserve server order and have four equal columns, counts a
 	await expect(page.locator('.public-scenario-card')).toHaveCount(6)
 	await expect(page.locator('.public-scenario-group__heading')).toHaveText(['Поездка за границу2', 'Еда и покупки4'])
 	await expect(page.locator('.public-scenario-group__description')).toHaveText(['Пригодится перед поездкой.'])
-	await expect(page.locator('.public-scenario-card .media-card-button__title')).toHaveText(titles)
+	await expect(page.locator('.public-scenario-card .public-scenario-card__title')).toHaveText(titles)
 	const cards = page.locator('.public-scenario-card')
 	const first = (await cards.nth(0).boundingBox())!
 	const third = (await cards.nth(2).boundingBox())!
 	const sixth = (await cards.nth(5).boundingBox())!
+	const scenariosHeading = (await page
+		.getByRole('heading', { name: 'Сценарии диалогов', exact: true })
+		.boundingBox())!
+	await expect(page.getByText('Изучаемый язык', { exact: true })).toBeVisible()
+	const languageSwitch = (await page.locator('.language-switch').boundingBox())!
+	expect(languageSwitch.y).toBeGreaterThan(scenariosHeading.y + scenariosHeading.height)
+	expect(first.y).toBeGreaterThan(languageSwitch.y + languageSwitch.height)
 	expect(first.width).toBe(third.width)
 	expect(third.y).toBe(sixth.y)
-	const cover = (await cards.first().locator('.media-card-button__cover').boundingBox())!
+	const cover = (await cards.first().locator('.public-scenario-card__cover').boundingBox())!
 	expect(cover.width / cover.height).toBeCloseTo(2)
 
-	await cards.first().focus()
+	await cards.first().getByRole('button').focus()
 	await page.keyboard.press('Enter')
 	await expect(page.locator('.modal').getByRole('heading', { name: titles[0], exact: true })).toBeVisible()
 	await expect(page.locator('.modal').getByText('Поездка за границу', { exact: true })).toBeVisible()
@@ -240,7 +252,11 @@ test('desktop groups preserve server order and have four equal columns, counts a
 
 test('a guest opens the sign-in prompt directly from a scenario card', async ({ page }) => {
 	const h = await setup(page)
-	const card = page.getByRole('button', { name: titles[0], exact: true })
+	const languageSwitch = page.locator('.language-switch')
+	await expect(languageSwitch.getByRole('button', { name: 'en', exact: true })).toBeDisabled()
+	await languageSwitch.getByRole('button', { name: 'es', exact: true }).click()
+	const card = scenarioStart(page, titles[0])
+	await expect(card).toHaveAccessibleName('Начать...')
 	await card.click()
 	await expect(page.getByRole('heading', { name: 'Войдите в учётную запись' })).toBeVisible()
 	await expect(page.getByRole('button', { name: 'Войти', exact: true })).toBeVisible()
@@ -258,11 +274,26 @@ test('a guest opens the sign-in prompt directly from a scenario card', async ({ 
 	expect(h.errors).toEqual([])
 })
 
+test('every scenario links to its article for the selected language', async ({ page }) => {
+	await setup(page)
+	const articleLinks = page.getByRole('link', { name: 'Слова и фразы' })
+	await expect(articleLinks).toHaveCount(titles.length)
+	const articleLink = page.getByRole('article', { name: 'Заказ в кафе' }).getByRole('link', { name: 'Слова и фразы' })
+	await expect(articleLink).toHaveAttribute('href', '/ru/dialogues/articles/en/scenario-2')
+	await page.locator('.language-switch').getByRole('button', { name: 'fr', exact: true }).click()
+	await expect(articleLinks).toHaveCount(titles.length)
+	await expect(articleLink).toHaveAttribute('href', '/ru/dialogues/articles/fr/scenario-2')
+	await page.route('**/ru/dialogues/articles/fr/scenario-2', (route) => route.fulfill({ body: 'Article' }))
+	await articleLink.click()
+	await expect(page).toHaveURL(/\/ru\/dialogues\/articles\/fr\/scenario-2$/)
+})
+
 test('mobile cards stay within the viewport and keep their cover slot after image errors', async ({
 	page,
 }, testInfo) => {
 	await page.setViewportSize({ width: 390, height: 844 })
 	const h = await setup(page, { authenticated: true, brokenCover: true })
+	await expect(page.locator('.language-switch')).toHaveCSS('flex-wrap', 'wrap')
 	await expect(page.locator('.public-scenario-card')).toHaveCount(6)
 	await expect.poll(() => h.coverRequests()).toBeGreaterThan(0)
 	const cards = page.locator('.public-scenario-card')
@@ -270,12 +301,12 @@ test('mobile cards stay within the viewport and keep their cover slot after imag
 	const second = (await cards.nth(1).boundingBox())!
 	expect(second.y).toBeGreaterThan(first.y + first.height)
 	expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(390)
-	const cover = (await cards.first().locator('.media-card-button__cover').boundingBox())!
+	const cover = (await cards.first().locator('.public-scenario-card__cover').boundingBox())!
 	expect(cover.width / cover.height).toBeCloseTo(2)
 	await page.screenshot({ path: testInfo.outputPath('scenario-groups-mobile.png'), fullPage: true })
-	await cards.first().click()
+	await cards.first().getByRole('button').click()
 	await expect(page.getByRole('radiogroup', { name: 'Стиль иллюстраций' }).getByRole('radio')).toHaveCount(3)
-	await expect(page.getByRole('button', { name: /Начать диалог$/ })).toBeVisible()
+	await expect(page.getByRole('button', { name: startInEnglish })).toBeVisible()
 	const modal = (await page.locator('.start-dialogue-modal').boundingBox())!
 	expect(modal.x).toBeGreaterThanOrEqual(0)
 	expect(modal.x + modal.width).toBeLessThanOrEqual(390)
@@ -301,26 +332,28 @@ test('authenticated creation blocks duplicate clicks, recovers from errors and n
 }) => {
 	const h = await setup(page, { authenticated: true })
 	await expect(page.getByRole('heading', { name: 'Мои диалоги' })).toBeVisible()
-	const card = page.getByRole('button', { name: titles[0], exact: true })
+	const languageSwitch = page.locator('.language-switch')
+	await languageSwitch.getByRole('button', { name: 'fr', exact: true }).click()
+	const card = scenarioStart(page, titles[0])
 	await card.click()
-	const start = page.getByRole('button', { name: /Начать диалог$/ })
+	const start = page.getByRole('button', { name: /Начать диалог на французском$/ })
 	await expect(start).toBeVisible()
 	expect(h.posts).toHaveLength(0)
 	await page.locator('.modal__close-button').click()
 
 	await expect(page.locator('.modal')).toHaveCount(0)
 	expect(h.posts).toHaveLength(0)
-	await page.getByRole('button', { name: titles[1], exact: true }).click()
+	await scenarioStart(page, titles[1]).click()
 	await expect(page.locator('.modal').getByRole('heading', { name: titles[1], exact: true })).toBeVisible()
 	await page.locator('.modal__close-button').click()
 	await card.click()
 	await expect(page.locator('.modal').getByRole('heading', { name: titles[0], exact: true })).toBeVisible()
-	await page.locator('.modal').getByRole('button', { name: /^fr$/i }).click()
+	await expect(page.locator('.modal .language-switch')).toHaveCount(0)
 	await page.locator('.modal').getByRole('button', { name: 'B1', exact: true }).click()
 	await start.click()
 	await expect(start).toBeDisabled()
 
-	const settingsButtons = page.locator('.start-dialogue-modal :is(.language-switch, .switcher) button')
+	const settingsButtons = page.locator('.start-dialogue-modal .switcher button')
 	expect(await settingsButtons.count()).toBeGreaterThan(0)
 	for (const control of await settingsButtons.all()) await expect(control).toBeDisabled()
 	for (const radio of await page.getByRole('radio').all()) await expect(radio).toBeDisabled()
@@ -328,7 +361,8 @@ test('authenticated creation blocks duplicate clicks, recovers from errors and n
 
 	await expect(page.getByRole('status', { name: 'Создаю диалог' })).toBeVisible()
 
-	for (const button of await page.locator('.public-scenario-card').all()) await expect(button).toBeDisabled()
+	for (const button of await page.locator('.public-scenario-card').getByRole('button').all())
+		await expect(button).toBeDisabled()
 	expect(h.posts).toEqual([
 		{
 			scenarioId: 1,
@@ -344,7 +378,7 @@ test('authenticated creation blocks duplicate clicks, recovers from errors and n
 	await expect(page.getByRole('alert')).toBeVisible()
 	await expect(card).toBeEnabled()
 	await expect(start).toBeEnabled()
-	await expect(page.locator('.modal').getByRole('button', { name: /^fr$/i })).toBeDisabled()
+	await expect(languageSwitch.getByRole('button', { name: 'fr', exact: true })).toBeDisabled()
 	await expect(page.locator('.modal').getByRole('button', { name: 'B1', exact: true })).toBeDisabled()
 	await start.click()
 	await expect.poll(() => h.posts.length).toBe(2)
@@ -399,7 +433,7 @@ test('the appearance section saves gender and portraits and supports uploading a
 		return route.fulfill({ json: profile })
 	})
 	await page.route('**/test-uploaded-avatar.png', (route) => route.fulfill({ body: photo, contentType: 'image/png' }))
-	await page.getByRole('button', { name: titles[0], exact: true }).click()
+	await scenarioStart(page, titles[0]).click()
 	const appearance = page.getByRole('region', { name: 'Ваш облик' })
 	await expect(appearance.getByText('Персонажи будут учитывать выбранный пол в разговоре.')).toBeVisible()
 	await expect(appearance.getByText('Добавьте фото, чтобы увидеть себя уже на первой иллюстрации.')).toBeVisible()
@@ -437,7 +471,7 @@ test('the appearance section saves gender and portraits and supports uploading a
 	await expect(appearance.getByRole('radio', { name: 'Мужской' })).toBeChecked()
 
 	await page.locator('.modal__close-button').click()
-	await page.getByRole('button', { name: titles[0], exact: true }).click()
+	await scenarioStart(page, titles[0]).click()
 	await expect(upload).toBeEnabled()
 	await appearance
 		.locator('input[type="file"]')
@@ -446,10 +480,10 @@ test('the appearance section saves gender and portraits and supports uploading a
 	await expect(ownPhoto).toHaveAttribute('aria-pressed', 'true')
 	await expect(malePortrait).toHaveAttribute('aria-pressed', 'false')
 	await page.locator('.modal__close-button').click()
-	await page.getByRole('button', { name: titles[0], exact: true }).click()
+	await scenarioStart(page, titles[0]).click()
 	await expect(page.locator('.start-dialogue-modal')).toBeVisible()
 	await expect(appearance).toHaveCount(0)
-	await expect(page.getByRole('button', { name: /Начать диалог$/ })).toBeEnabled()
+	await expect(page.getByRole('button', { name: startInEnglish })).toBeEnabled()
 	expect(photoRequests).toEqual(['POST', 'DELETE', 'POST'])
 	expect(h.posts).toHaveLength(0)
 	expect(h.errors).toEqual([])
@@ -458,28 +492,32 @@ test('the appearance section saves gender and portraits and supports uploading a
 test('language and level persist independently of video filters; Any persists and sends null', async ({ page }) => {
 	const h = await setup(page, { authenticated: true })
 
-	await page.evaluate(() => localStorage.setItem('lastLanguage', 'ru'))
 	await page.evaluate(() => {
+		localStorage.setItem('lastLanguage', 'fr')
+		localStorage.setItem('lastAiDialogueLanguage', 'ru')
 		localStorage.setItem('lastVideoProficiency', 'C1')
 		localStorage.setItem('lastAiDialogProficiency', 'C2')
 	})
+	await page.reload()
+	const languageSwitch = page.locator('.language-switch')
+	await expect(languageSwitch.getByRole('button', { name: 'en', exact: true })).toBeDisabled()
+	await expect(languageSwitch.getByRole('button', { name: 'ru', exact: true })).toHaveCount(0)
+	expect(await page.evaluate(() => localStorage.getItem('lastAiDialogueLanguage'))).toBe('ru')
+	await languageSwitch.getByRole('button', { name: 'de', exact: true }).click()
+	expect(await page.evaluate(() => localStorage.getItem('lastAiDialogueLanguage'))).toBe('de')
+	expect(await page.evaluate(() => localStorage.getItem('lastLanguage'))).toBe('fr')
 
-	const card = page.getByRole('button', { name: titles[0], exact: true })
+	const card = scenarioStart(page, titles[0])
 	await card.click()
-	await expect(page.locator('.modal').getByRole('button', { name: /^en$/i })).toBeDisabled()
 	await expect(page.locator('.modal').getByRole('button', { name: 'Любой', exact: true })).toBeDisabled()
-	expect(await page.evaluate(() => localStorage.getItem('lastLanguage'))).toBe('ru')
-	await page.locator('.modal').getByRole('button', { name: /^de$/i }).click()
-	expect(await page.evaluate(() => localStorage.getItem('lastLanguage'))).toBe('de')
 	await page.locator('.modal').getByRole('button', { name: 'A2', exact: true }).click()
 	expect(await page.evaluate(() => localStorage.getItem('lastAiDialogProficiency'))).toBe('A2')
 	await page.locator('.modal__close-button').click()
 	await card.click()
-	await expect(page.locator('.modal').getByRole('button', { name: /^de$/i })).toBeDisabled()
 	await expect(page.locator('.modal').getByRole('button', { name: 'A2', exact: true })).toBeDisabled()
 	await page.reload()
+	await expect(languageSwitch.getByRole('button', { name: 'de', exact: true })).toBeDisabled()
 	await card.click()
-	await expect(page.locator('.modal').getByRole('button', { name: /^de$/i })).toBeDisabled()
 	await expect(page.locator('.modal').getByRole('button', { name: 'A2', exact: true })).toBeDisabled()
 	await page.locator('.modal').getByRole('button', { name: 'A1', exact: true }).click()
 	await page.locator('.modal').getByRole('button', { name: 'Любой', exact: true }).click()
@@ -488,7 +526,7 @@ test('language and level persist independently of video filters; Any persists an
 	await card.click()
 	await expect(page.locator('.modal').getByRole('button', { name: 'Любой', exact: true })).toBeDisabled()
 	expect(await page.evaluate(() => localStorage.getItem('lastVideoProficiency'))).toBe('C1')
-	await page.getByRole('button', { name: /Начать диалог$/ }).click()
+	await page.getByRole('button', { name: /Начать диалог на немецком$/ }).click()
 	await expect.poll(() => h.posts.length).toBe(1)
 	expect(h.posts).toEqual([
 		{
@@ -510,7 +548,7 @@ test('style selection supports keyboard input, persists across reloads and sends
 	page,
 }) => {
 	const h = await setup(page, { authenticated: true, extraStyle: true })
-	const card = page.getByRole('button', { name: titles[0], exact: true })
+	const card = scenarioStart(page, titles[0])
 	await card.click()
 	const realism = page.getByRole('radio', { name: 'Реализм', exact: true })
 	await expect(realism).toBeChecked()
@@ -528,7 +566,7 @@ test('style selection supports keyboard input, persists across reloads and sends
 	await card.click()
 	await expect(page.getByRole('radio', { name: 'Акварель', exact: true })).toBeChecked()
 	await page.getByText('pastel', { exact: true }).click()
-	await page.getByRole('button', { name: /Начать диалог$/ }).click()
+	await page.getByRole('button', { name: startInEnglish }).click()
 	await expect.poll(() => h.posts.length).toBe(1)
 	expect(h.posts[0]).toMatchObject({ illustrationStyleId: 'pastel' })
 	for (const radio of await page.getByRole('radio').all()) await expect(radio).toBeDisabled()
@@ -540,7 +578,7 @@ test('style selection supports keyboard input, persists across reloads and sends
 test('an unavailable saved style falls back to the server default without overwriting storage', async ({ page }) => {
 	const h = await setup(page, { authenticated: true, defaultStyleId: 'drawing' })
 	await page.evaluate(() => localStorage.setItem('lastAiDialogueIllustrationStyle', 'removed-style'))
-	await page.getByRole('button', { name: titles[0], exact: true }).click()
+	await scenarioStart(page, titles[0]).click()
 	await expect(page.getByRole('radio', { name: 'Рисунок', exact: true })).toBeChecked()
 	expect(await page.evaluate(() => localStorage.getItem('lastAiDialogueIllustrationStyle'))).toBe('removed-style')
 	expect(h.errors).toEqual([])
@@ -548,9 +586,9 @@ test('an unavailable saved style falls back to the server default without overwr
 
 test('a failed catalog can be retried and creation waits for a valid style', async ({ page }) => {
 	const h = await setup(page, { authenticated: true, failStyles: true })
-	await page.getByRole('button', { name: titles[0], exact: true }).click()
+	await scenarioStart(page, titles[0]).click()
 	await expect(page.getByText('Не удалось загрузить стили.', { exact: true })).toBeVisible()
-	const start = page.getByRole('button', { name: /Начать диалог$/ })
+	const start = page.getByRole('button', { name: startInEnglish })
 	await expect(start).toBeDisabled()
 	await page.getByRole('button', { name: 'Повторить', exact: true }).click()
 	await expect(page.getByRole('radio', { name: 'Реализм', exact: true })).toBeChecked()
@@ -561,19 +599,19 @@ test('a failed catalog can be retried and creation waits for a valid style', asy
 
 test('an empty style catalog keeps creation disabled', async ({ page }) => {
 	const h = await setup(page, { authenticated: true, emptyStyles: true })
-	await page.getByRole('button', { name: titles[0], exact: true }).click()
+	await scenarioStart(page, titles[0]).click()
 	await expect(page.getByText('Нет доступных стилей.', { exact: true })).toBeVisible()
-	await expect(page.getByRole('button', { name: /Начать диалог$/ })).toBeDisabled()
+	await expect(page.getByRole('button', { name: startInEnglish })).toBeDisabled()
 	expect(h.posts).toHaveLength(0)
 })
 
 test('broken previews preserve their slots and allow choosing a style by its label', async ({ page }) => {
 	const h = await setup(page, { brokenStyle: true, authenticated: true })
-	await page.getByRole('button', { name: titles[0], exact: true }).click()
+	await scenarioStart(page, titles[0]).click()
 	await expect(page.getByRole('radiogroup').getByRole('radio')).toHaveCount(3)
 	await expect(page.locator('.illustration-style-switcher__preview img')).toHaveCount(0)
 	await page.getByText('Рисунок', { exact: true }).click()
-	await page.getByRole('button', { name: /Начать диалог$/ }).click()
+	await page.getByRole('button', { name: startInEnglish }).click()
 	await expect.poll(() => h.posts.length).toBe(1)
 	expect(h.posts[0]).toMatchObject({ illustrationStyleId: 'drawing' })
 	h.finishCreation()
@@ -585,7 +623,7 @@ test('an open selector does not automatically reload the catalog', async ({ page
 	const now = new Date()
 	await page.clock.install({ time: now })
 	const h = await setup(page, { authenticated: true })
-	await page.getByRole('button', { name: titles[0], exact: true }).click()
+	await scenarioStart(page, titles[0]).click()
 	await expect(page.getByRole('radiogroup', { name: 'Стиль иллюстраций' }).getByRole('radio')).toHaveCount(3)
 	await page.getByText('Акварель', { exact: true }).click()
 	await expect(page.locator('.illustration-style-switcher__preview img').first()).toHaveAttribute('src', /revision=1/)
@@ -599,7 +637,7 @@ test('an open selector does not automatically reload the catalog', async ({ page
 
 test('style titles and the selector label are translated on the client', async ({ page }) => {
 	const h = await setup(page, { authenticated: true, locale: 'en' })
-	await page.locator('.public-scenario-card').first().click()
+	await scenarioStart(page, titles[0]).click()
 	const styles = page.getByRole('radiogroup', { name: 'Illustration style' })
 	await expect(styles).toBeVisible()
 	await expect(styles.getByRole('radio')).toHaveCount(3)
@@ -608,9 +646,24 @@ test('style titles and the selector label are translated on the client', async (
 	expect(h.errors).toEqual([])
 })
 
+test('English UI defaults to Spanish and creates a dialogue in that language', async ({ page }) => {
+	const h = await setup(page, { authenticated: true, locale: 'en' })
+	const languageSwitch = page.locator('.language-switch')
+	await expect(page.getByText('Language to learn', { exact: true })).toBeVisible()
+	await expect(languageSwitch.getByRole('button', { name: 'es', exact: true })).toBeDisabled()
+	await expect(languageSwitch.getByRole('button', { name: 'en', exact: true })).toHaveCount(0)
+	await scenarioStart(page, titles[0]).click()
+	await page.getByRole('button', { name: /Start conversation in Spanish$/ }).click()
+	await expect.poll(() => h.posts.length).toBe(1)
+	expect(h.posts[0]).toMatchObject({ sourceLanguageCode: 'es', targetLanguageCode: 'en' })
+	h.finishCreation()
+	await expect(page.locator('.start-dialogue-modal')).toHaveCount(0)
+	expect(h.errors).toEqual([])
+})
+
 test('exam offers A1–C1, restores unrestricted practice and sends the selected mode', async ({ page }, testInfo) => {
 	const h = await setup(page, { authenticated: true })
-	await page.getByRole('button', { name: titles[0], exact: true }).click()
+	await scenarioStart(page, titles[0]).click()
 	const modal = page.locator('.start-dialogue-modal')
 	const currentMode = modal.locator('.content-card-grid [aria-current="true"]')
 	const practice = modal.getByRole('button', { name: 'Практика', exact: true })
@@ -630,7 +683,7 @@ test('exam offers A1–C1, restores unrestricted practice and sends the selected
 	await exam.click()
 	await modal.getByRole('button', { name: 'C1', exact: true }).click()
 	await modal.screenshot({ path: testInfo.outputPath('scenario-exam-start.png') })
-	await modal.getByRole('button', { name: /Начать диалог$/ }).click()
+	await modal.getByRole('button', { name: startInEnglish }).click()
 	await expect.poll(() => h.posts.length).toBe(1)
 	expect(h.posts[0]).toMatchObject({ mode: 'exam', cefrLevel: 'C1' })
 	await expect(practice).toBeEnabled()
@@ -786,6 +839,67 @@ for (const medalCase of ['A0', 'A1', 'A2', 'B1', 'B2', 'C1', 'missing-file'] as 
 		expect(h.errors).toEqual([])
 	})
 }
+
+test('practice info shows the article for the current scenario and learning language', async ({ page }) => {
+	await setup(page, { authenticated: true })
+	const date = '2026-11-22T00:00:00Z'
+	const articlePath = '**/api/ai-dialogue-scenario/passport-control/articles/fr'
+	await page.route('**/api/ai-dialogue/42', (route) =>
+		route.fulfill({
+			json: {
+				id: 42,
+				mode: 'practice',
+				cefrLevel: null,
+				sourceLanguageCode: 'fr',
+				targetLanguageCode: 'en',
+				illustrationStyleId: 'realism',
+				scenario: {
+					id: 1,
+					slug: 'passport-control',
+					title: titles[0],
+					description: 'Airport',
+					conversationGoals: ['Объяснить цель поездки'],
+				},
+				createdAt: date,
+				updatedAt: date,
+			},
+		}),
+	)
+	await page.route('**/api/ai-dialogue/42/visuals', (route) =>
+		route.fulfill({ json: { dialogueId: 42, userAvatarUrl: '', scenes: [], characters: [] } }),
+	)
+	await page.route('**/api/ai-dialogue/42/stream', (route) =>
+		route.fulfill({ contentType: 'text/event-stream', body: 'data: {"type":"turnDone"}\n\n' }),
+	)
+	await page.route(articlePath, (route) =>
+		route.fulfill({
+			json: {
+				scenarioName: titles[0],
+				articleData:
+					'## Фразы на паспортном контроле\n\n### Объяснить цель визита\n\n- **Je suis ici pour les vacances.** — Я здесь в отпуске.',
+			},
+		}),
+	)
+	const articleResponse = page.waitForResponse(articlePath)
+	await page.goto('/?scenarios&authenticated&exam-page')
+	const response = await articleResponse
+	expect(response.request().headers()['accept-language']).toBe('ru')
+	await expect(page.getByText('Объяснить цель поездки')).toBeVisible()
+	const panelHeading = page.getByRole('heading', { name: 'Фразы для этого диалога', level: 4 })
+	const articleHeading = page.getByRole('heading', { name: 'Фразы на паспортном контроле' })
+	const articleSubheading = page.getByRole('heading', { name: 'Объяснить цель визита' })
+	await expect(panelHeading).toBeVisible()
+	await expect(articleHeading).toBeVisible()
+	await expect(articleSubheading).toBeVisible()
+	await expect(page.locator('.styled-markdown strong')).toHaveText('Je suis ici pour les vacances.')
+	const [panelFontSize, articleFontSize, subheadingFontSize] = await Promise.all(
+		[panelHeading, articleHeading, articleSubheading].map((heading) =>
+			heading.evaluate((element) => Number.parseFloat(getComputedStyle(element).fontSize)),
+		),
+	)
+	expect(panelFontSize).toBeGreaterThan(articleFontSize)
+	expect(articleFontSize).toBeGreaterThan(subheadingFontSize)
+})
 
 for (const mode of ['practice', 'exam'] as const) {
 	test(`${mode} applies its autoplay policy and saves the scene image preference to the user profile`, async ({

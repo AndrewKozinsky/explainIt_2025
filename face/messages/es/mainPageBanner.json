@@ -12,7 +12,6 @@
   },
   "text": "Habla y actúa como quieras. Los personajes reaccionan, los acontecimientos avanzan. Como en la vida real. Y te mueres por saber qué pasará después.",
   "button": "Elegir una trama",
-  "note": "Totalmente gratis.",
   "caption": "Tu {language} te servirá desde la primera escena.",
   "captionLanguages": {
     "en": "inglés",
@@ -25,32 +24,32 @@
   },
   "scenes": {
     "en": {
-      "place": "Cafetería en Londres · noche",
-      "alt": "Un joven con un café habla con una barista en una cafetería acogedora"
+      "place": "Cafetería en Bristol · noche lluviosa",
+      "alt": "Una clienta con impermeable charla con un barista en el mostrador"
     },
     "de": {
-      "place": "Mercado navideño en Núremberg · noche",
-      "alt": "Un joven compra vino caliente a una vendedora en un mercado navideño"
+      "place": "Metro de Berlín",
+      "alt": "Un pasajero le pregunta a una empleada del metro dónde hacer transbordo"
     },
     "fr": {
       "place": "Orillas del Sena en París · mañana",
-      "alt": "Un joven habla con un librero de viejo a orillas del Sena"
+      "alt": "Una clienta pregunta a un librero de viejo por postales antiguas a orillas del Sena"
     },
     "it": {
       "place": "Mercado en Roma · mediodía",
-      "alt": "Una vendedora de un mercado romano le da un limón a un joven"
+      "alt": "Un cliente le pide a una vendedora que le pese unos limones en un mercado de Roma"
     },
     "es": {
-      "place": "Patio en Sevilla · atardecer",
-      "alt": "La dueña de una casa de huéspedes le entrega una llave a un joven en un patio"
+      "place": "Zapatería en Valencia · tarde",
+      "alt": "Una clienta se prueba unas alpargatas y pide un número más"
     },
     "tr": {
-      "place": "Gran Bazar de Estambul · día",
-      "alt": "Un vendedor de lámparas del bazar le ofrece té a un joven"
+      "place": "Mezquita Azul de Estambul · tarde",
+      "alt": "Una visitante habla con un empleado a la entrada de la Mezquita Azul"
     },
     "ru": {
-      "place": "Tren Moscú — San Petersburgo · madrugada",
-      "alt": "Una compañera de viaje en un compartimento de tren le sirve a un joven un vaso de té con portavasos de metal"
+      "place": "Tren Moscú — San Petersburgo · noche",
+      "alt": "Una empleada del tren le sirve a una pasajera un vaso de té en un soporte metálico"
     }
   }
 }
