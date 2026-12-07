@@ -1,5 +1,6 @@
 import { useId } from 'react'
 import { useTranslations } from 'next-intl'
+import { Link } from '@/i18n/routing'
 import Button from '@/shared/ui/formRelated/buttons/Button/Button'
 import Spinner from '@/shared/ui/Spinner/Spinner'
 import type { LanguageCode } from '@/shared/utils/languages'
@@ -37,9 +38,9 @@ export default function PublicScenarioCard({ scenario, practiceLanguage, creatin
 				</h4>
 				{scenario.description && <p className='public-scenario-card__description'>{scenario.description}</p>}
 				<div className='public-scenario-card__actions'>
-					<Button theme='outline' href={articleUrl} aria-describedby={titleId}>
+					<Link className='link' href={articleUrl} aria-describedby={titleId}>
 						{t('readArticle')}
-					</Button>
+					</Link>
 					<Button
 						theme='outline'
 						aria-describedby={titleId}

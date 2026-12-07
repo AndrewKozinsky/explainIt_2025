@@ -7,10 +7,11 @@ import {
 import { AI_DIALOGUE_EMOTION_LAYOUT_VERSION } from '../aiDialogueVisualConfig'
 
 const common = {
-	// Старые задания не содержат id; их сохранённые промпты и ключи остаются достаточны.
+	// Ранние задания могли сохраняться без ID стиля.
 	illustrationStyleId: z.string().min(1).optional(),
 	model: z.enum(OpenAIImageModels),
-	stylePrompt: z.string().min(1),
+	// Текст используется только для старых заданий без изображения-эталона.
+	stylePrompt: z.string().min(1).optional(),
 	size: z.object({ width: z.number().int().positive(), height: z.number().int().positive() }).strict(),
 	quality: z.enum(['low', 'medium', 'high']),
 	format: z.enum(['png', 'jpeg', 'webp']),
@@ -46,6 +47,7 @@ export function parseImageGenerationSnapshot(type: string, input: string): Image
 
 	if (type === 'emotionSheet') {
 		const parsed = emotionSchema.parse(data)
+		if (!parsed.styleAvatarReferenceS3Key && !parsed.stylePrompt) throw new Error('Missing emotion sheet style')
 		if (parsed.size.width * 3 !== parsed.size.height * 4 || parsed.size.width % 4 || parsed.size.height % 3)
 			throw new Error('Emotion sheet requires an exact 4x3 grid of square cells')
 		return parsed
@@ -53,6 +55,7 @@ export function parseImageGenerationSnapshot(type: string, input: string): Image
 
 	if (type === 'scene') {
 		const parsed = sceneSchema.parse(data)
+		if (!parsed.styleSceneReferenceS3Key && !parsed.stylePrompt) throw new Error('Missing scene style')
 		if (parsed.size.width !== parsed.size.height * 2) throw new Error('Scene requires a 2:1 pixel size')
 		if (parsed.participantNpcIds.length !== parsed.participantCharacterIds.length) {
 			throw new Error('Scene participant IDs do not match')
@@ -106,10 +109,9 @@ function referencePurpose(snapshot: ImageGenerationSnapshot, index: number): str
 
 function buildEmotionPrompt(input: z.infer<typeof emotionSchema>): string {
 	return [
-		input.stylePrompt,
 		input.styleAvatarReferenceS3Key
-			? 'Use Image 1 only for visual style, medium, color treatment, texture and lighting, consistent with the requested style. Do not copy any person, face, facial features, hairstyle or composition from it.'
-			: '',
+			? 'Use Image 1 as the visual style reference for every portrait. Match its medium, palette, texture, and rendering. Do not copy any person, face, facial features, hairstyle or composition from it.'
+			: input.stylePrompt,
 		'Create one emotion sprite sheet with exactly 12 close-up facial portraits of the same adult character.',
 		'LAYOUT:',
 		'4 columns and 3 rows of equal square cells. The full image has a 4:3 width-to-height ratio. Cells touch edge to edge and cover the entire image.',
@@ -139,7 +141,9 @@ function buildScenePrompt(input: z.infer<typeof sceneSchema>): string {
 	const styleIndex = input.participantNpcIds.length + 2
 
 	return [
-		input.stylePrompt,
+		input.styleSceneReferenceS3Key
+			? `Image ${styleIndex} supplies visual style only. Match its medium, palette, texture, and rendering throughout the scene. Do not copy its composition or characters.`
+			: input.stylePrompt,
 		`Depict this exact scene: ${input.visualDescription}`,
 		'Image 1 is the participant. Include the participant in the scene and preserve the identity and clothing of all participants.',
 		...participants,
@@ -153,9 +157,6 @@ function buildScenePrompt(input: z.infer<typeof sceneSchema>): string {
 		'Show every visible person directly, never through mirrors, reflections or screens. Do not draw any person’s face in a mirror, window or other reflective surface; keep mirrors empty or blurred. If the scene mentions a glance in a mirror, show that person in their real position looking at the mirror, not a reflection of their face.',
 		'Choose a side or three-quarter camera view that respects these spatial and visibility constraints. Make mutual attention clear only when people can actually see each other. Do not force frontal faces for recognition: preserve identity in profile and three-quarter views as needed.',
 		'Keep each participant a separate recognizable person. Never transfer the participant’s face or facial features to an NPC, or blend the identities. Render all participants in the requested visual style.',
-		input.styleSceneReferenceS3Key
-			? `Image ${styleIndex} supplies visual style only; do not copy its composition or characters.`
-			: '',
 		'Compose one wide scene, with no text, UI or watermarks.',
 	]
 		.filter(Boolean)
