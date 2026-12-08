@@ -23,7 +23,6 @@ export default function AuthModal({ mode, onModeChange, onClose, onLogin }: Auth
 			<AuthFormParent
 				mode={mode}
 				onModeChange={onModeChange}
-				title={title}
 				form={mode === 'login' ? <AuthLoginForm onSuccess={onLogin} /> : <AuthRegisterForm />}
 			/>
 		</Modal>
