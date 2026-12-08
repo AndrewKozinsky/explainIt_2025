@@ -10,6 +10,7 @@ import './Button.scss'
 interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
 	theme?: 'regular' | 'danger' | 'accent' | 'plain' | 'outline'
 	colorScheme?: 'dark' | 'light'
+	block?: boolean
 	rounded?: boolean
 	size?: 'small' | 'medium' | 'big'
 	href?: string
@@ -23,6 +24,7 @@ function Button(props: ButtonProps) {
 	const {
 		theme = 'regular',
 		colorScheme = 'dark',
+		block,
 		rounded,
 		size = 'medium',
 		children,
@@ -42,6 +44,7 @@ function Button(props: ButtonProps) {
 		'button',
 		`button--size-${size}`,
 		!children && icon && 'button--icon-only',
+		block && 'button--block',
 		rounded && 'button--rounded',
 	]
 	const buttonType = restProps.type || 'button'

@@ -69,7 +69,7 @@ function AuthRegisterForm() {
 							type: 'password',
 						}}
 					/>
-					<Button type='submit' disabled={['success', 'submitting'].includes(formStatus)}>
+					<Button size='big' block type='submit' disabled={['success', 'submitting'].includes(formStatus)}>
 						{t('register.submit')}
 					</Button>
 					<FormError text={formError} />

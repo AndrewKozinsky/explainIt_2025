@@ -57,7 +57,7 @@ function AuthLoginForm({ onSuccess }: { onSuccess: () => void }) {
 							type: 'password',
 						}}
 					/>
-					<Button type='submit' disabled={['success', 'submitting'].includes(formStatus)}>
+					<Button size='big' block type='submit' disabled={['success', 'submitting'].includes(formStatus)}>
 						{t('login.submit')}
 					</Button>
 					<FormError text={formError} />
