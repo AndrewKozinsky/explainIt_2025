@@ -1,8 +1,6 @@
 import React from 'react'
 import { useTranslations } from 'next-intl'
 import type { AuthModalMode } from '@/shared/api/auth/AuthModalContext'
-import mainConfig from '@/shared/consts/mainConfig'
-import Divider from '@/shared/ui/Divider/Divider'
 import Switcher from '@/shared/ui/Switcher/Switcher'
 
 type AuthFormParentProps = {
@@ -13,7 +11,6 @@ type AuthFormParentProps = {
 
 export function AuthFormParent({ mode, onModeChange, form }: AuthFormParentProps) {
 	const t = useTranslations('pageUrls')
-	const tAuth = useTranslations('auth')
 
 	return (
 		<section className='auth-form'>
@@ -35,17 +32,6 @@ export function AuthFormParent({ mode, onModeChange, form }: AuthFormParentProps
 				]}
 			/>
 			{form}
-			<Divider />
-			<p>
-				{tAuth.rich('problemsInfo', {
-					email: mainConfig.supportEmail,
-					link: (chunks) => (
-						<a className='link' href={'mailto:' + mainConfig.supportEmail}>
-							{chunks}
-						</a>
-					),
-				})}
-			</p>
 		</section>
 	)
 }
