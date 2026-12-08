@@ -1,37 +1,37 @@
 'use client'
 
 import { useCallback, useContext } from 'react'
-import { redirect } from 'next/navigation'
-import { useLocale } from 'next-intl'
 import type { VideoLiteModel } from '@/entities/video/repository/VideosRepository'
 import { videosService } from '@/entities/video/VideosService'
 import { useRouter } from '@/i18n/routing'
+import { useAuthModal } from '@/shared/api/auth/AuthModalContext'
 import { useUser } from '@/shared/api/auth/UserProvider'
 import { NotificationContext } from '@/shared/ui/Notification/fn/context'
 import type { ApiResult } from '@/shared/utils/fetchData/executeApiCall'
-import { localizePath, pageUrls } from '@/shared/utils/pageUrls'
+import { pageUrls } from '@/shared/utils/pageUrls'
 
 /**
  * Хук для создания нового приватного видео.
  *
  * Возвращает асинхронную функцию-обработчик, которая:
- * 1. Проверяет авторизацию (редирект на логин если не залогинен)
+ * 1. Открывает окно входа для гостя и завершает обработчик
  * 2. Вызывает {@link videosService.createVideo}
  * 3. Показывает уведомление при ошибке
  * 4. Редиректит на страницу видео при успехе
  *
- * @returns `() => Promise<ApiResult<VideoLiteModel>>` — обработчик для {@link MediaGridAddButton}
+ * @returns Обработчик для {@link MediaGridAddButton}
  */
-export function useGetAddVideo(): () => Promise<ApiResult<VideoLiteModel>> {
+export function useGetAddVideo(): () => Promise<ApiResult<VideoLiteModel> | undefined> {
 	const router = useRouter()
 	const { notify } = useContext(NotificationContext)
 	const user = useUser()
-	const locale = useLocale()
+	const { openAuthModal } = useAuthModal()
 
 	const handleAdd = useCallback(
-		async function (): Promise<ApiResult<VideoLiteModel>> {
+		async function () {
 			if (!user) {
-				redirect(localizePath(locale, pageUrls.auth.login.path))
+				openAuthModal('login')
+				return
 			}
 
 			const result = await videosService.createVideo({
@@ -64,7 +64,7 @@ export function useGetAddVideo(): () => Promise<ApiResult<VideoLiteModel>> {
 
 			return result
 		},
-		[user, locale, notify, router],
+		[user, openAuthModal, notify, router],
 	)
 
 	return handleAdd

@@ -1,29 +1,22 @@
-import React from 'react'
-import { Link } from '@/i18n/routing'
+import { useAuthModal } from '@/shared/api/auth/AuthModalContext'
 import { useUser } from '@/shared/api/auth/UserProvider'
-import { pageUrls } from '@/shared/utils/pageUrls'
+import Button from '@/shared/ui/formRelated/buttons/Button/Button'
 
 function ChatInputWarningMessage() {
 	const user = useUser()
-	let warningMessage: React.ReactNode = ''
+	const { openAuthModal } = useAuthModal()
 
-	if (!user) {
-		warningMessage = (
-			<>
-				Войдите{' '}
-				<Link href={pageUrls.auth.login.path} className='link'>
-					в учётную запись
-				</Link>{' '}
-				чтобы задать вопрос.
-			</>
-		)
-	}
+	if (user) return null
 
-	if (!warningMessage) {
-		return null
-	}
-
-	return <p className='chat-input__warning-message'>{warningMessage}</p>
+	return (
+		<p className='chat-input__warning-message'>
+			Войдите{' '}
+			<Button theme='plain' extraClass='link chat-input__sign-in' onClick={() => openAuthModal('login')}>
+				в учётную запись
+			</Button>{' '}
+			чтобы задать вопрос.
+		</p>
+	)
 }
 
 export default ChatInputWarningMessage

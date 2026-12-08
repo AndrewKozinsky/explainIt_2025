@@ -7,6 +7,7 @@ import { aiDialogueQueryKeys } from '@/entities/aiDialogue/AiDialogueQueryFacade
 import { aiDialogueService } from '@/entities/aiDialogue/AiDialogueService'
 import { useAiDialogueLearningLanguage } from '@/entities/aiDialogueScenario/lib/useAiDialogueLearningLanguage'
 import { useRouter } from '@/i18n/routing'
+import { useAuthModal } from '@/shared/api/auth/AuthModalContext'
 import { useUser } from '@/shared/api/auth/UserProvider'
 import { capturePosthogEvent } from '@/shared/posthog/posthogEvents'
 import { NotificationContext } from '@/shared/ui/Notification/fn/context'
@@ -22,6 +23,7 @@ import type { StartDialogueOptions } from './useStartDialogueOptions'
  */
 export function useAiDialogueScenarioClick() {
 	const router = useRouter()
+	const { openAuthModal } = useAuthModal()
 	const user = useUser()
 	const locale = useLocale()
 	const { language: practiceLanguage } = useAiDialogueLearningLanguage()
@@ -118,17 +120,17 @@ export function useAiDialogueScenarioClick() {
 	const onLoginClick = useCallback(
 		function () {
 			closeLoginModal()
-			router.push(pageUrls.auth.login.path)
+			openAuthModal('login')
 		},
-		[closeLoginModal, router],
+		[closeLoginModal, openAuthModal],
 	)
 
 	const onRegisterClick = useCallback(
 		function () {
 			closeLoginModal()
-			router.push(pageUrls.auth.register.path)
+			openAuthModal('register')
 		},
-		[closeLoginModal, router],
+		[closeLoginModal, openAuthModal],
 	)
 
 	return {

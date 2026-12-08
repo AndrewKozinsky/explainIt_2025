@@ -11,7 +11,7 @@ import { getConfig } from './fn/getConfig'
 
 type PrivateBooksListProps = {
 	books: BookModel[]
-	addBook?: () => Promise<ApiResult<BookModel>>
+	addBook?: () => Promise<ApiResult<BookModel> | undefined>
 }
 
 function PrivateBooksList(props: PrivateBooksListProps) {

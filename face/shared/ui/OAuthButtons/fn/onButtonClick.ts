@@ -1,4 +1,5 @@
 import { useCallback } from 'react'
+import { saveOAuthReturnUrl } from '@/shared/api/auth/oauthReturnUrl'
 import { env } from '@/shared/consts/env'
 import { localStorageManager } from '@/shared/utils/localStorageManager'
 import { pageUrls } from '@/shared/utils/pageUrls'
@@ -37,6 +38,7 @@ export function useGetOnButtonClick(buttonType: ButtonType) {
 			const providerState = providerPageUrlMapper[buttonType]
 
 			localStorageManager.oauth.setCSRFToken(providerState)
+			saveOAuthReturnUrl(buttonType)
 
 			window.location.assign(providerPageUrl)
 		},

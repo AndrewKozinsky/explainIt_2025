@@ -1,14 +1,27 @@
 import { useEffect } from 'react'
 
+let locks = 0
+let previousOverflow = ''
+
 export function useFixBodyScrolling(open: boolean) {
 	useEffect(
 		function () {
-			const $body = document.body
+			if (!open) return
 
-			$body.style.overflow = open ? 'hidden' : 'auto'
+			const { body } = document
+
+			if (locks === 0) {
+				previousOverflow = body.style.overflow
+				body.style.overflow = 'hidden'
+			}
+
+			locks++
 
 			return () => {
-				$body.style.overflow = 'auto'
+				locks--
+				if (locks === 0) {
+					body.style.overflow = previousOverflow
+				}
 			}
 		},
 		[open],
