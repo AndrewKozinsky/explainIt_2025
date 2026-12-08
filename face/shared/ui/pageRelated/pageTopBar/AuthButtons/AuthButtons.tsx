@@ -1,17 +1,27 @@
 'use client'
 
+import { useTranslations } from 'next-intl'
+import { useAuthModal } from '@/shared/api/auth/AuthModalContext'
+import { useUser } from '@/shared/api/auth/UserProvider'
+import Button from '@/shared/ui/formRelated/buttons/Button/Button'
 import { pageUrls } from '@/shared/utils/pageUrls'
 import { MainMenuLink } from '../../MainMenuLink'
-import { useGetAuthLinkType } from './fn/authLinkType'
 import './AuthButtons.scss'
 
 function AuthButtons() {
-	const authLinkType = useGetAuthLinkType()
+	const user = useUser()
+	const { openAuthModal } = useAuthModal()
+	const t = useTranslations('pageUrls')
 
 	return (
 		<div className='auth-buttons'>
-			{authLinkType === 'login' && <MainMenuLink linkData={pageUrls.auth.login} />}
-			{authLinkType === 'account' && <MainMenuLink linkData={pageUrls.me} />}
+			{user ? (
+				<MainMenuLink linkData={pageUrls.me} />
+			) : (
+				<Button size='small' theme='outline' onClick={() => openAuthModal('login')}>
+					{t('authLogin')}
+				</Button>
+			)}
 		</div>
 	)
 }
