@@ -83,8 +83,8 @@ import { pageUrls } from '@/utils/pageUrls'
 import { serverRedirect } from '@/i18n/serverRedirect'
 import { pageUrls } from '@/utils/pageUrls'
 
-// Перенаправит на /en/auth/login или /ru/auth/login
-await serverRedirect(pageUrls.auth.login.path)
+// Перенаправит на /en/books или /ru/books
+await serverRedirect(pageUrls.books.path)
 ```
 
 #### Клиентские компоненты
@@ -209,8 +209,8 @@ books: {
 `PageNameKey` — ключи из `messages/en/pageUrls.json`: ключ, которого нет в переводах, — ошибка TypeScript.
 `as const` сохраняет буквальный тип ключа, чтобы объект из `pageUrls` можно было передать туда, где ждут `PageNameKey`.
 
-Текст выводится через `useTranslations('pageUrls')`: `t(pageUrls.books.nameKey)`. `MainMenuLink` и `AuthFormParent`
-(`afterFormLinks`) принимают `nameKey` и переводят сами. `BreadCrumbs` и `MediaRoot` (`breadCrumbsConfig`) принимают
+Текст выводится через `useTranslations('pageUrls')`: `t(pageUrls.books.nameKey)`. `MainMenuLink`
+принимает `nameKey` и переводит сам. `BreadCrumbs` и `MediaRoot` (`breadCrumbsConfig`) принимают
 элементы `{ name, path }` с готовым текстом: название страницы переводит вызывающий код —
 `{ name: t(pageUrls.books.nameKey), path: pageUrls.books.path }`, а название книги передаётся как есть.
 

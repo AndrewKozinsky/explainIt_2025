@@ -35,6 +35,7 @@ import rupageUrls from '@/messages/ru/pageUrls.json'
 import ruuserAiDialogues from '@/messages/ru/userAiDialogues.json'
 import { UserProvider } from '@/shared/api/auth/UserProvider'
 import { NotificationContext, type NotifyArg } from '@/shared/ui/Notification/fn/context'
+import AuthModalProvider from '@/widgets/auth/AuthModal/AuthModalProvider'
 
 // Переводы настоящей страницы сценариев и её модального окна.
 const enMessages = {
@@ -130,7 +131,7 @@ function FixtureUserProvider({ children }: { children: ReactNode }) {
 
 	return (
 		<UserProvider user={loadProfile ? (profile.data ?? null) : authenticated ? user : null}>
-			{children}
+			<AuthModalProvider>{children}</AuthModalProvider>
 		</UserProvider>
 	)
 }
