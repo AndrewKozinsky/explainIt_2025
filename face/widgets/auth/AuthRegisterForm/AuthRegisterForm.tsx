@@ -4,6 +4,7 @@ import React, { useMemo, useState } from 'react'
 import { yupResolver } from '@hookform/resolvers/yup'
 import { useTranslations } from 'next-intl'
 import { useForm } from 'react-hook-form'
+import Divider from '@/shared/ui/Divider/Divider'
 import Button from '@/shared/ui/formRelated/buttons/Button/Button'
 import FormError from '@/shared/ui/formRelated/FormError/FormError'
 import FormFieldsWrapper from '@/shared/ui/formRelated/FormFieldsWrapper/FormFieldsWrapper'
@@ -14,6 +15,7 @@ import { FormStatus } from '@/shared/utils/forms'
 import { useAuthValidationTexts } from '../fn/useAuthValidationTexts'
 import { createRegisterFormSchema, RegisterFormData } from './fn/form'
 import { useGetOnRegisterFormSubmit } from './fn/submit'
+import '../AuthForm.scss'
 
 function AuthRegisterForm() {
 	const t = useTranslations('auth')
@@ -36,8 +38,9 @@ function AuthRegisterForm() {
 	const onSubmit = useGetOnRegisterFormSubmit(setError, setFormStatus, setFormError, setFormSuccess)
 
 	return (
-		<div>
+		<div className='auth-form-content'>
 			<OAuthButtons />
+			<Divider />
 			<form onSubmit={handleSubmit(onSubmit)}>
 				<FormFieldsWrapper>
 					<TextInput

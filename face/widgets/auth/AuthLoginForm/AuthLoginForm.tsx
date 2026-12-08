@@ -14,7 +14,7 @@ import { FormStatus } from '@/shared/utils/forms'
 import { useAuthValidationTexts } from '../fn/useAuthValidationTexts'
 import { createLoginFormSchema, LoginFormData } from './fn/form'
 import { useGetOnLoginFormSubmit } from './fn/submit'
-import './AuthLoginForm.scss'
+import '../AuthForm.scss'
 
 function AuthLoginForm({ onSuccess }: { onSuccess: () => void }) {
 	const [formStatus, setFormStatus] = useState<FormStatus>('idle')
@@ -35,7 +35,7 @@ function AuthLoginForm({ onSuccess }: { onSuccess: () => void }) {
 	const onSubmit = useGetOnLoginFormSubmit(setError, setFormStatus, setFormError, onSuccess)
 
 	return (
-		<div className='auth-login-form'>
+		<div className='auth-form-content'>
 			<OAuthButtons />
 			<Divider />
 			<form onSubmit={handleSubmit(onSubmit)}>
