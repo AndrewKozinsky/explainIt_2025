@@ -5,5 +5,8 @@
 }
 
 .auth-modal > .auth-form {
+	display: flex;
+	flex-direction: column;
+	gap: 2rem;
 	padding: clamp(1.6rem, 5vw, 3rem);
 }

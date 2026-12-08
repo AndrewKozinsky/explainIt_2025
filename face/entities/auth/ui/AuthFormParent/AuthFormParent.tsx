@@ -2,8 +2,8 @@ import React from 'react'
 import { useTranslations } from 'next-intl'
 import type { AuthModalMode } from '@/shared/api/auth/AuthModalContext'
 import mainConfig from '@/shared/consts/mainConfig'
+import Divider from '@/shared/ui/Divider/Divider'
 import Switcher from '@/shared/ui/Switcher/Switcher'
-import './AuthFormParent.scss'
 
 type AuthFormParentProps = {
 	mode: AuthModalMode
@@ -17,27 +17,26 @@ export function AuthFormParent({ mode, onModeChange, form }: AuthFormParentProps
 
 	return (
 		<section className='auth-form'>
-			<div className='auth-form__mode-switcher'>
-				<Switcher
-					type='fit'
-					orientation='horizontal'
-					size='big'
-					items={[
-						{
-							content: t('authLogin'),
-							onClick: () => onModeChange('login'),
-							isCurrent: mode === 'login',
-						},
-						{
-							content: t('authRegister'),
-							onClick: () => onModeChange('register'),
-							isCurrent: mode === 'register',
-						},
-					]}
-				/>
-			</div>
+			<Switcher
+				type='fit'
+				orientation='horizontal'
+				size='big'
+				items={[
+					{
+						content: t('authLogin'),
+						onClick: () => onModeChange('login'),
+						isCurrent: mode === 'login',
+					},
+					{
+						content: t('authRegister'),
+						onClick: () => onModeChange('register'),
+						isCurrent: mode === 'register',
+					},
+				]}
+			/>
 			{form}
-			<p className='auth-form__problems-info'>
+			<Divider />
+			<p>
 				{tAuth.rich('problemsInfo', {
 					email: mainConfig.supportEmail,
 					link: (chunks) => (

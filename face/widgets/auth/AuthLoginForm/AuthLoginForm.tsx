@@ -4,6 +4,7 @@ import React, { useMemo, useState } from 'react'
 import { yupResolver } from '@hookform/resolvers/yup'
 import { useTranslations } from 'next-intl'
 import { useForm } from 'react-hook-form'
+import Divider from '@/shared/ui/Divider/Divider'
 import Button from '@/shared/ui/formRelated/buttons/Button/Button'
 import FormError from '@/shared/ui/formRelated/FormError/FormError'
 import FormFieldsWrapper from '@/shared/ui/formRelated/FormFieldsWrapper/FormFieldsWrapper'
@@ -13,6 +14,7 @@ import { FormStatus } from '@/shared/utils/forms'
 import { useAuthValidationTexts } from '../fn/useAuthValidationTexts'
 import { createLoginFormSchema, LoginFormData } from './fn/form'
 import { useGetOnLoginFormSubmit } from './fn/submit'
+import './AuthLoginForm.scss'
 
 function AuthLoginForm({ onSuccess }: { onSuccess: () => void }) {
 	const [formStatus, setFormStatus] = useState<FormStatus>('idle')
@@ -33,8 +35,9 @@ function AuthLoginForm({ onSuccess }: { onSuccess: () => void }) {
 	const onSubmit = useGetOnLoginFormSubmit(setError, setFormStatus, setFormError, onSuccess)
 
 	return (
-		<div>
+		<div className='auth-login-form'>
 			<OAuthButtons />
+			<Divider />
 			<form onSubmit={handleSubmit(onSubmit)}>
 				<FormFieldsWrapper>
 					<TextInput
