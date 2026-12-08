@@ -41,7 +41,7 @@ export default function StartDialogueModal({
 	const isBalanceExhausted = useIsBalanceExhausted()
 
 	return (
-		<Modal isOpen close={onClose} extraClass='start-dialogue-modal'>
+		<Modal isOpen close={onClose} extraClass='start-dialogue-modal' aria-label={scenario.title}>
 			<img src={scenario.coverUrl} alt='' className='start-dialogue-modal__cover' />
 			<div className='start-dialogue-modal__content'>
 				<div className='start-dialogue-modal__overview'>

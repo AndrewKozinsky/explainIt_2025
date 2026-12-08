@@ -1,28 +1,39 @@
 'use client'
 
-import React from 'react'
-import { redirect } from 'next/navigation'
-import { useLocale, useTranslations } from 'next-intl'
+import { useEffect } from 'react'
+import { useTranslations } from 'next-intl'
+import { useAuthModal } from '@/shared/api/auth/AuthModalContext'
+import { useUser } from '@/shared/api/auth/UserProvider'
+import Button from '@/shared/ui/formRelated/buttons/Button/Button'
 import Spinner from '@/shared/ui/Spinner/Spinner'
 import StatusMessage from '@/shared/ui/StatusMessage/StatusMessage'
-import { localizePath, pageUrls } from '@/shared/utils/pageUrls'
-import { ConfirmationStatus, useConfirmEmail } from './fn/confirmEmail'
+import { useConfirmEmail } from './fn/confirmEmail'
 
 function AuthConfirmEmailPage() {
 	const tStatus = useTranslations('statusMessages')
+	const tAuth = useTranslations('auth')
 	const confirmationStatus = useConfirmEmail()
-	const locale = useLocale()
+	const { openAuthModal } = useAuthModal()
+	const user = useUser()
 
-	const contentMapper: Record<Exclude<ConfirmationStatus, 'success'>, React.ReactNode> = {
-		loading: <Spinner size='small' />,
-		error: <StatusMessage type='error' text={tStatus('confirmationCodeInvalid')} />,
+	useEffect(() => {
+		if (confirmationStatus === 'success') openAuthModal('login')
+	}, [confirmationStatus, openAuthModal])
+
+	if (confirmationStatus === 'loading') {
+		return <Spinner size='small' />
 	}
 
-	if (confirmationStatus === 'success') {
-		redirect(localizePath(locale, pageUrls.auth.login.path))
+	if (confirmationStatus === 'error') {
+		return <StatusMessage type='error' text={tStatus('confirmationCodeInvalid')} />
 	}
 
-	return contentMapper[confirmationStatus]
+	return (
+		<>
+			<StatusMessage type='success' text={tAuth('emailConfirmed')} />
+			{!user && <Button onClick={() => openAuthModal('login')}>{tAuth('login.submit')}</Button>}
+		</>
+	)
 }
 
 export default AuthConfirmEmailPage

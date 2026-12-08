@@ -1,0 +1,9 @@
+.modal__body.auth-modal {
+	box-sizing: border-box;
+	width: 44rem;
+	max-width: 100%;
+}
+
+.auth-modal > .auth-form {
+	padding: clamp(1.6rem, 5vw, 3rem);
+}

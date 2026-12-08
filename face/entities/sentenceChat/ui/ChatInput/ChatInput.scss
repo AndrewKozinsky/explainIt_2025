@@ -23,6 +23,13 @@
 .chat-input__warning-message {
 	font-size: 1.4rem;
 	line-height: 1.8rem;
+
+	.chat-input__sign-in {
+		display: inline;
+		padding: 0;
+		font: inherit;
+		border-radius: 0;
+	}
 }
 
 .chat-input__actions {

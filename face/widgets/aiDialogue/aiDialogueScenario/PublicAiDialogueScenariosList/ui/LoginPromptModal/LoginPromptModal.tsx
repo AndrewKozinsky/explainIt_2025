@@ -16,10 +16,11 @@ type LoginPromptModalProps = {
 function LoginPromptModal(props: LoginPromptModalProps) {
 	const { isOpen, onClose, onLogin, onRegister } = props
 	const t = useTranslations('aiDialogueScenariosList.loginModal')
+	const title = t('header')
 
 	return (
-		<Modal isOpen={isOpen} close={onClose}>
-			<ModalHeaderAndContent header={t('header')}>
+		<Modal isOpen={isOpen} close={onClose} aria-label={title}>
+			<ModalHeaderAndContent header={title}>
 				<div className='login-prompt-modal__content'>
 					<p>{t('text')}</p>
 					<div className='login-prompt-modal__actions'>

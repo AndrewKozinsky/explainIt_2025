@@ -2,8 +2,7 @@
 
 import React, { useMemo, useState } from 'react'
 import { yupResolver } from '@hookform/resolvers/yup'
-import { redirect } from 'next/navigation'
-import { useLocale, useTranslations } from 'next-intl'
+import { useTranslations } from 'next-intl'
 import { useForm } from 'react-hook-form'
 import Button from '@/shared/ui/formRelated/buttons/Button/Button'
 import FormError from '@/shared/ui/formRelated/FormError/FormError'
@@ -11,15 +10,13 @@ import FormFieldsWrapper from '@/shared/ui/formRelated/FormFieldsWrapper/FormFie
 import TextInput from '@/shared/ui/formRelated/TextInput/TextInput'
 import OAuthButtons from '@/shared/ui/OAuthButtons/OAuthButtons'
 import { FormStatus } from '@/shared/utils/forms'
-import { localizePath, pageUrls } from '@/shared/utils/pageUrls'
 import { useAuthValidationTexts } from '../fn/useAuthValidationTexts'
 import { createLoginFormSchema, LoginFormData } from './fn/form'
 import { useGetOnLoginFormSubmit } from './fn/submit'
 
-function AuthLoginForm() {
+function AuthLoginForm({ onSuccess }: { onSuccess: () => void }) {
 	const [formStatus, setFormStatus] = useState<FormStatus>('idle')
 	const [formError, setFormError] = useState<null | string>(null)
-	const locale = useLocale()
 	const t = useTranslations('auth')
 	const validationTexts = useAuthValidationTexts()
 	const loginFormSchema = useMemo(() => createLoginFormSchema(validationTexts), [validationTexts])
@@ -33,11 +30,7 @@ function AuthLoginForm() {
 		resolver: yupResolver(loginFormSchema),
 	})
 
-	const onSubmit = useGetOnLoginFormSubmit(setError, setFormStatus, setFormError)
-
-	if (formStatus === 'success') {
-		redirect(localizePath(locale, pageUrls.aiDialogues.path))
-	}
+	const onSubmit = useGetOnLoginFormSubmit(setError, setFormStatus, setFormError, onSuccess)
 
 	return (
 		<div>

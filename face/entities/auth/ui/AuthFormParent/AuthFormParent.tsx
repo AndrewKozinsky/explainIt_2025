@@ -1,38 +1,35 @@
 import React from 'react'
 import { useTranslations } from 'next-intl'
-import { Link } from '@/i18n/routing'
+import type { AuthModalMode } from '@/shared/api/auth/AuthModalContext'
 import mainConfig from '@/shared/consts/mainConfig'
+import Button from '@/shared/ui/formRelated/buttons/Button/Button'
 import Header from '@/shared/ui/Header/Header'
-import { PageNameKey } from '@/shared/utils/pageUrls'
 import './AuthFormParent.scss'
 
-type AuthPageLayoutProps = {
-	pageTitle: string
+type AuthFormParentProps = {
+	mode: AuthModalMode
+	onModeChange: (mode: AuthModalMode) => void
+	title: string
 	form: React.ReactNode
-	afterFormLinks: { path: string; nameKey: PageNameKey }[]
 }
 
-export function AuthFormParent(props: AuthPageLayoutProps) {
-	const { pageTitle, form, afterFormLinks } = props
+export function AuthFormParent({ mode, onModeChange, title, form }: AuthFormParentProps) {
 	const t = useTranslations('pageUrls')
 	const tAuth = useTranslations('auth')
+	const isLogin = mode === 'login'
 
 	return (
-		<section className='auth-page-layout'>
-			<div className='auth-page-layout__main'>
-				<Header hTag={1} hStyle={3}>
-					{pageTitle}
-				</Header>
-				{form}
-			</div>
-			<p className='auth-page-layout__after-form-links'>
-				{afterFormLinks.map((link) => (
-					<Link className='link' key={link.path} href={link.path}>
-						{t(link.nameKey)}
-					</Link>
-				))}
+		<section className='auth-form'>
+			<Header hTag={2} hStyle={3}>
+				{title}
+			</Header>
+			{form}
+			<p className='auth-form__switch'>
+				<Button theme='outline' onClick={() => onModeChange(isLogin ? 'register' : 'login')}>
+					{t(isLogin ? 'authRegister' : 'authLogin')}
+				</Button>
 			</p>
-			<p className='auth-page-layout__problems-info'>
+			<p className='auth-form__problems-info'>
 				{tAuth.rich('problemsInfo', {
 					email: mainConfig.supportEmail,
 					link: (chunks) => (

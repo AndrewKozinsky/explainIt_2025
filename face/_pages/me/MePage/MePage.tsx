@@ -5,8 +5,9 @@ import { PageContentWrapper } from '@/shared/ui/pageRelated/PageContentWrapper/P
 import { PageWrapper } from '@/shared/ui/pageRelated/PageWrapper/PageWrapper'
 import { pageUrls } from '@/shared/utils/pageUrls'
 import MePageContent from '_pages/me/MePageContent/MePageContent'
+import MeGuestSignIn from './MeGuestSignIn'
 
-function MePage() {
+function MePage({ isGuest = false }: { isGuest?: boolean }) {
 	const t = useTranslations('pageUrls')
 
 	return (
@@ -14,7 +15,7 @@ function MePage() {
 			<PageContentWrapper>
 				<BreadCrumbs />
 				<Header>{t(pageUrls.me.nameKey)}</Header>
-				<MePageContent />
+				{isGuest ? <MeGuestSignIn /> : <MePageContent />}
 			</PageContentWrapper>
 		</PageWrapper>
 	)

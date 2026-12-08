@@ -1,3 +1,4 @@
+import { Suspense } from 'react'
 import { notFound } from 'next/navigation'
 import { NextIntlClientProvider, hasLocale } from 'next-intl'
 import { getMessages } from 'next-intl/server'
@@ -10,6 +11,8 @@ import { getPosthogSettings } from '@/shared/posthog/fn/getPosthogSettings'
 import { PosthogProvider } from '@/shared/posthog/PosthogProvider'
 import { NotificationProvider } from '@/shared/ui/Notification/Notification'
 import { getRuntimeRegion } from '@/shared/utils/getRuntimeRegion'
+import AuthModalFromSearchParams from '@/widgets/auth/AuthModal/AuthModalFromSearchParams'
+import AuthModalProvider from '@/widgets/auth/AuthModal/AuthModalProvider'
 import MainPageLayout from '_pages/main/mainPageLayout/MainPageLayout/MainPageLayout'
 
 export default async function LocaleLayout({
@@ -35,7 +38,12 @@ export default async function LocaleLayout({
 				<Providers key={locale}>
 					<UserProvider user={user}>
 						<PosthogProvider settings={posthogSettings}>
-							<MainPageLayout>{children}</MainPageLayout>
+							<AuthModalProvider>
+								<MainPageLayout>{children}</MainPageLayout>
+								<Suspense fallback={null}>
+									<AuthModalFromSearchParams />
+								</Suspense>
+							</AuthModalProvider>
 							{/* Баннер показывается во всех окружениях immersia.site, чтобы его можно было проверить локально. */}
 							{getRuntimeRegion() === 'intl' && <CookieBannerIntl />}
 						</PosthogProvider>
