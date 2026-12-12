@@ -27,11 +27,5 @@
     "examDescription": "Bu durumda kendinizi sınayın: Konuşmadaki replikleri yalnızca dinleyebilirsiniz ve yanıtlarınız düzeltilmez. Seçtiğiniz düzeyi değiştiremezsiniz.",
     "initialTextLevel": "Başlangıç zorluğu",
     "initialTextLevelDescription": "Konuşmanın başlangıç zorluğunu seçin"
-  },
-  "loginModal": {
-    "header": "Hesabınıza giriş yapın",
-    "text": "Yapay zekâ karakterleriyle sohbet başlatmak için giriş yapın.",
-    "login": "Giriş yap",
-    "register": "Kayıt ol"
   }
 }

@@ -6,7 +6,6 @@ import { aiDialogueScenarioGroupQueries } from '@/entities/aiDialogueScenarioGro
 import Button from '@/shared/ui/formRelated/buttons/Button/Button'
 import { getScenarioGroupsConfig } from './fn/getScenarioGroupsConfig'
 import { useAiDialogueScenarioClick } from './fn/useAiDialogueScenarioClick'
-import LoginPromptModal from './ui/LoginPromptModal/LoginPromptModal'
 import PublicScenarioGroup from './ui/PublicScenarioGroup/PublicScenarioGroup'
 import StartDialogueModal from './ui/StartDialogueModal/StartDialogueModal'
 import './PublicAiDialogueScenariosList.scss'
@@ -22,10 +21,6 @@ export default function PublicAiDialogueScenariosList() {
 		closeScenarioModal,
 		onStartDialogue,
 		creatingScenarioId,
-		isLoginModalOpen,
-		closeLoginModal,
-		onLoginClick,
-		onRegisterClick,
 	} = useAiDialogueScenarioClick()
 
 	if (query.isPending) return <p role='status'>{t('loading')}</p>
@@ -71,12 +66,6 @@ export default function PublicAiDialogueScenariosList() {
 					onStart={onStartDialogue}
 				/>
 			)}
-			<LoginPromptModal
-				isOpen={isLoginModalOpen}
-				onClose={closeLoginModal}
-				onLogin={onLoginClick}
-				onRegister={onRegisterClick}
-			/>
 		</div>
 	)
 }

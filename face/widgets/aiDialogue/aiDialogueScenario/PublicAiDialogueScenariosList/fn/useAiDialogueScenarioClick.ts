@@ -30,28 +30,23 @@ export function useAiDialogueScenarioClick() {
 	const { notify } = useContext(NotificationContext)
 	const queryClient = useQueryClient()
 
-	const [isLoginModalOpen, setIsLoginModalOpen] = useState(false)
 	const [selectedScenarioId, setSelectedScenarioId] = useState<number | null>(null)
 	const [creatingScenarioId, setCreatingScenarioId] = useState<number | null>(null)
 	const isCreating = useRef(false)
-
-	const closeLoginModal = useCallback(function () {
-		setIsLoginModalOpen(false)
-	}, [])
 
 	const onScenarioClick = useCallback(
 		function (scenarioId: number) {
 			if (isCreating.current) return
 
 			if (!user) {
-				setIsLoginModalOpen(true)
+				openAuthModal('login')
 				return
 			}
 
 			setSelectedScenarioId(scenarioId)
 			capturePosthogEvent({ name: 'scenario_opened', scenario_id: scenarioId })
 		},
-		[user],
+		[user, openAuthModal],
 	)
 
 	const closeScenarioModal = useCallback(function () {
@@ -64,7 +59,7 @@ export function useAiDialogueScenarioClick() {
 
 			if (!user) {
 				setSelectedScenarioId(null)
-				setIsLoginModalOpen(true)
+				openAuthModal('login')
 				return
 			}
 
@@ -114,23 +109,7 @@ export function useAiDialogueScenarioClick() {
 				setCreatingScenarioId(null)
 			}
 		},
-		[selectedScenarioId, user, locale, practiceLanguage, notify, queryClient, router],
-	)
-
-	const onLoginClick = useCallback(
-		function () {
-			closeLoginModal()
-			openAuthModal('login')
-		},
-		[closeLoginModal, openAuthModal],
-	)
-
-	const onRegisterClick = useCallback(
-		function () {
-			closeLoginModal()
-			openAuthModal('register')
-		},
-		[closeLoginModal, openAuthModal],
+		[selectedScenarioId, user, locale, practiceLanguage, notify, queryClient, router, openAuthModal],
 	)
 
 	return {
@@ -140,9 +119,5 @@ export function useAiDialogueScenarioClick() {
 		closeScenarioModal,
 		onStartDialogue,
 		creatingScenarioId,
-		isLoginModalOpen,
-		closeLoginModal,
-		onLoginClick,
-		onRegisterClick,
 	}
 }

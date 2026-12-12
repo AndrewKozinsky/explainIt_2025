@@ -27,11 +27,5 @@
     "examDescription": "Testez-vous dans cette situation : les répliques sont uniquement disponibles à l’oral et vos réponses ne sont pas corrigées. Le niveau choisi ne peut pas être modifié.",
     "initialTextLevel": "Difficulté initiale",
     "initialTextLevelDescription": "Choisissez la difficulté au début de la conversation"
-  },
-  "loginModal": {
-    "header": "Connectez-vous à votre compte",
-    "text": "Connectez-vous pour commencer une conversation avec des personnages IA.",
-    "login": "Se connecter",
-    "register": "S’inscrire"
   }
 }
