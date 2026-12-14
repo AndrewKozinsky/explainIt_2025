@@ -1,13 +1,13 @@
 import type { ReactNode } from 'react'
 import './ContentList.scss'
 
-type Props = {
+export type ContentListProps = {
 	size?: 'middle' | 'small'
 	type?: 'numbers' | 'dots' | 'checkMarks'
 	children: ReactNode
 }
 
-export default function ContentList({ size = 'middle', type = 'dots', children }: Props) {
+export default function ContentList({ size = 'middle', type = 'dots', children }: ContentListProps) {
 	const Tag = type === 'numbers' ? 'ol' : 'ul'
 
 	return (
