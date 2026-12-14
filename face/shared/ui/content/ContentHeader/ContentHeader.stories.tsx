@@ -1,9 +1,9 @@
-import ContentHeaderWithChildren from './ContentHeaderWithChildren'
+import ContentHeader from './ContentHeader'
 import type { Meta, StoryObj } from '@storybook/nextjs-vite'
 
 const meta = {
-	title: 'Shared/UI/Content/ContentHeaderWithChildren',
-	component: ContentHeaderWithChildren,
+	title: 'Shared/UI/Content/ContentHeader',
+	component: ContentHeader,
 	tags: ['autodocs'],
 	parameters: { layout: 'padded' },
 	decorators: [
@@ -16,9 +16,8 @@ const meta = {
 	args: {
 		title: 'Экзамен: В кафе',
 		hTag: 3,
-		children: 'Children',
 	},
-} satisfies Meta<typeof ContentHeaderWithChildren>
+} satisfies Meta<typeof ContentHeader>
 
 export default meta
 type Story = StoryObj<typeof meta>

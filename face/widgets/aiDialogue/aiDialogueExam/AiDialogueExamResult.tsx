@@ -1,5 +1,5 @@
 import { useLocale, useTranslations } from 'next-intl'
-import ContentHeaderWithChildren from '@/shared/ui/content/ContentHeaderWithChildren/ContentHeaderWithChildren'
+import ContentHeader from '@/shared/ui/content/ContentHeader/ContentHeader'
 import ContentList from '@/shared/ui/content/ContentList/ContentList'
 import ContentText from '@/shared/ui/content/ContentText/ContentText'
 import ContentWrapper from '@/shared/ui/content/ContentWrapper/ContentWrapper'
@@ -52,16 +52,18 @@ export default function AiDialogueExamResult({ result, languageCode, scenarioTit
 				)}
 			</header>
 			{strengths.length > 0 && (
-				<ContentHeaderWithChildren title={t('strengths')} hTag={4}>
+				<>
+					<ContentHeader title={t('strengths')} hTag={4} />
 					<ContentList type='checkMarks'>
 						{strengths.map((text, index) => (
 							<li key={index}>{text}</li>
 						))}
 					</ContentList>
-				</ContentHeaderWithChildren>
+				</>
 			)}
 			{errors.length > 0 && (
-				<ContentHeaderWithChildren title={t('errors')} hTag={4}>
+				<>
+					<ContentHeader title={t('errors')} hTag={4} />
 					<TranslationFeedback className='ai-dialogue-exam-result__feedback'>
 						{errors.map((error, index) => (
 							<TranslationFeedbackError
@@ -74,17 +76,16 @@ export default function AiDialogueExamResult({ result, languageCode, scenarioTit
 							/>
 						))}
 					</TranslationFeedback>
-				</ContentHeaderWithChildren>
+				</>
 			)}
 			{recommendations.length > 0 && (
 				<div className='ai-dialogue-exam-result__recommendations'>
-					<ContentHeaderWithChildren title={t('recommendations')} hTag={4}>
-						<ContentWrapper>
-							{recommendations.map((text, index) => (
-								<ContentText key={index}>{text}</ContentText>
-							))}
-						</ContentWrapper>
-					</ContentHeaderWithChildren>
+					<ContentHeader title={t('recommendations')} hTag={4} />
+					<ContentWrapper>
+						{recommendations.map((text, index) => (
+							<ContentText key={index}>{text}</ContentText>
+						))}
+					</ContentWrapper>
 				</div>
 			)}
 		</section>

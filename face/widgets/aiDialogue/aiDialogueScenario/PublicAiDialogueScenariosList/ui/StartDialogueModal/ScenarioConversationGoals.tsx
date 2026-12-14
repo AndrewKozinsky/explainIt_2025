@@ -1,5 +1,5 @@
 import { useTranslations } from 'next-intl'
-import ContentHeaderWithChildren from '@/shared/ui/content/ContentHeaderWithChildren/ContentHeaderWithChildren'
+import ContentHeader from '@/shared/ui/content/ContentHeader/ContentHeader'
 import ContentList from '@/shared/ui/content/ContentList/ContentList'
 import type { ScenarioCardConfig } from '../../fn/getScenarioGroupsConfig'
 
@@ -13,12 +13,13 @@ export default function ScenarioConversationGoals({ conversationGoals }: Props) 
 	}
 
 	return (
-		<ContentHeaderWithChildren title={t('conversationGoals')} hTag={5}>
+		<>
+			<ContentHeader title={t('conversationGoals')} hTag={5} />
 			<ContentList size='small'>
 				{conversationGoals.map((goal) => (
 					<li key={goal}>{goal}</li>
 				))}
 			</ContentList>
-		</ContentHeaderWithChildren>
+		</>
 	)
 }
