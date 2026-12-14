@@ -3,7 +3,6 @@ import type { AiDialogueScenarioModel } from '@/entities/aiDialogueScenario/AiDi
 import ContentHeader from '@/shared/ui/content/ContentHeader/ContentHeader'
 import ContentList from '@/shared/ui/content/ContentList/ContentList'
 import ContentText from '@/shared/ui/content/ContentText/ContentText'
-import ContentWrapper from '@/shared/ui/content/ContentWrapper/ContentWrapper'
 
 type Props = {
 	conversationGoals: AiDialogueScenarioModel['conversationGoals']
@@ -15,20 +14,18 @@ export default function AiDialogueConversationGoals({ conversationGoals }: Props
 	return (
 		<>
 			<ContentHeader title={t('title')} hTag={4} />
-			<ContentWrapper>
-				<ContentText>{t('beYourself')}</ContentText>
-				{conversationGoals.length > 0 && (
-					<>
-						<ContentText>{t('goalsIntroduction')}</ContentText>
-						<ContentList>
-							{conversationGoals.map((goal, index) => (
-								<li key={index}>{goal}</li>
-							))}
-						</ContentList>
-					</>
-				)}
-				<ContentText>{t('ownGoal')}</ContentText>
-			</ContentWrapper>
+			<ContentText>{t('beYourself')}</ContentText>
+			{conversationGoals.length > 0 && (
+				<>
+					<ContentText>{t('goalsIntroduction')}</ContentText>
+					<ContentList>
+						{conversationGoals.map((goal, index) => (
+							<li key={index}>{goal}</li>
+						))}
+					</ContentList>
+				</>
+			)}
+			<ContentText>{t('ownGoal')}</ContentText>
 		</>
 	)
 }

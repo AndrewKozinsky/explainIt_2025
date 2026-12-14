@@ -2,7 +2,6 @@ import { useLocale, useTranslations } from 'next-intl'
 import ContentHeader from '@/shared/ui/content/ContentHeader/ContentHeader'
 import ContentList from '@/shared/ui/content/ContentList/ContentList'
 import ContentText from '@/shared/ui/content/ContentText/ContentText'
-import ContentWrapper from '@/shared/ui/content/ContentWrapper/ContentWrapper'
 import DotSeparator from '@/shared/ui/content/DotSeparator/DotSeparator'
 import TranslationFeedback from '@/shared/ui/content/TranslationFeedback/TranslationFeedback'
 import TranslationFeedbackError from '@/shared/ui/content/TranslationFeedback/TranslationFeedbackError'
@@ -81,11 +80,9 @@ export default function AiDialogueExamResult({ result, languageCode, scenarioTit
 			{recommendations.length > 0 && (
 				<div className='ai-dialogue-exam-result__recommendations'>
 					<ContentHeader title={t('recommendations')} hTag={4} />
-					<ContentWrapper>
-						{recommendations.map((text, index) => (
-							<ContentText key={index}>{text}</ContentText>
-						))}
-					</ContentWrapper>
+					{recommendations.map((text, index) => (
+						<ContentText key={index}>{text}</ContentText>
+					))}
 				</div>
 			)}
 		</section>
