@@ -2,11 +2,13 @@ import { z } from 'zod'
 import type { AiDialogueActionItem, AiDialogueUserMessageReviewIssue, UserActionsEvent } from 'types/aiDialogueMessage'
 
 const text = z.string().trim().min(1).max(8_000)
+
 const correctionSchema = z.strictObject({
 	replacement: text,
 	kind: z.enum(['error', 'language']),
 	occurrence: z.number().int().positive(),
 })
+
 const issueSchema = z
 	.strictObject({
 		title: text,

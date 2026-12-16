@@ -217,8 +217,10 @@ function parseNpcActionItems(body: string[]): AiDialogueNpcActionItem[] {
 	for (let i = 0; i < body.length; i += 1) {
 		const label = body[i].trim()
 		if (label !== 'action:' && label !== 'speech:') continue
+
 		const content = body[i + 1] && !isLabel(body[i + 1]) ? body[i + 1] : ''
 		if (!content) continue
+
 		const translation = body[i + 2] && !isLabel(body[i + 2]) ? body[i + 2] : ''
 		actions.push({ type: label === 'action:' ? 'action' : 'speech', content, translation })
 	}

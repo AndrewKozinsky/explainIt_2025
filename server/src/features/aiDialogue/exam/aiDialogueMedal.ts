@@ -12,6 +12,7 @@ export function getExamMedalUrl(json: string | null | undefined, level: AiDialog
 		if (!medals || typeof medals !== 'object' || Array.isArray(medals))
 			throw new CustomError(errorMessage.unknownError, ErrorStatusCode.InternalServerError_500)
 		const key = (medals as Record<string, unknown>)[level]
+
 		return typeof key === 'string' && key.trim() ? getPublicFileUrl(key) : null
 	} catch (error) {
 		if (error instanceof CustomError) throw error

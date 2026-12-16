@@ -153,6 +153,7 @@ export function DtoFieldDecorators(
 					if (v === 'true') return true
 					if (v === 'false') return false
 				}
+
 				return value
 			}),
 		)
