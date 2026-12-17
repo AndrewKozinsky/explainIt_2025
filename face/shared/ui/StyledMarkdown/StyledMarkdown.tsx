@@ -4,17 +4,25 @@ import './StyledMarkdown.scss'
 
 type StyledMarkdownProps = {
 	content: string
+	inline?: boolean
 	/** Дополнительный класс для настройки стилей текста, например выделения жирных слов */
 	className?: string
 }
 
 function StyledMarkdown(props: StyledMarkdownProps) {
-	const { content, className } = props
+	const { content, className, inline } = props
+	const Tag = inline ? 'span' : 'div'
 
 	return (
-		<div className={className ? `styled-markdown ${className}` : 'styled-markdown'}>
-			<ReactMarkdown remarkPlugins={[remarkGfm]}>{content}</ReactMarkdown>
-		</div>
+		<Tag className={className ? `styled-markdown ${className}` : 'styled-markdown'}>
+			<ReactMarkdown
+				remarkPlugins={[remarkGfm]}
+				allowedElements={inline ? ['strong', 'em', 'del', 'code', 'a', 'br'] : undefined}
+				unwrapDisallowed={inline}
+			>
+				{content}
+			</ReactMarkdown>
+		</Tag>
 	)
 }
 

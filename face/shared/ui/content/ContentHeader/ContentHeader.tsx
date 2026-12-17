@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react'
 import cn from 'classnames'
+import ContentInline from '../ContentInline/ContentInline'
 import './ContentHeader.scss'
 
 export type ContentHeaderProps = {
@@ -10,5 +11,9 @@ export type ContentHeaderProps = {
 export default function ContentHeader({ title, hTag = 3 }: ContentHeaderProps) {
 	const Tag = `h${hTag}` as const
 
-	return <Tag className={cn('content-header', `content-header--h${hTag}`)}>{title}</Tag>
+	return (
+		<Tag className={cn('content-header', `content-header--h${hTag}`)}>
+			<ContentInline>{title}</ContentInline>
+		</Tag>
+	)
 }

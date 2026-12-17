@@ -57,7 +57,16 @@
 		font-weight: 500;
 	}
 
+	em {
+		font-style: italic;
+	}
+
+	del {
+		text-decoration: line-through;
+	}
+
 	code {
+		font-family: monospace;
 		padding: 0.1em 0.25em;
 		border-radius: vars.$radius-1;
 		background: vars.$grayColor-1;

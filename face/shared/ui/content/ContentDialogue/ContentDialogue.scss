@@ -1,0 +1,35 @@
+.content-dialogue {
+	display: grid;
+	gap: 1.6rem;
+}
+.content-dialogue__line {
+	display: flex;
+	align-items: flex-end;
+	gap: 1.4rem;
+
+	img {
+		width: clamp(4rem, 7vw, 6rem);
+		aspect-ratio: 1;
+		overflow: hidden;
+		object-fit: cover;
+		border-radius: 50%;
+		flex: none;
+	}
+
+	.content-dialogue__bubble {
+		margin-bottom: 0.6rem;
+		min-width: 0;
+		font:
+			italic clamp(1.7rem, 2vw, 2rem)/1.4 'Roboto Serif',
+			serif;
+		color: #644015;
+	}
+}
+
+.content-dialogue__line--a .content-dialogue__bubble {
+	--speech-bubble-bg: #d6bf9a;
+}
+
+.content-dialogue__line--b .content-dialogue__bubble {
+	--speech-bubble-bg: #f3cfa3;
+}

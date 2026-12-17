@@ -1,0 +1,29 @@
+.content-formula {
+	width: fit-content;
+	max-width: 100%;
+	box-sizing: border-box;
+	padding: 1.6rem;
+	border-radius: 1.2rem;
+	background: #71706e;
+	color: white;
+}
+
+.content-formula__parts {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 1.6rem;
+	margin-bottom: 1rem;
+	font-size: 1.4rem;
+	line-height: 2rem;
+	> div {
+		min-width: 0;
+	}
+}
+
+.content-formula__text {
+	font-size: clamp(2.6rem, 5vw, 5rem);
+	line-height: 1.15;
+	border-bottom: 1px solid #ffffff66;
+	padding-bottom: 0.4rem;
+	margin-bottom: 0.4rem;
+}

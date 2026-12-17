@@ -4,7 +4,7 @@ import React, { useMemo, useState } from 'react'
 import { yupResolver } from '@hookform/resolvers/yup'
 import { useTranslations } from 'next-intl'
 import { useForm } from 'react-hook-form'
-import Divider from '@/shared/ui/Divider/Divider'
+import ContentDivider from '@/shared/ui/content/ContentDivider/ContentDivider'
 import Button from '@/shared/ui/formRelated/buttons/Button/Button'
 import FormError from '@/shared/ui/formRelated/FormError/FormError'
 import FormFieldsWrapper from '@/shared/ui/formRelated/FormFieldsWrapper/FormFieldsWrapper'
@@ -40,7 +40,7 @@ function AuthRegisterForm() {
 	return (
 		<div className='auth-form-content'>
 			<OAuthButtons />
-			<Divider />
+			<ContentDivider />
 			<form onSubmit={handleSubmit(onSubmit)}>
 				<FormFieldsWrapper>
 					<TextInput

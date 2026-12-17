@@ -1,0 +1,14 @@
+.content-correction {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.6rem 2rem;
+	font-size: 1.8rem;
+	line-height: 2.6rem;
+	> span {
+		display: flex;
+		gap: 0.8rem;
+	}
+}
+.content-correction__mark {
+	font-family: sans-serif;
+}
