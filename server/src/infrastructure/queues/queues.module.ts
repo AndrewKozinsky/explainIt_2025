@@ -23,6 +23,15 @@ import { SubtitlesGenerationQueue } from './subtitlesGeneration.queue'
 				connection: buildBullmqConnection(mainConfig),
 			}),
 		}),
+		BullModule.registerQueueAsync({
+			name: QueueNames.LESSON_GENERATION,
+			imports: [MainConfigModule],
+			inject: [MainConfigService],
+			useFactory: (config: MainConfigService) => ({
+				connection: { ...buildBullmqConnection(config), maxRetriesPerRequest: 1, commandTimeout: 10000 },
+				defaultJobOptions: { attempts: 1, removeOnComplete: 100, removeOnFail: 500 },
+			}),
+		}),
 		BullModule.registerQueue({
 			name: QueueNames.SUBTITLES_GENERATION,
 			defaultJobOptions: {

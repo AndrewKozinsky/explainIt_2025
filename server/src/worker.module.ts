@@ -5,6 +5,7 @@ import { ImageGenerationAssetsRepository } from 'repo/aiDialogue/imageGeneration
 import { ImageGenerationRequestRepository } from 'repo/aiDialogue/imageGenerationRequest.repository'
 import { ImageGenerationWorkerRepository } from 'repo/aiDialogue/imageGenerationWorker.repository'
 import { DBRepository } from 'repo/db.repository'
+import { LessonRepository } from 'repo/lesson.repository'
 import { SentenceRepository } from 'repo/sentence.repository'
 import { SubtitleRepository } from 'repo/subtitle.repository'
 import { SubtitleSentenceInitRepository } from 'repo/subtitleSentenceInit.repository'
@@ -19,6 +20,7 @@ import { GenerateAiDialogueImage } from 'features/aiDialogue/imageGeneration/Gen
 import { ImageGenerationAssets } from 'features/aiDialogue/imageGeneration/ImageGenerationAssets'
 import { R2ImageGenerationAssets } from 'features/aiDialogue/imageGeneration/R2ImageGenerationAssets.service'
 import { BillingModule } from 'features/billing/billing.module'
+import { LessonGenerationProcessor } from 'features/lessons/LessonGeneration.processor'
 import { DictionaryEnrichmentProcessor } from 'features/universalPhraseTranslation/enrichment/DictionaryEnrichment.processor'
 import { GenerateDictionaryDeepSections } from 'features/universalPhraseTranslation/enrichment/GenerateDictionaryDeepSections.service'
 import { GenerateWordSenseImage } from 'features/universalPhraseTranslation/enrichment/GenerateWordSenseImage.service'
@@ -82,12 +84,15 @@ import { ZaiModule } from 'infrastructure/zai/zai.module'
 				connection: buildBullmqConnection(mainConfig),
 			}),
 		}),
+		BullModule.registerQueue({ name: QueueNames.LESSON_GENERATION }),
 		BullModule.registerQueue({ name: QueueNames.SUBTITLES_GENERATION }),
 		BullModule.registerQueue({ name: QueueNames.AI_DIALOGUE_IMAGE_GENERATION }),
 		BullModule.registerQueue({ name: QueueNames.DICTIONARY_ENRICHMENT }),
 	],
 	providers: [
 		PrismaService,
+		LessonRepository,
+		LessonGenerationProcessor,
 		DBRepository,
 		VideoRepository,
 		VideoQueryRepository,
