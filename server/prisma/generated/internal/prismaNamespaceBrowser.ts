@@ -76,7 +76,13 @@ export const ModelName = {
   ImageGenerationJob: 'ImageGenerationJob',
   ImageGenerationOutbox: 'ImageGenerationOutbox',
   AiDialogueVoice: 'AiDialogueVoice',
-  AiDialogueAudio: 'AiDialogueAudio'
+  AiDialogueAudio: 'AiDialogueAudio',
+  Lesson: 'Lesson',
+  UserLesson: 'UserLesson',
+  LessonExercise: 'LessonExercise',
+  ExerciseSentence: 'ExerciseSentence',
+  ExerciseSentenceTranslation: 'ExerciseSentenceTranslation',
+  ExerciseSentenceProgress: 'ExerciseSentenceProgress'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -487,6 +493,75 @@ export const AiDialogueAudioScalarFieldEnum = {
 export type AiDialogueAudioScalarFieldEnum = (typeof AiDialogueAudioScalarFieldEnum)[keyof typeof AiDialogueAudioScalarFieldEnum]
 
 
+export const LessonScalarFieldEnum = {
+  id: 'id',
+  author_id: 'author_id',
+  prompt: 'prompt',
+  title: 'title',
+  native_language_code: 'native_language_code',
+  learning_language_code: 'learning_language_code',
+  content: 'content',
+  schema_version: 'schema_version',
+  visibility: 'visibility',
+  status: 'status',
+  created_at: 'created_at',
+  updated_at: 'updated_at'
+} as const
+
+export type LessonScalarFieldEnum = (typeof LessonScalarFieldEnum)[keyof typeof LessonScalarFieldEnum]
+
+
+export const UserLessonScalarFieldEnum = {
+  user_id: 'user_id',
+  lesson_id: 'lesson_id',
+  added_at: 'added_at'
+} as const
+
+export type UserLessonScalarFieldEnum = (typeof UserLessonScalarFieldEnum)[keyof typeof UserLessonScalarFieldEnum]
+
+
+export const LessonExerciseScalarFieldEnum = {
+  id: 'id',
+  lesson_id: 'lesson_id',
+  key: 'key',
+  order_index: 'order_index'
+} as const
+
+export type LessonExerciseScalarFieldEnum = (typeof LessonExerciseScalarFieldEnum)[keyof typeof LessonExerciseScalarFieldEnum]
+
+
+export const ExerciseSentenceScalarFieldEnum = {
+  id: 'id',
+  exercise_id: 'exercise_id',
+  text: 'text',
+  guidance: 'guidance',
+  order_index: 'order_index'
+} as const
+
+export type ExerciseSentenceScalarFieldEnum = (typeof ExerciseSentenceScalarFieldEnum)[keyof typeof ExerciseSentenceScalarFieldEnum]
+
+
+export const ExerciseSentenceTranslationScalarFieldEnum = {
+  id: 'id',
+  sentence_id: 'sentence_id',
+  text: 'text',
+  verdict: 'verdict',
+  explanation: 'explanation'
+} as const
+
+export type ExerciseSentenceTranslationScalarFieldEnum = (typeof ExerciseSentenceTranslationScalarFieldEnum)[keyof typeof ExerciseSentenceTranslationScalarFieldEnum]
+
+
+export const ExerciseSentenceProgressScalarFieldEnum = {
+  user_id: 'user_id',
+  sentence_id: 'sentence_id',
+  correct_streak: 'correct_streak',
+  next_review_at: 'next_review_at'
+} as const
+
+export type ExerciseSentenceProgressScalarFieldEnum = (typeof ExerciseSentenceProgressScalarFieldEnum)[keyof typeof ExerciseSentenceProgressScalarFieldEnum]
+
+
 export const SortOrder = {
   asc: 'asc',
   desc: 'desc'
@@ -500,6 +575,14 @@ export const JsonNullValueInput = {
 } as const
 
 export type JsonNullValueInput = (typeof JsonNullValueInput)[keyof typeof JsonNullValueInput]
+
+
+export const NullableJsonNullValueInput = {
+  DbNull: DbNull,
+  JsonNull: JsonNull
+} as const
+
+export type NullableJsonNullValueInput = (typeof NullableJsonNullValueInput)[keyof typeof NullableJsonNullValueInput]
 
 
 export const QueryMode = {
