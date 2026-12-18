@@ -19,10 +19,10 @@ function LanguageSwitch(props: LanguageSwitchProps) {
 	return (
 		<div className={cn('language-switch', className, wrap && 'language-switch--wrap')}>
 			{languages.map((lang) => {
-				// @ts-ignore
 				return (
 					<BaseButton
 						current={lang === currentLang}
+						aria-pressed={lang === currentLang}
 						disabled={disabled}
 						extraClass={cn('language-switch__button')}
 						onClick={() => onChange(lang)}

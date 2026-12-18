@@ -93,6 +93,9 @@ export const pageUrls = {
 	myLessons: {
 		nameKey: 'myLessons' as const satisfies PageNameKey,
 		path: '/my-lessons',
+		lesson(id: number) {
+			return { path: `/my-lessons/${id}` }
+		},
 	},
 	contacts: {
 		nameKey: 'contacts' as const satisfies PageNameKey,

@@ -1,6 +1,3 @@
-import { LanguageCode } from '@/shared/utils/languages'
-
-const LAST_LANGUAGE_KEY = 'lastLanguage'
 const LAST_VIDEO_DURATION_KEY = 'lastVideoDuration'
 const LAST_VIDEO_PROFICIENCY_KEY = 'lastVideoProficiency'
 const LAST_VIDEO_TOPIC_KEY = 'lastVideoTopic'
@@ -24,15 +21,6 @@ export const lastTopic = {
 export const lastSort = {
 	get: () => get(LAST_VIDEO_SORT_KEY),
 	set: (value: string) => set(LAST_VIDEO_SORT_KEY, value),
-}
-
-export const lastLanguage = {
-	get(): null | LanguageCode {
-		if (typeof window === 'undefined') return null
-		return (window.localStorage.getItem(LAST_LANGUAGE_KEY) as LanguageCode) ?? null
-	},
-
-	set: (value: string) => set(LAST_LANGUAGE_KEY, value),
 }
 
 function get(key: string): string {

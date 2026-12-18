@@ -1,0 +1,9 @@
+.lesson-form {
+	display: flex;
+	flex-direction: column;
+	gap: 2rem;
+}
+
+.lesson-form__languages {
+	min-width: 0;
+}

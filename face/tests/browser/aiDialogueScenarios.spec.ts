@@ -519,12 +519,11 @@ test('the appearance section saves gender and portraits and supports uploading a
 	expect(h.errors).toEqual([])
 })
 
-test('language and level persist independently of video filters; Any persists and sends null', async ({ page }) => {
+test('language is shared with video filters and level persists independently; Any persists and sends null', async ({ page }) => {
 	const h = await setup(page, { authenticated: true })
 
 	await page.evaluate(() => {
-		localStorage.setItem('lastLanguage', 'fr')
-		localStorage.setItem('lastAiDialogueLanguage', 'ru')
+		localStorage.setItem('lastLanguage', 'ru')
 		localStorage.setItem('lastVideoProficiency', 'C1')
 		localStorage.setItem('lastAiDialogProficiency', 'C2')
 	})
@@ -532,10 +531,9 @@ test('language and level persist independently of video filters; Any persists an
 	const languageSwitch = page.locator('.language-switch')
 	await expect(languageSwitch.getByRole('button', { name: 'en', exact: true })).toBeDisabled()
 	await expect(languageSwitch.getByRole('button', { name: 'ru', exact: true })).toHaveCount(0)
-	expect(await page.evaluate(() => localStorage.getItem('lastAiDialogueLanguage'))).toBe('ru')
+	expect(await page.evaluate(() => localStorage.getItem('lastLanguage'))).toBe('ru')
 	await languageSwitch.getByRole('button', { name: 'de', exact: true }).click()
-	expect(await page.evaluate(() => localStorage.getItem('lastAiDialogueLanguage'))).toBe('de')
-	expect(await page.evaluate(() => localStorage.getItem('lastLanguage'))).toBe('fr')
+	expect(await page.evaluate(() => localStorage.getItem('lastLanguage'))).toBe('de')
 
 	const card = scenarioStart(page, titles[0])
 	await card.click()

@@ -5,7 +5,6 @@ import { useQueryClient } from '@tanstack/react-query'
 import { useLocale } from 'next-intl'
 import { aiDialogueQueryKeys } from '@/entities/aiDialogue/AiDialogueQueryFacade'
 import { aiDialogueService } from '@/entities/aiDialogue/AiDialogueService'
-import { useAiDialogueLearningLanguage } from '@/entities/aiDialogueScenario/lib/useAiDialogueLearningLanguage'
 import { useRouter } from '@/i18n/routing'
 import { useAuthModal } from '@/shared/api/auth/AuthModalContext'
 import { useUser } from '@/shared/api/auth/UserProvider'
@@ -13,6 +12,7 @@ import { capturePosthogEvent } from '@/shared/posthog/posthogEvents'
 import { NotificationContext } from '@/shared/ui/Notification/fn/context'
 import { LanguageCode } from '@/shared/utils/languages'
 import { pageUrls } from '@/shared/utils/pageUrls'
+import { useLearningLanguage } from '@/shared/utils/useLearningLanguage'
 import type { StartDialogueOptions } from './useStartDialogueOptions'
 
 /**
@@ -26,7 +26,7 @@ export function useAiDialogueScenarioClick() {
 	const { openAuthModal } = useAuthModal()
 	const user = useUser()
 	const locale = useLocale()
-	const { language: practiceLanguage } = useAiDialogueLearningLanguage()
+	const { language: practiceLanguage } = useLearningLanguage()
 	const { notify } = useContext(NotificationContext)
 	const queryClient = useQueryClient()
 

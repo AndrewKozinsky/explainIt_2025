@@ -1,8 +1,17 @@
-import MyLessonsLegend from '@/widgets/myLessons/MyLessonsLegend/MyLessonsLegend'
 import ContentWrapper from './ContentWrapper'
 import type { Meta, StoryObj } from '@storybook/nextjs-vite'
 
-const meta = { title: 'Shared/UI/Content/Lesson', component: MyLessonsLegend } satisfies Meta<typeof MyLessonsLegend>
+const meta = {
+	title: 'Shared/UI/Content/Lesson',
+	component: ContentWrapper,
+	args: {
+		config: [
+			{ type: 'header', config: { title: 'Как сказать, что вы не против' } },
+			{ type: 'text', config: { children: 'Используйте **I don’t mind** и глагол с окончанием **-ing**.' } },
+			{ type: 'list', config: { items: ['I don’t mind waiting.', 'I don’t mind walking home.'] } },
+		],
+	},
+} satisfies Meta<typeof ContentWrapper>
 export default meta
 type Story = StoryObj<typeof meta>
 export const Article: Story = {}
