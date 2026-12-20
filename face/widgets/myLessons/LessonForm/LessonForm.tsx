@@ -16,7 +16,7 @@ type Props = {
 
 export default function LessonForm({ topic, changeTopic, onSubmit, pending, error }: Props) {
 	const t = useTranslations('myLessons')
-	const { languages, language, changeLanguage } = useLearningLanguage()
+	const { language, changeLanguage } = useLearningLanguage()
 
 	return (
 		<form
@@ -42,13 +42,7 @@ export default function LessonForm({ topic, changeTopic, onSubmit, pending, erro
 					placeholder: t('placeholder'),
 				}}
 			/>
-			<LanguageSwitch
-				label={t('language')}
-				languages={languages}
-				currentLang={language}
-				onChange={changeLanguage}
-				disabled={pending}
-			/>
+			<LanguageSwitch label={t('language')} currentLang={language} onChange={changeLanguage} disabled={pending} />
 			<Button type='submit' theme='outline' block disabled={!topic.trim()} loading={pending}>
 				{t('create')}
 			</Button>

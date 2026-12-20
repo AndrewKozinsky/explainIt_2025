@@ -6,14 +6,7 @@ import { useLearningLanguage } from '@/shared/utils/useLearningLanguage'
 
 export default function AiDialogueLanguageSwitch() {
 	const t = useTranslations('aiDialogueScenariosList')
-	const { languages, language, changeLanguage } = useLearningLanguage()
+	const { language, changeLanguage } = useLearningLanguage()
 
-	return (
-		<LanguageSwitch
-			label={t('learningLanguage')}
-			languages={languages}
-			currentLang={language}
-			onChange={changeLanguage}
-		/>
-	)
+	return <LanguageSwitch label={t('learningLanguage')} currentLang={language} onChange={changeLanguage} />
 }

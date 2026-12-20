@@ -1,18 +1,18 @@
-import cn from 'classnames'
 import Switcher from '@/shared/ui/Switcher/Switcher'
 import type { LanguageCode } from '@/shared/utils/languages'
+import { useLanguagesToLearn } from '@/shared/utils/useLanguagesToLearn'
 
 type LanguageSwitchProps = {
 	label?: string
-	languages: LanguageCode[]
+	languages?: LanguageCode[]
 	currentLang: LanguageCode | undefined
 	onChange: (lang: LanguageCode) => void
-	className?: string
 	disabled?: boolean
 }
 
 export default function LanguageSwitch(props: LanguageSwitchProps) {
-	const { label, languages, currentLang, onChange, className, disabled } = props
+	const defaultLanguages = useLanguagesToLearn()
+	const { label, languages = defaultLanguages, currentLang, onChange, disabled } = props
 
 	const items = languages.map((lang) => ({
 		content: lang,
@@ -26,7 +26,7 @@ export default function LanguageSwitch(props: LanguageSwitchProps) {
 			type='fit'
 			orientation='horizontal'
 			items={items}
-			className={cn('language-switch', className)}
+			className='language-switch'
 			disabled={disabled}
 		/>
 	)
