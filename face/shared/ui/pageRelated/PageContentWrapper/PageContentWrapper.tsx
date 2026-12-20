@@ -15,7 +15,7 @@ export function PageContentWrapper(props: PageContentWrapperProps) {
 	return (
 		<article className='page-content-wrapper'>
 			<div className='page-content-wrapper__top'>
-				{breadCrumbs}
+				{/*{breadCrumbs}*/}
 				{header}
 			</div>
 			{content}
