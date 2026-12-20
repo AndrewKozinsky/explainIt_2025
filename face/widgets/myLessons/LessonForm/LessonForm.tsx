@@ -42,16 +42,13 @@ export default function LessonForm({ topic, changeTopic, onSubmit, pending, erro
 					placeholder: t('placeholder'),
 				}}
 			/>
-			<fieldset className='lesson-form__languages'>
-				<legend>{t('language')}</legend>
-				<LanguageSwitch
-					languages={languages}
-					currentLang={language}
-					onChange={changeLanguage}
-					disabled={pending}
-					wrap
-				/>
-			</fieldset>
+			<LanguageSwitch
+				label={t('language')}
+				languages={languages}
+				currentLang={language}
+				onChange={changeLanguage}
+				disabled={pending}
+			/>
 			<Button type='submit' theme='outline' block disabled={!topic.trim()} loading={pending}>
 				{t('create')}
 			</Button>

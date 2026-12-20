@@ -1,6 +1,5 @@
 import { useQuery } from '@tanstack/react-query'
 import { languageQueries } from '@/entities/languages/LanguagesQueryFacade'
-import LabelWithField from '@/shared/ui/formRelated/LabelWithField/LabelWithField'
 import LanguageSwitch from '@/shared/ui/LanguageSwitch/LanguageSwitch'
 import { type LanguageCode, languageKeys } from '@/shared/utils/languages'
 
@@ -20,8 +19,12 @@ export default function MediaLanguageField({ value, onChange, disabled }: MediaL
 	const currentLang = codes.find((code) => code === value)
 
 	return (
-		<LabelWithField label='Язык' block>
-			<LanguageSwitch languages={codes} currentLang={currentLang} onChange={onChange} disabled={disabled} wrap />
-		</LabelWithField>
+		<LanguageSwitch
+			label='Язык'
+			languages={codes}
+			currentLang={currentLang}
+			onChange={onChange}
+			disabled={disabled}
+		/>
 	)
 }

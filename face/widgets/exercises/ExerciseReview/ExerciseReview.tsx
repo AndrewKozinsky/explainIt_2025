@@ -65,7 +65,6 @@ export default function ExerciseReview() {
 					languages={languages.map((item) => item.language)}
 					currentLang={current.language}
 					onChange={lastLanguage.set}
-					wrap
 				/>
 			)}
 			<ReviewBatch
