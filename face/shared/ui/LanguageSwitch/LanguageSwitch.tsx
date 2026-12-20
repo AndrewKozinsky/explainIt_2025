@@ -1,12 +1,12 @@
 import React from 'react'
 import cn from 'classnames'
-import { LanguageCode } from '@/shared/utils/languages'
+import type { LanguageCode } from '@/shared/utils/languages'
 import BaseButton from '../formRelated/buttons/BaseButton/BaseButton'
 import './LanguageSwitch.scss'
 
 type LanguageSwitchProps = {
 	languages: LanguageCode[]
-	currentLang: LanguageCode
+	currentLang: LanguageCode | undefined
 	onChange: (lang: LanguageCode) => void
 	className?: string
 	disabled?: boolean

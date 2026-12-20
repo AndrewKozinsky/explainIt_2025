@@ -4,6 +4,7 @@ import { Controller, useForm } from 'react-hook-form'
 import * as yup from 'yup'
 import MediaCoverField from '@/entities/media/ui/MediaCoverField/MediaCoverField'
 import MediaFormSurface from '@/entities/media/ui/MediaFormSurface/MediaFormSurface'
+import MediaLanguageField from '@/entities/media/ui/MediaLanguageField/MediaLanguageField'
 import type { VideoLiteModel } from '@/entities/video/repository/VideosRepository'
 import { videosService } from '@/entities/video/VideosService'
 import Button from '@/shared/ui/formRelated/buttons/Button/Button'
@@ -11,7 +12,6 @@ import FormError from '@/shared/ui/formRelated/FormError/FormError'
 import FormFieldsWrapper from '@/shared/ui/formRelated/FormFieldsWrapper/FormFieldsWrapper'
 import LabelWithField from '@/shared/ui/formRelated/LabelWithField/LabelWithField'
 import TextInput from '@/shared/ui/formRelated/TextInput/TextInput'
-import LanguagesRadioGroup from '@/shared/ui/LanguagesRadioGroup/LanguagesRadioGroup'
 import { FormStatus } from '@/shared/utils/forms'
 import DeleteVideoButton from '../DeleteVideoButton/DeleteVideoButton'
 import VideoFileSection from '../EditVideoForm/VideoFileSection'
@@ -175,21 +175,8 @@ export default function EditPrivateVideoForm(props: EditPrivateVideoFormProps) {
 					<Controller
 						name='languageCode'
 						control={control}
-						render={({ field: { onChange, onBlur, value, name, ref } }) => (
-							<LanguagesRadioGroup
-								value={value ?? undefined}
-								disabled={isFormDisabled}
-								inputProps={{
-									onChange: async function (e) {
-										onChange(e)
-									},
-									onBlur: async function () {
-										onBlur()
-									},
-									name,
-									ref,
-								}}
-							/>
+						render={({ field: { onChange, value } }) => (
+							<MediaLanguageField value={value} onChange={onChange} disabled={isFormDisabled} />
 						)}
 					/>
 					<TextInput
