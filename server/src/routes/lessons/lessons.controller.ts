@@ -4,7 +4,6 @@ import {
 	Delete,
 	Get,
 	Header,
-	NotFoundException,
 	Param,
 	ParseIntPipe,
 	HttpCode,
@@ -16,33 +15,40 @@ import {
 import { CommandBus } from '@nestjs/cqrs'
 import { ApiTags } from '@nestjs/swagger'
 import { Request } from 'express'
-import { LessonLibraryRepository } from 'repo/lessonLibrary.repository'
 import { CreatedLesson, CreateLessonInput } from 'routes/lessons/input/createLesson.input'
 import { CreateLessonCommand } from 'features/lessons/CreateLesson.command'
+import { DeleteLessonCommand } from 'features/lessons/DeleteLesson.command'
+import { GetLessonCommand } from 'features/lessons/GetLesson.command'
+import { GetUserLessonsCommand } from 'features/lessons/GetUserLessons.command'
 import { CheckSessionCookieGuard } from 'infrastructure/guards/checkSessionCookie.guard'
-import { ApiCreateLesson, ApiDeleteLesson, ApiGetLessons } from './openAPI.decorators'
+import type { LessonListItem, LessonOutModel } from 'models/lessons/lesson.out.model'
+import { ApiCreateLesson, ApiDeleteLesson, ApiGetLesson, ApiGetLessons } from './openAPI.decorators'
 
 @ApiTags('Lessons')
 @Controller('lessons')
 @UseGuards(CheckSessionCookieGuard)
 export class LessonsController {
-	constructor(
-		private readonly commands: CommandBus,
-		private readonly library: LessonLibraryRepository,
-	) {}
+	constructor(private readonly commands: CommandBus) {}
 
 	@ApiGetLessons()
 	@Header('Cache-Control', 'private, no-store')
 	@Get()
-	list(@Req() request: Request) {
-		return this.library.list(request.user!.id)
+	list(@Req() request: Request): Promise<LessonListItem[]> {
+		return this.commands.execute(new GetUserLessonsCommand(request.user!.id))
+	}
+
+	@ApiGetLesson()
+	@Header('Cache-Control', 'private, no-store')
+	@Get(':id')
+	getLesson(@Req() request: Request, @Param('id', ParseIntPipe) id: number): Promise<LessonOutModel> {
+		return this.commands.execute(new GetLessonCommand(request.user!.id, id))
 	}
 
 	@ApiDeleteLesson()
 	@HttpCode(HttpStatus.NO_CONTENT)
 	@Delete(':id')
-	async remove(@Req() request: Request, @Param('id', ParseIntPipe) id: number) {
-		if (!(await this.library.remove(request.user!.id, id))) throw new NotFoundException()
+	remove(@Req() request: Request, @Param('id', ParseIntPipe) id: number): Promise<void> {
+		return this.commands.execute(new DeleteLessonCommand(request.user!.id, id))
 	}
 
 	@ApiCreateLesson()

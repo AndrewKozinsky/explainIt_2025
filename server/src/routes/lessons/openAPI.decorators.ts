@@ -1,13 +1,22 @@
 import { applyDecorators } from '@nestjs/common'
 import { ApiCookieAuth, ApiOperation, ApiResponse } from '@nestjs/swagger'
 import { CreatedLesson } from 'routes/lessons/input/createLesson.input'
-import { LessonListItem } from 'models/lessons/lesson.out.model'
+import { LessonListItem, LessonOutModel } from 'models/lessons/lesson.out.model'
 
 export function ApiGetLessons() {
 	return applyDecorators(
 		ApiOperation({ summary: 'Получить уроки пользователя' }),
 		ApiCookieAuth(),
 		ApiResponse({ status: 200, type: [LessonListItem] }),
+	)
+}
+
+export function ApiGetLesson() {
+	return applyDecorators(
+		ApiOperation({ summary: 'Получить урок с упражнениями' }),
+		ApiCookieAuth(),
+		ApiResponse({ status: 200, type: LessonOutModel }),
+		ApiResponse({ status: 404, description: 'Урок не найден' }),
 	)
 }
 

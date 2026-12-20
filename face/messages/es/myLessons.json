@@ -31,5 +31,10 @@
 	"confirm": "¿Eliminar la lección?",
 	"confirmation": "Se eliminarán «{title}» y todos sus ejercicios. Esta acción no se puede deshacer.",
 	"cancel": "Cancelar",
-	"deleteError": "No se ha podido eliminar la lección. Inténtalo de nuevo."
+	"deleteError": "No se ha podido eliminar la lección. Inténtalo de nuevo.",
+	"lesson": "Lección",
+	"lessonLoading": "Cargando la lección…",
+	"lessonUnavailable": "La lección no existe o no está disponible.",
+	"lessonLoadError": "No se pudo cargar la lección.",
+	"lessonLogin": "Inicia sesión para abrir la lección."
 }

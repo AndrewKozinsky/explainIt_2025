@@ -31,5 +31,10 @@
 	"confirm": "Supprimer la leçon ?",
 	"confirmation": "« {title} » et tous ses exercices seront définitivement supprimés.",
 	"cancel": "Annuler",
-	"deleteError": "Impossible de supprimer la leçon. Veuillez réessayer."
+	"deleteError": "Impossible de supprimer la leçon. Veuillez réessayer.",
+	"lesson": "Leçon",
+	"lessonLoading": "Chargement de la leçon…",
+	"lessonUnavailable": "Leçon introuvable ou indisponible.",
+	"lessonLoadError": "Impossible de charger la leçon.",
+	"lessonLogin": "Connectez-vous pour ouvrir la leçon."
 }

@@ -28,6 +28,7 @@ const messageNamespaces = [
 	'mainPageScenarios',
 	'mePage',
 	'myLessons',
+	'exercises',
 	'mediaUi',
 	'pricingPage',
 	'pageUrls',

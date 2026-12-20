@@ -31,5 +31,10 @@
 	"confirm": "Ders silinsin mi?",
 	"confirmation": "“{title}” dersi ve tüm alıştırmaları silinecek. Bu işlem geri alınamaz.",
 	"cancel": "İptal",
-	"deleteError": "Ders silinemedi. Lütfen tekrar deneyin."
+	"deleteError": "Ders silinemedi. Lütfen tekrar deneyin.",
+	"lesson": "Ders",
+	"lessonLoading": "Ders yükleniyor…",
+	"lessonUnavailable": "Ders bulunamadı veya erişilemiyor.",
+	"lessonLoadError": "Ders yüklenemedi.",
+	"lessonLogin": "Dersi açmak için giriş yapın."
 }

@@ -31,5 +31,10 @@
 	"confirm": "Delete lesson?",
 	"confirmation": "“{title}” and all its exercises will be deleted. You can’t undo this action.",
 	"cancel": "Cancel",
-	"deleteError": "Couldn’t delete the lesson. Please try again."
+	"deleteError": "Couldn’t delete the lesson. Please try again.",
+	"lesson": "Lesson",
+	"lessonLoading": "Loading lesson…",
+	"lessonUnavailable": "Lesson not found or unavailable.",
+	"lessonLoadError": "Could not load the lesson.",
+	"lessonLogin": "Sign in to open the lesson."
 }

@@ -15,6 +15,9 @@ export function MainMenu() {
 					<MainMenuLink linkData={{ nameKey: pageUrls.myLessons.nameKey, path: pageUrls.myLessons.path }} />
 				</li>
 				<li>
+					<MainMenuLink linkData={{ nameKey: pageUrls.exercises.nameKey, path: pageUrls.exercises.path }} />
+				</li>
+				<li>
 					<MainMenuLink linkData={{ nameKey: pageUrls.videos.nameKey, path: pageUrls.videos.path }} />
 				</li>
 				<li>

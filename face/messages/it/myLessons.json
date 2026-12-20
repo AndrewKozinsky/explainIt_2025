@@ -31,5 +31,10 @@
 	"confirm": "Eliminare la lezione?",
 	"confirmation": "«{title}» e tutti i suoi esercizi verranno eliminati. L’operazione è irreversibile.",
 	"cancel": "Annulla",
-	"deleteError": "Impossibile eliminare la lezione. Riprova."
+	"deleteError": "Impossibile eliminare la lezione. Riprova.",
+	"lesson": "Lezione",
+	"lessonLoading": "Caricamento della lezione…",
+	"lessonUnavailable": "Lezione non trovata o non disponibile.",
+	"lessonLoadError": "Impossibile caricare la lezione.",
+	"lessonLogin": "Accedi per aprire la lezione."
 }

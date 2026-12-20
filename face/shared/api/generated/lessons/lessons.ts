@@ -27,7 +27,8 @@ import type {
 import type {
   CreateLessonInput,
   CreatedLesson,
-  LessonListItem
+  LessonListItem,
+  LessonOutModel
 } from '../models';
 
 import { customMutator } from '../../mutator';
@@ -76,6 +77,9 @@ export const getLessonsControllerListUrl = () => {
   return `/api/lessons`
 }
 
+/**
+ * @summary Получить уроки пользователя
+ */
 export const lessonsControllerList = async ( options?: Parameters<typeof customMutator>[1]): Promise<lessonsControllerListResponse> => {
 
   return customMutator<lessonsControllerListResponse>(getLessonsControllerListUrl(),
@@ -120,6 +124,7 @@ export type LessonsControllerListQueryResult = NonNullable<Awaited<ReturnType<ty
 export type LessonsControllerListQueryError = unknown
 
 
+/** @summary Получить уроки пользователя */
 export function useLessonsControllerList<TData = Awaited<ReturnType<typeof lessonsControllerList>>, TError = unknown>(
   options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof lessonsControllerList>>, TError, TData>> & Pick<
         DefinedInitialDataOptions<
@@ -130,6 +135,7 @@ export function useLessonsControllerList<TData = Awaited<ReturnType<typeof lesso
       >, request?: SecondParameter<typeof customMutator>}
  , queryClient?: QueryClient
   ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary Получить уроки пользователя */
 export function useLessonsControllerList<TData = Awaited<ReturnType<typeof lessonsControllerList>>, TError = unknown>(
   options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof lessonsControllerList>>, TError, TData>> & Pick<
         UndefinedInitialDataOptions<
@@ -140,10 +146,12 @@ export function useLessonsControllerList<TData = Awaited<ReturnType<typeof lesso
       >, request?: SecondParameter<typeof customMutator>}
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary Получить уроки пользователя */
 export function useLessonsControllerList<TData = Awaited<ReturnType<typeof lessonsControllerList>>, TError = unknown>(
   options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof lessonsControllerList>>, TError, TData>>, request?: SecondParameter<typeof customMutator>}
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary Получить уроки пользователя */
 export function useLessonsControllerList<TData = Awaited<ReturnType<typeof lessonsControllerList>>, TError = unknown>(
   options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof lessonsControllerList>>, TError, TData>>, request?: SecondParameter<typeof customMutator>}
  , queryClient?: QueryClient
@@ -265,17 +273,143 @@ export const useLessonsControllerCreate = <TError = void,
       > => {
       return useMutation(getLessonsControllerCreateMutationOptions(options), queryClient);
     }
-    export type lessonsControllerRemoveResponse204 = {
+    export type lessonsControllerGetLessonResponse200 = {
+  data: LessonOutModel
+  status: 200
+}
+
+export type lessonsControllerGetLessonResponse404 = {
+  data: void
+  status: 404
+}
+
+export type lessonsControllerGetLessonResponseSuccess = (lessonsControllerGetLessonResponse200) & {
+  headers: Headers;
+};
+export type lessonsControllerGetLessonResponseError = (lessonsControllerGetLessonResponse404) & {
+  headers: Headers;
+};
+
+export type lessonsControllerGetLessonResponse = (lessonsControllerGetLessonResponseSuccess | lessonsControllerGetLessonResponseError)
+
+export const getLessonsControllerGetLessonUrl = (id: number,) => {
+
+
+
+
+  return `/api/lessons/${id}`
+}
+
+/**
+ * @summary Получить урок с упражнениями
+ */
+export const lessonsControllerGetLesson = async (id: number, options?: Parameters<typeof customMutator>[1]): Promise<lessonsControllerGetLessonResponse> => {
+
+  return customMutator<lessonsControllerGetLessonResponse>(getLessonsControllerGetLessonUrl(id),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getLessonsControllerGetLessonQueryKey = (id: number,) => {
+    return [
+    `/api/lessons/${id}`
+    ] as const;
+    }
+
+
+export const getLessonsControllerGetLessonQueryOptions = <TData = Awaited<ReturnType<typeof lessonsControllerGetLesson>>, TError = void>(id: number, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof lessonsControllerGetLesson>>, TError, TData>>, request?: SecondParameter<typeof customMutator>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getLessonsControllerGetLessonQueryKey(id);
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof lessonsControllerGetLesson>>> = ({ signal }) => lessonsControllerGetLesson(id, { signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, enabled: id !== null && id !== undefined, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof lessonsControllerGetLesson>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type LessonsControllerGetLessonQueryResult = NonNullable<Awaited<ReturnType<typeof lessonsControllerGetLesson>>>
+export type LessonsControllerGetLessonQueryError = void
+
+
+/** @summary Получить урок с упражнениями */
+export function useLessonsControllerGetLesson<TData = Awaited<ReturnType<typeof lessonsControllerGetLesson>>, TError = void>(
+ id: number, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof lessonsControllerGetLesson>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof lessonsControllerGetLesson>>,
+          TError,
+          Awaited<ReturnType<typeof lessonsControllerGetLesson>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof customMutator>}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary Получить урок с упражнениями */
+export function useLessonsControllerGetLesson<TData = Awaited<ReturnType<typeof lessonsControllerGetLesson>>, TError = void>(
+ id: number, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof lessonsControllerGetLesson>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof lessonsControllerGetLesson>>,
+          TError,
+          Awaited<ReturnType<typeof lessonsControllerGetLesson>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof customMutator>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary Получить урок с упражнениями */
+export function useLessonsControllerGetLesson<TData = Awaited<ReturnType<typeof lessonsControllerGetLesson>>, TError = void>(
+ id: number, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof lessonsControllerGetLesson>>, TError, TData>>, request?: SecondParameter<typeof customMutator>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary Получить урок с упражнениями */
+export function useLessonsControllerGetLesson<TData = Awaited<ReturnType<typeof lessonsControllerGetLesson>>, TError = void>(
+ id: number, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof lessonsControllerGetLesson>>, TError, TData>>, request?: SecondParameter<typeof customMutator>}
+ , queryClient?: QueryClient
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getLessonsControllerGetLessonQueryOptions(id,options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
+export type lessonsControllerRemoveResponse204 = {
   data: void
   status: 204
+}
+
+export type lessonsControllerRemoveResponse404 = {
+  data: void
+  status: 404
 }
 
 export type lessonsControllerRemoveResponseSuccess = (lessonsControllerRemoveResponse204) & {
   headers: Headers;
 };
-;
+export type lessonsControllerRemoveResponseError = (lessonsControllerRemoveResponse404) & {
+  headers: Headers;
+};
 
-export type lessonsControllerRemoveResponse = (lessonsControllerRemoveResponseSuccess)
+export type lessonsControllerRemoveResponse = (lessonsControllerRemoveResponseSuccess | lessonsControllerRemoveResponseError)
 
 export const getLessonsControllerRemoveUrl = (id: number,) => {
 
@@ -285,6 +419,9 @@ export const getLessonsControllerRemoveUrl = (id: number,) => {
   return `/api/lessons/${id}`
 }
 
+/**
+ * @summary Удалить урок и его упражнения
+ */
 export const lessonsControllerRemove = async (id: number, options?: Parameters<typeof customMutator>[1]): Promise<lessonsControllerRemoveResponse> => {
 
   return customMutator<lessonsControllerRemoveResponse>(getLessonsControllerRemoveUrl(id),
@@ -302,7 +439,7 @@ export const lessonsControllerRemove = async (id: number, options?: Parameters<t
 
 export const getLessonsControllerRemoveMutationKey = () => ['lessonsControllerRemove'] as const;
 
-export const getLessonsControllerRemoveMutationOptions = <TError = unknown,
+export const getLessonsControllerRemoveMutationOptions = <TError = void,
     TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof lessonsControllerRemove>>, TError,LessonsControllerRemoveMutationVariables, TContext>, request?: SecondParameter<typeof customMutator>}
 ): UseMutationOptions<Awaited<ReturnType<typeof lessonsControllerRemove>>, TError,LessonsControllerRemoveMutationVariables, TContext> => {
 
@@ -331,10 +468,11 @@ const {mutation: mutationOptions, request: requestOptions} = options ?
 
     export type LessonsControllerRemoveMutationResult = NonNullable<Awaited<ReturnType<typeof lessonsControllerRemove>>>
 
-    export type LessonsControllerRemoveMutationError = unknown
+    export type LessonsControllerRemoveMutationError = void
     export type LessonsControllerRemoveMutationVariables = {id: number}
 
-    export const useLessonsControllerRemove = <TError = unknown,
+    /** @summary Удалить урок и его упражнения */
+export const useLessonsControllerRemove = <TError = void,
     TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof lessonsControllerRemove>>, TError,LessonsControllerRemoveMutationVariables, TContext>, request?: SecondParameter<typeof customMutator>}
  , queryClient?: QueryClient): UseMutationResult<
         Awaited<ReturnType<typeof lessonsControllerRemove>>,

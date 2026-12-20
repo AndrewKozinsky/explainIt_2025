@@ -2,7 +2,7 @@
 
 .underlined-input {
 	width: 100%;
-	padding: 0 0 .6rem;
+	padding: 0 0 0.6rem;
 	border: none;
 	border-bottom: 1px solid vars.$grayColor-2;
 	border-radius: 0;
@@ -10,7 +10,7 @@
 	font-size: 3.8rem;
 	line-height: 4.2rem;
 	color: vars.$textColor;
-	transition: border-color .2s ease;
+	transition: border-color 0.2s ease;
 
 	&::placeholder {
 		color: vars.$grayColor-3;
@@ -29,4 +29,14 @@
 		color: vars.$grayColor-4;
 		cursor: not-allowed;
 	}
+}
+
+.underlined-input--auto {
+	display: block;
+	box-sizing: border-box;
+	resize: none;
+	white-space: pre-wrap;
+	overflow-wrap: anywhere;
+	overflow: hidden;
+	cursor: text;
 }

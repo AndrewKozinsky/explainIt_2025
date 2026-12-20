@@ -555,6 +555,7 @@ export type ExerciseSentenceTranslationScalarFieldEnum = (typeof ExerciseSentenc
 export const ExerciseSentenceProgressScalarFieldEnum = {
   user_id: 'user_id',
   sentence_id: 'sentence_id',
+  revision: 'revision',
   correct_streak: 'correct_streak',
   next_review_at: 'next_review_at'
 } as const

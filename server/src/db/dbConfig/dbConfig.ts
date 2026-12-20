@@ -2151,6 +2151,10 @@ export const bdConfig = {
 				required: true,
 				onDelete: 'Cascade',
 			},
+			// Версия прогресса пользователя по этому предложению. До первой попытки равна 0.
+			// Каждая учтённая попытка увеличивает её на 1. Повторный запрос с прежней версией
+			// игнорируется, даже если после ошибки предложение уже доступно для повторения.
+			revision: { type: 'number', required: true, default: 0 },
 			correct_streak: { type: 'number', required: true, default: 0 },
 			next_review_at: { type: 'dateTime', required: false },
 		},

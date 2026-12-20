@@ -90,6 +90,10 @@ export const pageUrls = {
 			}
 		},
 	},
+	exercises: {
+		nameKey: 'exercises' as const satisfies PageNameKey,
+		path: '/exercises',
+	},
 	myLessons: {
 		nameKey: 'myLessons' as const satisfies PageNameKey,
 		path: '/my-lessons',

@@ -9,6 +9,7 @@ import { AuthModule } from 'routes/auth/auth.module'
 import { BookModule } from 'routes/book/book.module'
 import { BookChapterModule } from 'routes/bookChapter/bookChapter.module'
 import { DbModule } from 'routes/db/db.module'
+import { ExercisesModule } from 'routes/exercises/exercises.module'
 import { LanguageModule } from 'routes/language/language.module'
 import { LessonsModule } from 'routes/lessons/lessons.module'
 import { SentenceChatModule } from 'routes/sentenceChat/sentenceChat.module'
@@ -88,6 +89,7 @@ import { ZaiModule } from 'infrastructure/zai/zai.module'
 		UniversalPhraseTranslationModule,
 		UniversalPhraseAudioModule,
 		LessonsModule,
+		ExercisesModule,
 		LanguageModule,
 	],
 	providers: [StartServerTasksRunner, { provide: APP_FILTER, useClass: GlobalExceptionFilter }],

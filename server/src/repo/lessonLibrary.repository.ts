@@ -1,8 +1,9 @@
 import { Injectable } from '@nestjs/common'
 import { PrismaService } from 'db/prisma.service'
-import type { LessonListItem } from 'models/lessons/lesson.out.model'
-
-const masteryThreshold = 6
+import { masteryThreshold } from 'features/exercises/review'
+import { articleSchema } from 'features/lessons/lessonContent'
+import type { LessonListItem, LessonOutModel } from 'models/lessons/lesson.out.model'
+import { type DbLesson, lessonSelect } from './lessonSelect'
 
 @Injectable()
 export class LessonLibraryRepository {
@@ -24,6 +25,38 @@ export class LessonLibraryRepository {
 			GROUP BY l.id, ul.added_at
 			ORDER BY (COUNT(s.id) > 0 AND COUNT(s.id) = COUNT(p.sentence_id)), ul.added_at DESC, l.id DESC
 		`
+	}
+
+	async getLesson(userId: number, id: number): Promise<LessonOutModel | null> {
+		const lesson = await this.prisma.lesson.findFirst({
+			where: {
+				id,
+				author_id: userId,
+				visibility: 'private',
+				status: 'ready',
+				UserLesson: { some: { user_id: userId } },
+			},
+			select: lessonSelect,
+		})
+
+		return lesson && this.mapDbLessonToOutLesson(lesson)
+	}
+
+	private mapDbLessonToOutLesson(lesson: DbLesson): LessonOutModel {
+		return {
+			id: lesson.id,
+			...articleSchema.parse({ title: lesson.title, blocks: lesson.content }),
+			nativeLanguageCode: lesson.native_language_code,
+			learningLanguageCode: lesson.learning_language_code,
+			exercises: lesson.LessonExercise.map(({ id, key, ExerciseSentence }) => ({
+				id,
+				key,
+				sentences: ExerciseSentence.map(({ ExerciseSentenceTranslation, ...sentence }) => ({
+					...sentence,
+					translations: ExerciseSentenceTranslation,
+				})),
+			})),
+		}
 	}
 
 	async remove(userId: number, id: number) {

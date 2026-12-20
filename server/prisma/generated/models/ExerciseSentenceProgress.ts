@@ -29,18 +29,21 @@ export type AggregateExerciseSentenceProgress = {
 export type ExerciseSentenceProgressAvgAggregateOutputType = {
   user_id: number | null
   sentence_id: number | null
+  revision: number | null
   correct_streak: number | null
 }
 
 export type ExerciseSentenceProgressSumAggregateOutputType = {
   user_id: number | null
   sentence_id: number | null
+  revision: number | null
   correct_streak: number | null
 }
 
 export type ExerciseSentenceProgressMinAggregateOutputType = {
   user_id: number | null
   sentence_id: number | null
+  revision: number | null
   correct_streak: number | null
   next_review_at: Date | null
 }
@@ -48,6 +51,7 @@ export type ExerciseSentenceProgressMinAggregateOutputType = {
 export type ExerciseSentenceProgressMaxAggregateOutputType = {
   user_id: number | null
   sentence_id: number | null
+  revision: number | null
   correct_streak: number | null
   next_review_at: Date | null
 }
@@ -55,6 +59,7 @@ export type ExerciseSentenceProgressMaxAggregateOutputType = {
 export type ExerciseSentenceProgressCountAggregateOutputType = {
   user_id: number
   sentence_id: number
+  revision: number
   correct_streak: number
   next_review_at: number
   _all: number
@@ -64,18 +69,21 @@ export type ExerciseSentenceProgressCountAggregateOutputType = {
 export type ExerciseSentenceProgressAvgAggregateInputType = {
   user_id?: true
   sentence_id?: true
+  revision?: true
   correct_streak?: true
 }
 
 export type ExerciseSentenceProgressSumAggregateInputType = {
   user_id?: true
   sentence_id?: true
+  revision?: true
   correct_streak?: true
 }
 
 export type ExerciseSentenceProgressMinAggregateInputType = {
   user_id?: true
   sentence_id?: true
+  revision?: true
   correct_streak?: true
   next_review_at?: true
 }
@@ -83,6 +91,7 @@ export type ExerciseSentenceProgressMinAggregateInputType = {
 export type ExerciseSentenceProgressMaxAggregateInputType = {
   user_id?: true
   sentence_id?: true
+  revision?: true
   correct_streak?: true
   next_review_at?: true
 }
@@ -90,6 +99,7 @@ export type ExerciseSentenceProgressMaxAggregateInputType = {
 export type ExerciseSentenceProgressCountAggregateInputType = {
   user_id?: true
   sentence_id?: true
+  revision?: true
   correct_streak?: true
   next_review_at?: true
   _all?: true
@@ -184,6 +194,7 @@ export type ExerciseSentenceProgressGroupByArgs<ExtArgs extends runtime.Types.Ex
 export type ExerciseSentenceProgressGroupByOutputType = {
   user_id: number
   sentence_id: number
+  revision: number
   correct_streak: number
   next_review_at: Date | null
   _count: ExerciseSentenceProgressCountAggregateOutputType | null
@@ -214,6 +225,7 @@ export type ExerciseSentenceProgressWhereInput = {
   NOT?: Prisma.ExerciseSentenceProgressWhereInput | Prisma.ExerciseSentenceProgressWhereInput[]
   user_id?: Prisma.IntFilter<"ExerciseSentenceProgress"> | number
   sentence_id?: Prisma.IntFilter<"ExerciseSentenceProgress"> | number
+  revision?: Prisma.IntFilter<"ExerciseSentenceProgress"> | number
   correct_streak?: Prisma.IntFilter<"ExerciseSentenceProgress"> | number
   next_review_at?: Prisma.DateTimeNullableFilter<"ExerciseSentenceProgress"> | Date | string | null
   user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
@@ -223,6 +235,7 @@ export type ExerciseSentenceProgressWhereInput = {
 export type ExerciseSentenceProgressOrderByWithRelationInput = {
   user_id?: Prisma.SortOrder
   sentence_id?: Prisma.SortOrder
+  revision?: Prisma.SortOrder
   correct_streak?: Prisma.SortOrder
   next_review_at?: Prisma.SortOrderInput | Prisma.SortOrder
   user?: Prisma.UserOrderByWithRelationInput
@@ -236,6 +249,7 @@ export type ExerciseSentenceProgressWhereUniqueInput = Prisma.AtLeast<{
   NOT?: Prisma.ExerciseSentenceProgressWhereInput | Prisma.ExerciseSentenceProgressWhereInput[]
   user_id?: Prisma.IntFilter<"ExerciseSentenceProgress"> | number
   sentence_id?: Prisma.IntFilter<"ExerciseSentenceProgress"> | number
+  revision?: Prisma.IntFilter<"ExerciseSentenceProgress"> | number
   correct_streak?: Prisma.IntFilter<"ExerciseSentenceProgress"> | number
   next_review_at?: Prisma.DateTimeNullableFilter<"ExerciseSentenceProgress"> | Date | string | null
   user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
@@ -245,6 +259,7 @@ export type ExerciseSentenceProgressWhereUniqueInput = Prisma.AtLeast<{
 export type ExerciseSentenceProgressOrderByWithAggregationInput = {
   user_id?: Prisma.SortOrder
   sentence_id?: Prisma.SortOrder
+  revision?: Prisma.SortOrder
   correct_streak?: Prisma.SortOrder
   next_review_at?: Prisma.SortOrderInput | Prisma.SortOrder
   _count?: Prisma.ExerciseSentenceProgressCountOrderByAggregateInput
@@ -260,11 +275,13 @@ export type ExerciseSentenceProgressScalarWhereWithAggregatesInput = {
   NOT?: Prisma.ExerciseSentenceProgressScalarWhereWithAggregatesInput | Prisma.ExerciseSentenceProgressScalarWhereWithAggregatesInput[]
   user_id?: Prisma.IntWithAggregatesFilter<"ExerciseSentenceProgress"> | number
   sentence_id?: Prisma.IntWithAggregatesFilter<"ExerciseSentenceProgress"> | number
+  revision?: Prisma.IntWithAggregatesFilter<"ExerciseSentenceProgress"> | number
   correct_streak?: Prisma.IntWithAggregatesFilter<"ExerciseSentenceProgress"> | number
   next_review_at?: Prisma.DateTimeNullableWithAggregatesFilter<"ExerciseSentenceProgress"> | Date | string | null
 }
 
 export type ExerciseSentenceProgressCreateInput = {
+  revision?: number
   correct_streak?: number
   next_review_at?: Date | string | null
   user: Prisma.UserCreateNestedOneWithoutExerciseSentenceProgressInput
@@ -274,11 +291,13 @@ export type ExerciseSentenceProgressCreateInput = {
 export type ExerciseSentenceProgressUncheckedCreateInput = {
   user_id: number
   sentence_id: number
+  revision?: number
   correct_streak?: number
   next_review_at?: Date | string | null
 }
 
 export type ExerciseSentenceProgressUpdateInput = {
+  revision?: Prisma.IntFieldUpdateOperationsInput | number
   correct_streak?: Prisma.IntFieldUpdateOperationsInput | number
   next_review_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   user?: Prisma.UserUpdateOneRequiredWithoutExerciseSentenceProgressNestedInput
@@ -288,6 +307,7 @@ export type ExerciseSentenceProgressUpdateInput = {
 export type ExerciseSentenceProgressUncheckedUpdateInput = {
   user_id?: Prisma.IntFieldUpdateOperationsInput | number
   sentence_id?: Prisma.IntFieldUpdateOperationsInput | number
+  revision?: Prisma.IntFieldUpdateOperationsInput | number
   correct_streak?: Prisma.IntFieldUpdateOperationsInput | number
   next_review_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
@@ -295,11 +315,13 @@ export type ExerciseSentenceProgressUncheckedUpdateInput = {
 export type ExerciseSentenceProgressCreateManyInput = {
   user_id: number
   sentence_id: number
+  revision?: number
   correct_streak?: number
   next_review_at?: Date | string | null
 }
 
 export type ExerciseSentenceProgressUpdateManyMutationInput = {
+  revision?: Prisma.IntFieldUpdateOperationsInput | number
   correct_streak?: Prisma.IntFieldUpdateOperationsInput | number
   next_review_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
@@ -307,6 +329,7 @@ export type ExerciseSentenceProgressUpdateManyMutationInput = {
 export type ExerciseSentenceProgressUncheckedUpdateManyInput = {
   user_id?: Prisma.IntFieldUpdateOperationsInput | number
   sentence_id?: Prisma.IntFieldUpdateOperationsInput | number
+  revision?: Prisma.IntFieldUpdateOperationsInput | number
   correct_streak?: Prisma.IntFieldUpdateOperationsInput | number
   next_review_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
@@ -329,6 +352,7 @@ export type ExerciseSentenceProgressUser_idSentence_idCompoundUniqueInput = {
 export type ExerciseSentenceProgressCountOrderByAggregateInput = {
   user_id?: Prisma.SortOrder
   sentence_id?: Prisma.SortOrder
+  revision?: Prisma.SortOrder
   correct_streak?: Prisma.SortOrder
   next_review_at?: Prisma.SortOrder
 }
@@ -336,12 +360,14 @@ export type ExerciseSentenceProgressCountOrderByAggregateInput = {
 export type ExerciseSentenceProgressAvgOrderByAggregateInput = {
   user_id?: Prisma.SortOrder
   sentence_id?: Prisma.SortOrder
+  revision?: Prisma.SortOrder
   correct_streak?: Prisma.SortOrder
 }
 
 export type ExerciseSentenceProgressMaxOrderByAggregateInput = {
   user_id?: Prisma.SortOrder
   sentence_id?: Prisma.SortOrder
+  revision?: Prisma.SortOrder
   correct_streak?: Prisma.SortOrder
   next_review_at?: Prisma.SortOrder
 }
@@ -349,6 +375,7 @@ export type ExerciseSentenceProgressMaxOrderByAggregateInput = {
 export type ExerciseSentenceProgressMinOrderByAggregateInput = {
   user_id?: Prisma.SortOrder
   sentence_id?: Prisma.SortOrder
+  revision?: Prisma.SortOrder
   correct_streak?: Prisma.SortOrder
   next_review_at?: Prisma.SortOrder
 }
@@ -356,6 +383,7 @@ export type ExerciseSentenceProgressMinOrderByAggregateInput = {
 export type ExerciseSentenceProgressSumOrderByAggregateInput = {
   user_id?: Prisma.SortOrder
   sentence_id?: Prisma.SortOrder
+  revision?: Prisma.SortOrder
   correct_streak?: Prisma.SortOrder
 }
 
@@ -444,6 +472,7 @@ export type ExerciseSentenceProgressUncheckedUpdateManyWithoutSentenceNestedInpu
 }
 
 export type ExerciseSentenceProgressCreateWithoutUserInput = {
+  revision?: number
   correct_streak?: number
   next_review_at?: Date | string | null
   sentence: Prisma.ExerciseSentenceCreateNestedOneWithoutExerciseSentenceProgressInput
@@ -451,6 +480,7 @@ export type ExerciseSentenceProgressCreateWithoutUserInput = {
 
 export type ExerciseSentenceProgressUncheckedCreateWithoutUserInput = {
   sentence_id: number
+  revision?: number
   correct_streak?: number
   next_review_at?: Date | string | null
 }
@@ -487,11 +517,13 @@ export type ExerciseSentenceProgressScalarWhereInput = {
   NOT?: Prisma.ExerciseSentenceProgressScalarWhereInput | Prisma.ExerciseSentenceProgressScalarWhereInput[]
   user_id?: Prisma.IntFilter<"ExerciseSentenceProgress"> | number
   sentence_id?: Prisma.IntFilter<"ExerciseSentenceProgress"> | number
+  revision?: Prisma.IntFilter<"ExerciseSentenceProgress"> | number
   correct_streak?: Prisma.IntFilter<"ExerciseSentenceProgress"> | number
   next_review_at?: Prisma.DateTimeNullableFilter<"ExerciseSentenceProgress"> | Date | string | null
 }
 
 export type ExerciseSentenceProgressCreateWithoutSentenceInput = {
+  revision?: number
   correct_streak?: number
   next_review_at?: Date | string | null
   user: Prisma.UserCreateNestedOneWithoutExerciseSentenceProgressInput
@@ -499,6 +531,7 @@ export type ExerciseSentenceProgressCreateWithoutSentenceInput = {
 
 export type ExerciseSentenceProgressUncheckedCreateWithoutSentenceInput = {
   user_id: number
+  revision?: number
   correct_streak?: number
   next_review_at?: Date | string | null
 }
@@ -531,11 +564,13 @@ export type ExerciseSentenceProgressUpdateManyWithWhereWithoutSentenceInput = {
 
 export type ExerciseSentenceProgressCreateManyUserInput = {
   sentence_id: number
+  revision?: number
   correct_streak?: number
   next_review_at?: Date | string | null
 }
 
 export type ExerciseSentenceProgressUpdateWithoutUserInput = {
+  revision?: Prisma.IntFieldUpdateOperationsInput | number
   correct_streak?: Prisma.IntFieldUpdateOperationsInput | number
   next_review_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   sentence?: Prisma.ExerciseSentenceUpdateOneRequiredWithoutExerciseSentenceProgressNestedInput
@@ -543,23 +578,27 @@ export type ExerciseSentenceProgressUpdateWithoutUserInput = {
 
 export type ExerciseSentenceProgressUncheckedUpdateWithoutUserInput = {
   sentence_id?: Prisma.IntFieldUpdateOperationsInput | number
+  revision?: Prisma.IntFieldUpdateOperationsInput | number
   correct_streak?: Prisma.IntFieldUpdateOperationsInput | number
   next_review_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
 
 export type ExerciseSentenceProgressUncheckedUpdateManyWithoutUserInput = {
   sentence_id?: Prisma.IntFieldUpdateOperationsInput | number
+  revision?: Prisma.IntFieldUpdateOperationsInput | number
   correct_streak?: Prisma.IntFieldUpdateOperationsInput | number
   next_review_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
 
 export type ExerciseSentenceProgressCreateManySentenceInput = {
   user_id: number
+  revision?: number
   correct_streak?: number
   next_review_at?: Date | string | null
 }
 
 export type ExerciseSentenceProgressUpdateWithoutSentenceInput = {
+  revision?: Prisma.IntFieldUpdateOperationsInput | number
   correct_streak?: Prisma.IntFieldUpdateOperationsInput | number
   next_review_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   user?: Prisma.UserUpdateOneRequiredWithoutExerciseSentenceProgressNestedInput
@@ -567,12 +606,14 @@ export type ExerciseSentenceProgressUpdateWithoutSentenceInput = {
 
 export type ExerciseSentenceProgressUncheckedUpdateWithoutSentenceInput = {
   user_id?: Prisma.IntFieldUpdateOperationsInput | number
+  revision?: Prisma.IntFieldUpdateOperationsInput | number
   correct_streak?: Prisma.IntFieldUpdateOperationsInput | number
   next_review_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
 
 export type ExerciseSentenceProgressUncheckedUpdateManyWithoutSentenceInput = {
   user_id?: Prisma.IntFieldUpdateOperationsInput | number
+  revision?: Prisma.IntFieldUpdateOperationsInput | number
   correct_streak?: Prisma.IntFieldUpdateOperationsInput | number
   next_review_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
@@ -582,6 +623,7 @@ export type ExerciseSentenceProgressUncheckedUpdateManyWithoutSentenceInput = {
 export type ExerciseSentenceProgressSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   user_id?: boolean
   sentence_id?: boolean
+  revision?: boolean
   correct_streak?: boolean
   next_review_at?: boolean
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
@@ -591,6 +633,7 @@ export type ExerciseSentenceProgressSelect<ExtArgs extends runtime.Types.Extensi
 export type ExerciseSentenceProgressSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   user_id?: boolean
   sentence_id?: boolean
+  revision?: boolean
   correct_streak?: boolean
   next_review_at?: boolean
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
@@ -600,6 +643,7 @@ export type ExerciseSentenceProgressSelectCreateManyAndReturn<ExtArgs extends ru
 export type ExerciseSentenceProgressSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   user_id?: boolean
   sentence_id?: boolean
+  revision?: boolean
   correct_streak?: boolean
   next_review_at?: boolean
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
@@ -609,11 +653,12 @@ export type ExerciseSentenceProgressSelectUpdateManyAndReturn<ExtArgs extends ru
 export type ExerciseSentenceProgressSelectScalar = {
   user_id?: boolean
   sentence_id?: boolean
+  revision?: boolean
   correct_streak?: boolean
   next_review_at?: boolean
 }
 
-export type ExerciseSentenceProgressOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"user_id" | "sentence_id" | "correct_streak" | "next_review_at", ExtArgs["result"]["exerciseSentenceProgress"]>
+export type ExerciseSentenceProgressOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"user_id" | "sentence_id" | "revision" | "correct_streak" | "next_review_at", ExtArgs["result"]["exerciseSentenceProgress"]>
 export type ExerciseSentenceProgressInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   sentence?: boolean | Prisma.ExerciseSentenceDefaultArgs<ExtArgs>
@@ -636,6 +681,7 @@ export type $ExerciseSentenceProgressPayload<ExtArgs extends runtime.Types.Exten
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     user_id: number
     sentence_id: number
+    revision: number
     correct_streak: number
     next_review_at: Date | null
   }, ExtArgs["result"]["exerciseSentenceProgress"]>
@@ -1065,6 +1111,7 @@ export interface Prisma__ExerciseSentenceProgressClient<T, Null = never, ExtArgs
 export interface ExerciseSentenceProgressFieldRefs {
   readonly user_id: Prisma.FieldRef<"ExerciseSentenceProgress", 'Int'>
   readonly sentence_id: Prisma.FieldRef<"ExerciseSentenceProgress", 'Int'>
+  readonly revision: Prisma.FieldRef<"ExerciseSentenceProgress", 'Int'>
   readonly correct_streak: Prisma.FieldRef<"ExerciseSentenceProgress", 'Int'>
   readonly next_review_at: Prisma.FieldRef<"ExerciseSentenceProgress", 'DateTime'>
 }

@@ -5,6 +5,7 @@ export * from './auth/auth';
 export * from './book/book';
 export * from './book-chapter/book-chapter';
 export * from './db/db';
+export * from './exercises/exercises';
 export * from './language/language';
 export * from './lessons/lessons';
 export * from './sentence-chat/sentence-chat';

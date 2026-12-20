@@ -31,5 +31,10 @@
 	"confirm": "Lektion löschen?",
 	"confirmation": "„{title}“ und alle dazugehörigen Übungen werden endgültig gelöscht.",
 	"cancel": "Abbrechen",
-	"deleteError": "Die Lektion konnte nicht gelöscht werden. Versuche es erneut."
+	"deleteError": "Die Lektion konnte nicht gelöscht werden. Versuche es erneut.",
+	"lesson": "Lektion",
+	"lessonLoading": "Lektion wird geladen…",
+	"lessonUnavailable": "Lektion nicht gefunden oder nicht verfügbar.",
+	"lessonLoadError": "Die Lektion konnte nicht geladen werden.",
+	"lessonLogin": "Melde dich an, um die Lektion zu öffnen."
 }

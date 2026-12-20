@@ -508,6 +508,7 @@ model ExerciseSentenceProgress {
     user_id        Int
     sentence       ExerciseSentence @relation(fields: [sentence_id], references: [id], onDelete: Cascade)
     sentence_id    Int
+    revision       Int              @default(0)
     correct_streak Int              @default(0)
     next_review_at DateTime?
 

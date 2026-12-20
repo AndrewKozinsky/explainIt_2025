@@ -1,0 +1,93 @@
+@use '@/styles/variables' as vars;
+
+.exercise-trainer {
+	display: grid;
+	grid-template-columns: minmax(0, 30fr) minmax(0, 67fr);
+	align-items: start;
+	gap: clamp(1rem, 3vw, 3rem);
+	overflow-wrap: anywhere;
+	container-type: inline-size;
+}
+
+.exercise-trainer__list {
+	position: relative;
+	max-height: 65vh;
+	overflow-y: auto;
+}
+
+.exercise-trainer__sentence {
+	box-sizing: border-box;
+	width: 100%;
+	padding: 0.6rem 1.2rem;
+	text-align: start;
+	border-radius: vars.$radius-1;
+
+	&[aria-pressed='true'] {
+		border-color: transparent;
+		background: vars.$grayColor-1;
+		color: vars.$grayColor-5;
+	}
+}
+
+.exercise-trainer__panel {
+	min-width: 0;
+}
+
+.exercise-trainer__lesson {
+	padding-bottom: 1rem;
+}
+
+.exercise-trainer__guidance {
+	color: vars.$grayColor-5;
+}
+
+.exercise-trainer__source,
+.exercise-trainer__input {
+	font-size: clamp(2rem, 3cqi, 2.8rem);
+	line-height: 1.35;
+}
+
+.exercise-trainer__source {
+	padding: 0.2rem 0 0.6rem;
+}
+
+.exercise-trainer__input {
+	border-bottom-color: transparent;
+
+	&:focus,
+	&:hover {
+		border-color: transparent;
+	}
+
+	&:read-only {
+		opacity: 0.6;
+	}
+}
+
+.exercise-trainer__input--correct {
+	color: vars.$successColor-3;
+}
+
+.exercise-trainer__input--off_target {
+	color: #d26c00;
+}
+
+.exercise-trainer__input--incorrect {
+	color: #ce310e;
+}
+
+.exercise-trainer__controls {
+	padding-top: 2rem;
+}
+
+.exercise-trainer__error {
+	color: #ce310e;
+}
+
+@container (max-width: 55rem) {
+	.exercise-trainer__sentence {
+		font-size: 1.4rem;
+		line-height: 1.4;
+		padding: 0.5rem 0.3rem;
+	}
+}
