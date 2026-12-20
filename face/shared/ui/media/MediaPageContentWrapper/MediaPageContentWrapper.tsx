@@ -1,5 +1,6 @@
 import { ReactNode } from 'react'
 import Header from '@/shared/ui/Header/Header'
+import { PageContentWrapper } from '@/shared/ui/pageRelated/PageContentWrapper/PageContentWrapper'
 import './MediaPageContentWrapper.scss'
 
 type MediaPageContentWrapperProps = {
@@ -13,16 +14,14 @@ function MediaPageContentWrapper(props: MediaPageContentWrapperProps) {
 	const { breadCrumbs, header, subHeader, children } = props
 
 	return (
-		<article className='media-page-content-wrapper'>
-			<div className='media-page-content-wrapper__top'>
-				{breadCrumbs}
-				<div className='media-page-content-wrapper__header'>
-					{subHeader && <p className='media-page-content-wrapper__sub-header'>{subHeader}</p>}
-					{header && <Header>{header}</Header>}
-				</div>
+		<PageContentWrapper>
+			{breadCrumbs}
+			<div className='media-page-content-wrapper__header'>
+				{subHeader && <p className='media-page-content-wrapper__sub-header'>{subHeader}</p>}
+				{header && <Header>{header}</Header>}
 			</div>
 			<div className='media-page-content-wrapper__content'>{children}</div>
-		</article>
+		</PageContentWrapper>
 	)
 }
 
