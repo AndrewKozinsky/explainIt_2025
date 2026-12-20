@@ -85,7 +85,9 @@ export default function ReviewPart({
 									action={
 										<CreateLessonButton
 											topic={[
-												analysis.critical[index].title,
+												analysis.critical[index].correction?.kind === 'language'
+													? null
+													: analysis.critical[index].title,
 												explanation,
 												replacement ? `${fragment} → ${replacement}` : fragment,
 											]

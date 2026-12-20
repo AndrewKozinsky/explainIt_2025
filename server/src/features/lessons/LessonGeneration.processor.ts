@@ -5,7 +5,7 @@ import { OpenAIModels } from 'types/AIModels'
 import { UserBalanceService } from 'features/billing/UserBalance.service'
 import { LlmAdapterService } from 'infrastructure/llmProviderAdapter/LlmAdapter.service'
 import { QueueNames } from 'infrastructure/queues/queueNames'
-import { parseArticle, parseDraft, parseExercises } from './lessonContent'
+import { parseArticle, parseDraft, parseExercises, simpleArticle } from './lessonContent'
 import { lessonPrompts } from './lessonPrompts'
 import type { LessonJob } from './CreateLesson.command'
 
@@ -33,10 +33,12 @@ export class LessonGenerationProcessor extends WorkerHost {
 
 			const prompts = lessonPrompts(lesson)
 			const draft = parseDraft(await this.generate(lesson.author_id, prompts.draft, lesson.prompt, 'text'))
-			const article = parseArticle(
-				await this.generate(lesson.author_id, prompts.article, draft.markdown, 'json_object'),
-				draft.exercises,
-			)
+			const article =
+				simpleArticle(draft) ??
+				parseArticle(
+					await this.generate(lesson.author_id, prompts.article, draft.markdown, 'json_object'),
+					draft.exercises,
+				)
 			const exercises = parseExercises(
 				await this.generate(lesson.author_id, prompts.exercises, JSON.stringify(draft), 'json_object'),
 				draft.exercises,

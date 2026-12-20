@@ -81,6 +81,33 @@ export function parseDraft(markdown: string) {
 	return { markdown: article.join('\n'), exercises }
 }
 
+// Для заголовка, одного абзаца и упражнения структура уже известна без запроса к LLM.
+export function simpleArticle({ markdown, exercises }: ReturnType<typeof parseDraft>) {
+	if (exercises.length !== 1) return null
+
+	const [heading, paragraph, marker, end, ...rest] = markdown
+		.split(/\r?\n/)
+		.map((line) => line.trim())
+		.filter(Boolean)
+
+	const title = /^#\s+(.+)$/.exec(heading)?.[1]
+	if (!title || !paragraph || marker !== `:::exercise ${exercises[0].key}` || end !== ':::' || rest.length) {
+		return null
+	}
+
+	if (/^(?:#|>|[-*+]\s|\d+[.)]\s|\|)/.test(paragraph)) {
+		return null
+	}
+
+	return articleSchema.parse({
+		title,
+		blocks: [
+			{ type: 'text', config: { children: paragraph } },
+			{ type: 'exercise', config: { exerciseKey: exercises[0].key } },
+		],
+	})
+}
+
 export function parseArticle(json: string, source: SourceExercise[]) {
 	const article = articleSchema.parse(JSON.parse(json))
 	const keys = article.blocks.flatMap((b) => (b.type === 'exercise' ? [b.config.exerciseKey] : []))

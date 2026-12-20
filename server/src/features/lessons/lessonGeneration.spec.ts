@@ -25,7 +25,7 @@ import { CreateLessonCommand, CreateLessonHandler, LessonJob } from './CreateLes
 import { parseArticle, parseDraft, parseExercises } from './lessonContent'
 import { LessonGenerationProcessor } from './LessonGeneration.processor'
 
-const draft = '# Mind\nПосле mind нужна форма -ing.\n:::exercise one\n- Я не против подождать.\n:::'
+const draft = '# Mind\n## Правило\nПосле mind нужна форма -ing.\n:::exercise one\n- Я не против подождать.\n:::'
 const article = {
 	title: 'Mind',
 	blocks: [
@@ -123,6 +123,40 @@ describe('lesson generation', () => {
 			exercises: [{ key: 'one', sentences: [{ ...sentence, translations: ["I don't mind waiting"] }] }],
 		})
 	})
+	it('publishes a single paragraph and three translations without a formatting request', async () => {
+		const { responses, worker, users, repo, generate } = setup()
+		const title = 'Орган местного самоуправления'
+		const paragraph = '**Local government authority** — орган местного самоуправления.'
+		const sentences = [
+			['Орган местного самоуправления открыл парк.', 'The local government authority opened a park'],
+			['Я написал в орган местного самоуправления.', 'I wrote to the local government authority'],
+			['Это решение органа местного самоуправления.', 'This is a decision of the local government authority'],
+		].map(([text, answer]) => ({ text, guidance: 'Используйте выражение из урока.', translations: [answer] }))
+		const exercise = { key: 'exercise-1', sentences }
+		responses[0] = [
+			`# ${title}`,
+			'',
+			paragraph,
+			'',
+			':::exercise exercise-1',
+			...sentences.map((s) => '- ' + s.text),
+			':::',
+		].join('\n')
+		responses[1] = JSON.stringify({ exercises: [exercise] })
+
+		await worker.process(job)
+		expect(generate).toHaveBeenCalledTimes(2)
+		expect(users.decreaseBalance).toHaveBeenCalledTimes(2)
+		expect(repo.publish).toHaveBeenCalledWith(42, {
+			title,
+			blocks: [
+				{ type: 'text', config: { children: paragraph } },
+				{ type: 'exercise', config: { exerciseKey: exercise.key } },
+			],
+			exercises: [exercise],
+		})
+	})
+
 	it('charges for invalid output without publishing a partial lesson', async () => {
 		const { responses, worker, users, repo } = setup()
 		responses[2] = '{"exercises":[]}'
