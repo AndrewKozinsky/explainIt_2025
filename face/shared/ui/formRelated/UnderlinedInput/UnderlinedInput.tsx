@@ -1,52 +1,58 @@
 'use client'
 
-import React, { useLayoutEffect } from 'react'
+import { useLayoutEffect, useRef, type RefObject, type TextareaHTMLAttributes } from 'react'
+import cn from 'classnames'
 import './UnderlinedInput.scss'
 
-type AutoGrowingInputProps = React.TextareaHTMLAttributes<HTMLTextAreaElement> & {
-	inputRef: React.RefObject<HTMLTextAreaElement | null>
+type UnderlinedInputProps = Omit<
+	TextareaHTMLAttributes<HTMLTextAreaElement>,
+	'rows' | 'value' | 'defaultValue' | 'onKeyDown' | 'onChange'
+> & {
+	inputRef?: RefObject<HTMLTextAreaElement | null>
+	value: string
+	onChange: (value: string) => void
+	onEnter: () => void
 }
 
-export function AutoGrowingInput({ inputRef, ...props }: AutoGrowingInputProps) {
+function resize(field: HTMLTextAreaElement) {
+	field.style.height = 'auto'
+	field.style.height = field.scrollHeight + field.offsetHeight - field.clientHeight + 'px'
+}
+
+/** Поле растёт по высоте при переносе текста. Enter выполняет действие без вставки новой строки. */
+export default function UnderlinedInput(props: UnderlinedInputProps) {
+	const localRef = useRef<HTMLTextAreaElement>(null)
+	const { inputRef = localRef, value, onChange, onEnter, className, ...rest } = props
+
+	useLayoutEffect(() => {
+		resize(inputRef.current!)
+	}, [inputRef, value, rest.placeholder])
+
 	useLayoutEffect(() => {
 		const field = inputRef.current!
-
-		function resize() {
-			field.style.height = 'auto'
-			field.style.height = field.scrollHeight + field.offsetHeight - field.clientHeight + 'px'
-		}
-
-		resize()
-
 		let width = field.clientWidth
-
 		const observer = new ResizeObserver(() => {
 			if (width === field.clientWidth) return
 			width = field.clientWidth
-			resize()
+			resize(field)
 		})
-
 		observer.observe(field)
 		return () => observer.disconnect()
-	}, [inputRef, props.value])
+	}, [inputRef])
 
 	return (
 		<textarea
-			{...props}
+			{...rest}
 			ref={inputRef}
 			rows={1}
-			className={`underlined-input underlined-input--auto ${props.className ?? ''}`}
+			className={cn('underlined-input', className)}
+			value={value}
+			onChange={(event) => onChange(event.target.value.replace(/[\r\n]+/g, ' '))}
+			onKeyDown={(event) => {
+				if (event.key !== 'Enter' || event.nativeEvent.isComposing) return
+				event.preventDefault()
+				if (!event.repeat) onEnter()
+			}}
 		/>
 	)
 }
-
-type UnderlinedInputProps = {
-	inputProps?: React.InputHTMLAttributes<HTMLInputElement>
-}
-
-/** Однострочное поле крупным шрифтом без рамки: границу поля обозначает только линия снизу. */
-function UnderlinedInput({ inputProps }: UnderlinedInputProps) {
-	return <input className='underlined-input' {...inputProps} />
-}
-
-export default UnderlinedInput

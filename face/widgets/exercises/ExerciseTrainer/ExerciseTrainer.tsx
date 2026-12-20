@@ -5,7 +5,7 @@ import { useTranslations } from 'next-intl'
 import { Link } from '@/i18n/routing'
 import BaseButton from '@/shared/ui/formRelated/buttons/BaseButton/BaseButton'
 import Button from '@/shared/ui/formRelated/buttons/Button/Button'
-import { AutoGrowingInput } from '@/shared/ui/formRelated/UnderlinedInput/UnderlinedInput'
+import UnderlinedInput from '@/shared/ui/formRelated/UnderlinedInput/UnderlinedInput'
 import { pageUrls } from '@/shared/utils/pageUrls'
 import ExerciseFeedback from '../ExerciseFeedback/ExerciseFeedback'
 import { type TrainerProps, useExerciseTrainer } from './fn/useExerciseTrainer'
@@ -62,7 +62,7 @@ export default function ExerciseTrainer(props: TrainerProps) {
 				)}
 				{sentence.guidance && <p className='exercise-trainer__guidance'>{sentence.guidance}</p>}
 				<p className='exercise-trainer__source'>{sentence.text}</p>
-				<AutoGrowingInput
+				<UnderlinedInput
 					inputRef={input}
 					lang={props.language}
 					aria-label={t('translation')}
@@ -74,12 +74,8 @@ export default function ExerciseTrainer(props: TrainerProps) {
 					value={answer.text}
 					readOnly={pending}
 					className={`exercise-trainer__input exercise-trainer__input--${answer.result?.verdict ?? 'editing'}`}
-					onChange={(event) => edit(event.target.value)}
-					onKeyDown={(event) => {
-						if (event.key !== 'Enter' || event.nativeEvent.isComposing) return
-						event.preventDefault()
-						if (!event.repeat) void submit()
-					}}
+					onChange={edit}
+					onEnter={submit}
 				/>
 				<div aria-live='polite'>
 					{(answer.revealed || answer.result) && (

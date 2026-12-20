@@ -50,7 +50,7 @@ export function useExerciseTrainer(props: TrainerProps) {
 	function edit(value: string) {
 		if (inFlight.current.has(sentence.id)) return
 		update({
-			text: value.replace(/[\r\n]+/g, ' '),
+			text: value,
 			revealed: false,
 			result: undefined,
 			showAnswers: false,
