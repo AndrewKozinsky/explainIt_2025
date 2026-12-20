@@ -87,6 +87,7 @@ export default function LoadedAiDialoguePage({ dialogueId, dialogue }: Props) {
 									key={dialogueId}
 									messages={messages}
 									languageCode={dialogue.sourceLanguageCode}
+									nativeLanguageCode={dialogue.targetLanguageCode}
 									scenarioTitle={dialogue.scenario.title}
 									onWordSelect={selectWord}
 									onMessageSelect={selectMessage}

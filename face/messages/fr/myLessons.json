@@ -8,7 +8,7 @@
 	"how": "Comment créer une leçon",
 	"ways": "Il existe deux possibilités :",
 	"formStep": "Saisissez le sujet qui vous intéresse et choisissez la langue que vous apprenez dans le formulaire.",
-	"dialogueStep": "À l’avenir, si vous faites une erreur dans un dialogue, vous pourrez cliquer sur « Créer une leçon » à côté de l’explication.",
+	"dialogueStep": "Si vous faites une erreur dans un dialogue, cliquez sur « Créer une leçon » à côté de l’explication.",
 	"practice": "Consolidez vos connaissances",
 	"exercises": "Chaque leçon comprend une explication, des exemples et des phrases à traduire. Vous pourrez bientôt écrire ou dicter vos réponses.",
 	"review": "Pour faciliter la mémorisation, les phrases réapparaîtront à intervalles réguliers dans « Exercices ». Mieux vous les maîtriserez, moins vous les verrez.",
@@ -36,5 +36,6 @@
 	"lessonLoading": "Chargement de la leçon…",
 	"lessonUnavailable": "Leçon introuvable ou indisponible.",
 	"lessonLoadError": "Impossible de charger la leçon.",
-	"lessonLogin": "Connectez-vous pour ouvrir la leçon."
+	"lessonLogin": "Connectez-vous pour ouvrir la leçon.",
+	"openLesson": "Ouvrir la leçon"
 }

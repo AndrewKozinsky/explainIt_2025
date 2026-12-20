@@ -8,7 +8,7 @@
 	"how": "How to create a lesson",
 	"ways": "There are two ways:",
 	"formStep": "Enter a topic and choose the language you’re learning in the lesson form.",
-	"dialogueStep": "In a future update, if you make a mistake in a dialogue, you’ll be able to select “Create lesson” next to the explanation.",
+	"dialogueStep": "If you make a mistake in a dialogue, select “Create lesson” next to the explanation.",
 	"practice": "Practise what you’ve learned",
 	"exercises": "Each lesson includes an explanation, examples and sentences to translate. You’ll eventually be able to type or dictate your answers.",
 	"review": "To help you remember, sentences will reappear on the Exercises page at intervals. The better you do, the less often you’ll see them.",
@@ -36,5 +36,6 @@
 	"lessonLoading": "Loading lesson…",
 	"lessonUnavailable": "Lesson not found or unavailable.",
 	"lessonLoadError": "Could not load the lesson.",
-	"lessonLogin": "Sign in to open the lesson."
+	"lessonLogin": "Sign in to open the lesson.",
+	"openLesson": "Open lesson"
 }

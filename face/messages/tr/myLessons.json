@@ -8,7 +8,7 @@
 	"how": "Ders nasıl oluşturulur?",
 	"ways": "İki yol var:",
 	"formStep": "Forma ilgilendiğiniz konuyu yazın ve öğrendiğiniz dili seçin.",
-	"dialogueStep": "İleride bir diyalogda hata yaptığınızda açıklamanın yanındaki “Ders oluştur” düğmesine basabileceksiniz.",
+	"dialogueStep": "Diyalogda bir hata yaptığında açıklamanın yanındaki “Ders oluştur” düğmesine bas.",
 	"practice": "Öğrendiklerinizi pekiştirin",
 	"exercises": "Her derste konu anlatımı, örnekler ve çeviri alıştırmaları bulunur. İleride cevaplarınızı yazabilecek veya sesle girebileceksiniz.",
 	"review": "Öğrendiklerinizi unutmamanız için cümleler belirli aralıklarla “Alıştırmalar” sayfasında tekrar karşınıza çıkacak. Başarınız arttıkça bu cümleleri daha seyrek göreceksiniz.",
@@ -36,5 +36,6 @@
 	"lessonLoading": "Ders yükleniyor…",
 	"lessonUnavailable": "Ders bulunamadı veya erişilemiyor.",
 	"lessonLoadError": "Ders yüklenemedi.",
-	"lessonLogin": "Dersi açmak için giriş yapın."
+	"lessonLogin": "Dersi açmak için giriş yapın.",
+	"openLesson": "Dersi aç"
 }

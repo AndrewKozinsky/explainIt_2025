@@ -8,7 +8,7 @@
 	"how": "So erstellst du eine Lektion",
 	"ways": "Es gibt zwei Möglichkeiten:",
 	"formStep": "Gib im Formular ein Thema ein und wähle deine Lernsprache.",
-	"dialogueStep": "Wenn du im Dialog einen Fehler machst, kannst du künftig neben der Erklärung auf „Lektion erstellen“ klicken.",
+	"dialogueStep": "Wenn du im Dialog einen Fehler machst, klicke neben der Erklärung auf „Lektion erstellen“.",
 	"practice": "Festige dein Wissen",
 	"exercises": "Jede Lektion enthält eine Erklärung, Beispiele und Sätze zum Übersetzen. Künftig kannst du deine Antworten tippen oder diktieren.",
 	"review": "Damit du das Gelernte behältst, erscheinen die Sätze in bestimmten Abständen unter „Übungen“. Je besser du sie beherrschst, desto seltener siehst du sie.",
@@ -36,5 +36,6 @@
 	"lessonLoading": "Lektion wird geladen…",
 	"lessonUnavailable": "Lektion nicht gefunden oder nicht verfügbar.",
 	"lessonLoadError": "Die Lektion konnte nicht geladen werden.",
-	"lessonLogin": "Melde dich an, um die Lektion zu öffnen."
+	"lessonLogin": "Melde dich an, um die Lektion zu öffnen.",
+	"openLesson": "Lektion öffnen"
 }

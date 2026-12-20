@@ -8,16 +8,18 @@ import TranslationFeedbackError from '@/shared/ui/content/TranslationFeedback/Tr
 import { getLocalizedLanguageName, type LanguageCode } from '@/shared/utils/languages'
 import type { ExamResultEvent } from '@/widgets/aiDialogue/aiDialogueMessages/types/aiDialogueMessage'
 import { AiDialogueExamFailedShield } from '@/widgets/aiUserDialogues/ui/AiDialogueExamSummary/AiDialogueExamShields'
+import CreateLessonButton from '@/widgets/myLessons/CreateLessonButton/CreateLessonButton'
 import AiDialogueExamMedal from './AiDialogueExamMedal'
 import './AiDialogueExamResult.scss'
 
 type Props = {
 	result: ExamResultEvent
 	languageCode: LanguageCode
+	nativeLanguageCode: LanguageCode
 	scenarioTitle: string
 }
 
-export default function AiDialogueExamResult({ result, languageCode, scenarioTitle }: Props) {
+export default function AiDialogueExamResult({ result, languageCode, nativeLanguageCode, scenarioTitle }: Props) {
 	const t = useTranslations('aiDialoguePage.exam')
 	const tStatus = useTranslations('userAiDialogues.card.exam')
 	const locale = useLocale()
@@ -72,6 +74,13 @@ export default function AiDialogueExamResult({ result, languageCode, scenarioTit
 								replacement={error.suggestedText}
 								explanation={error.explanation}
 								strikeFragment={false}
+								action={
+									<CreateLessonButton
+										topic={`${error.explanation}\n${error.originalText} → ${error.suggestedText}`}
+										learningLanguageCode={languageCode}
+										nativeLanguageCode={nativeLanguageCode}
+									/>
+								}
 							/>
 						))}
 					</TranslationFeedback>

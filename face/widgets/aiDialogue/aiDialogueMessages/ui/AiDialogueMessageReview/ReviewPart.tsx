@@ -6,6 +6,8 @@ import TranslationFeedback from '@/shared/ui/content/TranslationFeedback/Transla
 import TranslationFeedbackError from '@/shared/ui/content/TranslationFeedback/TranslationFeedbackError'
 import CheckButtonIcon from '@/shared/ui/icons/buttonIcons/standard/CheckButtonIcon'
 import StyledMarkdown from '@/shared/ui/StyledMarkdown/StyledMarkdown'
+import type { LanguageCode } from '@/shared/utils/languages'
+import CreateLessonButton from '@/widgets/myLessons/CreateLessonButton/CreateLessonButton'
 import { getReviewIssues } from './fn/getReviewIssues'
 import type { UserActionsEvent } from '../../types/aiDialogueMessage'
 import type { AiDialogueWordSelectHandler } from '../../types/aiDialogueUi'
@@ -15,12 +17,14 @@ export default function ReviewPart({
 	translation,
 	review: { originalText, analysis },
 	language,
+	nativeLanguageCode,
 	onWordSelect,
 }: {
 	content: string
 	translation?: string
 	review: NonNullable<UserActionsEvent['textReview']>[number]
-	language: string
+	language: LanguageCode
+	nativeLanguageCode: LanguageCode
 	onWordSelect: AiDialogueWordSelectHandler
 }) {
 	const t = useTranslations('aiDialoguePage.messageReview')
@@ -41,9 +45,11 @@ export default function ReviewPart({
 	let highlightedStarts: Set<number> | undefined
 	if (highlight) {
 		const { fragmentStart, fragmentEnd } = highlight
+
 		const highlightedSegments = originalSegments.filter(
 			({ start, text }) => start < fragmentEnd && start + text.length > fragmentStart && text.trim(),
 		)
+
 		highlightedStarts = new Set(highlightedSegments.map(({ start }) => start))
 	}
 
@@ -76,6 +82,19 @@ export default function ReviewPart({
 									fragment={fragment}
 									replacement={replacement}
 									explanation={explanation}
+									action={
+										<CreateLessonButton
+											topic={[
+												analysis.critical[index].title,
+												explanation,
+												replacement ? `${fragment} → ${replacement}` : fragment,
+											]
+												.filter(Boolean)
+												.join('\n')}
+											learningLanguageCode={language}
+											nativeLanguageCode={nativeLanguageCode}
+										/>
+									}
 									tabIndex={highlight ? 0 : undefined}
 									onMouseEnter={() => setHoveredIssue(index)}
 									onMouseLeave={() => setHoveredIssue(null)}

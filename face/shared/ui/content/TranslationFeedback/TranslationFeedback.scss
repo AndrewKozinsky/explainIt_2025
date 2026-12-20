@@ -22,6 +22,7 @@
 
 .translation-feedback__issue-content {
 	display: flex;
+	align-items: flex-start;
 	flex: 1;
 	flex-direction: column;
 	gap: .3rem;

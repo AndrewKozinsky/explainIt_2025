@@ -14,6 +14,7 @@ import WorldEventMessage from '../messages/WorldEventMessage/WorldEventMessage'
 type AiDialogMessageRouterProps = {
 	event: AiDialogueEvent
 	languageCode: LanguageCode
+	nativeLanguageCode: LanguageCode
 	scenarioTitle: string
 	onWordSelect: AiDialogueWordSelectHandler
 	messageId: number
@@ -27,6 +28,7 @@ type AiDialogMessageRouterProps = {
 function AiDialogMessageRouter({
 	event,
 	languageCode,
+	nativeLanguageCode,
 	scenarioTitle,
 	onWordSelect,
 	messageId,
@@ -40,7 +42,14 @@ function AiDialogMessageRouter({
 	}
 
 	if (event.type === 'examResult' && mode === 'exam') {
-		return <AiDialogueExamResult result={event} languageCode={languageCode} scenarioTitle={scenarioTitle} />
+		return (
+			<AiDialogueExamResult
+				result={event}
+				languageCode={languageCode}
+				nativeLanguageCode={nativeLanguageCode}
+				scenarioTitle={scenarioTitle}
+			/>
+		)
 	}
 
 	const mapping = {

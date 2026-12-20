@@ -8,7 +8,7 @@
 	"how": "Cómo crear una lección",
 	"ways": "Hay dos formas:",
 	"formStep": "Escribe el tema que te interesa y elige el idioma que estudias en el formulario.",
-	"dialogueStep": "En el futuro, si cometes un error en un diálogo, podrás pulsar «Crear lección» junto a la explicación.",
+	"dialogueStep": "Si cometes un error en un diálogo, pulsa «Crear lección» junto a la explicación.",
 	"practice": "Consolida lo aprendido",
 	"exercises": "Cada lección incluye una explicación, ejemplos y frases para traducir. Más adelante podrás escribir o dictar las respuestas.",
 	"review": "Para que no olvides lo aprendido, las frases volverán a aparecer a intervalos en «Ejercicios». Cuanto mejor lo hagas, con menos frecuencia las verás.",
@@ -36,5 +36,6 @@
 	"lessonLoading": "Cargando la lección…",
 	"lessonUnavailable": "La lección no existe o no está disponible.",
 	"lessonLoadError": "No se pudo cargar la lección.",
-	"lessonLogin": "Inicia sesión para abrir la lección."
+	"lessonLogin": "Inicia sesión para abrir la lección.",
+	"openLesson": "Abrir lección"
 }
