@@ -1,4 +1,5 @@
 import { useQuery } from '@tanstack/react-query'
+import { useTranslations } from 'next-intl'
 import { languageQueries } from '@/entities/languages/LanguagesQueryFacade'
 import LanguageSwitch from '@/shared/ui/LanguageSwitch/LanguageSwitch'
 import { type LanguageCode, languageKeys } from '@/shared/utils/languages'
@@ -10,6 +11,7 @@ type MediaLanguageFieldProps = {
 }
 
 export default function MediaLanguageField({ value, onChange, disabled }: MediaLanguageFieldProps) {
+	const tMedia = useTranslations('mediaUi')
 	const { data: languages } = useQuery(languageQueries.getLanguages())
 
 	const codes = (languages ?? [])
@@ -20,7 +22,7 @@ export default function MediaLanguageField({ value, onChange, disabled }: MediaL
 
 	return (
 		<LanguageSwitch
-			label='Язык'
+			label={tMedia('language')}
 			languages={codes}
 			currentLang={currentLang}
 			onChange={onChange}

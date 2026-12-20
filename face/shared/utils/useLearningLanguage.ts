@@ -9,5 +9,5 @@ export function useLearningLanguage() {
 	const savedLanguage = useSyncExternalStore(lastLanguage.subscribe, lastLanguage.get, () => null)
 	const language = languages.find((code) => code === savedLanguage) ?? languages[0]
 
-	return { languages, language, changeLanguage: lastLanguage.set }
+	return { language, changeLanguage: lastLanguage.set }
 }
