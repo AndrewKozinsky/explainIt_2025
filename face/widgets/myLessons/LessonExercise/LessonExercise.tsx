@@ -19,7 +19,7 @@ export default function LessonExercise({
 	if (!open) {
 		return (
 			<BaseButton
-				theme='plain'
+				theme='outline'
 				extraClass='lesson-exercise lesson-exercise--closed'
 				onClick={() => setOpen(true)}
 			>

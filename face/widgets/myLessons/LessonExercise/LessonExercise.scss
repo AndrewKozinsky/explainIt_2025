@@ -3,9 +3,7 @@
 .lesson-exercise {
 	box-sizing: border-box;
 	width: 100%;
-	min-width: 0;
 	padding: clamp(1rem, 2vw, 2rem);
-	border: 2px solid vars.$textColor;
 	border-radius: vars.$radius-2;
 }
 
