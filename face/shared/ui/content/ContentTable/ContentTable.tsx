@@ -1,4 +1,4 @@
-import ContentInlineMarkdown from '../ContentInlineMarkdown/ContentInlineMarkdown'
+import InlineMarkdownOrChildren from '@/shared/ui/content/InlineMarkdownOrChildren/InlineMarkdownOrChildren'
 import './ContentTable.scss'
 
 export type ContentTableProps = { columns: string[]; rows: string[][] }
@@ -11,7 +11,7 @@ export default function ContentTable({ columns, rows }: ContentTableProps) {
 					<tr>
 						{columns.map((column, index) => (
 							<th key={index} scope='col'>
-								<ContentInlineMarkdown>{column}</ContentInlineMarkdown>
+								<InlineMarkdownOrChildren>{column}</InlineMarkdownOrChildren>
 							</th>
 						))}
 					</tr>
@@ -21,7 +21,7 @@ export default function ContentTable({ columns, rows }: ContentTableProps) {
 						<tr key={index}>
 							{row.map((cell, i) => (
 								<td key={i}>
-									<ContentInlineMarkdown>{cell}</ContentInlineMarkdown>
+									<InlineMarkdownOrChildren>{cell}</InlineMarkdownOrChildren>
 								</td>
 							))}
 						</tr>

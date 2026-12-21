@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react'
 import cn from 'classnames'
-import ContentInlineMarkdown from '../ContentInlineMarkdown/ContentInlineMarkdown'
+import InlineMarkdownOrChildren from '@/shared/ui/content/InlineMarkdownOrChildren/InlineMarkdownOrChildren'
 import './ContentText.scss'
 
 export type ContentTextProps = {
@@ -11,7 +11,7 @@ export type ContentTextProps = {
 export default function ContentText({ size = 'middle', children }: ContentTextProps) {
 	return (
 		<p className={cn('content-text', `content-text--${size}`)}>
-			<ContentInlineMarkdown>{children}</ContentInlineMarkdown>
+			<InlineMarkdownOrChildren>{children}</InlineMarkdownOrChildren>
 		</p>
 	)
 }

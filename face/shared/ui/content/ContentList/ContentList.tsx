@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react'
-import ContentInlineMarkdown from '../ContentInlineMarkdown/ContentInlineMarkdown'
+import InlineMarkdownOrChildren from '@/shared/ui/content/InlineMarkdownOrChildren/InlineMarkdownOrChildren'
 import './ContentList.scss'
 
 export type ContentListProps = {
@@ -19,7 +19,7 @@ export default function ContentList({ size = 'middle', type = 'dots', children, 
 		>
 			{items?.map((item, index) => (
 				<li key={index}>
-					<ContentInlineMarkdown>{item}</ContentInlineMarkdown>
+					<InlineMarkdownOrChildren>{item}</InlineMarkdownOrChildren>
 				</li>
 			)) ?? children}
 		</Tag>

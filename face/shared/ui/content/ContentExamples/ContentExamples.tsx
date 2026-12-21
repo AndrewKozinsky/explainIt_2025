@@ -1,4 +1,4 @@
-import ContentInlineMarkdown from '../ContentInlineMarkdown/ContentInlineMarkdown'
+import StyledMarkdown from '@/shared/ui/StyledMarkdown/StyledMarkdown'
 import './ContentExamples.scss'
 
 export type ContentExamplesProps = { items: { original: string; translation: string }[] }
@@ -8,11 +8,11 @@ export default function ContentExamples({ items }: ContentExamplesProps) {
 		<ul className='content-examples'>
 			{items.map(({ original, translation }, index) => (
 				<li key={index}>
-					<ContentInlineMarkdown>{original}</ContentInlineMarkdown>
+					<StyledMarkdown inline content={original} />
 					<span aria-hidden='true' className='content-examples__arrow'>
 						→
 					</span>
-					<ContentInlineMarkdown>{translation}</ContentInlineMarkdown>
+					<StyledMarkdown inline content={translation} />
 				</li>
 			))}
 		</ul>
