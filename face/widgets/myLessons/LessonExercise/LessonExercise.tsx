@@ -23,10 +23,10 @@ export default function LessonExercise({
 				extraClass='lesson-exercise lesson-exercise--closed'
 				onClick={() => setOpen(true)}
 			>
-				<span>
-					<span className='lesson-exercise__title'>{t('exercises')}</span>
+				<div>
+					<h4 className='lesson-exercise__title'>{t('exercises')}</h4>
 					{sentences.map((sentence) => sentence.text).join('  ✦  ')}
-				</span>
+				</div>
 				<span className='lesson-exercise__plus' aria-hidden='true' />
 			</BaseButton>
 		)
