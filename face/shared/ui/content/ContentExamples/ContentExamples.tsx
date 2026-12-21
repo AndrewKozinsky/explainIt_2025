@@ -9,12 +9,10 @@ export default function ContentExamples({ items }: ContentExamplesProps) {
 			{items.map(({ original, translation }, index) => (
 				<li key={index}>
 					<ContentInline>{original}</ContentInline>
-					<span className='content-examples__translation'>
-						<span aria-hidden='true' className='content-examples__arrow'>
-							→
-						</span>
-						<ContentInline>{translation}</ContentInline>
+					<span aria-hidden='true' className='content-examples__arrow'>
+						→
 					</span>
+					<ContentInline>{translation}</ContentInline>
 				</li>
 			))}
 		</ul>
