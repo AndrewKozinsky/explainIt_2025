@@ -35,7 +35,7 @@ export default function LessonExercise({
 	}
 
 	return (
-		<section className='lesson-exercise'>
+		<section className='lesson-exercise lesson-exercise--opened'>
 			<h3 className='lesson-exercise__title'>{t('exercises')}</h3>
 			<ExerciseTrainer mode='lesson' sentences={sentences} language={language} />
 		</section>
