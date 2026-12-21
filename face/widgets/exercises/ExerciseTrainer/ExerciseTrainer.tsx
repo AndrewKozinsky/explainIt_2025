@@ -93,7 +93,7 @@ export default function ExerciseTrainer(props: TrainerProps) {
 					)}
 				</div>
 				<div className='exercise-trainer__controls'>
-					<Button loading={pending || waitingToFinish} onClick={() => void submit()}>
+					<Button theme='outline' loading={pending || waitingToFinish} onClick={() => void submit()}>
 						{t(action)}
 					</Button>
 				</div>
