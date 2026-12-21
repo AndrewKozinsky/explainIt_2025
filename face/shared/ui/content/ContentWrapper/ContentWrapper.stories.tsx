@@ -24,6 +24,7 @@ export const Mobile: Story = {
 		),
 	],
 }
+
 export const Legacy: Story = {
 	render: () => (
 		<ContentWrapper

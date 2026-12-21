@@ -46,13 +46,7 @@ function MainPageBanner() {
 					</h2>
 					<p className='main-page-banner__text'>{t('text')}</p>
 					<div className='main-page-banner__action'>
-						<Button
-							theme='accent'
-							size='big'
-							href={pageUrls.aiDialogues.path}
-							icon={<ActionButtonIcon />}
-							extraClass='main-page-banner__button'
-						>
+						<Button theme='accent' size='big' href={pageUrls.aiDialogues.path} icon={<ActionButtonIcon />}>
 							{t('button')}
 						</Button>
 					</div>

@@ -1,4 +1,5 @@
 import { useTranslations } from 'next-intl'
+import Button from '@/shared/ui/formRelated/buttons/Button/Button'
 import { useDialogueSceneImage } from './fn/useDialogueSceneImage'
 
 type Props = { messageId?: number; reserveSpace: boolean }
@@ -29,11 +30,7 @@ function DialogueSceneImage({ messageId, reserveSpace }: Props) {
 			{failed && (
 				<div className='ai-dialogue-message-scene-update__image-error'>
 					<span>{t('illustrationUnavailable')}</span>
-					{isError && (
-						<button type='button' onClick={retryDownload}>
-							{t('retryLoading')}
-						</button>
-					)}
+					{isError && <Button onClick={retryDownload}>{t('retryLoading')}</Button>}
 				</div>
 			)}
 		</div>

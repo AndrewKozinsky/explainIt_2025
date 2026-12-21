@@ -31,6 +31,18 @@ type ContentWrapperProps = {
 	renderExercise?: (exerciseKey: string) => ReactNode
 }
 
+export default function ContentWrapper({ config, renderExercise }: ContentWrapperProps) {
+	return (
+		<div className='content-wrapper'>
+			{config.map((item, index) => (
+				<Fragment key={item.type === 'exercise' ? item.config.exerciseKey : index}>
+					{renderBlock(item, renderExercise)}
+				</Fragment>
+			))}
+		</div>
+	)
+}
+
 function renderBlock(item: ContentItem, renderExercise: ContentWrapperProps['renderExercise']) {
 	if (item.type === 'header') return <ContentHeader {...item.config} />
 	if (item.type === 'list') return <ContentList {...item.config} />
@@ -48,16 +60,4 @@ function renderBlock(item: ContentItem, renderExercise: ContentWrapperProps['ren
 			</aside>
 		)
 	if (item.type === 'exercise') return renderExercise?.(item.config.exerciseKey)
-}
-
-export default function ContentWrapper({ config, renderExercise }: ContentWrapperProps) {
-	return (
-		<div className='content-wrapper'>
-			{config.map((item, index) => (
-				<Fragment key={item.type === 'exercise' ? item.config.exerciseKey : index}>
-					{renderBlock(item, renderExercise)}
-				</Fragment>
-			))}
-		</div>
-	)
 }
