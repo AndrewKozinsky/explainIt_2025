@@ -50,9 +50,8 @@
 
 .lesson-list__language {
 	font-size: 1.2rem;
-	font-weight: 400;
-	background: vars.$grayColor-1;
 	padding: 0.1rem 0.6rem;
+	border: 1px solid vars.$grayColor-2;
 	border-radius: 0.5rem;
 }
 
