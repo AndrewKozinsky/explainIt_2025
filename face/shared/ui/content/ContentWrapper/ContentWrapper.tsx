@@ -6,6 +6,7 @@ import ContentExamples, { type ContentExamplesProps } from '../ContentExamples/C
 import ContentFormula, { type ContentFormulaProps } from '../ContentFormula/ContentFormula'
 import ContentHeader, { type ContentHeaderProps } from '../ContentHeader/ContentHeader'
 import ContentList, { type ContentListProps } from '../ContentList/ContentList'
+import ContentNote from '../ContentNote/ContentNote'
 import ContentTable, { type ContentTableProps } from '../ContentTable/ContentTable'
 import ContentText, { type ContentTextProps } from '../ContentText/ContentText'
 import './ContentWrapper.scss'
@@ -55,9 +56,9 @@ function renderBlock(item: ContentItem, renderExercise: ContentWrapperProps['ren
 	if (item.type === 'divider') return <ContentDivider />
 	if (item.type === 'note')
 		return (
-			<aside className='content-note'>
+			<ContentNote>
 				<ContentWrapper config={item.config.blocks} />
-			</aside>
+			</ContentNote>
 		)
 	if (item.type === 'exercise') return renderExercise?.(item.config.exerciseKey)
 }

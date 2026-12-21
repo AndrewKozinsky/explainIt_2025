@@ -2,7 +2,7 @@
 	width: fit-content;
 	max-width: 100%;
 	box-sizing: border-box;
-	padding: 1.6rem;
+	padding: clamp(1rem, 3cqi, 1.6rem);
 	border-radius: 1.2rem;
 	background: #71706e;
 	color: white;
@@ -11,7 +11,7 @@
 .content-formula__parts {
 	display: flex;
 	flex-wrap: wrap;
-	gap: 1.6rem;
+	gap: clamp(0.8rem, 2.5cqi, 1.6rem);
 	margin-bottom: 1rem;
 	font-size: 1.4rem;
 	line-height: 2rem;
@@ -21,9 +21,9 @@
 }
 
 .content-formula__text {
-	font-size: clamp(2.6rem, 5vw, 5rem);
+	font-size: clamp(2rem, 6cqi, 5rem);
 	line-height: 1.15;
-	border-bottom: 1px solid #ffffff66;
-	padding-bottom: 0.4rem;
-	margin-bottom: 0.4rem;
+	border-bottom: 1px solid rgba(255, 255, 255, .4);
+	padding-bottom: 0.3rem;
+	margin-bottom: 0.3rem;
 }

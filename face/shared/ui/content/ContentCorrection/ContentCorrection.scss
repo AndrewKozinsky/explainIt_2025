@@ -4,11 +4,14 @@
 	gap: 0.6rem 2rem;
 	font-size: 1.8rem;
 	line-height: 2.6rem;
+
 	> span {
-		display: flex;
+		display: grid;
+		grid-template-columns: auto minmax(0, 1fr);
 		gap: 0.8rem;
 	}
 }
+
 .content-correction__mark {
 	font-family: sans-serif;
 }

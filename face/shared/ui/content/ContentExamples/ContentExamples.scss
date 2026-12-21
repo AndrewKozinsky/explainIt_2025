@@ -4,18 +4,21 @@
 	display: grid;
 	gap: .8rem;
 	list-style: none;
-	font-size: clamp(1.8rem, 2.4vw, 2.2rem);
+	font-size: clamp(1.6rem, 3.5cqi, 2.2rem);
 	line-height: 1.45;
+
+	> li {
+		display: grid;
+	}
 }
 
 .content-examples__arrow {
 	position: relative;
-	display: inline-block;
+	display: none;
 	font-size: 1.4rem;
 	line-height: 1;
 	width: 2.2rem;
 	height: 2.2rem;
-	transform: translateY(.4rem);
 	margin-inline: 0.2rem 0.7rem;
 	border: 1px solid vars.$grayColor-3;
 	border-radius: 50%;
@@ -27,5 +30,16 @@
 		content: '→';
 		color: vars.$grayColor-5;
 		transform: translate(-50%, -57%);
+	}
+}
+
+@container (min-width: 60rem) {
+	.content-examples > li {
+		display: block;
+	}
+
+	.content-examples__arrow {
+		display: inline-block;
+		transform: translateY(0.4rem);
 	}
 }

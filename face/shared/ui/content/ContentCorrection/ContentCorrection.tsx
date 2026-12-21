@@ -8,11 +8,15 @@ export default function ContentCorrection({ incorrect, correct }: ContentCorrect
 		<div className='content-correction'>
 			<span>
 				<span className='content-correction__mark'>✕</span>
-				<InlineMarkdownOrChildren>{incorrect}</InlineMarkdownOrChildren>
+				<p>
+					<InlineMarkdownOrChildren>{incorrect}</InlineMarkdownOrChildren>
+				</p>
 			</span>
 			<span>
 				<span className='content-correction__mark'>✓</span>
-				<InlineMarkdownOrChildren>{correct}</InlineMarkdownOrChildren>
+				<p>
+					<InlineMarkdownOrChildren>{correct}</InlineMarkdownOrChildren>
+				</p>
 			</span>
 		</div>
 	)
