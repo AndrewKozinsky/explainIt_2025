@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react'
 import StyledMarkdown from '../../StyledMarkdown/StyledMarkdown'
 
-export default function ContentInline({ children }: { children: ReactNode }) {
+export default function ContentInlineMarkdown({ children }: { children: ReactNode }) {
 	return typeof children === 'string' ? <StyledMarkdown inline content={children} /> : <>{children}</>
 }

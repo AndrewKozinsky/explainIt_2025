@@ -1,5 +1,5 @@
 import SpeechBubble from '../../SpeechBubble/SpeechBubble'
-import ContentInline from '../ContentInline/ContentInline'
+import ContentInlineMarkdown from '../ContentInlineMarkdown/ContentInlineMarkdown'
 import './ContentDialogue.scss'
 
 export type ContentDialogueProps = { lines: { speaker: 'a' | 'b'; text: string }[] }
@@ -16,7 +16,7 @@ export default function ContentDialogue({ lines }: ContentDialogueProps) {
 						height={60}
 					/>
 					<SpeechBubble size='middle' theme='white' tipDirection='left' extraClass='content-dialogue__bubble'>
-						<ContentInline>{text}</ContentInline>
+						<ContentInlineMarkdown>{text}</ContentInlineMarkdown>
 					</SpeechBubble>
 				</li>
 			))}

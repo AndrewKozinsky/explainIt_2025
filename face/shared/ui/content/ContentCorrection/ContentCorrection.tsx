@@ -1,4 +1,4 @@
-import ContentInline from '../ContentInline/ContentInline'
+import ContentInlineMarkdown from '../ContentInlineMarkdown/ContentInlineMarkdown'
 import './ContentCorrection.scss'
 
 export type ContentCorrectionProps = { incorrect: string; correct: string }
@@ -8,11 +8,11 @@ export default function ContentCorrection({ incorrect, correct }: ContentCorrect
 		<div className='content-correction'>
 			<span>
 				<span className='content-correction__mark'>✕</span>
-				<ContentInline>{incorrect}</ContentInline>
+				<ContentInlineMarkdown>{incorrect}</ContentInlineMarkdown>
 			</span>
 			<span>
 				<span className='content-correction__mark'>✓</span>
-				<ContentInline>{correct}</ContentInline>
+				<ContentInlineMarkdown>{correct}</ContentInlineMarkdown>
 			</span>
 		</div>
 	)

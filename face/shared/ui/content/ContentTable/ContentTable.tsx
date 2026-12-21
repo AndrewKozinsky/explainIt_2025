@@ -1,4 +1,4 @@
-import ContentInline from '../ContentInline/ContentInline'
+import ContentInlineMarkdown from '../ContentInlineMarkdown/ContentInlineMarkdown'
 import './ContentTable.scss'
 
 export type ContentTableProps = { columns: string[]; rows: string[][] }
@@ -11,7 +11,7 @@ export default function ContentTable({ columns, rows }: ContentTableProps) {
 					<tr>
 						{columns.map((column, index) => (
 							<th key={index} scope='col'>
-								<ContentInline>{column}</ContentInline>
+								<ContentInlineMarkdown>{column}</ContentInlineMarkdown>
 							</th>
 						))}
 					</tr>
@@ -21,7 +21,7 @@ export default function ContentTable({ columns, rows }: ContentTableProps) {
 						<tr key={index}>
 							{row.map((cell, i) => (
 								<td key={i}>
-									<ContentInline>{cell}</ContentInline>
+									<ContentInlineMarkdown>{cell}</ContentInlineMarkdown>
 								</td>
 							))}
 						</tr>

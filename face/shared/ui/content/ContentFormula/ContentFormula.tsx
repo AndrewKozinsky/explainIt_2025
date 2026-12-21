@@ -1,4 +1,4 @@
-import ContentInline from '../ContentInline/ContentInline'
+import ContentInlineMarkdown from '../ContentInlineMarkdown/ContentInlineMarkdown'
 import './ContentFormula.scss'
 
 export type ContentFormulaProps = { parts: { text: string; caption: string }[]; translation: string }
@@ -10,13 +10,13 @@ export default function ContentFormula({ parts, translation }: ContentFormulaPro
 				{parts.map(({ text, caption }, index) => (
 					<div key={index}>
 						<div className='content-formula__text'>
-							<ContentInline>{text}</ContentInline>
+							<ContentInlineMarkdown>{text}</ContentInlineMarkdown>
 						</div>
-						<ContentInline>{caption}</ContentInline>
+						<ContentInlineMarkdown>{caption}</ContentInlineMarkdown>
 					</div>
 				))}
 			</div>
-			<ContentInline>{translation}</ContentInline>
+			<ContentInlineMarkdown>{translation}</ContentInlineMarkdown>
 		</div>
 	)
 }
