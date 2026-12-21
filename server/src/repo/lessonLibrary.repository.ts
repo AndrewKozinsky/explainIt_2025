@@ -1,7 +1,7 @@
 import { Injectable } from '@nestjs/common'
 import { PrismaService } from 'db/prisma.service'
 import { masteryThreshold } from 'features/exercises/review'
-import { articleSchema } from 'features/lessons/lessonContent'
+import { readArticle } from 'features/lessons/lessonContent'
 import type { LessonListItem, LessonOutModel } from 'models/lessons/lesson.out.model'
 import { type DbLesson, lessonSelect } from './lessonSelect'
 
@@ -45,7 +45,7 @@ export class LessonLibraryRepository {
 	private mapDbLessonToOutLesson(lesson: DbLesson): LessonOutModel {
 		return {
 			id: lesson.id,
-			...articleSchema.parse({ title: lesson.title, blocks: lesson.content }),
+			...readArticle({ title: lesson.title, blocks: lesson.content }),
 			nativeLanguageCode: lesson.native_language_code,
 			learningLanguageCode: lesson.learning_language_code,
 			exercises: lesson.LessonExercise.map(({ id, key, ExerciseSentence }) => ({

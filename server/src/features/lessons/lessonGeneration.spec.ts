@@ -22,7 +22,7 @@ import { OpenAIModels } from 'types/AIModels'
 import { UserBalanceService } from 'features/billing/UserBalance.service'
 import { LlmAdapterService } from 'infrastructure/llmProviderAdapter/LlmAdapter.service'
 import { CreateLessonCommand, CreateLessonHandler, LessonJob } from './CreateLesson.command'
-import { parseArticle, parseDraft, parseExercises } from './lessonContent'
+import { parseArticle, parseDraft, parseExercises, readArticle, simpleArticle } from './lessonContent'
 import { LessonGenerationProcessor } from './LessonGeneration.processor'
 
 const draft = '# Mind\n## Правило\nПосле mind нужна форма -ing.\n:::exercise one\n- Я не против подождать.\n:::'
@@ -35,7 +35,7 @@ const article = {
 }
 const sentence = {
 	text: 'Я не против подождать.',
-	guidance: 'Используйте mind.',
+	guidance: null,
 	translations: ['I don’t mind waiting.'],
 }
 const exercises = { exercises: [{ key: 'one', sentences: [sentence] }] }
@@ -131,7 +131,7 @@ describe('lesson generation', () => {
 			['Орган местного самоуправления открыл парк.', 'The local government authority opened a park'],
 			['Я написал в орган местного самоуправления.', 'I wrote to the local government authority'],
 			['Это решение органа местного самоуправления.', 'This is a decision of the local government authority'],
-		].map(([text, answer]) => ({ text, guidance: 'Используйте выражение из урока.', translations: [answer] }))
+		].map(([text, answer]) => ({ text, guidance: null, translations: [answer] }))
 		const exercise = { key: 'exercise-1', sentences }
 		responses[0] = [
 			`# ${title}`,
@@ -185,6 +185,71 @@ describe('lesson generation', () => {
 
 describe('lesson validation', () => {
 	const source = parseDraft(draft).exercises
+	it('keeps contextual examples separate from the definition without a formatting request', () => {
+		const lesson = parseDraft(
+			'# Вес чемодана\n**Light** — лёгкий.\n\n> This suitcase is light. → Этот чемодан лёгкий.\n\n' +
+				':::exercise weight\n- Мой чемодан лёгкий.\n- Сумка лёгкая.\n- Рюкзак лёгкий.\n:::',
+		)
+		expect(simpleArticle(lesson)?.blocks).toEqual([
+			{ type: 'text', config: { children: '**Light** — лёгкий.' } },
+			{
+				type: 'examples',
+				config: { items: [{ original: 'This suitcase is light.', translation: 'Этот чемодан лёгкий.' }] },
+			},
+			{ type: 'exercise', config: { exerciseKey: 'weight' } },
+		])
+	})
+	it('extracts an inline example from a saved lesson without splitting its definition', () => {
+		const definition = '**Light** — «лёгкий», то есть весящий немного:'
+		const children = definition + ' *This suitcase is light* — «Этот чемодан лёгкий».'
+		const data = readArticle({ title: 'Вес чемодана', blocks: [{ type: 'text', config: { children } }] })
+		expect(data.blocks).toEqual([
+			{ type: 'text', config: { children: definition } },
+			{
+				type: 'examples',
+				config: { items: [{ original: 'This suitcase is light', translation: 'Этот чемодан лёгкий' }] },
+			},
+		])
+		expect(readArticle(data)).toEqual(data)
+	})
+	it('preserves different amounts of practice across sections', () => {
+		const second = ['Я не против помочь.', 'Мы не против остаться.', 'Вы не против подождать?']
+		const material = [draft, '## Другие ситуации', ':::exercise two', ...second.map((s) => '- ' + s), ':::'].join(
+			'\n',
+		)
+		const sets = parseDraft(material).exercises
+		expect(sets).toEqual([
+			{ key: 'one', sentences: [sentence.text] },
+			{ key: 'two', sentences: second },
+		])
+		const output = {
+			exercises: [
+				...exercises.exercises,
+				{ key: 'two', sentences: second.map((text) => ({ ...sentence, text })) },
+			],
+		}
+		expect(parseExercises(JSON.stringify(output), sets).map((e) => e.sentences.map((s) => s.text))).toEqual([
+			[sentence.text],
+			second,
+		])
+	})
+	it('rejects practice sentences added during translation', () => {
+		const extra = { ...sentence, text: 'Я не против помочь.' }
+		const json = JSON.stringify({ exercises: [{ key: 'one', sentences: [sentence, extra] }] })
+		expect(() => parseExercises(json, source)).toThrow('Exercise changed')
+	})
+	it('keeps situational context and accepts multiple valid choices', () => {
+		const item = {
+			...sentence,
+			guidance: 'Вы отвечаете коллеге, который предложил перенести встречу.',
+			translations: ["I don't mind waiting.", 'I do not mind waiting.'],
+		}
+		const json = JSON.stringify({ exercises: [{ key: 'one', sentences: [item] }] })
+		expect(parseExercises(json, source)[0].sentences[0]).toEqual({
+			...item,
+			translations: ["I don't mind waiting", 'I do not mind waiting'],
+		})
+	})
 	it('rejects duplicate and unclosed draft markers', () => {
 		expect(() => parseDraft(draft + '\n' + draft)).toThrow()
 		expect(() => parseDraft(draft.slice(0, -3))).toThrow()
@@ -198,6 +263,7 @@ describe('lesson validation', () => {
 	})
 	it.each([
 		{ ...sentence, text: 'Другое предложение' },
+		{ ...sentence, guidance: '   ' },
 		{ ...sentence, translations: [] },
 		{ ...sentence, translations: ['1', '2', '3', '4', '5'] },
 		{ ...sentence, translations: [...sentence.translations, "I don't   mind waiting"] },

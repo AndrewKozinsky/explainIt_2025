@@ -38,13 +38,28 @@ export const exercisesSchema = z.strictObject({
 	exercises: array(
 		z.strictObject({
 			key,
-			sentences: array(z.strictObject({ text, guidance: text, translations: array(text).max(4) })),
+			sentences: array(z.strictObject({ text, guidance: text.nullable(), translations: array(text).max(4) })),
 		}),
 	),
 })
 
 export type GeneratedLesson = z.infer<typeof articleSchema> & z.infer<typeof exercisesSchema>
 type SourceExercise = { key: string; sentences: string[] }
+
+// В старых уроках перевод примера мог оказаться в конце пояснения.
+export function readArticle(value: unknown) {
+	const article = articleSchema.parse(value)
+	article.blocks = article.blocks.flatMap<(typeof article.blocks)[number]>((block) => {
+		if (block.type !== 'text') return [block]
+		const pair = /^(.+):\s+\*([^*]+)\*\s+—\s+«([^»]+)»[.]?$/u.exec(block.config.children)
+		if (!pair) return [block]
+		return [
+			{ type: 'text', config: { children: pair[1] + ':' } },
+			{ type: 'examples', config: { items: [{ original: pair[2], translation: pair[3] }] } },
+		]
+	})
+	return article
+}
 
 // Сохраняем исходные предложения до преобразования Markdown, чтобы обнаружить пропуски и перестановки.
 export function parseDraft(markdown: string) {
@@ -81,35 +96,43 @@ export function parseDraft(markdown: string) {
 	return { markdown: article.join('\n'), exercises }
 }
 
-// Для заголовка, одного абзаца и упражнения структура уже известна без запроса к LLM.
+// Короткий урок с явно размеченными примерами не требует запроса на форматирование.
 export function simpleArticle({ markdown, exercises }: ReturnType<typeof parseDraft>) {
 	if (exercises.length !== 1) return null
 
-	const [heading, paragraph, marker, end, ...rest] = markdown
+	const [heading, paragraph, ...rest] = markdown
 		.split(/\r?\n/)
 		.map((line) => line.trim())
 		.filter(Boolean)
 
 	const title = /^#\s+(.+)$/.exec(heading)?.[1]
-	if (!title || !paragraph || marker !== `:::exercise ${exercises[0].key}` || end !== ':::' || rest.length) {
+	if (!title || !paragraph || rest.pop() !== ':::' || rest.pop() !== `:::exercise ${exercises[0].key}`) {
 		return null
 	}
 
-	if (/^(?:#|>|[-*+]\s|\d+[.)]\s|\|)/.test(paragraph)) {
+	if (/^(?:#|>|[-*+]\s|\d+[.)]\s|\|)/.test(paragraph) || paragraph.includes('→')) {
 		return null
 	}
 
-	return articleSchema.parse({
+	const items = []
+	for (const line of rest) {
+		const pair = /^>\s+(.+?)\s+→\s+(.+)$/.exec(line)
+		if (!pair) return null
+		items.push({ original: pair[1], translation: pair[2] })
+	}
+
+	return readArticle({
 		title,
 		blocks: [
 			{ type: 'text', config: { children: paragraph } },
+			...(items.length ? [{ type: 'examples', config: { items } }] : []),
 			{ type: 'exercise', config: { exerciseKey: exercises[0].key } },
 		],
 	})
 }
 
 export function parseArticle(json: string, source: SourceExercise[]) {
-	const article = articleSchema.parse(JSON.parse(json))
+	const article = readArticle(JSON.parse(json))
 	const keys = article.blocks.flatMap((b) => (b.type === 'exercise' ? [b.config.exerciseKey] : []))
 
 	if (
@@ -145,8 +168,12 @@ export function parseExercises(json: string, source: SourceExercise[]) {
 		const original = source[index]
 		if (exercise.key !== original.key || exercise.sentences.length !== original.sentences.length)
 			throw new Error('Exercise changed')
+		const seen = new Set<string>()
 		for (const [i, sentence] of exercise.sentences.entries()) {
 			if (sentence.text !== original.sentences[i]) throw new Error('Source sentence changed')
+			const normalized = normalizeTranslation(sentence.text)
+			if (!normalized || seen.has(normalized)) throw new Error('Invalid or duplicate source sentence')
+			seen.add(normalized)
 			const translations = sentence.translations.map(normalizeTranslation)
 			if (translations.includes('') || new Set(translations).size !== translations.length)
 				throw new Error('Invalid or duplicate translation')
