@@ -9,9 +9,7 @@ export default function ContentExamples({ items }: ContentExamplesProps) {
 			{items.map(({ original, translation }, index) => (
 				<li key={index}>
 					<StyledMarkdown inline content={original} />{' '}
-					<span aria-hidden='true' className='content-examples__arrow'>
-						→
-					</span>{' '}
+					<span aria-hidden='true' className='content-examples__arrow' />
 					<StyledMarkdown inline content={translation} />
 				</li>
 			))}
