@@ -27,9 +27,7 @@ export default function LessonExercise({
 					<span className='lesson-exercise__title'>{t('exercises')}</span>
 					{sentences.map((sentence) => sentence.text).join('  ✦  ')}
 				</span>
-				<span className='lesson-exercise__plus' aria-hidden='true'>
-					+
-				</span>
+				<span className='lesson-exercise__plus' aria-hidden='true' />
 			</BaseButton>
 		)
 	}
