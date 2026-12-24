@@ -2,7 +2,6 @@ import { CommandHandler, ICommandHandler } from '@nestjs/cqrs'
 import { AiDialogueQueryRepository } from 'repo/aiDialogue/aiDialogue.queryRepository'
 import { AiDialogueRepository } from 'repo/aiDialogue/aiDialogue.repository'
 import { AiDialogueMessageRepository } from 'repo/aiDialogue/aiDialogueMessage.repository'
-import { DEFAULT_SMART_AI_MODEL } from 'types/AIModels'
 import { UserBalanceService } from 'features/billing/UserBalance.service'
 import { CustomError } from 'infrastructure/exceptions/customErrors'
 import { errorMessage } from 'infrastructure/exceptions/errorMessage'
@@ -26,6 +25,7 @@ export class CheckAiDialogueExamHandler implements ICommandHandler<
 	AiDialogueMessageOutModel
 > {
 	private inFlight = new Map<number, Promise<AiDialogueMessageOutModel>>()
+
 	constructor(
 		private dialogueRepository: AiDialogueRepository,
 		private query: AiDialogueQueryRepository,
@@ -68,7 +68,7 @@ export class CheckAiDialogueExamHandler implements ICommandHandler<
 			await this.balance.ensurePositiveBalanceOrThrow(dialogue.user_id, 'aiDialogue')
 
 			const output = await this.llm.generate({
-				model: DEFAULT_SMART_AI_MODEL,
+				profile: 'dialogueExam',
 				messages: buildExamPrompt(history, dialogue.source_language_code, dialogue.target_language_code),
 				responseFormat: 'json_object',
 				timeoutMs: 120_000,

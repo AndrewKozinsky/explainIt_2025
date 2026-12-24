@@ -1,7 +1,6 @@
 import { Processor, WorkerHost } from '@nestjs/bullmq'
 import { Job } from 'bullmq'
 import { LessonRepository } from 'repo/lesson.repository'
-import { OpenAIModels } from 'types/AIModels'
 import { UserBalanceService } from 'features/billing/UserBalance.service'
 import { LlmAdapterService } from 'infrastructure/llmProviderAdapter/LlmAdapter.service'
 import { QueueNames } from 'infrastructure/queues/queueNames'
@@ -53,8 +52,7 @@ export class LessonGenerationProcessor extends WorkerHost {
 
 	private async generate(userId: number, system: string, content: string, responseFormat: 'text' | 'json_object') {
 		const output = await this.llm.generate({
-			model: OpenAIModels.Mini,
-			reasoningEffort: 'low',
+			profile: 'lessonGeneration',
 			messages: [
 				{ role: 'system', content: system },
 				{ role: 'user', content },

@@ -125,7 +125,7 @@
 
 [Фоновый обработчик](../../server/src/features/lessons/LessonGeneration.processor.ts) передаёт исходный
 запрос `Lesson.prompt` и системный промпт `draft` из [lessonPrompts.ts](../../server/src/features/lessons/lessonPrompts.ts)
-в модель `OpenAIModels.Mini`. Объём и содержание объяснения определяются на первом этапе.
+в профиль `lessonGeneration` (OpenAI Mini для `intl`, DeepSeek Pro для `ru`). Объём и содержание объяснения определяются на первом этапе.
 
 1. **Учебный материал в Markdown.** LLM учитывает контекст, суть затруднения и пожелания ученика
    о подробности ответа. Даже короткий запрос может требовать нескольких разделов.

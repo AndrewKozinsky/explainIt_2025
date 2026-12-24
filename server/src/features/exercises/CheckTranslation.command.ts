@@ -1,7 +1,6 @@
 import { BadRequestException, NotFoundException, ServiceUnavailableException } from '@nestjs/common'
 import { CommandHandler, ICommand, ICommandHandler } from '@nestjs/cqrs'
 import { ExerciseRepository } from 'repo/exercise.repository'
-import { OpenAIModels } from 'types/AIModels'
 import { UserBalanceService } from 'features/billing/UserBalance.service'
 import { normalizeTranslation } from 'features/lessons/lessonContent'
 import { LlmAdapterService } from 'infrastructure/llmProviderAdapter/LlmAdapter.service'
@@ -63,8 +62,7 @@ export class CheckTranslationHandler implements ICommandHandler<CheckTranslation
 		})
 
 		const output = await this.llm.generate({
-			model: OpenAIModels.Mini,
-			reasoningEffort: 'low',
+			profile: 'exerciseTranslationCheck',
 			responseFormat: 'json_object',
 			timeoutMs: 45000,
 			messages: [

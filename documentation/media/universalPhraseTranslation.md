@@ -61,13 +61,15 @@ POST /universal-phrase-translation
 1. **Маршрутизатор** (DeepSeek Flash) определяет, существует ли текст, его тип и леммы. Типы: `lexical`, `inflected`,
    `functional`, `idiom`, `proper`, `free`, `sentence`, `other`. Промпт — `buildDictionaryRouterPrompt`. При сбое статья
    всё равно пишется, с типом `other`.
-2. **Писатель** (`gpt-6.1-terra`) получает от маршрутизатора тип как подсказку и известные значения лемм. Структуру статьи
+2. **Писатель** (профиль `dictionaryWriter`) получает от маршрутизатора тип как подсказку и известные значения лемм. Структуру статьи
    он выбирает сам. Промпт — `buildUniversalPhraseTranslationPrompt`.
 3. **Парсер** `parseUniversalPhraseTranslationResult` пропускает неизвестные и испорченные блоки. Ответ считается негодным,
    только если не осталось ни одного блока.
 4. Значения привязываются к `WordSense`, статья и леммы сохраняются, в очередь ставятся фоновые задачи.
 
-Модели и лимиты времени — в `dictionaryArticleConfig.ts`.
+Профили `dictionaryRouter`, `dictionaryWriter` и `dictionaryDeepSections` заданы в
+[llmProfiles.ts](../../server/src/infrastructure/llmProviderAdapter/llmProfiles.ts). Для статьи и дополнительных
+разделов используются OpenAI Mini на `intl` и DeepSeek Pro на `ru`. Лимиты времени задаёт `dictionaryArticleConfig.ts`.
 
 ### Правила содержания
 

@@ -54,9 +54,8 @@ describe('CheckAiDialogueUserMessage', () => {
 
 			const input = llm.generate.mock.calls[0][0]
 			expect(input).toMatchObject({
-				model: 'gpt-6-luna',
+				profile: 'dialogueMessageCheck',
 				responseFormat: 'text',
-				reasoningEffort: 'low',
 				timeoutMs: 45_000,
 			})
 			expect(input.messages[0].content).toContain('french (fr)')

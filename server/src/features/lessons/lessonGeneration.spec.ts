@@ -109,7 +109,7 @@ describe('lesson generation', () => {
 		for (const step of [1, 2, 3]) {
 			expect(generate).toHaveBeenNthCalledWith(
 				step,
-				expect.objectContaining({ model: OpenAIModels.Mini, reasoningEffort: 'low' }),
+				expect.objectContaining({ profile: 'lessonGeneration' }),
 			)
 		}
 		expect(users.decreaseBalance.mock.calls).toEqual([
