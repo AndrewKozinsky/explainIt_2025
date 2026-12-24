@@ -1,7 +1,7 @@
 import { BreadCrumbs, BreadCrumbsItem } from '@/shared/ui/pageRelated/BreadCrumbs/BreadCrumbs'
+import { PageColumns } from '@/shared/ui/pageRelated/PageColumns/PageColumns'
 import { PageContentWrapper } from '@/shared/ui/pageRelated/PageContentWrapper/PageContentWrapper'
 import { PageHeader } from '@/shared/ui/pageRelated/PageHeader/PageHeader'
-import './MediaRoot.scss'
 
 type MediaRootProps = {
 	breadCrumbsConfig: BreadCrumbsItem[]
@@ -19,13 +19,7 @@ function MediaRoot(props: MediaRootProps) {
 		<PageContentWrapper>
 			<BreadCrumbs items={breadCrumbsConfig} />
 			<PageHeader header={header} subHeader={subHeader} />
-			<div className='media-root__body'>
-				<div className='media-root__content'>
-					<div className='reading-root__left-part'>{leftBlock}</div>
-					<div className='reading-root__right-part'>{rightBlock}</div>
-				</div>
-				{footer}
-			</div>
+			<PageColumns leftBlock={leftBlock} rightBlock={rightBlock} footer={footer} />
 		</PageContentWrapper>
 	)
 }
