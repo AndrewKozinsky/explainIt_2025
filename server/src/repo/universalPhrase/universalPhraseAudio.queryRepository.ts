@@ -1,7 +1,7 @@
 import { Injectable } from '@nestjs/common'
 import { PrismaService } from 'db/prisma.service'
-import { CloudflareS3Service } from 'infrastructure/cloudflareS3/cloudflareS3.service'
 import CatchDbError from 'infrastructure/exceptions/CatchDBErrors'
+import { S3AdapterService } from 'infrastructure/s3Adapter/S3Adapter.service'
 import { UniversalAudioPronunciationOutModel } from 'models/audioPronunciation/audioPronunciation.out.model'
 import { UniversalAudioPronunciation } from 'prisma/generated/client'
 
@@ -9,7 +9,7 @@ import { UniversalAudioPronunciation } from 'prisma/generated/client'
 export class UniversalPhraseAudioQueryRepository {
 	constructor(
 		private prisma: PrismaService,
-		private cloudflareS3Service: CloudflareS3Service,
+		private s3Adapter: S3AdapterService,
 	) {}
 
 	@CatchDbError()
@@ -32,7 +32,7 @@ export class UniversalPhraseAudioQueryRepository {
 		return {
 			id: dbAudio.id,
 			universalPhraseId: dbAudio.universal_phrase_id,
-			audioUrl: await this.cloudflareS3Service.getFileUrl(dbAudio.s3_key),
+			audioUrl: await this.s3Adapter.getFileUrl(dbAudio.s3_key),
 		}
 	}
 }

@@ -1,9 +1,10 @@
 import mainConfig from '@/shared/consts/mainConfig'
 import { LanguageCode, languageKeys } from '@/shared/utils/languages'
 
-// Публичный бакет R2 immersia-public: постоянные ссылки без подписи, файлы раздаёт CDN Cloudflare
-const r2PublicUrl = 'https://files.immersia.site/'
-const s3AssetsUrl = r2PublicUrl + 'assets/'
+const publicFilesUrl =
+	mainConfig.region === 'ru' ? 'https://explain-files.s3.cloud.ru/' : 'https://files.immersia.site/'
+
+const s3AssetsUrl = publicFilesUrl + 'assets/'
 
 // Опубликованный сайт берёт файлы главной страницы из папки servermaster, все остальные режимы — из localdev,
 // чтобы новую версию файла можно было проверить локально, не меняя её на сайте
@@ -46,7 +47,7 @@ export const filesUrls = {
 		banner: Object.fromEntries(
 			languageKeys.map((locale) => [
 				locale,
-				r2PublicUrl + 'main-page-banner/' + mainPageFilesMode + '/main-banner-' + locale + '.webp',
+				publicFilesUrl + 'main-page-banner/' + mainPageFilesMode + '/main-banner-' + locale + '.webp',
 			]),
 		) as Record<LanguageCode, string>,
 		// Персонажи сценариев
@@ -76,7 +77,7 @@ export const filesUrls = {
 		},
 		// Видео с примером диалога и его постер на языке интерфейса
 		demoVideo: (() => {
-			const mainPageVideosUrl = r2PublicUrl + 'main-page-video/' + mainPageFilesMode + '/'
+			const mainPageVideosUrl = publicFilesUrl + 'main-page-video/' + mainPageFilesMode + '/'
 
 			return Object.fromEntries(
 				languageKeys.map(function (locale) {

@@ -1,8 +1,8 @@
 import { CommandHandler, ICommand, ICommandHandler } from '@nestjs/cqrs'
 import { AiDialogueScenarioRepository } from 'repo/aiDialogueScenario/aiDialogueScenario.repository'
 import type { AiDialogueScenarioMedals } from 'features/aiDialogue/aiDialogueLanguageLevel'
-import { getR2EnvironmentPrefix } from 'infrastructure/cloudflareS3/r2EnvironmentPrefix'
 import { MainConfigService } from 'infrastructure/mainConfig/mainConfig.service'
+import { getS3EnvironmentPrefix } from 'infrastructure/s3Adapter/environmentPrefix'
 import { AiDialogueScenarioGroupSeedData, AiDialogueScenarioSeedData } from './common'
 import { aiDialogueScenarioGroups } from './groups'
 import { getPublicScenarioCoverKey } from './publicScenarioCoverKey'
@@ -32,7 +32,7 @@ export class CreateAiDialogueScenariosHandler implements ICommandHandler<CreateA
 			medals: Object.fromEntries(
 				Object.entries(scenario.medals).map(([level, key]) => [
 					level,
-					`${getR2EnvironmentPrefix('ai-dialogue-scenario-medals', mode)}${key}`,
+					`${getS3EnvironmentPrefix('ai-dialogue-scenario-medals', mode)}${key}`,
 				]),
 			) as AiDialogueScenarioMedals,
 		}))

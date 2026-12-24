@@ -1,8 +1,8 @@
 import { Injectable } from '@nestjs/common'
 import { PrismaService } from 'db/prisma.service'
 import { getWordForms } from 'features/universalPhraseTranslation/wordForms/getWordForms'
-import { CloudflareS3Service } from 'infrastructure/cloudflareS3/cloudflareS3.service'
 import CatchDbError from 'infrastructure/exceptions/CatchDBErrors'
+import { S3AdapterService } from 'infrastructure/s3Adapter/S3Adapter.service'
 import { TranscriptionOutModel } from 'models/transcription/transcription.out.model'
 import { UniversalPhraseTranslationOutModel } from 'models/universalPhraseTranslation/universalPhraseTranslation.out.model'
 import { TranslationBlock } from 'models/universalPhraseTranslation/universalPhraseTranslation.service.model'
@@ -24,7 +24,7 @@ type SenseImage = { imageUrl: string; imageAspect: null | string }
 export class UniversalPhraseTranslationQueryRepository {
 	constructor(
 		private prisma: PrismaService,
-		private cloudflareS3: CloudflareS3Service,
+		private s3Adapter: S3AdapterService,
 	) {}
 
 	@CatchDbError()
@@ -39,7 +39,9 @@ export class UniversalPhraseTranslationQueryRepository {
 				},
 			},
 		})
-		if (!phraseTranscription) return null
+		if (!phraseTranscription) {
+			return null
+		}
 
 		return this.mapDbToOut(phraseTranscription as TranslationWithPhraseAndTranscription)
 	}
@@ -86,7 +88,7 @@ export class UniversalPhraseTranslationQueryRepository {
 
 		const senseImageEntries = await Promise.all(
 			illustratedSenses.map(async (illustratedSense): Promise<[number, SenseImage]> => {
-				const imageUrl = await this.cloudflareS3.getFileUrl(illustratedSense.image_s3_key!)
+				const imageUrl = await this.s3Adapter.getFileUrl(illustratedSense.image_s3_key!)
 				return [illustratedSense.id, { imageUrl, imageAspect: illustratedSense.visual_aspect }]
 			}),
 		)

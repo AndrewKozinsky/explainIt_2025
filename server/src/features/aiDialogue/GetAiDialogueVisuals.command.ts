@@ -1,12 +1,12 @@
 import { CommandHandler, ICommand, ICommandHandler } from '@nestjs/cqrs'
 import { AiDialogueVisualsRepository } from 'repo/aiDialogue/aiDialogueVisuals.repository'
 import { getUserAvatarS3Key } from 'features/user/avatarPresets'
-import { CloudflareS3Service } from 'infrastructure/cloudflareS3/cloudflareS3.service'
-import { getPublicFileUrl } from 'infrastructure/cloudflareS3/publicFileUrl'
 import { CustomError } from 'infrastructure/exceptions/customErrors'
 import { errorMessage } from 'infrastructure/exceptions/errorMessage'
 import { ErrorStatusCode } from 'infrastructure/exceptions/errorStatusCode'
 import { MainConfigService } from 'infrastructure/mainConfig/mainConfig.service'
+import { getPublicFileUrl } from 'infrastructure/s3Adapter/publicFileUrl'
+import { S3AdapterService } from 'infrastructure/s3Adapter/S3Adapter.service'
 import { AiDialogueVisualsOutModel } from 'models/aiDialogue/aiDialogueVisuals.out.model'
 
 export class GetAiDialogueVisualsCommand implements ICommand {
@@ -23,14 +23,16 @@ export class GetAiDialogueVisualsHandler implements ICommandHandler<
 > {
 	constructor(
 		private readonly repository: AiDialogueVisualsRepository,
-		private readonly storage: CloudflareS3Service,
+		private readonly storage: S3AdapterService,
 		private readonly config: MainConfigService,
 	) {}
 
 	/** Проверяет владельца диалога перед формированием ссылок на изображения. */
 	async execute(command: GetAiDialogueVisualsCommand): Promise<AiDialogueVisualsOutModel> {
 		const dialogue = await this.repository.getDialogueVisuals(command.dialogueId)
-		if (!dialogue) throw new CustomError(errorMessage.aiDialogue.notFound, ErrorStatusCode.NotFound_404)
+		if (!dialogue) {
+			throw new CustomError(errorMessage.aiDialogue.notFound, ErrorStatusCode.NotFound_404)
+		}
 
 		if (dialogue.user_id !== command.userId)
 			throw new CustomError(errorMessage.user.isNotOwner, ErrorStatusCode.Forbidden_403)
@@ -49,11 +51,13 @@ export class GetAiDialogueVisualsHandler implements ICommandHandler<
 					}
 				: null
 
-		const avatarKey = getUserAvatarS3Key(dialogue.user, this.config.get().mode)
+		const { region, mode } = this.config.get()
+		const avatarKey = getUserAvatarS3Key(dialogue.user, mode)
+
 		const userAvatarUrl =
 			dialogue.user.avatar_preset_id === null
 				? await this.storage.getFileUrl(avatarKey)
-				: getPublicFileUrl(avatarKey)
+				: getPublicFileUrl(avatarKey, region)
 
 		return {
 			dialogueId: dialogue.id,

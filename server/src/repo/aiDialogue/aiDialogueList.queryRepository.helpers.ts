@@ -18,6 +18,7 @@ export async function mapAiDialogueListPage(
 	pagination: PaginationParams,
 	getFileUrl: GetFileUrl,
 	locale: Language,
+	region: 'intl' | 'ru',
 ): Promise<AiDialoguesPageOutModel> {
 	const { total, dialogues, scenes, messages } = snapshot
 	const scenesByDialogueId = new Map(scenes.map((scene) => [scene.dialogue_id, scene.AiDialogueImage[0]?.s3_key]))
@@ -59,6 +60,7 @@ export async function mapAiDialogueListPage(
 					dialogue.mode === 'exam'
 						? getExamSummary(
 								dialogue.scenario.medal_s3_keys,
+								region,
 								message?.type === 'examResult' ? message.payload : undefined,
 							)
 						: null,
@@ -69,11 +71,11 @@ export async function mapAiDialogueListPage(
 	return buildPage(items, total, pagination)
 }
 
-function getExamSummary(medalKeys: string | null, payload?: string): AiDialogueListExamOutModel {
+function getExamSummary(medalKeys: string | null, region: 'intl' | 'ru', payload?: string): AiDialogueListExamOutModel {
 	if (!payload) return { status: 'inProgress', level: null, medalUrl: null }
 	const { level } = JSON.parse(payload) as { level: AiDialogueExamLevel }
 	if (level === 'A0') return { status: 'failed', level: null, medalUrl: null }
-	return { status: 'passed', level, medalUrl: getExamMedalUrl(medalKeys, level) }
+	return { status: 'passed', level, medalUrl: getExamMedalUrl(medalKeys, level, region) }
 }
 
 /** Читает только страницу владельца и по два выбранных сообщения на диалог. */

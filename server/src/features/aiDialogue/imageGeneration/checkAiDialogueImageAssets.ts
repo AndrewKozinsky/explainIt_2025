@@ -1,10 +1,9 @@
 import 'dotenv/config'
 import { Module } from '@nestjs/common'
 import { NestFactory } from '@nestjs/core'
-import { CloudflareS3Module } from 'infrastructure/cloudflareS3/cloudflareS3.module'
-import { CloudflareS3Service } from 'infrastructure/cloudflareS3/cloudflareS3.service'
 import { MainConfigModule } from 'infrastructure/mainConfig/mainConfig.module'
 import { MainConfigService } from 'infrastructure/mainConfig/mainConfig.service'
+import { S3AdapterModule } from 'infrastructure/s3Adapter/s3Adapter.module'
 import {
 	getAiDialogueIllustrationStyleCatalog,
 	getAiDialogueIllustrationStyleKey,
@@ -13,7 +12,7 @@ import { CheckAiDialogueImageAssets } from './CheckAiDialogueImageAssets.service
 
 // Deliberately excludes AppModule/WorkerModule: no Prisma, Redis, schedules or paid jobs.
 @Module({
-	imports: [MainConfigModule, CloudflareS3Module],
+	imports: [MainConfigModule, S3AdapterModule],
 	providers: [CheckAiDialogueImageAssets],
 })
 class DialogueImageAssetsCheckModule {}
@@ -24,8 +23,6 @@ export async function checkDialogueImageAssets(): Promise<void> {
 		logger: false,
 		abortOnError: false,
 	})
-
-	const storage = app.get(CloudflareS3Service)
 
 	try {
 		const mode = app.get(MainConfigService).get().mode
@@ -49,7 +46,6 @@ export async function checkDialogueImageAssets(): Promise<void> {
 		console.log(JSON.stringify(imageAssetsCheckResult, null, 2))
 		process.exitCode = imageAssetsCheckResult.ready ? 0 : 1
 	} finally {
-		storage.s3.destroy()
 		await app.close()
 	}
 }

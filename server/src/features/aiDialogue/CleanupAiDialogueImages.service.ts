@@ -1,8 +1,8 @@
 import { Injectable, Logger, OnModuleDestroy } from '@nestjs/common'
 import { Interval } from '@nestjs/schedule'
 import { AiDialogueImageCleanupRepository } from 'repo/aiDialogue/aiDialogueImageCleanup.repository'
-import { CloudflareS3Service } from 'infrastructure/cloudflareS3/cloudflareS3.service'
 import { MainConfigService } from 'infrastructure/mainConfig/mainConfig.service'
+import { S3AdapterService } from 'infrastructure/s3Adapter/S3Adapter.service'
 import {
 	getGeneratedDialogueImageJobId,
 	getGeneratedDialogueImagesPrefix,
@@ -17,9 +17,10 @@ export class CleanupAiDialogueImages implements OnModuleDestroy {
 	private scanning = false
 	private stopped = false
 	private readonly generatedPrefix: string
+
 	constructor(
 		private readonly repository: AiDialogueImageCleanupRepository,
-		private readonly storage: CloudflareS3Service,
+		private readonly storage: S3AdapterService,
 		config: MainConfigService,
 	) {
 		this.generatedPrefix = getGeneratedDialogueImagesPrefix(config.get().mode)
@@ -48,18 +49,23 @@ export class CleanupAiDialogueImages implements OnModuleDestroy {
 
 		try {
 			const page = await this.storage.listFilesByPrefix(this.generatedPrefix, this.continuationToken, 25)
+
 			for (const object of page.Contents ?? []) {
 				if (this.stopped) break
+
 				const modifiedAt = object.LastModified?.getTime()
 				if (
 					!object.Key?.startsWith(this.generatedPrefix) ||
 					modifiedAt === undefined ||
 					!Number.isFinite(modifiedAt) ||
 					modifiedAt > Date.now() - ORPHAN_GRACE_MS
-				)
+				) {
 					continue
+				}
+
 				await this.deleteUnreferencedGeneratedImage(object.Key)
 			}
+
 			this.continuationToken = page.IsTruncated ? page.NextContinuationToken : undefined
 		} catch {
 			this.continuationToken = undefined

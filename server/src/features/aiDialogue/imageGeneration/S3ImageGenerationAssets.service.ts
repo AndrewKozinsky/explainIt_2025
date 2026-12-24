@@ -2,8 +2,8 @@ import { randomUUID } from 'node:crypto'
 import { Injectable } from '@nestjs/common'
 import { ImageGenerationAssetsRepository } from 'repo/aiDialogue/imageGenerationAssets.repository'
 import { isAvatarPresetS3Key } from 'features/user/avatarPresets'
-import { CloudflareS3Service } from 'infrastructure/cloudflareS3/cloudflareS3.service'
 import { MainConfigService } from 'infrastructure/mainConfig/mainConfig.service'
+import { S3AdapterService } from 'infrastructure/s3Adapter/S3Adapter.service'
 import { ImageGenerationJob } from 'prisma/generated/client'
 import { AI_DIALOGUE_EMOTION_LAYOUT_VERSION } from '../aiDialogueVisualConfig'
 import { ImageGenerationSnapshot, parseImageGenerationSnapshot } from './buildImageGenerationPrompt'
@@ -18,10 +18,10 @@ import { getGeneratedDialogueImageJobId, getGeneratedDialogueImagesPrefix } from
 import { ImageGenerationAssets } from './ImageGenerationAssets'
 
 @Injectable()
-export class R2ImageGenerationAssets extends ImageGenerationAssets {
+export class S3ImageGenerationAssets extends ImageGenerationAssets {
 	constructor(
 		private readonly repository: ImageGenerationAssetsRepository,
-		private readonly storage: CloudflareS3Service,
+		private readonly storage: S3AdapterService,
 		private readonly config: MainConfigService,
 	) {
 		super()
@@ -33,11 +33,12 @@ export class R2ImageGenerationAssets extends ImageGenerationAssets {
 		return `${getGeneratedDialogueImagesPrefix(this.config.get().mode)}job-${job.id}/${randomUUID()}.${extension}`
 	}
 
-	/** Finish publication from R2 after restart or a lost PUT/DB acknowledgement, never regenerate.
+	/** Finish publication from S3 after restart or a lost PUT/DB acknowledgement, never regenerate.
 	 * Only an authoritative 404 means absent. Permission/network errors propagate for storage retries. */
 	async publishStoredResult(job: ImageGenerationJob): Promise<boolean> {
 		const snapshot = parseImageGenerationSnapshot(job.type, job.input)
 		if (!snapshot.resultS3Key) return false
+
 		const key = this.resultKey(job, snapshot)
 		let bytes: Buffer
 
@@ -59,7 +60,7 @@ export class R2ImageGenerationAssets extends ImageGenerationAssets {
 	}
 
 	/**
-	 * Читает объекты R2 и готовит data URI для сохранённого снимка задания.
+	 * Читает объекты S3 и готовит data URI для сохранённого снимка задания.
 	 * Для сцены порядок: пользователь, нейтральные ячейки NPC, необязательный эталон стиля.
 	 * Проверяет владельца сцены и соответствие NPC; для спрайта загружает только эталон стиля.
 	 * @param job Задание с идентификатором сообщения-владельца сцены.
@@ -73,6 +74,7 @@ export class R2ImageGenerationAssets extends ImageGenerationAssets {
 				? [await this.readReference(snapshot.styleAvatarReferenceS3Key)]
 				: []
 		}
+
 		const message = job.message_id ? await this.repository.findSceneMessage(job.message_id) : null
 		if (!message || message.type !== 'sceneUpdate' || message.dialogue_id !== snapshot.dialogueId)
 			throw new Error('Scene owner does not match the job snapshot')
@@ -84,8 +86,9 @@ export class R2ImageGenerationAssets extends ImageGenerationAssets {
 
 		for (let index = 0; index < snapshot.participantCharacterIds.length; index += 1) {
 			const character = characters.find((item) => item.id === snapshot.participantCharacterIds[index])
-			if (!character || character.npc_id !== snapshot.participantNpcIds[index])
+			if (!character || character.npc_id !== snapshot.participantNpcIds[index]) {
 				throw new Error('Scene NPC does not belong to the saved dialogue')
+			}
 
 			const sheet = character.AiDialogueImage.find(
 				(image) => image.layout_version === AI_DIALOGUE_EMOTION_LAYOUT_VERSION,
@@ -114,12 +117,12 @@ export class R2ImageGenerationAssets extends ImageGenerationAssets {
 	}
 
 	/**
-	 * Проверяет исходник, загружает неизменённые байты в R2 и атомарно публикует изображение в БД.
+	 * Проверяет исходник, загружает неизменённые байты в S3 и атомарно публикует изображение в БД.
 	 * Повторно читает задание; удалённые и ready/failed пропускает. Ключ зарезервирован до генерации.
 	 * При откате/неопределённом коммите сохраняет файл для восстановления публикации без повторной оплаты.
 	 * @param job Задание, для которого получен исходник.
 	 * @param result Исходные байты и заявленный MIME; при null формат определяется по содержимому.
-	 * @throws При неверном состоянии/файле или сбое R2/БД. Повторять можно только публикацию сохранённого файла.
+	 * @throws При неверном состоянии/файле или сбое S3/БД. Повторять можно только публикацию сохранённого файла.
 	 */
 	async publish(
 		job: ImageGenerationJob,
@@ -190,7 +193,7 @@ export class R2ImageGenerationAssets extends ImageGenerationAssets {
 	}
 
 	/**
-	 * Читает и проверяет референс из R2 без изменения его исходных байтов.
+	 * Читает и проверяет референс из S3 без изменения его исходных байтов.
 	 * @param key Ключ объекта в публичном бакете.
 	 * @returns Data URI с фактическим MIME изображения.
 	 */

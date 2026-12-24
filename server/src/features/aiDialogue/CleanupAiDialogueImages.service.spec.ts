@@ -8,8 +8,8 @@ jest.mock('@nestjs/config', () => ({ ConfigService: class {} }))
 jest.mock('@nestjs/schedule', () => ({ Interval: () => () => undefined }))
 
 import { AiDialogueImageCleanupRepository } from 'repo/aiDialogue/aiDialogueImageCleanup.repository'
-import { CloudflareS3Service } from 'infrastructure/cloudflareS3/cloudflareS3.service'
 import { MainConfigService } from 'infrastructure/mainConfig/mainConfig.service'
+import { S3AdapterService } from 'infrastructure/s3Adapter/S3Adapter.service'
 import { CleanupAiDialogueImages } from './CleanupAiDialogueImages.service'
 
 const prefix = 'ai-dialogue-images-generated/localtest/'
@@ -26,7 +26,7 @@ function harness() {
 	const config = { get: () => ({ mode: 'localtest' }) }
 	const cleanup = new CleanupAiDialogueImages(
 		repository as unknown as AiDialogueImageCleanupRepository,
-		storage as unknown as CloudflareS3Service,
+		storage as unknown as S3AdapterService,
 		config as unknown as MainConfigService,
 	)
 

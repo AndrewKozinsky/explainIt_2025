@@ -1,7 +1,7 @@
 import { Injectable, Logger } from '@nestjs/common'
-import { CloudflareS3Service } from 'infrastructure/cloudflareS3/cloudflareS3.service'
-import { getR2EnvironmentPrefix } from 'infrastructure/cloudflareS3/r2EnvironmentPrefix'
 import { MainConfigService } from 'infrastructure/mainConfig/mainConfig.service'
+import { getS3EnvironmentPrefix } from 'infrastructure/s3Adapter/environmentPrefix'
+import { S3AdapterService } from 'infrastructure/s3Adapter/S3Adapter.service'
 import { AI_DIALOGUE_AUDIO_STORAGE_PATH, isAiDialogueAudioKey } from './aiDialogueAudioConfig'
 
 /** Удаляет файлы озвучки удалённого диалога из R2. Записи в БД к этому моменту уже удалены каскадом. */
@@ -11,10 +11,10 @@ export class CleanupAiDialogueAudio {
 	private readonly logger = new Logger(CleanupAiDialogueAudio.name)
 
 	constructor(
-		private readonly storage: CloudflareS3Service,
+		private readonly storage: S3AdapterService,
 		config: MainConfigService,
 	) {
-		this.prefix = getR2EnvironmentPrefix(AI_DIALOGUE_AUDIO_STORAGE_PATH, config.get().mode)
+		this.prefix = getS3EnvironmentPrefix(AI_DIALOGUE_AUDIO_STORAGE_PATH, config.get().mode)
 	}
 
 	async deleteFiles(s3Keys: string[]) {

@@ -3,8 +3,8 @@ import { CommandHandler, ICommand, ICommandHandler } from '@nestjs/cqrs'
 import { AiDialogueAudioRepository } from 'repo/aiDialogue/aiDialogueAudio.repository'
 import { AiDialogueEvent } from 'types/aiDialogueMessage'
 import { UserBalanceService } from 'features/billing/UserBalance.service'
-import { CloudflareS3Service } from 'infrastructure/cloudflareS3/cloudflareS3.service'
-import { getR2EnvironmentPrefix } from 'infrastructure/cloudflareS3/r2EnvironmentPrefix'
+import { S3AdapterService } from 'infrastructure/s3Adapter/S3Adapter.service'
+import { getS3EnvironmentPrefix } from 'infrastructure/s3Adapter/environmentPrefix'
 import { CustomError } from 'infrastructure/exceptions/customErrors'
 import { errorMessage } from 'infrastructure/exceptions/errorMessage'
 import { ErrorStatusCode } from 'infrastructure/exceptions/errorStatusCode'
@@ -57,7 +57,7 @@ export class GenerateAiDialogueAudioHandler implements ICommandHandler<
 	constructor(
 		private readonly repository: AiDialogueAudioRepository,
 		private readonly tts: TtsAdapterService,
-		private readonly storage: CloudflareS3Service,
+		private readonly storage: S3AdapterService,
 		private readonly config: MainConfigService,
 		private readonly userBalance: UserBalanceService,
 	) {}
@@ -65,7 +65,7 @@ export class GenerateAiDialogueAudioHandler implements ICommandHandler<
 	async execute(command: GenerateAiDialogueAudioCommand): Promise<AiDialogueAudioOutModel> {
 		const { userId, dialogueId, messageId, actionIndex } = command.input
 		const source = await this.getAudioSource(command.input)
-		const prefix = getR2EnvironmentPrefix(AI_DIALOGUE_AUDIO_STORAGE_PATH, this.config.get().mode)
+		const prefix = getS3EnvironmentPrefix(AI_DIALOGUE_AUDIO_STORAGE_PATH, this.config.get().mode)
 
 		// Готовая озвучка отдаётся без проверки баланса: она уже оплачена.
 		const existingAudio = await this.repository.getAudio({ messageId, actionIndex })

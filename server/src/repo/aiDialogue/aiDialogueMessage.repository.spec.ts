@@ -26,7 +26,7 @@ describe('scene illustration on history replay', () => {
 			created_at: new Date('2026-11-17T10:00:00Z'),
 		}
 		const prisma = { aiDialogueMessage: { findMany: jest.fn().mockResolvedValue([message]) } } as never
-		const queryRepository = new AiDialogueQueryRepository(prisma, {} as never)
+		const queryRepository = new AiDialogueQueryRepository(prisma, { region: 'intl' } as never, {} as never)
 
 		const [result] = await queryRepository.getMessagesByDialogueId(3)
 		expect(result.payload).toEqual({ type: 'sceneUpdate', ...content, ...expected })
@@ -43,7 +43,7 @@ describe('AiDialogueMessageRepository user text reviews', () => {
 		}
 		const prisma = { aiDialogueMessage: messages } as never
 		const repository = new AiDialogueMessageRepository(prisma)
-		const queryRepository = new AiDialogueQueryRepository(prisma, {} as never)
+		const queryRepository = new AiDialogueQueryRepository(prisma, { region: 'intl' } as never, {} as never)
 		const originalSpeech = 'She go home.'
 		const speech = { type: 'speech' as const, content: 'She goes home.' }
 		const action = { type: 'action' as const, content: 'I nod.' }
@@ -183,7 +183,7 @@ describe('exam result message', () => {
 				aiDialogue: { findUnique: jest.fn().mockResolvedValue({ scenario: { medal_s3_keys: null } }) },
 			} as never
 			const repository = new AiDialogueMessageRepository(prisma)
-			const query = new AiDialogueQueryRepository(prisma, {} as never)
+			const query = new AiDialogueQueryRepository(prisma, { region: 'intl' } as never, {} as never)
 			const saved = await repository.createMessage({ dialogueId: 3, event })
 			messages.findUnique.mockResolvedValue(saved)
 

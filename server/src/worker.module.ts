@@ -18,7 +18,7 @@ import { PrismaService } from 'db/prisma.service'
 import { AiDialogueImageGenerationProcessor } from 'features/aiDialogue/imageGeneration/AiDialogueImageGeneration.processor'
 import { GenerateAiDialogueImage } from 'features/aiDialogue/imageGeneration/GenerateAiDialogueImage.service'
 import { ImageGenerationAssets } from 'features/aiDialogue/imageGeneration/ImageGenerationAssets'
-import { R2ImageGenerationAssets } from 'features/aiDialogue/imageGeneration/R2ImageGenerationAssets.service'
+import { S3ImageGenerationAssets } from 'features/aiDialogue/imageGeneration/S3ImageGenerationAssets.service'
 import { BillingModule } from 'features/billing/billing.module'
 import { LessonGenerationProcessor } from 'features/lessons/LessonGeneration.processor'
 import { DictionaryEnrichmentProcessor } from 'features/universalPhraseTranslation/enrichment/DictionaryEnrichment.processor'
@@ -28,7 +28,6 @@ import { S3SubtitlesStrategy } from 'features/video/subtitlesGeneration/strategi
 import { YoutubeSubtitlesStrategy } from 'features/video/subtitlesGeneration/strategies/YoutubeSubtitlesStrategy'
 import { SubtitlesGenerationProcessor } from 'features/video/subtitlesGeneration/SubtitlesGeneration.processor'
 import { UpdateVideoHandler } from 'features/video/UpdateVideo.command'
-import { CloudflareS3Module } from 'infrastructure/cloudflareS3/cloudflareS3.module'
 import { DeepgramSttModule } from 'infrastructure/deepgramStt/deepgramStt.module'
 import { DeepSeekModule } from 'infrastructure/deepSeek/deepSeek.module'
 import { FlashDataYouTubeDownloaderModule } from 'infrastructure/flashdataYouTubeDownloader/flashdataYouTubeDownloader.module'
@@ -44,6 +43,7 @@ import { PosthogModule } from 'infrastructure/posthog/posthog.module'
 import { buildBullmqConnection } from 'infrastructure/queues/bullmq.connection'
 import { QueueNames } from 'infrastructure/queues/queueNames'
 import { AiDialogueVisualNotificationsModule } from 'infrastructure/redis/aiDialogueVisualNotifications.module'
+import { S3AdapterModule } from 'infrastructure/s3Adapter/s3Adapter.module'
 import { SubtitlesModule } from 'infrastructure/subtitles/subtitles.module'
 import { ZaiModule } from 'infrastructure/zai/zai.module'
 
@@ -54,7 +54,7 @@ import { ZaiModule } from 'infrastructure/zai/zai.module'
  *   - Shared BullMQ connection + queue registration
  *   - CQRS + reused handlers (UpdateVideoCommand for SRT persistence)
  *   - Prisma + all repos those handlers touch
- *   - CloudflareS3 (S3 download) + Deepgram STT (ASR)
+ *   - S3Adapter (S3 download) + Deepgram STT (ASR)
  *
  * AppModule is intentionally NOT imported: GraphQL/Express/Apollo would try
  * to boot an HTTP server on start, which the worker doesn't need.
@@ -72,7 +72,7 @@ import { ZaiModule } from 'infrastructure/zai/zai.module'
 		OpenAIModule,
 		LlmProviderModule,
 		ImageGenerationProviderModule,
-		CloudflareS3Module,
+		S3AdapterModule,
 		FlashDataYouTubeDownloaderModule,
 		AiDialogueVisualNotificationsModule,
 		DeepgramSttModule,
@@ -109,7 +109,7 @@ import { ZaiModule } from 'infrastructure/zai/zai.module'
 		GenerateAiDialogueImage,
 		AiDialogueImageGenerationProcessor,
 		ImageGenerationAssetsRepository,
-		{ provide: ImageGenerationAssets, useClass: R2ImageGenerationAssets },
+		{ provide: ImageGenerationAssets, useClass: S3ImageGenerationAssets },
 		UniversalPhraseTranslationRepository,
 		WordSenseRepository,
 		ImageProcessingService,

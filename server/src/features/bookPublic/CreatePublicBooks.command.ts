@@ -20,11 +20,11 @@ import { CreateBookChapterCommand } from 'features/bookChapter/CreateBookChapter
 // import { pinocchioBookData, pinocchioChapters } from 'features/bookPublic/italian/pinocchio/pinocchio'
 // import { donQuixoteBookData, donQuixoteChapters } from 'features/bookPublic/spanish/donQuixote/donQuixote'
 // import { jungleTalesBookData, jungleTalesChapters } from 'features/bookPublic/spanish/jungleTales/jungleTales'
-import { getR2EnvironmentPrefix } from 'infrastructure/cloudflareS3/r2EnvironmentPrefix'
 import { CustomError } from 'infrastructure/exceptions/customErrors'
 import { errorMessage } from 'infrastructure/exceptions/errorMessage'
 import { ErrorStatusCode } from 'infrastructure/exceptions/errorStatusCode'
 import { MainConfigService } from 'infrastructure/mainConfig/mainConfig.service'
+import { getS3EnvironmentPrefix } from 'infrastructure/s3Adapter/environmentPrefix'
 import { ChapterData } from './common/common'
 import { CreateBookPublicInput, CreatePublicBookCommand } from './CreatePublicBook.command'
 // import {
@@ -78,7 +78,7 @@ export class CreatePublicBooksHandler implements ICommandHandler<CreatePublicBoo
 	}
 
 	getBooksData() {
-		const s3FolderName = getR2EnvironmentPrefix('public-books-covers', this.mainConfig.get().mode)
+		const s3FolderName = getS3EnvironmentPrefix('public-books-covers', this.mainConfig.get().mode)
 
 		return [
 			// English

@@ -1,9 +1,9 @@
 import { CommandHandler, ICommand, ICommandHandler } from '@nestjs/cqrs'
 import { VideoRepository } from 'repo/video/video.repository'
-import { CloudflareS3Service } from 'infrastructure/cloudflareS3/cloudflareS3.service'
 import { CustomError } from 'infrastructure/exceptions/customErrors'
 import { errorMessage } from 'infrastructure/exceptions/errorMessage'
 import { ErrorStatusCode } from 'infrastructure/exceptions/errorStatusCode'
+import { S3AdapterService } from 'infrastructure/s3Adapter/S3Adapter.service'
 
 type DeletePrivateVideoInput = {
 	id: number
@@ -20,7 +20,7 @@ export class DeletePrivateVideoCommand implements ICommand {
 export class DeletePrivateVideoHandler implements ICommandHandler<DeletePrivateVideoCommand> {
 	constructor(
 		private videoRepository: VideoRepository,
-		private cloudflareS3Service: CloudflareS3Service,
+		private s3Adapter: S3AdapterService,
 	) {}
 
 	async execute(command: DeletePrivateVideoCommand) {
@@ -37,7 +37,7 @@ export class DeletePrivateVideoHandler implements ICommandHandler<DeletePrivateV
 
 		if (video.fileS3Key) {
 			try {
-				await this.cloudflareS3Service.deleteFile(video.fileS3Key)
+				await this.s3Adapter.deleteFile(video.fileS3Key)
 			} catch {
 				throw new CustomError(errorMessage.unknownError, ErrorStatusCode.InternalServerError_500)
 			}

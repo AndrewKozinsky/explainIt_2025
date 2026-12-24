@@ -128,8 +128,8 @@ export const bdConfig = {
 			avatar_s3_key: {
 				type: 'string',
 				required: false,
-				description: 'R2 key of the last uploaded user photo, retained when a preset is selected',
-				example: 'user-avatars/uploads/ru/localdev/1/uuid.webp',
+				description: 'S3 key of the last uploaded user photo, retained when a preset is selected',
+				example: 'user-avatars/uploads/localdev/1/uuid.webp',
 			},
 			preferences: {
 				type: 'json',
@@ -1292,7 +1292,7 @@ export const bdConfig = {
 			coverUrl: {
 				type: 'string',
 				required: true,
-				description: 'Temporary signed URL of the public scenario cover in R2',
+				description: 'Temporary signed URL of the public scenario cover in S3',
 				example: 'https://r2.example/passport-control.webp?signature=temporary',
 			},
 		},
@@ -1351,7 +1351,7 @@ export const bdConfig = {
 				type: 'string',
 				required: false,
 				description:
-					'JSON object mapping all five levels A1–C1 to scenario medal R2 object keys; null when medals are not configured.',
+					'JSON object mapping all five levels A1–C1 to scenario medal S3 object keys; null when medals are not configured.',
 				example: '{"A1":"ai-dialogue-scenario-medals/localdev/passport-control/A1.webp"}',
 			},
 			trained_skills: {
@@ -1384,7 +1384,7 @@ export const bdConfig = {
 			cover_s3_key: {
 				type: 'string',
 				required: false,
-				description: 'R2 object key; required for public scenarios, optional for user scenarios (SQL CHECK)',
+				description: 'S3 object key; required for public scenarios, optional for user scenarios (SQL CHECK)',
 				example: 'ai-dialogue-public-scenarios-covers/localdev/passport-control.webp',
 			},
 			user_id: {
@@ -1748,7 +1748,7 @@ export const bdConfig = {
 			url: {
 				type: 'string',
 				required: true,
-				description: 'Временная подписанная ссылка на готовое изображение в R2.',
+				description: 'Временная подписанная ссылка на готовое изображение в S3.',
 				example: 'https://r2.example/image.png?signature=temporary',
 			},
 			generationStatus: {
@@ -1797,7 +1797,7 @@ export const bdConfig = {
 				maxLength: 100,
 			},
 			s3_key: {
-				description: 'Ключ объекта в Cloudflare R2, а не временная подписанная ссылка.',
+				description: 'Ключ объекта в S3, а не временная подписанная ссылка.',
 				type: 'string',
 				required: true,
 				unique: true,

@@ -23,10 +23,10 @@ import { UserQueryRepository } from 'repo/user.queryRepository'
 import { UserRepository } from 'repo/user.repository'
 import { UpdateUserProfileDto } from 'routes/user/dto/updateUserProfile.dto'
 import type { PrismaService } from 'db/prisma.service'
-import { CloudflareS3Service } from 'infrastructure/cloudflareS3/cloudflareS3.service'
 import type { HashAdapterService } from 'infrastructure/hashAdapter/hash-adapter.service'
 import { ImageProcessingService } from 'infrastructure/imageProcessing/imageProcessing.service'
 import { MainConfigService } from 'infrastructure/mainConfig/mainConfig.service'
+import { S3AdapterService } from 'infrastructure/s3Adapter/S3Adapter.service'
 import { UserOutModel } from 'models/user/user.out.model'
 import { GENERATE_SCENE_IMAGE } from 'models/user/userPreferences'
 import { User } from 'prisma/generated/client'
@@ -65,7 +65,7 @@ function harness() {
 		upload: new UploadUserAvatarHandler(
 			repository as unknown as UserRepository,
 			queryRepository as unknown as UserQueryRepository,
-			storage as unknown as CloudflareS3Service,
+			storage as unknown as S3AdapterService,
 			images,
 			cleanup as unknown as CleanupUserAvatars,
 			config as unknown as MainConfigService,
@@ -254,7 +254,7 @@ describe('avatar photo processing and upload', () => {
 			expect([metadata.width, metadata.height]).toEqual([resultWidth, resultHeight])
 			expect(metadata.format).toBe('webp')
 			expect([mime, timeout]).toEqual(['image/webp', 60_000])
-			expect(key).toMatch(/^user-avatars\/uploads\/ru\/localtest\/1\/[0-9a-f-]+\.webp$/)
+			expect(key).toMatch(/^user-avatars\/uploads\/localtest\/1\/[0-9a-f-]+\.webp$/)
 			expect(h.repository.updateProfile).toHaveBeenCalledWith(1, { avatar_s3_key: key, avatar_preset_id: null })
 		},
 	)

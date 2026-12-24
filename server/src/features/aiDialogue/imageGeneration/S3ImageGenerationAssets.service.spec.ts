@@ -4,12 +4,12 @@ jest.mock('@nestjs/config', () => ({ ConfigService: class {} }))
 import sharp from 'sharp'
 import { ImageGenerationAssetsRepository } from 'repo/aiDialogue/imageGenerationAssets.repository'
 import { OpenAIImageModels } from 'types/imageGenerationModels'
-import { CloudflareS3Service } from 'infrastructure/cloudflareS3/cloudflareS3.service'
 import { MainConfigService } from 'infrastructure/mainConfig/mainConfig.service'
+import { S3AdapterService } from 'infrastructure/s3Adapter/S3Adapter.service'
 import { ImageGenerationJob } from 'prisma/generated/client'
 import { AI_DIALOGUE_EMOTION_LAYOUT_VERSION } from '../aiDialogueVisualConfig'
 import { parseImageGenerationSnapshot } from './buildImageGenerationPrompt'
-import { R2ImageGenerationAssets } from './R2ImageGenerationAssets.service'
+import { S3ImageGenerationAssets } from './S3ImageGenerationAssets.service'
 
 const common = {
 	model: OpenAIImageModels.Sunburst,
@@ -64,15 +64,15 @@ function harness() {
 
 	const storage = { readFile: jest.fn(), readPublicFile: jest.fn(), uploadFile: jest.fn(), deleteFile: jest.fn() }
 
-	const service = new R2ImageGenerationAssets(
+	const service = new S3ImageGenerationAssets(
 		repository as unknown as ImageGenerationAssetsRepository,
-		storage as unknown as CloudflareS3Service,
+		storage as unknown as S3AdapterService,
 		{ get: () => ({ region: 'ru', mode: 'localtest' }) } as unknown as MainConfigService,
 	)
 	return { job, repository, storage, service }
 }
 
-describe('R2ImageGenerationAssets', () => {
+describe('S3ImageGenerationAssets', () => {
 	let sprite: Buffer
 	let portrait: Buffer
 	beforeAll(async () => {
@@ -143,7 +143,7 @@ describe('R2ImageGenerationAssets', () => {
 			expect(references).toHaveLength(type === 'scene' ? 3 : 1)
 		},
 	)
-	it('waits for an unfinished NPC without reading R2', async () => {
+	it('waits for an unfinished NPC without reading S3', async () => {
 		const { service, repository, storage, job } = harness()
 		job.message_id = 3
 		repository.findCharacters.mockResolvedValue([
@@ -212,7 +212,7 @@ describe('R2ImageGenerationAssets', () => {
 		await expect(service.prepareReferences(job, snapshot)).resolves.toHaveLength(1)
 		expect(storage.readPublicFile).toHaveBeenCalledWith('avatar-style.jpg')
 	})
-	it('rejects too many references before reading R2', async () => {
+	it('rejects too many references before reading S3', async () => {
 		const { service, storage, job } = harness()
 		job.message_id = 3
 		const snapshot = parseImageGenerationSnapshot(
@@ -243,10 +243,10 @@ describe('R2ImageGenerationAssets', () => {
 		await service.publish(job, { bytes: sprite, contentType: null })
 		expect(storage.deleteFile).toHaveBeenCalledWith(common.resultS3Key, 10_000)
 	})
-	it('does not commit ready when R2 upload fails', async () => {
+	it('does not commit ready when S3 upload fails', async () => {
 		const { service, storage, repository, job } = harness()
-		storage.uploadFile.mockRejectedValue(new Error('R2 unavailable'))
-		await expect(service.publish(job, { bytes: sprite, contentType: null })).rejects.toThrow('R2 unavailable')
+		storage.uploadFile.mockRejectedValue(new Error('S3 unavailable'))
+		await expect(service.publish(job, { bytes: sprite, contentType: null })).rejects.toThrow('S3 unavailable')
 		expect(repository.saveImageAndMarkJobReady).not.toHaveBeenCalled()
 	})
 	it.each([null, { status: 'ready' }, { status: 'failed' }])(

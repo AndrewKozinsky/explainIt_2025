@@ -1,6 +1,6 @@
 jest.mock('@nestjs/common', () => ({ Injectable: () => (target: unknown) => target }))
 jest.mock('db/prisma.service', () => ({ PrismaService: class {} }))
-jest.mock('infrastructure/cloudflareS3/cloudflareS3.service', () => ({ CloudflareS3Service: class {} }))
+jest.mock('infrastructure/s3Adapter/S3Adapter.service', () => ({ S3AdapterService: class {} }))
 
 import { CustomError } from 'infrastructure/exceptions/customErrors'
 import { errorMessage } from 'infrastructure/exceptions/errorMessage'

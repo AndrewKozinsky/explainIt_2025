@@ -188,8 +188,7 @@ export class MainConfigService {
 				s3: {
 					keyId: enVariables.cloudRu.keyId,
 					secretKey: enVariables.cloudRu.secretKey,
-					bucketName: 'explain',
-					bucketUrl: 'https://s3.cloud.ru/explain',
+					bucketName: enVariables.cloudRu.s3.bucketName,
 					tenantId: enVariables.cloudRu.s3.tenantId,
 				},
 			},
@@ -308,6 +307,7 @@ export class MainConfigService {
 				keyId: this.configService.get<string>('CLOUD_RU_KEY_ID') as string,
 				secretKey: this.configService.get<string>('CLOUD_RU_SECRET_KEY') as string,
 				s3: {
+					bucketName: this.configService.get<string>('CLOUD_RU_S3_BUCKET_NAME') as string,
 					tenantId: this.configService.get<string>('CLOUD_RU_S3_TENANT_ID') as string,
 				},
 			},

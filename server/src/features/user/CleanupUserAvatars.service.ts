@@ -1,8 +1,8 @@
 import { Injectable, Logger, OnModuleDestroy } from '@nestjs/common'
 import { Interval } from '@nestjs/schedule'
 import { UserRepository } from 'repo/user.repository'
-import { CloudflareS3Service } from 'infrastructure/cloudflareS3/cloudflareS3.service'
 import { MainConfigService } from 'infrastructure/mainConfig/mainConfig.service'
+import { S3AdapterService } from 'infrastructure/s3Adapter/S3Adapter.service'
 import { getUserAvatarUploadPrefix, isUserAvatarUploadKey } from './userAvatarConfig'
 
 const ORPHAN_GRACE_MS = 24 * 60 * 60_000
@@ -17,7 +17,7 @@ export class CleanupUserAvatars implements OnModuleDestroy {
 
 	constructor(
 		private readonly repository: UserRepository,
-		private readonly storage: CloudflareS3Service,
+		private readonly storage: S3AdapterService,
 		config: MainConfigService,
 	) {
 		this.prefix = getUserAvatarUploadPrefix(config.get())
@@ -39,6 +39,7 @@ export class CleanupUserAvatars implements OnModuleDestroy {
 	@Interval(30_000)
 	async cleanupOrphanedPhotos(): Promise<void> {
 		if (this.scanning || this.stopped) return
+
 		this.scanning = true
 
 		try {
@@ -48,6 +49,7 @@ export class CleanupUserAvatars implements OnModuleDestroy {
 				if (this.stopped) break
 
 				const modifiedAt = object.LastModified?.getTime()
+
 				if (!object.Key || modifiedAt === undefined || !Number.isFinite(modifiedAt)) continue
 				if (modifiedAt > Date.now() - ORPHAN_GRACE_MS) continue
 

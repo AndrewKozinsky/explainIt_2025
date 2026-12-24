@@ -1,15 +1,11 @@
-import { getR2EnvironmentPrefix } from 'infrastructure/cloudflareS3/r2EnvironmentPrefix'
+import { getS3EnvironmentPrefix } from 'infrastructure/s3Adapter/environmentPrefix'
 
 export const USER_AVATAR_MAX_UPLOAD_BYTES = 30 * 1024 * 1024
 export const USER_AVATAR_MAX_INPUT_PIXELS = 80_000_000
 export const USER_AVATAR_SHORT_SIDE = 512
 
-/** One region/mode namespace must correspond to exactly one database. */
-export function getUserAvatarUploadPrefix(config: { region?: string; mode?: string }) {
-	if (!config.region || !/^[a-z]+$/.test(config.region))
-		throw new Error('Invalid user avatar storage namespace')
-
-	return getR2EnvironmentPrefix(`user-avatars/uploads/${config.region}`, config.mode)
+export function getUserAvatarUploadPrefix(config: { mode?: string }) {
+	return getS3EnvironmentPrefix('user-avatars/uploads', config.mode)
 }
 
 export function isUserAvatarUploadKey(key: string, prefix: string) {

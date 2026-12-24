@@ -12,14 +12,14 @@ import { GetAvatarPresetsHandler } from 'features/user/GetAvatarPresets.command'
 import { GetUserByIdHandler } from 'features/user/GetUserById.command'
 import { UpdateUserProfileHandler } from 'features/user/UpdateUserProfile.command'
 import { UploadUserAvatarHandler } from 'features/user/UploadUserAvatar.command'
-import { CloudflareS3Module } from 'infrastructure/cloudflareS3/cloudflareS3.module'
 import { CheckSessionCookieGuard } from 'infrastructure/guards/checkSessionCookie.guard'
 import { ImageProcessingModule } from 'infrastructure/imageProcessing/imageProcessing.module'
 import { UserBalanceNotificationsModule } from 'infrastructure/redis/userBalanceNotifications.module'
+import { S3AdapterModule } from 'infrastructure/s3Adapter/s3Adapter.module'
 import { UserController } from './user.controller'
 
 @Module({
-	imports: [CqrsModule, CloudflareS3Module, ImageProcessingModule, UserBalanceNotificationsModule],
+	imports: [CqrsModule, S3AdapterModule, ImageProcessingModule, UserBalanceNotificationsModule],
 	controllers: [UserController],
 	providers: [
 		PrismaService,

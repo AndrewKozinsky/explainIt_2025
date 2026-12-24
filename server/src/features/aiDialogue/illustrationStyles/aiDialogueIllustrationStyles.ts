@@ -1,7 +1,7 @@
-import { getR2EnvironmentPrefix } from 'infrastructure/cloudflareS3/r2EnvironmentPrefix'
 import { CustomError } from 'infrastructure/exceptions/customErrors'
 import { errorMessage } from 'infrastructure/exceptions/errorMessage'
 import { ErrorStatusCode } from 'infrastructure/exceptions/errorStatusCode'
+import { getS3EnvironmentPrefix } from 'infrastructure/s3Adapter/environmentPrefix'
 import { aiDialogueIllustrationStyleCatalog, AiDialogueIllustrationStyleCatalog } from './catalog'
 
 const styleIdPattern = /^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$/
@@ -44,7 +44,7 @@ export function getAiDialogueIllustrationStyleKey(
 	kind: 'reference' | 'preview' = 'reference',
 ): string {
 	const suffix = kind === 'preview' ? '.preview.webp' : '.webp'
-	return `${getR2EnvironmentPrefix('ai-dialogue-styles', mode)}style-${index + 1}${suffix}`
+	return `${getS3EnvironmentPrefix('ai-dialogue-styles', mode)}style-${index + 1}${suffix}`
 }
 
 export type AiDialogueImageStyleSnapshot = {
