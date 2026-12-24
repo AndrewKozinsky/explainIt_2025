@@ -21,6 +21,7 @@ const messageNamespaces = [
 	'mainPageAnyLevel',
 	'mainPageBanner',
 	'mainPageCallToAction',
+	'mainPageDemoChapter',
 	'mainPageDemoVideo',
 	'mainPageFaq',
 	'mainPageFeatures',
