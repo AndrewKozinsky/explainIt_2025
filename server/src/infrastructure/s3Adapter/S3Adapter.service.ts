@@ -9,6 +9,7 @@ import {
 	S3Client,
 } from '@aws-sdk/client-s3'
 import { getSignedUrl } from '@aws-sdk/s3-request-presigner'
+import type { Region } from 'types/region'
 import { getPublicFileUrl } from './publicFileUrl'
 import type { OnModuleDestroy } from '@nestjs/common'
 import type { ReadableStream } from 'node:stream/web'
@@ -52,7 +53,7 @@ export abstract class S3AdapterService implements OnModuleDestroy {
 	protected constructor(
 		readonly s3: S3Client,
 		private readonly bucket: string,
-		readonly region: 'intl' | 'ru',
+		readonly region: Region,
 	) {}
 
 	onModuleDestroy() {

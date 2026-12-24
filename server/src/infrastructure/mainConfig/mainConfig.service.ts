@@ -1,5 +1,6 @@
 import { Injectable } from '@nestjs/common'
 import { ConfigService } from '@nestjs/config'
+import { Region } from 'types/region'
 import { llmTokenPrice } from './llmTokenPrice'
 
 @Injectable()
@@ -24,7 +25,7 @@ export class MainConfigService {
 			telegramFromExplainBotToken: enVariables.telegramFromExplainBotToken,
 			telegramFromExplainBotChatId: enVariables.telegramFromExplainBotChatId,
 			get site() {
-				if (enVariables.region === 'ru') {
+				if (enVariables.region === Region.Ru) {
 					return {
 						name: 'ExplainIt',
 						// Основной домен. В отличие от domainRoot не зависит от режима запуска (localhost, dev.*)
@@ -231,7 +232,7 @@ export class MainConfigService {
 
 	getEnVariables() {
 		return {
-			region: this.configService.get<'intl' | 'ru'>('REGION'),
+			region: this.configService.get<Region>('REGION'),
 			mode: this.configService.get<string>('MODE'),
 			port: this.configService.get<number>('PORT') || 3001,
 			// gigaChatClientId: this.configService.get<string>('GIGA_CHAT_CLIENT_ID') || '',

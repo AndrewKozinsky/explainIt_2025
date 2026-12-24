@@ -1,4 +1,5 @@
 import { Global, Module } from '@nestjs/common'
+import { Region } from 'types/region'
 import { MainConfigService } from '../mainConfig/mainConfig.service'
 import { PosthogService, PosthogServiceMock } from './posthog.service'
 
@@ -11,7 +12,7 @@ const posthogServiceProvider = {
 	useFactory: (mainConfigService: MainConfigService) => {
 		const { mode, region, posthog } = mainConfigService.get()
 
-		if (mode !== 'servermaster' || region !== 'intl' || !posthog.projectToken) {
+		if (mode !== 'servermaster' || region !== Region.Intl || !posthog.projectToken) {
 			return new PosthogServiceMock()
 		}
 

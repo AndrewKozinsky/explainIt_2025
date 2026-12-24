@@ -1,4 +1,5 @@
 import { S3Client } from '@aws-sdk/client-s3'
+import { Region } from 'types/region'
 import { MainConfigService } from '../mainConfig/mainConfig.service'
 import { S3AdapterService } from '../s3Adapter/S3Adapter.service'
 
@@ -18,7 +19,7 @@ export class CloudRuS3Service extends S3AdapterService {
 				forcePathStyle: true, // Необходимо для некоторых S3-совместимых сервисов
 			}),
 			s3Config.bucketName,
-			'ru',
+			Region.Ru,
 		)
 	}
 }

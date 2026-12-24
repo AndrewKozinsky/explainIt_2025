@@ -3,12 +3,13 @@ import { errorMessage } from 'infrastructure/exceptions/errorMessage'
 import { ErrorStatusCode } from 'infrastructure/exceptions/errorStatusCode'
 import { getPublicFileUrl } from 'infrastructure/s3Adapter/publicFileUrl'
 import type { AiDialogueExamLevel } from '../aiDialogueLanguageLevel'
+import type { Region } from 'types/region'
 
 /** Medal of the original scenario, selected by the saved result, never by the LLM. */
 export function getExamMedalUrl(
 	json: string | null | undefined,
 	level: AiDialogueExamLevel,
-	region: 'intl' | 'ru',
+	region: Region,
 ): string | null {
 	if (level === 'A0' || !json) {
 		return null

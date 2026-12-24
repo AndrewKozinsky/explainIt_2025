@@ -1,4 +1,5 @@
 import { S3Client } from '@aws-sdk/client-s3'
+import { Region } from 'types/region'
 import { MainConfigService } from '../mainConfig/mainConfig.service'
 import { S3AdapterService } from '../s3Adapter/S3Adapter.service'
 
@@ -17,7 +18,7 @@ export class CloudflareS3Service extends S3AdapterService {
 				forcePathStyle: true, // Cloudflare R2 поддерживает path-style обращения
 			}),
 			s3Config.bucketName,
-			'intl',
+			Region.Intl,
 		)
 	}
 }
