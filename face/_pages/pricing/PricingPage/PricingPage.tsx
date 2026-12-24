@@ -1,7 +1,7 @@
 import { useTranslations } from 'next-intl'
-import Header from '@/shared/ui/Header/Header'
 import { BreadCrumbs } from '@/shared/ui/pageRelated/BreadCrumbs/BreadCrumbs'
 import { PageContentWrapper } from '@/shared/ui/pageRelated/PageContentWrapper/PageContentWrapper'
+import { PageHeader } from '@/shared/ui/pageRelated/PageHeader/PageHeader'
 import { PageWrapper } from '@/shared/ui/pageRelated/PageWrapper/PageWrapper'
 import { pageUrls } from '@/shared/utils/pageUrls'
 import PricingContent from '@/widgets/pricing/PricingContent/PricingContent'
@@ -17,7 +17,7 @@ function PricingPage() {
 		<PageWrapper withTop withBottom>
 			<PageContentWrapper>
 				<BreadCrumbs />
-				<Header>{tPageUrls(pageUrls.pricing.nameKey)}</Header>
+				<PageHeader header={tPageUrls(pageUrls.pricing.nameKey)} />
 				<PricingContent />
 			</PageContentWrapper>
 		</PageWrapper>

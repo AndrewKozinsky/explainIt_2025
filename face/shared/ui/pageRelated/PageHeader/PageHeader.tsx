@@ -3,7 +3,7 @@ import './PageHeader.scss'
 
 type PageHeaderProps = {
 	header?: React.ReactNode
-	subHeader?: null | string
+	subHeader?: null | number | string
 }
 
 export function PageHeader(props: PageHeaderProps) {
