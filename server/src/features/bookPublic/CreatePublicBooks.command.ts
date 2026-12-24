@@ -36,7 +36,7 @@ import { CreateBookPublicInput, CreatePublicBookCommand } from './CreatePublicBo
 // 	aStudyInScarletPartTwoChapters,
 // } from './english/aStudyInScarletPartTwo/aStudyInScarletPartTwoBook'
 // import { secretCluesBookData, secretCluesChapters } from './english/secretClues/secretCluesBook'
-// import { solomonMinesBookData, solomonMinesChapters } from './english/solomonMines/solomonMinesBook'
+import { solomonMinesBookData, solomonMinesChapters } from './english/solomonMines/solomonMinesBook'
 import { wizardOfOzBookData, wizardOfOzChapters } from './english/wizardOfOz/wizardOfOzBook'
 // import {
 // 	littleRedRidingHoodBookData,
@@ -86,10 +86,10 @@ export class CreatePublicBooksHandler implements ICommandHandler<CreatePublicBoo
 				book: wizardOfOzBookData(s3FolderName + 'english/'),
 				chapters: wizardOfOzChapters,
 			},
-			/*{
+			{
 				book: solomonMinesBookData(s3FolderName + 'english/'),
 				chapters: solomonMinesChapters,
-			},*/
+			},
 			/*{
 				book: oliverTwistBookData(s3FolderName + 'english/'),
 				chapters: oliverTwistChapters,
