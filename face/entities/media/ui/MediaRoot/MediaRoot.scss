@@ -1,20 +1,5 @@
 @use '@/styles/mixins' as mix;
 
-.media-root__header-row {
-	display: flex;
-	flex-direction: column;
-	gap: .4rem;
-
-	@include mix.page-width(700px) {
-		gap: .6rem;
-	}
-}
-
-.media-root__subheader {
-	line-height: 2.2rem;
-	font-weight: 300;
-}
-
 .media-root__body {
 	flex-grow: 1;
 	display: flex;

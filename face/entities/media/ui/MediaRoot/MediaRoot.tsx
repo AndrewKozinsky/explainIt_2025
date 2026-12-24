@@ -1,6 +1,6 @@
-import Header from '@/shared/ui/Header/Header'
 import { BreadCrumbs, BreadCrumbsItem } from '@/shared/ui/pageRelated/BreadCrumbs/BreadCrumbs'
 import { PageContentWrapper } from '@/shared/ui/pageRelated/PageContentWrapper/PageContentWrapper'
+import { PageHeader } from '@/shared/ui/pageRelated/PageHeader/PageHeader'
 import './MediaRoot.scss'
 
 type MediaRootProps = {
@@ -18,10 +18,7 @@ function MediaRoot(props: MediaRootProps) {
 	return (
 		<PageContentWrapper>
 			<BreadCrumbs items={breadCrumbsConfig} />
-			<div className='media-root__header-row'>
-				{subHeader && <p className='media-root__subheader'>{subHeader}</p>}
-				{header && <Header>{header}</Header>}
-			</div>
+			<PageHeader header={header} subHeader={subHeader} />
 			<div className='media-root__body'>
 				<div className='media-root__content'>
 					<div className='reading-root__left-part'>{leftBlock}</div>
