@@ -210,7 +210,7 @@ books: {
 `as const` сохраняет буквальный тип ключа, чтобы объект из `pageUrls` можно было передать туда, где ждут `PageNameKey`.
 
 Текст выводится через `useTranslations('pageUrls')`: `t(pageUrls.books.nameKey)`. `MainMenuLink`
-принимает `nameKey` и переводит сам. `BreadCrumbs` и `MediaRoot` (`breadCrumbsConfig`) принимают
+принимает `nameKey` и переводит сам. `BreadCrumbs` принимает через `items`
 элементы `{ name, path }` с готовым текстом: название страницы переводит вызывающий код —
 `{ name: t(pageUrls.books.nameKey), path: pageUrls.books.path }`, а название книги передаётся как есть.
 

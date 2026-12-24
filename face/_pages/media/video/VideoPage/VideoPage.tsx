@@ -8,8 +8,11 @@ import MediaDictionaryContent from '@/entities/detailsBlock/ui/mediaSpecific/Med
 import MediaPhrasesContent from '@/entities/detailsBlock/ui/mediaSpecific/MediaPhrasesContent/MediaPhrasesContent'
 import { useMediaTranslations } from '@/entities/media/model/useMediaTranslations'
 import { MediaStoreProvider } from '@/entities/media/store/MediaStoreContext'
-import MediaRoot from '@/entities/media/ui/MediaRoot/MediaRoot'
 import VideoControls from '@/entities/videoControls/VideoControls/VideoControls'
+import { BreadCrumbs } from '@/shared/ui/pageRelated/BreadCrumbs/BreadCrumbs'
+import { PageColumns } from '@/shared/ui/pageRelated/PageColumns/PageColumns'
+import { PageContentWrapper } from '@/shared/ui/pageRelated/PageContentWrapper/PageContentWrapper'
+import { PageHeader } from '@/shared/ui/pageRelated/PageHeader/PageHeader'
 import SeparatedStack from '@/shared/ui/SeparatedStack/SeparatedStack'
 import StatusMessage from '@/shared/ui/StatusMessage/StatusMessage'
 import ViewportSyncedHeight from '@/shared/ui/ViewportSyncedHeight/ViewportSyncedHeight'
@@ -61,54 +64,56 @@ function VideoPage(props: VideoRootProps) {
 
 	return (
 		<MediaStoreProvider store={useMediaStore}>
-			<MediaRoot
-				breadCrumbsConfig={[{ name: t(pageUrls.videos.nameKey), path: pageUrls.videos.path }]}
-				header={header}
-				leftBlock={
-					<VideoClientWrapper
-						contentType={video.contentType}
-						plainSentences={video.plainSentences}
-						subtitles={video.subtitles}
-						fileUrl={video.fileUrl ?? ''}
-						youTubeVideoId={video.youtubeVideoId ?? ''}
-						videoId={video.id}
-						ratio={video.ratio}
-						subtitlesStatus={polledSubtitlesStatus ?? video.subtitlesStatus}
-						subtitlesErrorCode={video.subtitlesErrorCode}
-						durationSeconds={video.durationSeconds}
-					/>
-				}
-				rightBlock={
-					<ViewportSyncedHeight gapTop={10} gapBottom={10}>
-						<SeparatedStack>
-							<DetailsBlock
-								tabs={[
-									{
-										id: 'dictionary',
-										label: tMedia('dictionary'),
-										ariaLabel: tMedia('dictionary'),
-										content: <MediaDictionaryContent />,
-									},
-									{
-										id: 'words',
-										label: tMedia('phrases'),
-										ariaLabel: tMedia('phrases'),
-										content: <MediaPhrasesContent />,
-									},
-									{
-										id: 'ai_dialog',
-										label: tMedia('dialogue'),
-										ariaLabel: tMedia('dialogue'),
-										content: <MediaDialogContent />,
-									},
-								]}
-							/>
-							<VideoControls {...videoControls} />
-						</SeparatedStack>
-					</ViewportSyncedHeight>
-				}
-				footer={video.youtubeVideoId && <RecommendedVideos videoId={videoId} />}
-			/>
+			<PageContentWrapper>
+				<BreadCrumbs items={[{ name: t(pageUrls.videos.nameKey), path: pageUrls.videos.path }]} />
+				<PageHeader header={header} />
+				<PageColumns
+					leftBlock={
+						<VideoClientWrapper
+							contentType={video.contentType}
+							plainSentences={video.plainSentences}
+							subtitles={video.subtitles}
+							fileUrl={video.fileUrl ?? ''}
+							youTubeVideoId={video.youtubeVideoId ?? ''}
+							videoId={video.id}
+							ratio={video.ratio}
+							subtitlesStatus={polledSubtitlesStatus ?? video.subtitlesStatus}
+							subtitlesErrorCode={video.subtitlesErrorCode}
+							durationSeconds={video.durationSeconds}
+						/>
+					}
+					rightBlock={
+						<ViewportSyncedHeight gapTop={10} gapBottom={10}>
+							<SeparatedStack>
+								<DetailsBlock
+									tabs={[
+										{
+											id: 'dictionary',
+											label: tMedia('dictionary'),
+											ariaLabel: tMedia('dictionary'),
+											content: <MediaDictionaryContent />,
+										},
+										{
+											id: 'words',
+											label: tMedia('phrases'),
+											ariaLabel: tMedia('phrases'),
+											content: <MediaPhrasesContent />,
+										},
+										{
+											id: 'ai_dialog',
+											label: tMedia('dialogue'),
+											ariaLabel: tMedia('dialogue'),
+											content: <MediaDialogContent />,
+										},
+									]}
+								/>
+								<VideoControls {...videoControls} />
+							</SeparatedStack>
+						</ViewportSyncedHeight>
+					}
+					footer={video.youtubeVideoId && <RecommendedVideos videoId={videoId} />}
+				/>
+			</PageContentWrapper>
 		</MediaStoreProvider>
 	)
 }

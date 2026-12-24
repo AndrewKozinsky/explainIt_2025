@@ -8,8 +8,11 @@ import MediaPhrasesContent from '@/entities/detailsBlock/ui/mediaSpecific/MediaP
 import { useMediaTranslations } from '@/entities/media/model/useMediaTranslations'
 import { MediaStoreProvider } from '@/entities/media/store/MediaStoreContext'
 import MediaNavigation from '@/entities/media/ui/MediaNavigation/MediaNavigation'
-import MediaRoot from '@/entities/media/ui/MediaRoot/MediaRoot'
 import Sentences from '@/entities/sentencesAndSubtitles/ui/Sentences/Sentences'
+import { BreadCrumbs } from '@/shared/ui/pageRelated/BreadCrumbs/BreadCrumbs'
+import { PageColumns } from '@/shared/ui/pageRelated/PageColumns/PageColumns'
+import { PageContentWrapper } from '@/shared/ui/pageRelated/PageContentWrapper/PageContentWrapper'
+import { PageHeader } from '@/shared/ui/pageRelated/PageHeader/PageHeader'
 import StatusMessage from '@/shared/ui/StatusMessage/StatusMessage'
 import ViewportSyncedHeight from '@/shared/ui/ViewportSyncedHeight/ViewportSyncedHeight'
 import { pageUrls } from '@/shared/utils/pageUrls'
@@ -76,41 +79,42 @@ function ChapterPage(props: ChapterRootProps) {
 
 	return (
 		<MediaStoreProvider store={useMediaStore}>
-			<MediaRoot
-				breadCrumbsConfig={breadCrumbsConfig}
-				header={header}
-				subHeader={subHeader}
-				leftBlock={
-					<Sentences
-						languageCode={book.languageCode}
-						sentences={chapter.sentences ?? []}
-						selectedSentenceId={selectedSentenceId}
-						selectedWordId={selectedWordId}
-						selectWord={selectWord}
-					/>
-				}
-				rightBlock={
-					<ViewportSyncedHeight gapTop={10} gapBottom={10}>
-						<DetailsBlock
-							tabs={[
-								{
-									id: 'dictionary',
-									label: tMedia('dictionary'),
-									ariaLabel: tMedia('dictionary'),
-									content: <MediaDictionaryContent />,
-								},
-								{
-									id: 'words',
-									label: tMedia('phrases'),
-									ariaLabel: tMedia('phrases'),
-									content: <MediaPhrasesContent />,
-								},
-							]}
+			<PageContentWrapper>
+				<BreadCrumbs items={breadCrumbsConfig} />
+				<PageHeader header={header} subHeader={subHeader} />
+				<PageColumns
+					leftBlock={
+						<Sentences
+							languageCode={book.languageCode}
+							sentences={chapter.sentences ?? []}
+							selectedSentenceId={selectedSentenceId}
+							selectedWordId={selectedWordId}
+							selectWord={selectWord}
 						/>
-					</ViewportSyncedHeight>
-				}
-				footer={<MediaNavigation {...getMediaNavigationData(book, chapter)} />}
-			/>
+					}
+					rightBlock={
+						<ViewportSyncedHeight gapTop={10} gapBottom={10}>
+							<DetailsBlock
+								tabs={[
+									{
+										id: 'dictionary',
+										label: tMedia('dictionary'),
+										ariaLabel: tMedia('dictionary'),
+										content: <MediaDictionaryContent />,
+									},
+									{
+										id: 'words',
+										label: tMedia('phrases'),
+										ariaLabel: tMedia('phrases'),
+										content: <MediaPhrasesContent />,
+									},
+								]}
+							/>
+						</ViewportSyncedHeight>
+					}
+					footer={<MediaNavigation {...getMediaNavigationData(book, chapter)} />}
+				/>
+			</PageContentWrapper>
 		</MediaStoreProvider>
 	)
 }

@@ -5,8 +5,11 @@ import { useLocale, useTranslations } from 'next-intl'
 import { useReplySettingsStore } from '@/entities/aiDialogue/replySettings/replySettingsStore'
 import type { AiDialogueModel } from '@/entities/aiDialogue/repository/AiDialogueRepository'
 import DetailsBlock from '@/entities/detailsBlock/ui/base/DetailsBlock/DetailsBlock'
-import MediaRoot from '@/entities/media/ui/MediaRoot/MediaRoot'
 import { useIsBalanceExhausted } from '@/entities/user/fn/useIsBalanceExhausted'
+import { BreadCrumbs } from '@/shared/ui/pageRelated/BreadCrumbs/BreadCrumbs'
+import { PageColumns } from '@/shared/ui/pageRelated/PageColumns/PageColumns'
+import { PageContentWrapper } from '@/shared/ui/pageRelated/PageContentWrapper/PageContentWrapper'
+import { PageHeader } from '@/shared/ui/pageRelated/PageHeader/PageHeader'
 import StatusMessage from '@/shared/ui/StatusMessage/StatusMessage'
 import ViewportSyncedHeight from '@/shared/ui/ViewportSyncedHeight/ViewportSyncedHeight'
 import { pageUrls } from '@/shared/utils/pageUrls'
@@ -74,66 +77,71 @@ export default function LoadedAiDialoguePage({ dialogueId, dialogue }: Props) {
 	return (
 		<DialogueModeContext.Provider value={dialogue.mode}>
 			<DialogueAudioProvider player={audio.player} state={audio.state}>
-				<MediaRoot
-					breadCrumbsConfig={[{ name: t(pageUrls.aiDialogues.nameKey), path: pageUrls.aiDialogues.path }]}
-					header={header}
-					leftBlock={
-						<AiDialogueLeftWrapper lastMessageId={messages.at(-1)?.id}>
-							<>
-								{turnError && (
-									<StatusMessage type='error' text={resolveAiDialogueTurnError(turnError, locale)} />
-								)}
-								<AiDialogueMessageList
-									key={dialogueId}
-									messages={messages}
-									languageCode={dialogue.sourceLanguageCode}
-									nativeLanguageCode={dialogue.targetLanguageCode}
-									scenarioTitle={dialogue.scenario.title}
-									onWordSelect={selectWord}
-									onMessageSelect={selectMessage}
-									selectedMessageId={selectedMessageId}
-									reviewOpen={detailsView === 'message'}
-									visuals={visuals}
-									refreshVisuals={refreshVisuals}
-									recoverImage={recoverImage}
-								/>
-								{examProgress && !examFinished && (
-									<AiDialogueExamSubmission
-										remaining={examProgress.remaining}
-										generating={isGenerating}
+				<PageContentWrapper>
+					<BreadCrumbs items={[{ name: t(pageUrls.aiDialogues.nameKey), path: pageUrls.aiDialogues.path }]} />
+					<PageHeader header={header} />
+					<PageColumns
+						leftBlock={
+							<AiDialogueLeftWrapper lastMessageId={messages.at(-1)?.id}>
+								<>
+									{turnError && (
+										<StatusMessage
+											type='error'
+											text={resolveAiDialogueTurnError(turnError, locale)}
+										/>
+									)}
+									<AiDialogueMessageList
+										key={dialogueId}
+										messages={messages}
+										languageCode={dialogue.sourceLanguageCode}
+										nativeLanguageCode={dialogue.targetLanguageCode}
+										scenarioTitle={dialogue.scenario.title}
+										onWordSelect={selectWord}
+										onMessageSelect={selectMessage}
+										selectedMessageId={selectedMessageId}
+										reviewOpen={detailsView === 'message'}
+										visuals={visuals}
+										refreshVisuals={refreshVisuals}
+										recoverImage={recoverImage}
+									/>
+									{examProgress && !examFinished && (
+										<AiDialogueExamSubmission
+											remaining={examProgress.remaining}
+											generating={isGenerating}
+											balanceExhausted={isBalanceExhausted}
+											pending={isCheckingExam}
+											error={examError}
+											onSubmit={submitExam}
+										/>
+									)}
+								</>
+								{!examFinished && (
+									<AiDialogueInput
+										dialogueId={Number(dialogueId)}
+										sourceLanguageCode={dialogue.sourceLanguageCode}
+										send={send}
+										disabled={isCheckingExam}
 										balanceExhausted={isBalanceExhausted}
-										pending={isCheckingExam}
-										error={examError}
-										onSubmit={submitExam}
 									/>
 								)}
-							</>
-							{!examFinished && (
-								<AiDialogueInput
-									dialogueId={Number(dialogueId)}
-									sourceLanguageCode={dialogue.sourceLanguageCode}
-									send={send}
-									disabled={isCheckingExam}
-									balanceExhausted={isBalanceExhausted}
-								/>
-							)}
-						</AiDialogueLeftWrapper>
-					}
-					rightBlock={
-						<ViewportSyncedHeight gapTop={10} gapBottom={10}>
-							{dialogue.mode === 'exam' ? (
-								<DetailsBlock tabs={examTabs} />
-							) : (
-								<DetailsBlock
-									key={selectedMessageId}
-									activeView={detailsView}
-									onViewChange={changeDetailsView}
-									tabs={practiceTabs}
-								/>
-							)}
-						</ViewportSyncedHeight>
-					}
-				/>
+							</AiDialogueLeftWrapper>
+						}
+						rightBlock={
+							<ViewportSyncedHeight gapTop={10} gapBottom={10}>
+								{dialogue.mode === 'exam' ? (
+									<DetailsBlock tabs={examTabs} />
+								) : (
+									<DetailsBlock
+										key={selectedMessageId}
+										activeView={detailsView}
+										onViewChange={changeDetailsView}
+										tabs={practiceTabs}
+									/>
+								)}
+							</ViewportSyncedHeight>
+						}
+					/>
+				</PageContentWrapper>
 			</DialogueAudioProvider>
 		</DialogueModeContext.Provider>
 	)
