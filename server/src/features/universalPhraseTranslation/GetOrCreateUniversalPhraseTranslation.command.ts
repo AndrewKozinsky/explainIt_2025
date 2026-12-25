@@ -17,9 +17,7 @@ import { LanguageCode } from 'prisma/generated/enums'
 import { buildDictionaryRouterPrompt } from './buildDictionaryRouterPrompt'
 import { buildUniversalPhraseTranslationPrompt } from './buildUniversalPhraseTranslationPrompt'
 import {
-	DICTIONARY_ROUTER_MODEL,
 	DICTIONARY_ROUTER_TIMEOUT_MS,
-	DICTIONARY_WRITER_MODEL,
 	DICTIONARY_WRITER_TIMEOUT_MS,
 	WORD_KINDS_WITHOUT_DEEP_SECTIONS,
 } from './dictionaryArticleConfig'
@@ -168,7 +166,7 @@ export class GetOrCreateUniversalPhraseTranslationHandler implements ICommandHan
 				: []
 
 		const llmResponse = await this.llmAdapter.generate({
-			model: DICTIONARY_WRITER_MODEL,
+			profile: 'dictionaryWriter',
 			messages: [
 				{
 					role: 'system',
@@ -187,7 +185,6 @@ export class GetOrCreateUniversalPhraseTranslationHandler implements ICommandHan
 				{ role: 'user', content: subject.phrase },
 			],
 			responseFormat: 'json_object',
-			reasoningEffort: 'low',
 			timeoutMs: DICTIONARY_WRITER_TIMEOUT_MS,
 		})
 
@@ -230,7 +227,7 @@ export class GetOrCreateUniversalPhraseTranslationHandler implements ICommandHan
 	private async routePhrase(subject: ArticleSubject): Promise<DictionaryRoute> {
 		try {
 			const routerResponse = await this.llmAdapter.generate({
-				model: DICTIONARY_ROUTER_MODEL,
+				profile: 'dictionaryRouter',
 				messages: [
 					{ role: 'system', content: buildDictionaryRouterPrompt(subject.sourceLanguageCode) },
 					{ role: 'user', content: subject.phrase },

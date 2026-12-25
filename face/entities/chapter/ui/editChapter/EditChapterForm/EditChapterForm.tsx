@@ -14,7 +14,6 @@ import { FormStatus } from '@/shared/utils/forms'
 import DeleteChapterButton from '../DeleteChapterButton/DeleteChapterButton'
 import ReadChapterButton from '../ReadChapterButton/ReadChapterButton'
 import { ChangeChapterFormData, changeChapterFormSchema } from './fn/form'
-import { useSetFieldValues } from './fn/setFieldValues'
 import { useGetOnUpdateChapterFormSubmit } from './fn/submit'
 import YouWillLosePhrasesWarning from './YouWillLosePhrasesWarning'
 
@@ -27,12 +26,24 @@ type EditChapterFormProps = {
 
 export default function EditChapterForm(props: EditChapterFormProps) {
 	const tMedia = useTranslations('mediaUi')
+	const tStatus = useTranslations('statusMessages')
 	const { chapterLite, bookId, onChapterUpdated, onChapterDeleted } = props
 
 	const [formStatus, setFormStatus] = useState<FormStatus>('idle')
 	const [formError, setFormError] = useState<null | string>(null)
-	const [originalContent, setOriginalContent] = useState<string | null>(null)
+	const [loadError, setLoadError] = useState<string | null>(null)
 	const [isLoadingChapter, setIsLoadingChapter] = useState(true)
+
+	const {
+		register,
+		handleSubmit,
+		reset,
+		formState: { errors, isDirty, defaultValues },
+		setError,
+		watch,
+	} = useForm<ChangeChapterFormData>({
+		resolver: yupResolver(changeChapterFormSchema as yup.AnyObjectSchema),
+	})
 
 	useEffect(
 		function () {
@@ -40,12 +51,19 @@ export default function EditChapterForm(props: EditChapterFormProps) {
 
 			async function fetchChapter() {
 				setIsLoadingChapter(true)
+				setLoadError(null)
 				const result = await chaptersService.getChapter(chapterLite.id)
 
 				if (cancelled) return
 
 				if (result.data) {
-					setOriginalContent(result.data.originalContent)
+					reset({
+						name: result.data.name ?? '',
+						header: result.data.header ?? '',
+						content: result.data.originalContent ?? '',
+					})
+				} else {
+					setLoadError(result.error || result.errors?.[0]?.messages[0] || '')
 				}
 
 				setIsLoadingChapter(false)
@@ -57,51 +75,31 @@ export default function EditChapterForm(props: EditChapterFormProps) {
 				cancelled = true
 			}
 		},
-		[chapterLite.id],
+		[chapterLite.id, reset],
 	)
-
-	const {
-		register,
-		handleSubmit,
-		reset,
-		formState: { errors, isDirty },
-		setError,
-		watch,
-	} = useForm<ChangeChapterFormData>({
-		resolver: yupResolver(changeChapterFormSchema as yup.AnyObjectSchema),
-	})
-
-	useSetFieldValues(chapterLite, originalContent, reset)
 
 	const onSubmit = useGetOnUpdateChapterFormSubmit(
 		chapterLite.id,
 		reset,
-		function () {
-			// Обновляем originalContent после сохранения (если изменили контент)
-			setOriginalContent(null)
-
-			// Заново фетчим данные главы, чтобы обновить originalContent
-			chaptersService.getChapter(chapterLite.id).then(function (result) {
-				if (result.data) {
-					setOriginalContent(result.data.originalContent)
-				}
-			})
-
-			onChapterUpdated()
-		},
+		onChapterUpdated,
 		setError,
 		setFormStatus,
 		setFormError,
 	)
 
+	const originalContent = defaultValues?.content
 	const contentText = watch('content')
 	const isFormDisabled = ['success', 'submitting'].includes(formStatus)
 
-	if (isLoadingChapter) {
+	if (isLoadingChapter || loadError !== null) {
 		return (
 			<MediaFormSurface leftBottomButtons={[]} rightBottomButtons={[]}>
 				<FormFieldsWrapper gap='big'>
-					<div>{tMedia('loadingChapter')}</div>
+					{isLoadingChapter ? (
+						<div>{tMedia('loadingChapter')}</div>
+					) : (
+						<FormError text={loadError || tStatus('chapterNotFound')} />
+					)}
 				</FormFieldsWrapper>
 			</MediaFormSurface>
 		)

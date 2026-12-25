@@ -2,9 +2,10 @@ import { Injectable } from '@nestjs/common'
 import { attachVideoTextRelations } from 'repo/video/attachVideoTextRelations'
 import { Paginated, PaginationParams } from 'types/pagination'
 import { buildPage, toPrismaPagination } from 'utils/pagination'
+import { shuffle } from 'utils/shuffle'
 import { PrismaService } from 'db/prisma.service'
-import { CloudflareS3Service } from 'infrastructure/cloudflareS3/cloudflareS3.service'
 import CatchDbError from 'infrastructure/exceptions/CatchDBErrors'
+import { S3AdapterService } from 'infrastructure/s3Adapter/S3Adapter.service'
 import { UniversalPhraseOutModel } from 'models/universalPhrase/universalPhrase.out.model'
 import { CreateVideoOutModel } from 'models/video/createVideo.out.model'
 import { VideoOutModel } from 'models/video/video.out.model'
@@ -19,7 +20,6 @@ import {
 	SubtitleSentenceInit,
 	Video,
 } from 'prisma/generated/client'
-import { shuffle } from 'utils/shuffle'
 import { UniversalPhraseQueryRepository } from '../universalPhrase/universalPhrase.queryRepository'
 
 type DbSentenceWithInit = Sentence & {
@@ -39,7 +39,7 @@ type DbVideoWithRelations = Video & {
 export class VideoQueryRepository {
 	constructor(
 		private prisma: PrismaService,
-		private cloudflareS3Service: CloudflareS3Service,
+		private s3Adapter: S3AdapterService,
 		private universalPhraseQueryRepo: UniversalPhraseQueryRepository,
 	) {}
 
@@ -258,24 +258,6 @@ export class VideoQueryRepository {
 		return await Promise.all(selectedVideos.map((video) => this.mapDbVideoToLiteOutVideo(video)))
 	}
 
-	private buildSavedVideosOrderBy(filters?: {
-		sortBy?: 'created_at' | 'learnability_score'
-		sortDirection?: 'asc' | 'desc'
-	}): Prisma.VideoOrderByWithRelationInput[] {
-		const direction = filters?.sortDirection ?? 'desc'
-
-		if (filters?.sortBy === 'learnability_score') {
-			return [{ learnability_score: { sort: direction, nulls: 'last' } }, { id: direction }]
-		}
-
-		if (filters?.sortBy === 'created_at') {
-			return [{ created_at: direction }, { id: direction }]
-		}
-
-		// Stable default order is required for skip/take pagination to be deterministic.
-		return [{ created_at: 'desc' }, { id: 'desc' }]
-	}
-
 	@CatchDbError()
 	async getCreateVideoById(id: number) {
 		const video = await this.prisma.video.findUnique({
@@ -384,8 +366,26 @@ export class VideoQueryRepository {
 		return result
 	}
 
+	private buildSavedVideosOrderBy(filters?: {
+		sortBy?: 'created_at' | 'learnability_score'
+		sortDirection?: 'asc' | 'desc'
+	}): Prisma.VideoOrderByWithRelationInput[] {
+		const direction = filters?.sortDirection ?? 'desc'
+
+		if (filters?.sortBy === 'learnability_score') {
+			return [{ learnability_score: { sort: direction, nulls: 'last' } }, { id: direction }]
+		}
+
+		if (filters?.sortBy === 'created_at') {
+			return [{ created_at: direction }, { id: direction }]
+		}
+
+		// Stable default order is required for skip/take pagination to be deterministic.
+		return [{ created_at: 'desc' }, { id: 'desc' }]
+	}
+
 	private async resolveFileUrl(fileS3Key: string | null): Promise<string | null> {
-		return fileS3Key ? await this.cloudflareS3Service.getFileUrl(fileS3Key) : null
+		return fileS3Key ? await this.s3Adapter.getFileUrl(fileS3Key) : null
 	}
 
 	/**
@@ -394,7 +394,7 @@ export class VideoQueryRepository {
 	 */
 	private async resolveCoverUrl(coverFileS3Key: string | null, coverUrl: string | null): Promise<string | null> {
 		if (coverFileS3Key) {
-			return await this.cloudflareS3Service.getFileUrl(coverFileS3Key)
+			return await this.s3Adapter.getFileUrl(coverFileS3Key)
 		}
 
 		return coverUrl ?? null

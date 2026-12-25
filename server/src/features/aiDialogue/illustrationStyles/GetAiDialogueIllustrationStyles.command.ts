@@ -1,6 +1,6 @@
 import { CommandHandler, ICommand, ICommandHandler } from '@nestjs/cqrs'
-import { getPublicFileUrl } from 'infrastructure/cloudflareS3/publicFileUrl'
 import { MainConfigService } from 'infrastructure/mainConfig/mainConfig.service'
+import { getPublicFileUrl } from 'infrastructure/s3Adapter/publicFileUrl'
 import { AiDialogueIllustrationStylesOutModel } from 'models/aiDialogue/aiDialogueIllustrationStyles.out.model'
 import {
 	getAiDialogueIllustrationStyleCatalog,
@@ -15,12 +15,13 @@ export class GetAiDialogueIllustrationStylesHandler implements ICommandHandler<G
 
 	async execute(): Promise<AiDialogueIllustrationStylesOutModel> {
 		const catalog = getAiDialogueIllustrationStyleCatalog()
-		const mode = this.config.get().mode
+
+		const { mode, region } = this.config.get()
 
 		const styles = catalog.styles.map((style, index) => ({
 			id: style.id,
 			titleKey: style.titleKey,
-			previewUrl: getPublicFileUrl(getAiDialogueIllustrationStyleKey(mode, index, 'preview')),
+			previewUrl: getPublicFileUrl(getAiDialogueIllustrationStyleKey(mode, index, 'preview'), region),
 		}))
 
 		return { defaultStyleId: catalog.defaultStyleId, styles }

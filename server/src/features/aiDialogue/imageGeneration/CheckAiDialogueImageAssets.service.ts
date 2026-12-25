@@ -1,5 +1,5 @@
 import { Injectable } from '@nestjs/common'
-import { CloudflareS3Service } from 'infrastructure/cloudflareS3/cloudflareS3.service'
+import { S3AdapterService } from 'infrastructure/s3Adapter/S3Adapter.service'
 import { inspectDialogueImage, inspectDialoguePreviewImage } from './dialogueImageFiles'
 
 export type DialogueSharedImageKeys = Record<string, string | null>
@@ -15,7 +15,7 @@ export type DialogueSharedImageCheck = {
 
 @Injectable()
 export class CheckAiDialogueImageAssets {
-	constructor(private readonly storage: CloudflareS3Service) {}
+	constructor(private readonly storage: S3AdapterService) {}
 
 	/**
 	 * Читает и декодирует эталоны и превью стилей без записи в R2, БД и вызова генератора.

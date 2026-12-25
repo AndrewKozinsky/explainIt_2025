@@ -7,6 +7,7 @@ export namespace BdConfig {
 	export type Table = {
 		dtoProps: Record<string, Field>
 		dbFields: Record<string, Field>
+		primaryKey?: string[]
 		indexes?: ModelIndex[]
 	}
 

@@ -296,7 +296,7 @@ test('reopens a closed event stream after 502 and renders the saved NPC reply', 
 
 test('opens reviews from history, marks selection and switches to the dictionary on a word click', async ({ page }) => {
 	const { browserErrors } = await setup(page, false, historyWithReviews)
-	const panel = page.locator('.reading-root__right-part')
+	const panel = page.locator('.page-columns__right')
 	const review = panel.getByRole('region', { name: 'Сообщение' })
 	const reviewed = page.getByRole('button', { name: '2 замечания' })
 	await panel.getByRole('button', { name: 'Сообщение', exact: true }).click()
@@ -371,7 +371,7 @@ test('keeps the review button visible when the viewport narrows', async ({ page 
 	await expect(review).toBeVisible()
 	await expect(review.getByText('Hey girls! There is a очередь.')).toBeVisible()
 	await page.setViewportSize({ width: 390, height: 844 })
-	await expect(page.locator('.reading-root__right-part')).toBeHidden()
+	await expect(page.locator('.page-columns__right')).toBeHidden()
 	await expect(review).toBeHidden()
 	await expect(reviewed).toBeVisible()
 })
@@ -413,7 +413,7 @@ test('sends both parts directly, locks the form and opens the review from the me
 	const reviewed = page.getByRole('button', { name: '1 замечание', exact: true })
 	await expect(reviewed).toHaveAttribute('aria-pressed', 'false')
 	await reviewed.click()
-	const review = page.locator('.reading-root__right-part').getByRole('region', { name: 'Сообщение' })
+	const review = page.locator('.page-columns__right').getByRole('region', { name: 'Сообщение' })
 	await expect(review).toContainText('Hey girls!')
 	await expect(review).toContainText('После обращения Hey нужна запятая.')
 	await expect(review).toContainText('Hey, girls!')

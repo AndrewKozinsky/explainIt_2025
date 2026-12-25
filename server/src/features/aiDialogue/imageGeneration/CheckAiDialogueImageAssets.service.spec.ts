@@ -2,7 +2,7 @@ jest.mock('@nestjs/common', () => ({ Injectable: () => (target: unknown) => targ
 jest.mock('@nestjs/config', () => ({ ConfigService: class {} }))
 
 import sharp from 'sharp'
-import { CloudflareS3Service } from 'infrastructure/cloudflareS3/cloudflareS3.service'
+import { S3AdapterService } from 'infrastructure/s3Adapter/S3Adapter.service'
 import { CheckAiDialogueImageAssets } from './CheckAiDialogueImageAssets.service'
 
 describe('read-only dialogue image assets check', () => {
@@ -22,7 +22,7 @@ describe('read-only dialogue image assets check', () => {
 			deleteFile: jest.fn(),
 		}
 
-		return { storage, check: new CheckAiDialogueImageAssets(storage as unknown as CloudflareS3Service) }
+		return { storage, check: new CheckAiDialogueImageAssets(storage as unknown as S3AdapterService) }
 	}
 
 	it('reports decoded metadata for all resources without writing or deleting', async () => {

@@ -147,3 +147,33 @@ export type AiDialogueVoice = Prisma.AiDialogueVoiceModel
  * 
  */
 export type AiDialogueAudio = Prisma.AiDialogueAudioModel
+/**
+ * Model Lesson
+ * 
+ */
+export type Lesson = Prisma.LessonModel
+/**
+ * Model UserLesson
+ * 
+ */
+export type UserLesson = Prisma.UserLessonModel
+/**
+ * Model LessonExercise
+ * 
+ */
+export type LessonExercise = Prisma.LessonExerciseModel
+/**
+ * Model ExerciseSentence
+ * 
+ */
+export type ExerciseSentence = Prisma.ExerciseSentenceModel
+/**
+ * Model ExerciseSentenceTranslation
+ * 
+ */
+export type ExerciseSentenceTranslation = Prisma.ExerciseSentenceTranslationModel
+/**
+ * Model ExerciseSentenceProgress
+ * 
+ */
+export type ExerciseSentenceProgress = Prisma.ExerciseSentenceProgressModel

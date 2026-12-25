@@ -1,4 +1,5 @@
 import { useTranslations } from 'next-intl'
+import type { LanguageCode } from '@/shared/utils/languages'
 import ReviewPart from './ReviewPart'
 import type { UserActionsEvent } from '../../types/aiDialogueMessage'
 import type { AiDialogueWordSelectHandler } from '../../types/aiDialogueUi'
@@ -7,10 +8,12 @@ import './AiDialogueMessageReview.scss'
 export default function AiDialogueMessageReview({
 	message,
 	language,
+	nativeLanguageCode,
 	onWordSelect,
 }: {
 	message: UserActionsEvent | null
-	language: string
+	language: LanguageCode
+	nativeLanguageCode: LanguageCode
 	onWordSelect: AiDialogueWordSelectHandler
 }) {
 	const t = useTranslations('aiDialoguePage')
@@ -36,6 +39,7 @@ export default function AiDialogueMessageReview({
 									translation={translation}
 									review={review}
 									language={language}
+									nativeLanguageCode={nativeLanguageCode}
 									onWordSelect={onWordSelect}
 								/>
 							))}

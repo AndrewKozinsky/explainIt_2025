@@ -29,6 +29,7 @@ export async function inspectDialogueImage(bytes: Buffer, declaredMime?: string 
 	if ((metadata.pages ?? 1) !== 1 || (metadata.orientation ?? 1) !== 1)
 		throw new Error('Animated or rotated dialogue image is unsupported')
 	await image.raw().toBuffer()
+
 	return { width: metadata.width, height: metadata.height, mime: format.mime, extension: format.extension }
 }
 

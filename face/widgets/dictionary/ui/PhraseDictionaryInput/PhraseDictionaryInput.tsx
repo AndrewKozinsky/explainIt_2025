@@ -13,16 +13,10 @@ function PhraseDictionaryInput() {
 
 	return (
 		<UnderlinedInput
-			inputProps={{
-				placeholder: t('inputPlaceholder'),
-				value: inputText ?? '',
-				onChange: (e) => usePhraseDictionaryStore.getState().setInputText(e.target.value),
-				onKeyDown: (e) => {
-					if (e.key === 'Enter') {
-						handleSubmit()
-					}
-				},
-			}}
+			placeholder={t('inputPlaceholder')}
+			value={inputText ?? ''}
+			onChange={(value) => usePhraseDictionaryStore.getState().setInputText(value)}
+			onEnter={handleSubmit}
 		/>
 	)
 }

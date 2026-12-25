@@ -1,0 +1,99 @@
+@use '@/styles/variables' as vars;
+@use '@/styles/inherit' as inh;
+
+.lesson-list {
+	display: grid;
+	gap: 2.5rem;
+}
+
+.lesson-list__card {
+	container-type: inline-size;
+	display: flex;
+	align-items: flex-start;
+	justify-content: space-between;
+	gap: 1.2rem;
+}
+
+.lesson-list__info {
+	min-width: 0;
+	font-size: 1.8rem;
+	line-height: 2.3rem;
+}
+
+.lesson-list__title {
+	@include inh.link;
+}
+
+.lesson-list__meta {
+	display: flex;
+	align-items: center;
+	gap: 0.5rem 1rem;
+	flex-wrap: wrap;
+	font-size: 1.5rem;
+	line-height: 1.8rem;
+	margin-top: 0.6rem;
+}
+
+.lesson-list__separator {
+	display: flex;
+}
+
+@container (max-width: 53rem) {
+	.lesson-list__separator {
+		display: none;
+	}
+
+	.lesson-list__progress,
+	.lesson-list__mastered {
+		flex-basis: 100%;
+	}
+}
+
+.lesson-list__language {
+	font-size: 1.2rem;
+	padding: 0.1rem 0.6rem;
+	border: 1px solid vars.$grayColor-2;
+	border-radius: 0.5rem;
+}
+
+.lesson-list__progress {
+	display: flex;
+	align-items: center;
+	gap: 1rem;
+
+	progress {
+		appearance: none;
+		width: 7rem;
+		height: 0.6rem;
+		border-radius: 1rem;
+		background: vars.$grayColor-1;
+		overflow: hidden;
+	}
+
+	progress::-webkit-progress-bar {
+		background: vars.$grayColor-1;
+	}
+
+	progress::-webkit-progress-value {
+		background: vars.$successColor-3;
+	}
+
+	progress::-moz-progress-bar {
+		background: vars.$successColor-3;
+	}
+}
+
+.lesson-list__mastered {
+	color: vars.$successColor-3;
+	font-weight: 400;
+}
+
+.lesson-list__confirmation {
+	overflow-wrap: anywhere;
+}
+
+.lesson-list__actions {
+	display: flex;
+	gap: 1rem;
+	flex-wrap: wrap;
+}

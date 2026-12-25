@@ -62,7 +62,6 @@ $image-visible-height: 17rem;
 	display: flex;
 	flex-direction: column;
 	gap: 0.4rem;
-	margin: 0;
 	font-family: 'Roboto Serif', serif;
 	font-style: italic;
 	font-weight: 400;
@@ -87,7 +86,6 @@ $image-visible-height: 17rem;
 
 .scenario-card__figure {
 	display: none;
-	margin: 0;
 
 	@include mix.container-width($figure-visible-width) {
 		display: block;

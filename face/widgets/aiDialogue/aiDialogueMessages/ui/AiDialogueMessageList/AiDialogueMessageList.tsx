@@ -14,6 +14,7 @@ import './AiDialogueMessageList.scss'
 type AiDialogueMessageListProps = {
 	messages: DialogueServerMessage[]
 	languageCode: LanguageCode
+	nativeLanguageCode: LanguageCode
 	scenarioTitle: string
 	onWordSelect: AiDialogueWordSelectHandler
 	onMessageSelect: (messageId: number) => void
@@ -30,6 +31,7 @@ type AiDialogueMessageListProps = {
 function AiDialogueMessageList({
 	messages,
 	languageCode,
+	nativeLanguageCode,
 	scenarioTitle,
 	onWordSelect,
 	onMessageSelect,
@@ -56,6 +58,7 @@ function AiDialogueMessageList({
 				messageId={id}
 				event={payload}
 				languageCode={languageCode}
+				nativeLanguageCode={nativeLanguageCode}
 				scenarioTitle={scenarioTitle}
 				reserveSceneSpace={
 					payload.type === 'sceneUpdate' && (payload.withImage ?? Boolean(payload.visualDescription))

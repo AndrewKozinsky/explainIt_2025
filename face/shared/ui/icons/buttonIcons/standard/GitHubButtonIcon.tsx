@@ -20,3 +20,5 @@ export function GitHubButtonIcon({ extraClass }: ButtonIconProps) {
 		</svg>
 	)
 }
+
+export { GitHubButtonIcon as GithubButtonIcon }

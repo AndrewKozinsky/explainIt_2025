@@ -16,14 +16,6 @@ export const pageUrls = {
 	auth: {
 		nameKey: 'auth' as const satisfies PageNameKey,
 		path: '/auth',
-		login: {
-			nameKey: 'authLogin' as const satisfies PageNameKey,
-			path: '/auth/login',
-		},
-		register: {
-			nameKey: 'authRegister' as const satisfies PageNameKey,
-			path: '/auth/register',
-		},
 		emailConfirmation: {
 			nameKey: 'authEmailConfirmation' as const satisfies PageNameKey,
 			path: '/auth/email-confirmation',
@@ -96,6 +88,17 @@ export const pageUrls = {
 			return {
 				path: `/dialogues/articles/${learningLanguage}/${encodeURIComponent(scenarioSlug)}`,
 			}
+		},
+	},
+	exercises: {
+		nameKey: 'exercises' as const satisfies PageNameKey,
+		path: '/exercises',
+	},
+	myLessons: {
+		nameKey: 'myLessons' as const satisfies PageNameKey,
+		path: '/my-lessons',
+		lesson(id: number) {
+			return { path: `/my-lessons/${id}` }
 		},
 	},
 	contacts: {

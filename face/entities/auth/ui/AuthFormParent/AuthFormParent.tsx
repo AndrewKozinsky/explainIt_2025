@@ -1,47 +1,37 @@
 import React from 'react'
 import { useTranslations } from 'next-intl'
-import { Link } from '@/i18n/routing'
-import mainConfig from '@/shared/consts/mainConfig'
-import Header from '@/shared/ui/Header/Header'
-import { PageNameKey } from '@/shared/utils/pageUrls'
-import './AuthFormParent.scss'
+import type { AuthModalMode } from '@/shared/api/auth/AuthModalContext'
+import Switcher from '@/shared/ui/Switcher/Switcher'
 
-type AuthPageLayoutProps = {
-	pageTitle: string
+type AuthFormParentProps = {
+	mode: AuthModalMode
+	onModeChange: (mode: AuthModalMode) => void
 	form: React.ReactNode
-	afterFormLinks: { path: string; nameKey: PageNameKey }[]
 }
 
-export function AuthFormParent(props: AuthPageLayoutProps) {
-	const { pageTitle, form, afterFormLinks } = props
+export function AuthFormParent({ mode, onModeChange, form }: AuthFormParentProps) {
 	const t = useTranslations('pageUrls')
-	const tAuth = useTranslations('auth')
 
 	return (
-		<section className='auth-page-layout'>
-			<div className='auth-page-layout__main'>
-				<Header hTag={1} hStyle={3}>
-					{pageTitle}
-				</Header>
-				{form}
-			</div>
-			<p className='auth-page-layout__after-form-links'>
-				{afterFormLinks.map((link) => (
-					<Link className='link' key={link.path} href={link.path}>
-						{t(link.nameKey)}
-					</Link>
-				))}
-			</p>
-			<p className='auth-page-layout__problems-info'>
-				{tAuth.rich('problemsInfo', {
-					email: mainConfig.supportEmail,
-					link: (chunks) => (
-						<a className='link' href={'mailto:' + mainConfig.supportEmail}>
-							{chunks}
-						</a>
-					),
-				})}
-			</p>
+		<section className='auth-form'>
+			<Switcher
+				type='fit'
+				orientation='horizontal'
+				size='big'
+				items={[
+					{
+						content: t('authLogin'),
+						onClick: () => onModeChange('login'),
+						isCurrent: mode === 'login',
+					},
+					{
+						content: t('authRegister'),
+						onClick: () => onModeChange('register'),
+						isCurrent: mode === 'register',
+					},
+				]}
+			/>
+			{form}
 		</section>
 	)
 }

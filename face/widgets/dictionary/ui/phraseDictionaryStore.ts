@@ -7,6 +7,7 @@ export const phraseDictionaryStoreValues: PhraseDictionaryStoreValues = {
 	languageCode: languages.en.code as LanguageCode,
 	targetLanguageCode: null,
 	inputText: '',
+	lookedUpText: '',
 	status: 'idle',
 	translation: null,
 	transcription: null,
@@ -36,8 +37,16 @@ export const usePhraseDictionaryStore = create<PhraseDictionaryStoreNext>()((set
 		setNonExistentWord: () => {
 			set({ nonExistentWord: true, status: 'ready', error: null, translation: null })
 		},
-		setStatusLoading: () => {
-			set({ status: 'loading', error: null, nonExistentWord: false })
+		startLookup: (text: string) => {
+			set({
+				inputText: text,
+				lookedUpText: text,
+				status: 'loading',
+				transcription: null,
+				audioUrl: null,
+				error: null,
+				nonExistentWord: false,
+			})
 		},
 		triggerRetry: () => {
 			set({ retryTrigger: get().retryTrigger + 1 })
@@ -53,6 +62,7 @@ export type PhraseDictionaryStoreValues = {
 	languageCode: LanguageCode
 	targetLanguageCode: LanguageCode | null
 	inputText: string
+	lookedUpText: string
 	status: TranslationStatus
 	translation: null | PhraseTranslationDataModel
 	transcription: TranscriptionModel | null
@@ -71,6 +81,6 @@ export type PhraseDictionaryStoreMethods = {
 	) => void
 	setError: (error: string | null) => void
 	setNonExistentWord: () => void
-	setStatusLoading: () => void
+	startLookup: (text: string) => void
 	triggerRetry: () => void
 }

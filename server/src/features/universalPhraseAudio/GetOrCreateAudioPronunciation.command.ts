@@ -3,13 +3,13 @@ import { CommandHandler, ICommand, ICommandHandler } from '@nestjs/cqrs'
 import { UniversalPhraseQueryRepository } from 'repo/universalPhrase/universalPhrase.queryRepository'
 import { UniversalPhraseAudioQueryRepository } from 'repo/universalPhrase/universalPhraseAudio.queryRepository'
 import { UniversalPhraseAudioRepository } from 'repo/universalPhrase/universalPhraseAudio.repository'
-import { CloudflareS3Service } from 'infrastructure/cloudflareS3/cloudflareS3.service'
-import { getR2EnvironmentPrefix } from 'infrastructure/cloudflareS3/r2EnvironmentPrefix'
 import { CustomError } from 'infrastructure/exceptions/customErrors'
 import { errorMessage } from 'infrastructure/exceptions/errorMessage'
 import { ErrorStatusCode } from 'infrastructure/exceptions/errorStatusCode'
 import { GoogleTtsService } from 'infrastructure/googleTts/googleTts.service'
 import { MainConfigService } from 'infrastructure/mainConfig/mainConfig.service'
+import { getS3EnvironmentPrefix } from 'infrastructure/s3Adapter/environmentPrefix'
+import { S3AdapterService } from 'infrastructure/s3Adapter/S3Adapter.service'
 import { UniversalAudioPronunciationOutModel } from 'models/audioPronunciation/audioPronunciation.out.model'
 import { LanguageCode } from 'prisma/generated/client'
 
@@ -24,7 +24,7 @@ export class GetOrCreateUniversalPhraseAudioHandler implements ICommandHandler<G
 		private audioQueryRepository: UniversalPhraseAudioQueryRepository,
 		private audioRepository: UniversalPhraseAudioRepository,
 		private googleTtsService: GoogleTtsService,
-		private cloudflareS3Service: CloudflareS3Service,
+		private s3Adapter: S3AdapterService,
 		private mainConfig: MainConfigService,
 	) {}
 
@@ -47,7 +47,7 @@ export class GetOrCreateUniversalPhraseAudioHandler implements ICommandHandler<G
 		)
 
 		const s3Key = this.buildS3Key(phrase.sourceLanguageCode as LanguageCode)
-		await this.cloudflareS3Service.uploadFile(s3Key, audioBuffer, 'audio/ogg')
+		await this.s3Adapter.uploadFile(s3Key, audioBuffer, 'audio/ogg')
 
 		await this.audioRepository.createAudio({
 			universalPhraseId,
@@ -58,7 +58,7 @@ export class GetOrCreateUniversalPhraseAudioHandler implements ICommandHandler<G
 	}
 
 	private buildS3Key(languageCode: LanguageCode): string {
-		const prefix = getR2EnvironmentPrefix('pronunciations', this.mainConfig.get().mode)
+		const prefix = getS3EnvironmentPrefix('pronunciations', this.mainConfig.get().mode)
 		return `${prefix}${languageCode}/${randomUUID()}.ogg`
 	}
 }

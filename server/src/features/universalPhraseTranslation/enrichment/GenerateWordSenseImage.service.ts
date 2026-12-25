@@ -2,11 +2,11 @@ import { readFile } from 'node:fs/promises'
 import { join } from 'node:path'
 import { Injectable, Logger } from '@nestjs/common'
 import { WordSenseRepository } from 'repo/universalPhrase/wordSense.repository'
-import { CloudflareS3Service } from 'infrastructure/cloudflareS3/cloudflareS3.service'
-import { getR2EnvironmentPrefix } from 'infrastructure/cloudflareS3/r2EnvironmentPrefix'
 import { ImageGenerationAdapterService } from 'infrastructure/imageGenerationProviderAdapter/ImageGenerationAdapter.service'
 import { ImageProcessingService } from 'infrastructure/imageProcessing/imageProcessing.service'
 import { MainConfigService } from 'infrastructure/mainConfig/mainConfig.service'
+import { getS3EnvironmentPrefix } from 'infrastructure/s3Adapter/environmentPrefix'
+import { S3AdapterService } from 'infrastructure/s3Adapter/S3Adapter.service'
 import {
 	WordSenseServiceModel,
 	WordSenseVisualAspect,
@@ -30,7 +30,7 @@ export class GenerateWordSenseImage {
 		private readonly wordSenseRepository: WordSenseRepository,
 		private readonly imageAdapter: ImageGenerationAdapterService,
 		private readonly imageProcessing: ImageProcessingService,
-		private readonly cloudflareS3: CloudflareS3Service,
+		private readonly s3Adapter: S3AdapterService,
 		private readonly config: MainConfigService,
 	) {}
 
@@ -49,7 +49,7 @@ export class GenerateWordSenseImage {
 	}
 
 	private async generateAndPublish(wordSense: WordSenseServiceModel): Promise<void> {
-		const prefix = getR2EnvironmentPrefix('dictionary-images/word-senses', this.config.get().mode)
+		const prefix = getS3EnvironmentPrefix('dictionary-images/word-senses', this.config.get().mode)
 		const kind = wordSense.visualKind as WordSenseVisualKind
 
 		const styleSample = await readFile(
@@ -64,7 +64,10 @@ export class GenerateWordSenseImage {
 				styleSample,
 			}),
 		)
-		if (generationResult.status !== 'ready') throw new Error('Expected a completed word sense image')
+
+		if (generationResult.status !== 'ready') {
+			throw new Error('Expected a completed word sense image')
+		}
 
 		const compressedImage = await this.imageProcessing.transform(generationResult.images[0].bytes, {
 			resize: { width: WORD_SENSE_IMAGE_STORED_WIDTH, withoutEnlargement: true },
@@ -74,7 +77,7 @@ export class GenerateWordSenseImage {
 
 		const imageS3Key = `${prefix}${wordSense.id}.webp`
 
-		await this.cloudflareS3.uploadFile(imageS3Key, compressedImage.data, 'image/webp')
+		await this.s3Adapter.uploadFile(imageS3Key, compressedImage.data, 'image/webp')
 		await this.wordSenseRepository.markImageReady(wordSense.id, imageS3Key)
 	}
 }

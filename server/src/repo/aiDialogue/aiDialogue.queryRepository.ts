@@ -1,10 +1,11 @@
-import { getExamMedalUrl } from 'features/aiDialogue/exam/aiDialogueMedal'
 import { Injectable } from '@nestjs/common'
 import { AiDialogueScenarioQueryRepository } from 'repo/aiDialogueScenario/aiDialogueScenario.queryRepository'
 import { AiDialogueEvent } from 'types/aiDialogueMessage'
 import { Language } from 'utils/languages'
 import { PrismaService } from 'db/prisma.service'
+import { getExamMedalUrl } from 'features/aiDialogue/exam/aiDialogueMedal'
 import CatchDbError from 'infrastructure/exceptions/CatchDBErrors'
+import { S3AdapterService } from 'infrastructure/s3Adapter/S3Adapter.service'
 import { AiDialogueOutModel } from 'models/aiDialogue/aiDialogue.out.model'
 import { AiDialogueMessageOutModel } from 'models/aiDialogue/aiDialogueMessage.out.model'
 import { Prisma } from 'prisma/generated/client'
@@ -16,6 +17,7 @@ type AiDialogueMessageDb = Prisma.AiDialogueMessageGetPayload<{}>
 export class AiDialogueQueryRepository {
 	constructor(
 		private prisma: PrismaService,
+		private readonly storage: S3AdapterService,
 		private aiDialogueScenarioQueryRepository: AiDialogueScenarioQueryRepository,
 	) {}
 
@@ -89,18 +91,26 @@ export class AiDialogueQueryRepository {
 		dialogueId: number,
 		messages: AiDialogueMessageOutModel[],
 	): Promise<AiDialogueMessageOutModel[]> {
-		if (!messages.some(({ payload }) => payload.type === 'examResult')) return messages
+		if (!messages.some(({ payload }) => payload.type === 'examResult')) {
+			return messages
+		}
+
 		const dialogue = await this.prisma.aiDialogue.findUnique({
 			where: { id: dialogueId },
 			select: { scenario: { select: { medal_s3_keys: true } } },
 		})
+
 		return messages.map((message) =>
 			message.payload.type === 'examResult'
 				? {
 						...message,
 						payload: {
 							...message.payload,
-							medalUrl: getExamMedalUrl(dialogue?.scenario.medal_s3_keys, message.payload.level),
+							medalUrl: getExamMedalUrl(
+								dialogue?.scenario.medal_s3_keys,
+								message.payload.level,
+								this.storage.region,
+							),
 						},
 					}
 				: message,

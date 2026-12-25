@@ -20,11 +20,11 @@ import { CreateBookChapterCommand } from 'features/bookChapter/CreateBookChapter
 // import { pinocchioBookData, pinocchioChapters } from 'features/bookPublic/italian/pinocchio/pinocchio'
 // import { donQuixoteBookData, donQuixoteChapters } from 'features/bookPublic/spanish/donQuixote/donQuixote'
 // import { jungleTalesBookData, jungleTalesChapters } from 'features/bookPublic/spanish/jungleTales/jungleTales'
-import { getR2EnvironmentPrefix } from 'infrastructure/cloudflareS3/r2EnvironmentPrefix'
 import { CustomError } from 'infrastructure/exceptions/customErrors'
 import { errorMessage } from 'infrastructure/exceptions/errorMessage'
 import { ErrorStatusCode } from 'infrastructure/exceptions/errorStatusCode'
 import { MainConfigService } from 'infrastructure/mainConfig/mainConfig.service'
+import { getS3EnvironmentPrefix } from 'infrastructure/s3Adapter/environmentPrefix'
 import { ChapterData } from './common/common'
 import { CreateBookPublicInput, CreatePublicBookCommand } from './CreatePublicBook.command'
 // import {
@@ -36,7 +36,7 @@ import { CreateBookPublicInput, CreatePublicBookCommand } from './CreatePublicBo
 // 	aStudyInScarletPartTwoChapters,
 // } from './english/aStudyInScarletPartTwo/aStudyInScarletPartTwoBook'
 // import { secretCluesBookData, secretCluesChapters } from './english/secretClues/secretCluesBook'
-// import { solomonMinesBookData, solomonMinesChapters } from './english/solomonMines/solomonMinesBook'
+import { solomonMinesBookData, solomonMinesChapters } from './english/solomonMines/solomonMinesBook'
 import { wizardOfOzBookData, wizardOfOzChapters } from './english/wizardOfOz/wizardOfOzBook'
 // import {
 // 	littleRedRidingHoodBookData,
@@ -64,21 +64,21 @@ export class CreatePublicBooksHandler implements ICommandHandler<CreatePublicBoo
 		const booksData = this.getBooksData()
 		const createdBooks = []
 
-		/*for (const data of booksData) {
+		for (const data of booksData) {
 			const bookId = await this.getOrCreateBook(data.book)
 			createdBooks.push({
 				bookId,
 				chapters: data.chapters,
 			})
-		}*/
+		}
 
-		/*for (const createdBook of createdBooks) {
+		for (const createdBook of createdBooks) {
 			await this.createBookChaptersOfNotExists(createdBook.bookId, createdBook.chapters)
-		}*/
+		}
 	}
 
 	getBooksData() {
-		const s3FolderName = getR2EnvironmentPrefix('public-books-covers', this.mainConfig.get().mode)
+		const s3FolderName = getS3EnvironmentPrefix('public-books-covers', this.mainConfig.get().mode)
 
 		return [
 			// English
@@ -86,10 +86,10 @@ export class CreatePublicBooksHandler implements ICommandHandler<CreatePublicBoo
 				book: wizardOfOzBookData(s3FolderName + 'english/'),
 				chapters: wizardOfOzChapters,
 			},
-			/*{
+			{
 				book: solomonMinesBookData(s3FolderName + 'english/'),
 				chapters: solomonMinesChapters,
-			},*/
+			},
 			/*{
 				book: oliverTwistBookData(s3FolderName + 'english/'),
 				chapters: oliverTwistChapters,

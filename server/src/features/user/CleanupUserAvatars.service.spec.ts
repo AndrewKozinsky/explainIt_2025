@@ -8,11 +8,11 @@ jest.mock('@nestjs/schedule', () => ({ Interval: () => () => undefined }))
 jest.mock('@nestjs/config', () => ({ ConfigService: class {} }))
 
 import { UserRepository } from 'repo/user.repository'
-import { CloudflareS3Service } from 'infrastructure/cloudflareS3/cloudflareS3.service'
 import { MainConfigService } from 'infrastructure/mainConfig/mainConfig.service'
+import { S3AdapterService } from 'infrastructure/s3Adapter/S3Adapter.service'
 import { CleanupUserAvatars } from './CleanupUserAvatars.service'
 
-const prefix = 'user-avatars/uploads/ru/localtest/'
+const prefix = 'user-avatars/uploads/localtest/'
 const key = `${prefix}1/00000000-0000-4000-8000-000000000001.webp`
 
 function harness() {
@@ -22,7 +22,7 @@ function harness() {
 
 	const cleanup = new CleanupUserAvatars(
 		repository as unknown as UserRepository,
-		storage as unknown as CloudflareS3Service,
+		storage as unknown as S3AdapterService,
 		config as unknown as MainConfigService,
 	)
 
@@ -32,7 +32,7 @@ function harness() {
 describe('user avatar cleanup', () => {
 	it.each([
 		'user-avatars-shared/localdev/male-1.jpg',
-		key.replace('/ru/', '/intl/'),
+		key.replace('/localtest/', '/servermaster/'),
 		`${prefix}../shared.webp`,
 		`${prefix}invalid.webp`,
 	])('never deletes shared or foreign objects: %s', async (foreignKey) => {

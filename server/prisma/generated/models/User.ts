@@ -285,6 +285,9 @@ export type UserWhereInput = {
   SentenceChatThread?: Prisma.SentenceChatThreadListRelationFilter
   AiDialogueScenario?: Prisma.AiDialogueScenarioListRelationFilter
   AiDialogue?: Prisma.AiDialogueListRelationFilter
+  Lesson?: Prisma.LessonListRelationFilter
+  UserLesson?: Prisma.UserLessonListRelationFilter
+  ExerciseSentenceProgress?: Prisma.ExerciseSentenceProgressListRelationFilter
 }
 
 export type UserOrderByWithRelationInput = {
@@ -306,6 +309,9 @@ export type UserOrderByWithRelationInput = {
   SentenceChatThread?: Prisma.SentenceChatThreadOrderByRelationAggregateInput
   AiDialogueScenario?: Prisma.AiDialogueScenarioOrderByRelationAggregateInput
   AiDialogue?: Prisma.AiDialogueOrderByRelationAggregateInput
+  Lesson?: Prisma.LessonOrderByRelationAggregateInput
+  UserLesson?: Prisma.UserLessonOrderByRelationAggregateInput
+  ExerciseSentenceProgress?: Prisma.ExerciseSentenceProgressOrderByRelationAggregateInput
 }
 
 export type UserWhereUniqueInput = Prisma.AtLeast<{
@@ -330,6 +336,9 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   SentenceChatThread?: Prisma.SentenceChatThreadListRelationFilter
   AiDialogueScenario?: Prisma.AiDialogueScenarioListRelationFilter
   AiDialogue?: Prisma.AiDialogueListRelationFilter
+  Lesson?: Prisma.LessonListRelationFilter
+  UserLesson?: Prisma.UserLessonListRelationFilter
+  ExerciseSentenceProgress?: Prisma.ExerciseSentenceProgressListRelationFilter
 }, "id" | "email">
 
 export type UserOrderByWithAggregationInput = {
@@ -390,6 +399,9 @@ export type UserCreateInput = {
   SentenceChatThread?: Prisma.SentenceChatThreadCreateNestedManyWithoutUserInput
   AiDialogueScenario?: Prisma.AiDialogueScenarioCreateNestedManyWithoutUserInput
   AiDialogue?: Prisma.AiDialogueCreateNestedManyWithoutUserInput
+  Lesson?: Prisma.LessonCreateNestedManyWithoutAuthorInput
+  UserLesson?: Prisma.UserLessonCreateNestedManyWithoutUserInput
+  ExerciseSentenceProgress?: Prisma.ExerciseSentenceProgressCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateInput = {
@@ -411,6 +423,9 @@ export type UserUncheckedCreateInput = {
   SentenceChatThread?: Prisma.SentenceChatThreadUncheckedCreateNestedManyWithoutUserInput
   AiDialogueScenario?: Prisma.AiDialogueScenarioUncheckedCreateNestedManyWithoutUserInput
   AiDialogue?: Prisma.AiDialogueUncheckedCreateNestedManyWithoutUserInput
+  Lesson?: Prisma.LessonUncheckedCreateNestedManyWithoutAuthorInput
+  UserLesson?: Prisma.UserLessonUncheckedCreateNestedManyWithoutUserInput
+  ExerciseSentenceProgress?: Prisma.ExerciseSentenceProgressUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserUpdateInput = {
@@ -431,6 +446,9 @@ export type UserUpdateInput = {
   SentenceChatThread?: Prisma.SentenceChatThreadUpdateManyWithoutUserNestedInput
   AiDialogueScenario?: Prisma.AiDialogueScenarioUpdateManyWithoutUserNestedInput
   AiDialogue?: Prisma.AiDialogueUpdateManyWithoutUserNestedInput
+  Lesson?: Prisma.LessonUpdateManyWithoutAuthorNestedInput
+  UserLesson?: Prisma.UserLessonUpdateManyWithoutUserNestedInput
+  ExerciseSentenceProgress?: Prisma.ExerciseSentenceProgressUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateInput = {
@@ -452,6 +470,9 @@ export type UserUncheckedUpdateInput = {
   SentenceChatThread?: Prisma.SentenceChatThreadUncheckedUpdateManyWithoutUserNestedInput
   AiDialogueScenario?: Prisma.AiDialogueScenarioUncheckedUpdateManyWithoutUserNestedInput
   AiDialogue?: Prisma.AiDialogueUncheckedUpdateManyWithoutUserNestedInput
+  Lesson?: Prisma.LessonUncheckedUpdateManyWithoutAuthorNestedInput
+  UserLesson?: Prisma.UserLessonUncheckedUpdateManyWithoutUserNestedInput
+  ExerciseSentenceProgress?: Prisma.ExerciseSentenceProgressUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateManyInput = {
@@ -671,6 +692,48 @@ export type UserUpdateOneRequiredWithoutAiDialogueNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutAiDialogueInput, Prisma.UserUpdateWithoutAiDialogueInput>, Prisma.UserUncheckedUpdateWithoutAiDialogueInput>
 }
 
+export type UserCreateNestedOneWithoutLessonInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutLessonInput, Prisma.UserUncheckedCreateWithoutLessonInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutLessonInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutLessonNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutLessonInput, Prisma.UserUncheckedCreateWithoutLessonInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutLessonInput
+  upsert?: Prisma.UserUpsertWithoutLessonInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutLessonInput, Prisma.UserUpdateWithoutLessonInput>, Prisma.UserUncheckedUpdateWithoutLessonInput>
+}
+
+export type UserCreateNestedOneWithoutUserLessonInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutUserLessonInput, Prisma.UserUncheckedCreateWithoutUserLessonInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutUserLessonInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutUserLessonNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutUserLessonInput, Prisma.UserUncheckedCreateWithoutUserLessonInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutUserLessonInput
+  upsert?: Prisma.UserUpsertWithoutUserLessonInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutUserLessonInput, Prisma.UserUpdateWithoutUserLessonInput>, Prisma.UserUncheckedUpdateWithoutUserLessonInput>
+}
+
+export type UserCreateNestedOneWithoutExerciseSentenceProgressInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutExerciseSentenceProgressInput, Prisma.UserUncheckedCreateWithoutExerciseSentenceProgressInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutExerciseSentenceProgressInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutExerciseSentenceProgressNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutExerciseSentenceProgressInput, Prisma.UserUncheckedCreateWithoutExerciseSentenceProgressInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutExerciseSentenceProgressInput
+  upsert?: Prisma.UserUpsertWithoutExerciseSentenceProgressInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutExerciseSentenceProgressInput, Prisma.UserUpdateWithoutExerciseSentenceProgressInput>, Prisma.UserUncheckedUpdateWithoutExerciseSentenceProgressInput>
+}
+
 export type UserCreateWithoutBookInput = {
   email: string
   password?: string | null
@@ -688,6 +751,9 @@ export type UserCreateWithoutBookInput = {
   SentenceChatThread?: Prisma.SentenceChatThreadCreateNestedManyWithoutUserInput
   AiDialogueScenario?: Prisma.AiDialogueScenarioCreateNestedManyWithoutUserInput
   AiDialogue?: Prisma.AiDialogueCreateNestedManyWithoutUserInput
+  Lesson?: Prisma.LessonCreateNestedManyWithoutAuthorInput
+  UserLesson?: Prisma.UserLessonCreateNestedManyWithoutUserInput
+  ExerciseSentenceProgress?: Prisma.ExerciseSentenceProgressCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutBookInput = {
@@ -708,6 +774,9 @@ export type UserUncheckedCreateWithoutBookInput = {
   SentenceChatThread?: Prisma.SentenceChatThreadUncheckedCreateNestedManyWithoutUserInput
   AiDialogueScenario?: Prisma.AiDialogueScenarioUncheckedCreateNestedManyWithoutUserInput
   AiDialogue?: Prisma.AiDialogueUncheckedCreateNestedManyWithoutUserInput
+  Lesson?: Prisma.LessonUncheckedCreateNestedManyWithoutAuthorInput
+  UserLesson?: Prisma.UserLessonUncheckedCreateNestedManyWithoutUserInput
+  ExerciseSentenceProgress?: Prisma.ExerciseSentenceProgressUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutBookInput = {
@@ -743,6 +812,9 @@ export type UserUpdateWithoutBookInput = {
   SentenceChatThread?: Prisma.SentenceChatThreadUpdateManyWithoutUserNestedInput
   AiDialogueScenario?: Prisma.AiDialogueScenarioUpdateManyWithoutUserNestedInput
   AiDialogue?: Prisma.AiDialogueUpdateManyWithoutUserNestedInput
+  Lesson?: Prisma.LessonUpdateManyWithoutAuthorNestedInput
+  UserLesson?: Prisma.UserLessonUpdateManyWithoutUserNestedInput
+  ExerciseSentenceProgress?: Prisma.ExerciseSentenceProgressUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutBookInput = {
@@ -763,6 +835,9 @@ export type UserUncheckedUpdateWithoutBookInput = {
   SentenceChatThread?: Prisma.SentenceChatThreadUncheckedUpdateManyWithoutUserNestedInput
   AiDialogueScenario?: Prisma.AiDialogueScenarioUncheckedUpdateManyWithoutUserNestedInput
   AiDialogue?: Prisma.AiDialogueUncheckedUpdateManyWithoutUserNestedInput
+  Lesson?: Prisma.LessonUncheckedUpdateManyWithoutAuthorNestedInput
+  UserLesson?: Prisma.UserLessonUncheckedUpdateManyWithoutUserNestedInput
+  ExerciseSentenceProgress?: Prisma.ExerciseSentenceProgressUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutVideoInput = {
@@ -782,6 +857,9 @@ export type UserCreateWithoutVideoInput = {
   SentenceChatThread?: Prisma.SentenceChatThreadCreateNestedManyWithoutUserInput
   AiDialogueScenario?: Prisma.AiDialogueScenarioCreateNestedManyWithoutUserInput
   AiDialogue?: Prisma.AiDialogueCreateNestedManyWithoutUserInput
+  Lesson?: Prisma.LessonCreateNestedManyWithoutAuthorInput
+  UserLesson?: Prisma.UserLessonCreateNestedManyWithoutUserInput
+  ExerciseSentenceProgress?: Prisma.ExerciseSentenceProgressCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutVideoInput = {
@@ -802,6 +880,9 @@ export type UserUncheckedCreateWithoutVideoInput = {
   SentenceChatThread?: Prisma.SentenceChatThreadUncheckedCreateNestedManyWithoutUserInput
   AiDialogueScenario?: Prisma.AiDialogueScenarioUncheckedCreateNestedManyWithoutUserInput
   AiDialogue?: Prisma.AiDialogueUncheckedCreateNestedManyWithoutUserInput
+  Lesson?: Prisma.LessonUncheckedCreateNestedManyWithoutAuthorInput
+  UserLesson?: Prisma.UserLessonUncheckedCreateNestedManyWithoutUserInput
+  ExerciseSentenceProgress?: Prisma.ExerciseSentenceProgressUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutVideoInput = {
@@ -837,6 +918,9 @@ export type UserUpdateWithoutVideoInput = {
   SentenceChatThread?: Prisma.SentenceChatThreadUpdateManyWithoutUserNestedInput
   AiDialogueScenario?: Prisma.AiDialogueScenarioUpdateManyWithoutUserNestedInput
   AiDialogue?: Prisma.AiDialogueUpdateManyWithoutUserNestedInput
+  Lesson?: Prisma.LessonUpdateManyWithoutAuthorNestedInput
+  UserLesson?: Prisma.UserLessonUpdateManyWithoutUserNestedInput
+  ExerciseSentenceProgress?: Prisma.ExerciseSentenceProgressUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutVideoInput = {
@@ -857,6 +941,9 @@ export type UserUncheckedUpdateWithoutVideoInput = {
   SentenceChatThread?: Prisma.SentenceChatThreadUncheckedUpdateManyWithoutUserNestedInput
   AiDialogueScenario?: Prisma.AiDialogueScenarioUncheckedUpdateManyWithoutUserNestedInput
   AiDialogue?: Prisma.AiDialogueUncheckedUpdateManyWithoutUserNestedInput
+  Lesson?: Prisma.LessonUncheckedUpdateManyWithoutAuthorNestedInput
+  UserLesson?: Prisma.UserLessonUncheckedUpdateManyWithoutUserNestedInput
+  ExerciseSentenceProgress?: Prisma.ExerciseSentenceProgressUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutSentenceChatThreadInput = {
@@ -876,6 +963,9 @@ export type UserCreateWithoutSentenceChatThreadInput = {
   Video?: Prisma.VideoCreateNestedManyWithoutUserInput
   AiDialogueScenario?: Prisma.AiDialogueScenarioCreateNestedManyWithoutUserInput
   AiDialogue?: Prisma.AiDialogueCreateNestedManyWithoutUserInput
+  Lesson?: Prisma.LessonCreateNestedManyWithoutAuthorInput
+  UserLesson?: Prisma.UserLessonCreateNestedManyWithoutUserInput
+  ExerciseSentenceProgress?: Prisma.ExerciseSentenceProgressCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutSentenceChatThreadInput = {
@@ -896,6 +986,9 @@ export type UserUncheckedCreateWithoutSentenceChatThreadInput = {
   Video?: Prisma.VideoUncheckedCreateNestedManyWithoutUserInput
   AiDialogueScenario?: Prisma.AiDialogueScenarioUncheckedCreateNestedManyWithoutUserInput
   AiDialogue?: Prisma.AiDialogueUncheckedCreateNestedManyWithoutUserInput
+  Lesson?: Prisma.LessonUncheckedCreateNestedManyWithoutAuthorInput
+  UserLesson?: Prisma.UserLessonUncheckedCreateNestedManyWithoutUserInput
+  ExerciseSentenceProgress?: Prisma.ExerciseSentenceProgressUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutSentenceChatThreadInput = {
@@ -931,6 +1024,9 @@ export type UserUpdateWithoutSentenceChatThreadInput = {
   Video?: Prisma.VideoUpdateManyWithoutUserNestedInput
   AiDialogueScenario?: Prisma.AiDialogueScenarioUpdateManyWithoutUserNestedInput
   AiDialogue?: Prisma.AiDialogueUpdateManyWithoutUserNestedInput
+  Lesson?: Prisma.LessonUpdateManyWithoutAuthorNestedInput
+  UserLesson?: Prisma.UserLessonUpdateManyWithoutUserNestedInput
+  ExerciseSentenceProgress?: Prisma.ExerciseSentenceProgressUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutSentenceChatThreadInput = {
@@ -951,6 +1047,9 @@ export type UserUncheckedUpdateWithoutSentenceChatThreadInput = {
   Video?: Prisma.VideoUncheckedUpdateManyWithoutUserNestedInput
   AiDialogueScenario?: Prisma.AiDialogueScenarioUncheckedUpdateManyWithoutUserNestedInput
   AiDialogue?: Prisma.AiDialogueUncheckedUpdateManyWithoutUserNestedInput
+  Lesson?: Prisma.LessonUncheckedUpdateManyWithoutAuthorNestedInput
+  UserLesson?: Prisma.UserLessonUncheckedUpdateManyWithoutUserNestedInput
+  ExerciseSentenceProgress?: Prisma.ExerciseSentenceProgressUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutAiDialogueScenarioInput = {
@@ -970,6 +1069,9 @@ export type UserCreateWithoutAiDialogueScenarioInput = {
   Video?: Prisma.VideoCreateNestedManyWithoutUserInput
   SentenceChatThread?: Prisma.SentenceChatThreadCreateNestedManyWithoutUserInput
   AiDialogue?: Prisma.AiDialogueCreateNestedManyWithoutUserInput
+  Lesson?: Prisma.LessonCreateNestedManyWithoutAuthorInput
+  UserLesson?: Prisma.UserLessonCreateNestedManyWithoutUserInput
+  ExerciseSentenceProgress?: Prisma.ExerciseSentenceProgressCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutAiDialogueScenarioInput = {
@@ -990,6 +1092,9 @@ export type UserUncheckedCreateWithoutAiDialogueScenarioInput = {
   Video?: Prisma.VideoUncheckedCreateNestedManyWithoutUserInput
   SentenceChatThread?: Prisma.SentenceChatThreadUncheckedCreateNestedManyWithoutUserInput
   AiDialogue?: Prisma.AiDialogueUncheckedCreateNestedManyWithoutUserInput
+  Lesson?: Prisma.LessonUncheckedCreateNestedManyWithoutAuthorInput
+  UserLesson?: Prisma.UserLessonUncheckedCreateNestedManyWithoutUserInput
+  ExerciseSentenceProgress?: Prisma.ExerciseSentenceProgressUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutAiDialogueScenarioInput = {
@@ -1025,6 +1130,9 @@ export type UserUpdateWithoutAiDialogueScenarioInput = {
   Video?: Prisma.VideoUpdateManyWithoutUserNestedInput
   SentenceChatThread?: Prisma.SentenceChatThreadUpdateManyWithoutUserNestedInput
   AiDialogue?: Prisma.AiDialogueUpdateManyWithoutUserNestedInput
+  Lesson?: Prisma.LessonUpdateManyWithoutAuthorNestedInput
+  UserLesson?: Prisma.UserLessonUpdateManyWithoutUserNestedInput
+  ExerciseSentenceProgress?: Prisma.ExerciseSentenceProgressUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutAiDialogueScenarioInput = {
@@ -1045,6 +1153,9 @@ export type UserUncheckedUpdateWithoutAiDialogueScenarioInput = {
   Video?: Prisma.VideoUncheckedUpdateManyWithoutUserNestedInput
   SentenceChatThread?: Prisma.SentenceChatThreadUncheckedUpdateManyWithoutUserNestedInput
   AiDialogue?: Prisma.AiDialogueUncheckedUpdateManyWithoutUserNestedInput
+  Lesson?: Prisma.LessonUncheckedUpdateManyWithoutAuthorNestedInput
+  UserLesson?: Prisma.UserLessonUncheckedUpdateManyWithoutUserNestedInput
+  ExerciseSentenceProgress?: Prisma.ExerciseSentenceProgressUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutAiDialogueInput = {
@@ -1064,6 +1175,9 @@ export type UserCreateWithoutAiDialogueInput = {
   Video?: Prisma.VideoCreateNestedManyWithoutUserInput
   SentenceChatThread?: Prisma.SentenceChatThreadCreateNestedManyWithoutUserInput
   AiDialogueScenario?: Prisma.AiDialogueScenarioCreateNestedManyWithoutUserInput
+  Lesson?: Prisma.LessonCreateNestedManyWithoutAuthorInput
+  UserLesson?: Prisma.UserLessonCreateNestedManyWithoutUserInput
+  ExerciseSentenceProgress?: Prisma.ExerciseSentenceProgressCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutAiDialogueInput = {
@@ -1084,6 +1198,9 @@ export type UserUncheckedCreateWithoutAiDialogueInput = {
   Video?: Prisma.VideoUncheckedCreateNestedManyWithoutUserInput
   SentenceChatThread?: Prisma.SentenceChatThreadUncheckedCreateNestedManyWithoutUserInput
   AiDialogueScenario?: Prisma.AiDialogueScenarioUncheckedCreateNestedManyWithoutUserInput
+  Lesson?: Prisma.LessonUncheckedCreateNestedManyWithoutAuthorInput
+  UserLesson?: Prisma.UserLessonUncheckedCreateNestedManyWithoutUserInput
+  ExerciseSentenceProgress?: Prisma.ExerciseSentenceProgressUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutAiDialogueInput = {
@@ -1119,6 +1236,9 @@ export type UserUpdateWithoutAiDialogueInput = {
   Video?: Prisma.VideoUpdateManyWithoutUserNestedInput
   SentenceChatThread?: Prisma.SentenceChatThreadUpdateManyWithoutUserNestedInput
   AiDialogueScenario?: Prisma.AiDialogueScenarioUpdateManyWithoutUserNestedInput
+  Lesson?: Prisma.LessonUpdateManyWithoutAuthorNestedInput
+  UserLesson?: Prisma.UserLessonUpdateManyWithoutUserNestedInput
+  ExerciseSentenceProgress?: Prisma.ExerciseSentenceProgressUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutAiDialogueInput = {
@@ -1139,6 +1259,327 @@ export type UserUncheckedUpdateWithoutAiDialogueInput = {
   Video?: Prisma.VideoUncheckedUpdateManyWithoutUserNestedInput
   SentenceChatThread?: Prisma.SentenceChatThreadUncheckedUpdateManyWithoutUserNestedInput
   AiDialogueScenario?: Prisma.AiDialogueScenarioUncheckedUpdateManyWithoutUserNestedInput
+  Lesson?: Prisma.LessonUncheckedUpdateManyWithoutAuthorNestedInput
+  UserLesson?: Prisma.UserLessonUncheckedUpdateManyWithoutUserNestedInput
+  ExerciseSentenceProgress?: Prisma.ExerciseSentenceProgressUncheckedUpdateManyWithoutUserNestedInput
+}
+
+export type UserCreateWithoutLessonInput = {
+  email: string
+  password?: string | null
+  email_confirmation_code?: string | null
+  email_confirmation_code_expiration_date?: string | null
+  is_email_confirmed?: boolean
+  is_user_confirmed?: boolean
+  balance?: number
+  gender?: $Enums.UserGender
+  avatar_preset_id?: string | null
+  avatar_s3_key?: string | null
+  preferences?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  created_at?: Date | string
+  Book?: Prisma.BookCreateNestedManyWithoutUserInput
+  Video?: Prisma.VideoCreateNestedManyWithoutUserInput
+  SentenceChatThread?: Prisma.SentenceChatThreadCreateNestedManyWithoutUserInput
+  AiDialogueScenario?: Prisma.AiDialogueScenarioCreateNestedManyWithoutUserInput
+  AiDialogue?: Prisma.AiDialogueCreateNestedManyWithoutUserInput
+  UserLesson?: Prisma.UserLessonCreateNestedManyWithoutUserInput
+  ExerciseSentenceProgress?: Prisma.ExerciseSentenceProgressCreateNestedManyWithoutUserInput
+}
+
+export type UserUncheckedCreateWithoutLessonInput = {
+  id?: number
+  email: string
+  password?: string | null
+  email_confirmation_code?: string | null
+  email_confirmation_code_expiration_date?: string | null
+  is_email_confirmed?: boolean
+  is_user_confirmed?: boolean
+  balance?: number
+  gender?: $Enums.UserGender
+  avatar_preset_id?: string | null
+  avatar_s3_key?: string | null
+  preferences?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  created_at?: Date | string
+  Book?: Prisma.BookUncheckedCreateNestedManyWithoutUserInput
+  Video?: Prisma.VideoUncheckedCreateNestedManyWithoutUserInput
+  SentenceChatThread?: Prisma.SentenceChatThreadUncheckedCreateNestedManyWithoutUserInput
+  AiDialogueScenario?: Prisma.AiDialogueScenarioUncheckedCreateNestedManyWithoutUserInput
+  AiDialogue?: Prisma.AiDialogueUncheckedCreateNestedManyWithoutUserInput
+  UserLesson?: Prisma.UserLessonUncheckedCreateNestedManyWithoutUserInput
+  ExerciseSentenceProgress?: Prisma.ExerciseSentenceProgressUncheckedCreateNestedManyWithoutUserInput
+}
+
+export type UserCreateOrConnectWithoutLessonInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutLessonInput, Prisma.UserUncheckedCreateWithoutLessonInput>
+}
+
+export type UserUpsertWithoutLessonInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutLessonInput, Prisma.UserUncheckedUpdateWithoutLessonInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutLessonInput, Prisma.UserUncheckedCreateWithoutLessonInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutLessonInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutLessonInput, Prisma.UserUncheckedUpdateWithoutLessonInput>
+}
+
+export type UserUpdateWithoutLessonInput = {
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  password?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email_confirmation_code?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email_confirmation_code_expiration_date?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  is_email_confirmed?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  is_user_confirmed?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  balance?: Prisma.IntFieldUpdateOperationsInput | number
+  gender?: Prisma.EnumUserGenderFieldUpdateOperationsInput | $Enums.UserGender
+  avatar_preset_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  avatar_s3_key?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  preferences?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  Book?: Prisma.BookUpdateManyWithoutUserNestedInput
+  Video?: Prisma.VideoUpdateManyWithoutUserNestedInput
+  SentenceChatThread?: Prisma.SentenceChatThreadUpdateManyWithoutUserNestedInput
+  AiDialogueScenario?: Prisma.AiDialogueScenarioUpdateManyWithoutUserNestedInput
+  AiDialogue?: Prisma.AiDialogueUpdateManyWithoutUserNestedInput
+  UserLesson?: Prisma.UserLessonUpdateManyWithoutUserNestedInput
+  ExerciseSentenceProgress?: Prisma.ExerciseSentenceProgressUpdateManyWithoutUserNestedInput
+}
+
+export type UserUncheckedUpdateWithoutLessonInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  password?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email_confirmation_code?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email_confirmation_code_expiration_date?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  is_email_confirmed?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  is_user_confirmed?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  balance?: Prisma.IntFieldUpdateOperationsInput | number
+  gender?: Prisma.EnumUserGenderFieldUpdateOperationsInput | $Enums.UserGender
+  avatar_preset_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  avatar_s3_key?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  preferences?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  Book?: Prisma.BookUncheckedUpdateManyWithoutUserNestedInput
+  Video?: Prisma.VideoUncheckedUpdateManyWithoutUserNestedInput
+  SentenceChatThread?: Prisma.SentenceChatThreadUncheckedUpdateManyWithoutUserNestedInput
+  AiDialogueScenario?: Prisma.AiDialogueScenarioUncheckedUpdateManyWithoutUserNestedInput
+  AiDialogue?: Prisma.AiDialogueUncheckedUpdateManyWithoutUserNestedInput
+  UserLesson?: Prisma.UserLessonUncheckedUpdateManyWithoutUserNestedInput
+  ExerciseSentenceProgress?: Prisma.ExerciseSentenceProgressUncheckedUpdateManyWithoutUserNestedInput
+}
+
+export type UserCreateWithoutUserLessonInput = {
+  email: string
+  password?: string | null
+  email_confirmation_code?: string | null
+  email_confirmation_code_expiration_date?: string | null
+  is_email_confirmed?: boolean
+  is_user_confirmed?: boolean
+  balance?: number
+  gender?: $Enums.UserGender
+  avatar_preset_id?: string | null
+  avatar_s3_key?: string | null
+  preferences?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  created_at?: Date | string
+  Book?: Prisma.BookCreateNestedManyWithoutUserInput
+  Video?: Prisma.VideoCreateNestedManyWithoutUserInput
+  SentenceChatThread?: Prisma.SentenceChatThreadCreateNestedManyWithoutUserInput
+  AiDialogueScenario?: Prisma.AiDialogueScenarioCreateNestedManyWithoutUserInput
+  AiDialogue?: Prisma.AiDialogueCreateNestedManyWithoutUserInput
+  Lesson?: Prisma.LessonCreateNestedManyWithoutAuthorInput
+  ExerciseSentenceProgress?: Prisma.ExerciseSentenceProgressCreateNestedManyWithoutUserInput
+}
+
+export type UserUncheckedCreateWithoutUserLessonInput = {
+  id?: number
+  email: string
+  password?: string | null
+  email_confirmation_code?: string | null
+  email_confirmation_code_expiration_date?: string | null
+  is_email_confirmed?: boolean
+  is_user_confirmed?: boolean
+  balance?: number
+  gender?: $Enums.UserGender
+  avatar_preset_id?: string | null
+  avatar_s3_key?: string | null
+  preferences?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  created_at?: Date | string
+  Book?: Prisma.BookUncheckedCreateNestedManyWithoutUserInput
+  Video?: Prisma.VideoUncheckedCreateNestedManyWithoutUserInput
+  SentenceChatThread?: Prisma.SentenceChatThreadUncheckedCreateNestedManyWithoutUserInput
+  AiDialogueScenario?: Prisma.AiDialogueScenarioUncheckedCreateNestedManyWithoutUserInput
+  AiDialogue?: Prisma.AiDialogueUncheckedCreateNestedManyWithoutUserInput
+  Lesson?: Prisma.LessonUncheckedCreateNestedManyWithoutAuthorInput
+  ExerciseSentenceProgress?: Prisma.ExerciseSentenceProgressUncheckedCreateNestedManyWithoutUserInput
+}
+
+export type UserCreateOrConnectWithoutUserLessonInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutUserLessonInput, Prisma.UserUncheckedCreateWithoutUserLessonInput>
+}
+
+export type UserUpsertWithoutUserLessonInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutUserLessonInput, Prisma.UserUncheckedUpdateWithoutUserLessonInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutUserLessonInput, Prisma.UserUncheckedCreateWithoutUserLessonInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutUserLessonInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutUserLessonInput, Prisma.UserUncheckedUpdateWithoutUserLessonInput>
+}
+
+export type UserUpdateWithoutUserLessonInput = {
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  password?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email_confirmation_code?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email_confirmation_code_expiration_date?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  is_email_confirmed?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  is_user_confirmed?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  balance?: Prisma.IntFieldUpdateOperationsInput | number
+  gender?: Prisma.EnumUserGenderFieldUpdateOperationsInput | $Enums.UserGender
+  avatar_preset_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  avatar_s3_key?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  preferences?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  Book?: Prisma.BookUpdateManyWithoutUserNestedInput
+  Video?: Prisma.VideoUpdateManyWithoutUserNestedInput
+  SentenceChatThread?: Prisma.SentenceChatThreadUpdateManyWithoutUserNestedInput
+  AiDialogueScenario?: Prisma.AiDialogueScenarioUpdateManyWithoutUserNestedInput
+  AiDialogue?: Prisma.AiDialogueUpdateManyWithoutUserNestedInput
+  Lesson?: Prisma.LessonUpdateManyWithoutAuthorNestedInput
+  ExerciseSentenceProgress?: Prisma.ExerciseSentenceProgressUpdateManyWithoutUserNestedInput
+}
+
+export type UserUncheckedUpdateWithoutUserLessonInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  password?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email_confirmation_code?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email_confirmation_code_expiration_date?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  is_email_confirmed?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  is_user_confirmed?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  balance?: Prisma.IntFieldUpdateOperationsInput | number
+  gender?: Prisma.EnumUserGenderFieldUpdateOperationsInput | $Enums.UserGender
+  avatar_preset_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  avatar_s3_key?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  preferences?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  Book?: Prisma.BookUncheckedUpdateManyWithoutUserNestedInput
+  Video?: Prisma.VideoUncheckedUpdateManyWithoutUserNestedInput
+  SentenceChatThread?: Prisma.SentenceChatThreadUncheckedUpdateManyWithoutUserNestedInput
+  AiDialogueScenario?: Prisma.AiDialogueScenarioUncheckedUpdateManyWithoutUserNestedInput
+  AiDialogue?: Prisma.AiDialogueUncheckedUpdateManyWithoutUserNestedInput
+  Lesson?: Prisma.LessonUncheckedUpdateManyWithoutAuthorNestedInput
+  ExerciseSentenceProgress?: Prisma.ExerciseSentenceProgressUncheckedUpdateManyWithoutUserNestedInput
+}
+
+export type UserCreateWithoutExerciseSentenceProgressInput = {
+  email: string
+  password?: string | null
+  email_confirmation_code?: string | null
+  email_confirmation_code_expiration_date?: string | null
+  is_email_confirmed?: boolean
+  is_user_confirmed?: boolean
+  balance?: number
+  gender?: $Enums.UserGender
+  avatar_preset_id?: string | null
+  avatar_s3_key?: string | null
+  preferences?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  created_at?: Date | string
+  Book?: Prisma.BookCreateNestedManyWithoutUserInput
+  Video?: Prisma.VideoCreateNestedManyWithoutUserInput
+  SentenceChatThread?: Prisma.SentenceChatThreadCreateNestedManyWithoutUserInput
+  AiDialogueScenario?: Prisma.AiDialogueScenarioCreateNestedManyWithoutUserInput
+  AiDialogue?: Prisma.AiDialogueCreateNestedManyWithoutUserInput
+  Lesson?: Prisma.LessonCreateNestedManyWithoutAuthorInput
+  UserLesson?: Prisma.UserLessonCreateNestedManyWithoutUserInput
+}
+
+export type UserUncheckedCreateWithoutExerciseSentenceProgressInput = {
+  id?: number
+  email: string
+  password?: string | null
+  email_confirmation_code?: string | null
+  email_confirmation_code_expiration_date?: string | null
+  is_email_confirmed?: boolean
+  is_user_confirmed?: boolean
+  balance?: number
+  gender?: $Enums.UserGender
+  avatar_preset_id?: string | null
+  avatar_s3_key?: string | null
+  preferences?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  created_at?: Date | string
+  Book?: Prisma.BookUncheckedCreateNestedManyWithoutUserInput
+  Video?: Prisma.VideoUncheckedCreateNestedManyWithoutUserInput
+  SentenceChatThread?: Prisma.SentenceChatThreadUncheckedCreateNestedManyWithoutUserInput
+  AiDialogueScenario?: Prisma.AiDialogueScenarioUncheckedCreateNestedManyWithoutUserInput
+  AiDialogue?: Prisma.AiDialogueUncheckedCreateNestedManyWithoutUserInput
+  Lesson?: Prisma.LessonUncheckedCreateNestedManyWithoutAuthorInput
+  UserLesson?: Prisma.UserLessonUncheckedCreateNestedManyWithoutUserInput
+}
+
+export type UserCreateOrConnectWithoutExerciseSentenceProgressInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutExerciseSentenceProgressInput, Prisma.UserUncheckedCreateWithoutExerciseSentenceProgressInput>
+}
+
+export type UserUpsertWithoutExerciseSentenceProgressInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutExerciseSentenceProgressInput, Prisma.UserUncheckedUpdateWithoutExerciseSentenceProgressInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutExerciseSentenceProgressInput, Prisma.UserUncheckedCreateWithoutExerciseSentenceProgressInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutExerciseSentenceProgressInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutExerciseSentenceProgressInput, Prisma.UserUncheckedUpdateWithoutExerciseSentenceProgressInput>
+}
+
+export type UserUpdateWithoutExerciseSentenceProgressInput = {
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  password?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email_confirmation_code?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email_confirmation_code_expiration_date?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  is_email_confirmed?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  is_user_confirmed?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  balance?: Prisma.IntFieldUpdateOperationsInput | number
+  gender?: Prisma.EnumUserGenderFieldUpdateOperationsInput | $Enums.UserGender
+  avatar_preset_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  avatar_s3_key?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  preferences?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  Book?: Prisma.BookUpdateManyWithoutUserNestedInput
+  Video?: Prisma.VideoUpdateManyWithoutUserNestedInput
+  SentenceChatThread?: Prisma.SentenceChatThreadUpdateManyWithoutUserNestedInput
+  AiDialogueScenario?: Prisma.AiDialogueScenarioUpdateManyWithoutUserNestedInput
+  AiDialogue?: Prisma.AiDialogueUpdateManyWithoutUserNestedInput
+  Lesson?: Prisma.LessonUpdateManyWithoutAuthorNestedInput
+  UserLesson?: Prisma.UserLessonUpdateManyWithoutUserNestedInput
+}
+
+export type UserUncheckedUpdateWithoutExerciseSentenceProgressInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  password?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email_confirmation_code?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email_confirmation_code_expiration_date?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  is_email_confirmed?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  is_user_confirmed?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  balance?: Prisma.IntFieldUpdateOperationsInput | number
+  gender?: Prisma.EnumUserGenderFieldUpdateOperationsInput | $Enums.UserGender
+  avatar_preset_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  avatar_s3_key?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  preferences?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  Book?: Prisma.BookUncheckedUpdateManyWithoutUserNestedInput
+  Video?: Prisma.VideoUncheckedUpdateManyWithoutUserNestedInput
+  SentenceChatThread?: Prisma.SentenceChatThreadUncheckedUpdateManyWithoutUserNestedInput
+  AiDialogueScenario?: Prisma.AiDialogueScenarioUncheckedUpdateManyWithoutUserNestedInput
+  AiDialogue?: Prisma.AiDialogueUncheckedUpdateManyWithoutUserNestedInput
+  Lesson?: Prisma.LessonUncheckedUpdateManyWithoutAuthorNestedInput
+  UserLesson?: Prisma.UserLessonUncheckedUpdateManyWithoutUserNestedInput
 }
 
 
@@ -1152,6 +1593,9 @@ export type UserCountOutputType = {
   SentenceChatThread: number
   AiDialogueScenario: number
   AiDialogue: number
+  Lesson: number
+  UserLesson: number
+  ExerciseSentenceProgress: number
 }
 
 export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1160,6 +1604,9 @@ export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.I
   SentenceChatThread?: boolean | UserCountOutputTypeCountSentenceChatThreadArgs
   AiDialogueScenario?: boolean | UserCountOutputTypeCountAiDialogueScenarioArgs
   AiDialogue?: boolean | UserCountOutputTypeCountAiDialogueArgs
+  Lesson?: boolean | UserCountOutputTypeCountLessonArgs
+  UserLesson?: boolean | UserCountOutputTypeCountUserLessonArgs
+  ExerciseSentenceProgress?: boolean | UserCountOutputTypeCountExerciseSentenceProgressArgs
 }
 
 /**
@@ -1207,6 +1654,27 @@ export type UserCountOutputTypeCountAiDialogueArgs<ExtArgs extends runtime.Types
   where?: Prisma.AiDialogueWhereInput
 }
 
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountLessonArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.LessonWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountUserLessonArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.UserLessonWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountExerciseSentenceProgressArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.ExerciseSentenceProgressWhereInput
+}
+
 
 export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -1227,6 +1695,9 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   SentenceChatThread?: boolean | Prisma.User$SentenceChatThreadArgs<ExtArgs>
   AiDialogueScenario?: boolean | Prisma.User$AiDialogueScenarioArgs<ExtArgs>
   AiDialogue?: boolean | Prisma.User$AiDialogueArgs<ExtArgs>
+  Lesson?: boolean | Prisma.User$LessonArgs<ExtArgs>
+  UserLesson?: boolean | Prisma.User$UserLessonArgs<ExtArgs>
+  ExerciseSentenceProgress?: boolean | Prisma.User$ExerciseSentenceProgressArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["user"]>
 
@@ -1285,6 +1756,9 @@ export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   SentenceChatThread?: boolean | Prisma.User$SentenceChatThreadArgs<ExtArgs>
   AiDialogueScenario?: boolean | Prisma.User$AiDialogueScenarioArgs<ExtArgs>
   AiDialogue?: boolean | Prisma.User$AiDialogueArgs<ExtArgs>
+  Lesson?: boolean | Prisma.User$LessonArgs<ExtArgs>
+  UserLesson?: boolean | Prisma.User$UserLessonArgs<ExtArgs>
+  ExerciseSentenceProgress?: boolean | Prisma.User$ExerciseSentenceProgressArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type UserIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
@@ -1298,6 +1772,9 @@ export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     SentenceChatThread: Prisma.$SentenceChatThreadPayload<ExtArgs>[]
     AiDialogueScenario: Prisma.$AiDialogueScenarioPayload<ExtArgs>[]
     AiDialogue: Prisma.$AiDialoguePayload<ExtArgs>[]
+    Lesson: Prisma.$LessonPayload<ExtArgs>[]
+    UserLesson: Prisma.$UserLessonPayload<ExtArgs>[]
+    ExerciseSentenceProgress: Prisma.$ExerciseSentenceProgressPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: number
@@ -1712,6 +2189,9 @@ export interface Prisma__UserClient<T, Null = never, ExtArgs extends runtime.Typ
   SentenceChatThread<T extends Prisma.User$SentenceChatThreadArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$SentenceChatThreadArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$SentenceChatThreadPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   AiDialogueScenario<T extends Prisma.User$AiDialogueScenarioArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$AiDialogueScenarioArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AiDialogueScenarioPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   AiDialogue<T extends Prisma.User$AiDialogueArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$AiDialogueArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AiDialoguePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  Lesson<T extends Prisma.User$LessonArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$LessonArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$LessonPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  UserLesson<T extends Prisma.User$UserLessonArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$UserLessonArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$UserLessonPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  ExerciseSentenceProgress<T extends Prisma.User$ExerciseSentenceProgressArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$ExerciseSentenceProgressArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ExerciseSentenceProgressPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -2264,6 +2744,78 @@ export type User$AiDialogueArgs<ExtArgs extends runtime.Types.Extensions.Interna
   take?: number
   skip?: number
   distinct?: Prisma.AiDialogueScalarFieldEnum | Prisma.AiDialogueScalarFieldEnum[]
+}
+
+/**
+ * User.Lesson
+ */
+export type User$LessonArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Lesson
+   */
+  select?: Prisma.LessonSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Lesson
+   */
+  omit?: Prisma.LessonOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.LessonInclude<ExtArgs> | null
+  where?: Prisma.LessonWhereInput
+  orderBy?: Prisma.LessonOrderByWithRelationInput | Prisma.LessonOrderByWithRelationInput[]
+  cursor?: Prisma.LessonWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.LessonScalarFieldEnum | Prisma.LessonScalarFieldEnum[]
+}
+
+/**
+ * User.UserLesson
+ */
+export type User$UserLessonArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the UserLesson
+   */
+  select?: Prisma.UserLessonSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the UserLesson
+   */
+  omit?: Prisma.UserLessonOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.UserLessonInclude<ExtArgs> | null
+  where?: Prisma.UserLessonWhereInput
+  orderBy?: Prisma.UserLessonOrderByWithRelationInput | Prisma.UserLessonOrderByWithRelationInput[]
+  cursor?: Prisma.UserLessonWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.UserLessonScalarFieldEnum | Prisma.UserLessonScalarFieldEnum[]
+}
+
+/**
+ * User.ExerciseSentenceProgress
+ */
+export type User$ExerciseSentenceProgressArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the ExerciseSentenceProgress
+   */
+  select?: Prisma.ExerciseSentenceProgressSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the ExerciseSentenceProgress
+   */
+  omit?: Prisma.ExerciseSentenceProgressOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ExerciseSentenceProgressInclude<ExtArgs> | null
+  where?: Prisma.ExerciseSentenceProgressWhereInput
+  orderBy?: Prisma.ExerciseSentenceProgressOrderByWithRelationInput | Prisma.ExerciseSentenceProgressOrderByWithRelationInput[]
+  cursor?: Prisma.ExerciseSentenceProgressWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.ExerciseSentenceProgressScalarFieldEnum | Prisma.ExerciseSentenceProgressScalarFieldEnum[]
 }
 
 /**

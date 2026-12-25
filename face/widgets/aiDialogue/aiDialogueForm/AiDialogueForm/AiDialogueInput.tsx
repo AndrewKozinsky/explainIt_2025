@@ -3,7 +3,7 @@
 import type { ChangeEvent, KeyboardEvent, PointerEvent } from 'react'
 import { useTranslations } from 'next-intl'
 import BalanceExhaustedNotice from '@/entities/user/ui/BalanceExhaustedNotice/BalanceExhaustedNotice'
-import Divider from '@/shared/ui/Divider/Divider'
+import ContentDivider from '@/shared/ui/content/ContentDivider/ContentDivider'
 import type { LanguageCode } from '@/shared/utils/languages'
 import type { SendAiDialogueMessage } from '@/widgets/aiDialogue/aiDialogueMessages/types/aiDialogueUi'
 import { AiDialogueDraftFooter, AiDialogueDraftHeader } from './AiDialogueDraftControls'
@@ -92,7 +92,7 @@ function AiDialogueReplyForm({ dialogueId, sourceLanguageCode, send, balanceExha
 				submitError={state.submitError}
 				dialogueId={dialogueId}
 			/>
-			<Divider />
+			<ContentDivider />
 			<AiDialogueDraftFooter
 				state={state}
 				controller={controller}

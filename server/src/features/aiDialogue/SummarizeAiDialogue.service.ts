@@ -5,7 +5,6 @@ import { AiDialogueEvent } from 'types/aiDialogueMessage'
 import { AiDialogueSummary, parseAiDialogueSummary } from 'types/aiDialogueSummary'
 import { UserBalanceService } from 'features/billing/UserBalance.service'
 import { LlmAdapterService } from 'infrastructure/llmProviderAdapter/LlmAdapter.service'
-import { AI_DIALOGUE_MODEL } from './aiDialogueModelConfig'
 import { buildSummaryPrompt } from './buildSummaryPrompt'
 import { deriveAiDialogueState, sameAiDialogueState } from './deriveAiDialogueState'
 
@@ -63,7 +62,7 @@ export class SummarizeAiDialogue {
 				eventsToSummarize: events,
 			})
 
-			const output = await this.llmAdapter.generate({ model: AI_DIALOGUE_MODEL, messages: prompt })
+			const output = await this.llmAdapter.generate({ profile: 'dialogueSummary', messages: prompt })
 
 			await this.userBalanceService.chargeLlm({
 				userId: dialogue.user_id,

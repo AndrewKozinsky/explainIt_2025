@@ -11,6 +11,7 @@ import './OnboardingModal.scss'
 
 function OnboardingModal() {
 	const tMedia = useTranslations('mediaUi')
+	const title = tMedia('wordTranslation')
 	const [isModalOpen, setIsModalOpen] = useState(false)
 
 	useEffect(() => {
@@ -29,8 +30,8 @@ function OnboardingModal() {
 	}
 
 	return (
-		<Modal isOpen={isModalOpen} close={handleClose} extraClass='onboarding-modal'>
-			<ModalHeaderAndContent header={tMedia('wordTranslation')}>
+		<Modal isOpen={isModalOpen} close={handleClose} extraClass='onboarding-modal' aria-label={title}>
+			<ModalHeaderAndContent header={title}>
 				<div>
 					<p>{tMedia('onboardingHint')}</p>
 					<video

@@ -1,5 +1,53 @@
+@use 'sass:list';
+@use 'sass:map';
+
+// Строка — предыдущий блок, столбец — следующий. Значения в шагах отступа.
+// Порядок столбцов совпадает с порядком строк.
+$spacing: (
+	//                    h3  h4  h5  текст список формула примеры правка таблица диалог линия заметка задание
+	content-header--h3:   (8   6   5     5     5      7       6      6      7       7     8      7       8),
+	content-header--h4:   (10  6   4     4     4      6       5      5      6       6     8      6       7),
+	content-header--h5:   (10  8   4     3     3      5       4      4      5       5     8      5       6),
+	content-text:         (10 11   8     4     4      8       3      5      8       8    12      8       7),
+	content-list:         (14 11   8     6     6      8       7      6      8       8    12      8      10),
+	content-formula:      (16 12   9     8     7      6       7      7      9       9    12      8      10),
+	content-examples:     (14 11   8     4     6      8       5      6      8       8    12      8       7),
+	content-correction:   (14 10   8     6     5      7       6      5      8       8    12      7      10),
+	content-table:        (16 12   9     8     7      9       8      7      8       9    12      8      10),
+	content-dialogue:     (16 12   9     8     6      9       7      7      9       8    12      8      10),
+	content-divider:      (12 10   9    10    10     12      10     10     12      12     6     12      12),
+	content-note:         (16 12   9     8     7      8       8      7      8       9    12      6      10),
+	lesson-exercise:      (12 14  10    10    10     10      10     10     10      10    12     10       8),
+);
+
 .content-wrapper {
-	display: flex;
-	flex-direction: column;
-	gap: 0.8rem;
+	container-type: inline-size;
+	min-width: 0;
+	overflow-wrap: anywhere;
+
+	// Шаг растёт от 2 до 3 px при ширине статьи от 320 до 960 px.
+	> :not(:first-child) {
+		--article-step: clamp(.2rem, .15rem + .15625cqi, .3rem);
+		--article-steps: 8;
+		margin-block-start: calc(var(--article-step) * var(--article-steps));
+	}
+
+	.content-note > & > :not(:first-child) {
+		--article-step: clamp(.15rem, .1rem + .15625cqi, .225rem);
+	}
+
+	$blocks: map.keys($spacing);
+	@each $previous, $row in $spacing {
+		@if list.length($row) != list.length($blocks) {
+			@error "Проверьте число отступов в строке #{$previous}";
+		}
+
+		@for $i from 1 through list.length($row) {
+			$next: list.nth($blocks, $i);
+
+			> .#{$previous} + .#{$next} {
+				--article-steps: #{list.nth($row, $i)};
+			}
+		}
+	}
 }

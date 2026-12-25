@@ -239,6 +239,7 @@ export class TranslateSentenceHandler implements ICommandHandler<TranslateSenten
 		})
 
 		return this.llmAdapter.generate({
+			profile: 'translateSentence',
 			messages: [
 				{ role: 'system', content: systemPrompt },
 				{ role: 'user', content: input.text },

@@ -19,22 +19,20 @@ function harness(level = 'B1') {
 	}
 	const prisma = {
 		aiDialogue: {
-			findUnique: jest
-				.fn()
-				.mockResolvedValue({
-					scenario: {
-						medal_s3_keys: JSON.stringify({
-							B1: 'ai-dialogue-scenario-medals/localdev/passport-control/B1.webp',
-						}),
-					},
-				}),
+			findUnique: jest.fn().mockResolvedValue({
+				scenario: {
+					medal_s3_keys: JSON.stringify({
+						B1: 'ai-dialogue-scenario-medals/localdev/passport-control/B1.webp',
+					}),
+				},
+			}),
 		},
 		aiDialogueMessage: {
 			findUnique: jest.fn().mockResolvedValue(row),
 			findMany: jest.fn().mockResolvedValue([row]),
 		},
 	}
-	return { repo: new AiDialogueQueryRepository(prisma as never, {} as never), prisma }
+	return { repo: new AiDialogueQueryRepository(prisma as never, { region: 'intl' } as never, {} as never), prisma }
 }
 
 it('returns the same public medal URL with the saved result and its replay', async () => {

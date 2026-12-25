@@ -1,7 +1,7 @@
 import { Injectable } from '@nestjs/common'
 import { PrismaService } from 'db/prisma.service'
-import { CloudflareS3Service } from 'infrastructure/cloudflareS3/cloudflareS3.service'
 import CatchDbError from 'infrastructure/exceptions/CatchDBErrors'
+import { S3AdapterService } from 'infrastructure/s3Adapter/S3Adapter.service'
 import { BookOutModel } from 'models/book/book.out.model'
 import { Prisma } from 'prisma/generated/client'
 
@@ -11,7 +11,7 @@ type BookWithChapters = Prisma.BookGetPayload<{ include: { BookChapter: true } }
 export class BookQueryRepository {
 	constructor(
 		private prisma: PrismaService,
-		private cloudflareS3Service: CloudflareS3Service,
+		private s3Adapter: S3AdapterService,
 	) {}
 
 	@CatchDbError()
@@ -67,9 +67,7 @@ export class BookQueryRepository {
 	}
 
 	async mapDbBookToOutBook(dbBook: BookWithChapters): Promise<BookOutModel> {
-		const coverUrl = dbBook.cover_file_s3_key
-			? await this.cloudflareS3Service.getFileUrl(dbBook.cover_file_s3_key)
-			: null
+		const coverUrl = dbBook.cover_file_s3_key ? await this.s3Adapter.getFileUrl(dbBook.cover_file_s3_key) : null
 
 		return {
 			id: dbBook.id,

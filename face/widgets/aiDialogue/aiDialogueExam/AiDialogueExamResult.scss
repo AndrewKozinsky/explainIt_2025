@@ -14,11 +14,6 @@ $wide-layout-width: 52rem;
 	border: 1px solid vars.$grayColor-2;
 	border-radius: vars.$radius-2;
 
-	> .content-section {
-		position: relative;
-		padding-block-start: 2rem;
-		border-block-start: 1px solid rgba(vars.$textColor, .1);
-	}
 }
 
 .ai-dialogue-exam-result__header {

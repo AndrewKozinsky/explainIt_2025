@@ -5,11 +5,11 @@ import * as yup from 'yup'
 import type { BookModel } from '@/entities/book/repository/BooksRepository'
 import MediaCoverField from '@/entities/media/ui/MediaCoverField/MediaCoverField'
 import MediaFormSurface from '@/entities/media/ui/MediaFormSurface/MediaFormSurface'
+import MediaLanguageField from '@/entities/media/ui/MediaLanguageField/MediaLanguageField'
 import Button from '@/shared/ui/formRelated/buttons/Button/Button'
 import FormError from '@/shared/ui/formRelated/FormError/FormError'
 import FormFieldsWrapper from '@/shared/ui/formRelated/FormFieldsWrapper/FormFieldsWrapper'
 import TextInput from '@/shared/ui/formRelated/TextInput/TextInput'
-import LanguagesRadioGroup from '@/shared/ui/LanguagesRadioGroup/LanguagesRadioGroup'
 import { FormStatus } from '@/shared/utils/forms'
 import DeleteBookButton from '../DeleteBookButton/DeleteBookButton'
 import { ChangeBookFormData, changeBookFormSchema } from './fn/form'
@@ -67,21 +67,8 @@ export default function EditBookForm(props: EditBookFormProps) {
 					<Controller
 						name='languageCode'
 						control={control}
-						render={({ field: { onChange, onBlur, value, name, ref } }) => (
-							<LanguagesRadioGroup
-								value={value ?? undefined}
-								disabled={isFormDisabled}
-								inputProps={{
-									onChange: async (e: any) => {
-										onChange(e)
-									},
-									onBlur: async () => {
-										onBlur()
-									},
-									name,
-									ref,
-								}}
-							/>
+						render={({ field: { onChange, value } }) => (
+							<MediaLanguageField value={value} onChange={onChange} disabled={isFormDisabled} />
 						)}
 					/>
 					<TextInput

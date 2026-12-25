@@ -2,12 +2,12 @@ import { CommandHandler, ICommand, ICommandHandler } from '@nestjs/cqrs'
 import { BookQueryRepository } from 'repo/book/book.queryRepository'
 import { BookRepository } from 'repo/book/book.repository'
 import { Language } from 'utils/languages'
-import { CloudflareS3Service } from 'infrastructure/cloudflareS3/cloudflareS3.service'
-import { getR2EnvironmentPrefix } from 'infrastructure/cloudflareS3/r2EnvironmentPrefix'
 import { CustomError } from 'infrastructure/exceptions/customErrors'
 import { errorMessage } from 'infrastructure/exceptions/errorMessage'
 import { ErrorStatusCode } from 'infrastructure/exceptions/errorStatusCode'
 import { MainConfigService } from 'infrastructure/mainConfig/mainConfig.service'
+import { getS3EnvironmentPrefix } from 'infrastructure/s3Adapter/environmentPrefix'
+import { S3AdapterService } from 'infrastructure/s3Adapter/S3Adapter.service'
 import { BookOutModel } from 'models/book/book.out.model'
 
 type UpdateBookInput = {
@@ -33,7 +33,7 @@ export class UpdateBookHandler implements ICommandHandler<UpdateBookCommand> {
 	constructor(
 		private bookRepository: BookRepository,
 		private bookQueryRepository: BookQueryRepository,
-		private cloudflareS3Service: CloudflareS3Service,
+		private s3Adapter: S3AdapterService,
 		private mainConfig: MainConfigService,
 	) {}
 
@@ -86,7 +86,7 @@ export class UpdateBookHandler implements ICommandHandler<UpdateBookCommand> {
 		// Deleting the cover
 		if (updateBookInput.coverFileName === null || updateBookInput.isCoverFileUploaded === false) {
 			if (bookForUpdating.isCoverFileUploaded && bookForUpdating.coverFileS3Key) {
-				await this.cloudflareS3Service.deleteFile(bookForUpdating.coverFileS3Key)
+				await this.s3Adapter.deleteFile(bookForUpdating.coverFileS3Key)
 			}
 
 			return {
@@ -114,10 +114,7 @@ export class UpdateBookHandler implements ICommandHandler<UpdateBookCommand> {
 			!bookForUpdating.isCoverFileUploaded
 		) {
 			const s3FileKey = this.createCoverFileUrl(updateBookInput.coverFileName)
-			const uploadCoverUrl = await this.cloudflareS3Service.createUploadUrl(
-				s3FileKey,
-				updateBookInput.coverFileMimeType,
-			)
+			const uploadCoverUrl = await this.s3Adapter.createUploadUrl(s3FileKey, updateBookInput.coverFileMimeType)
 
 			return {
 				coverFileName: updateBookInput.coverFileName,
@@ -136,7 +133,7 @@ export class UpdateBookHandler implements ICommandHandler<UpdateBookCommand> {
 	}
 
 	private createCoverFileUrl(coverFileName: string): string {
-		const prefix = getR2EnvironmentPrefix('private-books-covers', this.mainConfig.get().mode)
+		const prefix = getS3EnvironmentPrefix('private-books-covers', this.mainConfig.get().mode)
 		return `${prefix}${crypto.randomUUID()}-${coverFileName}`
 	}
 }

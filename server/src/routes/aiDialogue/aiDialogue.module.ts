@@ -34,10 +34,10 @@ import { OpenAiDialogueStreamHandler } from 'features/aiDialogue/OpenAiDialogueS
 import { PublishImageGenerationOutbox } from 'features/aiDialogue/PublishImageGenerationOutbox.service'
 import { SummarizeAiDialogue } from 'features/aiDialogue/SummarizeAiDialogue.service'
 import { UpdateAiDialogueHandler } from 'features/aiDialogue/UpdateAiDialogue.command'
-import { CloudflareS3Module } from 'infrastructure/cloudflareS3/cloudflareS3.module'
 import { CheckSessionCookieGuard } from 'infrastructure/guards/checkSessionCookie.guard'
 import { LlmProviderModule } from 'infrastructure/llmProviderAdapter/llmProvider.module'
 import { AiDialogueVisualNotificationsModule } from 'infrastructure/redis/aiDialogueVisualNotifications.module'
+import { S3AdapterModule } from 'infrastructure/s3Adapter/s3Adapter.module'
 import { TtsProviderModule } from 'infrastructure/ttsProviderAdapter/ttsProvider.module'
 import { AiDialogueController } from './aiDialogue.controller'
 import { AiDialogueDictationWebSocket } from './aiDialogueDictationWebSocket.service'
@@ -87,13 +87,7 @@ const repositories = [
 ]
 
 @Module({
-	imports: [
-		CqrsModule,
-		TtsProviderModule,
-		LlmProviderModule,
-		CloudflareS3Module,
-		AiDialogueVisualNotificationsModule,
-	],
+	imports: [CqrsModule, TtsProviderModule, LlmProviderModule, S3AdapterModule, AiDialogueVisualNotificationsModule],
 	controllers: [AiDialogueController],
 	providers: [...services, ...commandHandlers, ...repositories, CheckSessionCookieGuard],
 })

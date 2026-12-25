@@ -9,7 +9,7 @@ import type { ApiResult } from '@/shared/utils/fetchData/executeApiCall'
 import './MediaGridAddButton.scss'
 
 type MediaGridAddButtonProps = {
-	addAction: () => Promise<ApiResult<unknown>>
+	addAction: () => Promise<ApiResult<unknown> | undefined>
 }
 
 /**
@@ -35,7 +35,7 @@ export function MediaGridAddButton(props: MediaGridAddButtonProps) {
 
 		setLoading(false)
 
-		if (result.error) {
+		if (result?.error) {
 			setErrorMessage(result.error)
 		}
 	}

@@ -23,7 +23,7 @@ function DeleteEntityModal(props: DeleteBookModalProps) {
 	const deleteEntity = useGetDeleteEntity(onDeleteButtonClick, closeModal)
 
 	return (
-		<Modal isOpen={isModalOpen} close={closeModal}>
+		<Modal isOpen={isModalOpen} close={closeModal} aria-label={modal.header}>
 			<ModalHeaderAndContent header={modal.header}>
 				<Paragraph fontSize='15'>{modal.content}</Paragraph>
 				<Button

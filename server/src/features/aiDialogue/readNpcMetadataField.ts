@@ -16,7 +16,10 @@ export function readNpcMetadataField(block: string[], index: number): NpcMetadat
 	for (const name of ['appearance', 'voice'] as const) {
 		const label = `${name}:`
 
-		if (line === label) return { name, value: block[index + 1]?.trim(), valueIndex: index + 1, next: index + 2 }
+		if (line === label) {
+			return { name, value: block[index + 1]?.trim(), valueIndex: index + 1, next: index + 2 }
+		}
+
 		if (line.startsWith(label)) {
 			return { name, value: line.slice(label.length).trim(), valueIndex: index, next: index + 1 }
 		}

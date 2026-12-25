@@ -3,8 +3,8 @@ jest.mock('@nestjs/config', () => ({ ConfigService: class {} }))
 jest.mock('@nestjs/cqrs', () => ({ CommandHandler: () => (target: unknown) => target }))
 
 import { AiDialogueVisualsRepository } from 'repo/aiDialogue/aiDialogueVisuals.repository'
-import { CloudflareS3Service } from 'infrastructure/cloudflareS3/cloudflareS3.service'
 import { MainConfigService } from 'infrastructure/mainConfig/mainConfig.service'
+import { S3AdapterService } from 'infrastructure/s3Adapter/S3Adapter.service'
 import { GetAiDialogueVisualsCommand, GetAiDialogueVisualsHandler } from './GetAiDialogueVisuals.command'
 
 function harness() {
@@ -16,6 +16,7 @@ function harness() {
 		height: 768,
 		layout_version: 'emotion-grid-4x3-v1',
 	}
+
 	const dialogue = {
 		id: 1,
 		user_id: 7,
@@ -41,7 +42,7 @@ function harness() {
 	const config = { get: () => ({ mode: 'localdev' }) } as unknown as MainConfigService
 	const service = new GetAiDialogueVisualsHandler(
 		repository as unknown as AiDialogueVisualsRepository,
-		storage as unknown as CloudflareS3Service,
+		storage as unknown as S3AdapterService,
 		config,
 	)
 	return { service, repository, storage, dialogue }

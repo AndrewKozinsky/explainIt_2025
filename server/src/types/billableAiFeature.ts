@@ -5,6 +5,8 @@ export type BillableAiFeature =
 	| 'aiDialogueAudio'
 	| 'aiDialogueImage'
 	| 'aiDialogueDictation'
+	| 'lessonGeneration'
+	| 'exerciseTranslationCheck'
 	| 'translation'
 	| 'sentenceChat'
 	| 'videoSubtitles'

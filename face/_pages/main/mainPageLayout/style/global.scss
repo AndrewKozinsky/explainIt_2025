@@ -148,12 +148,18 @@ a {
 	cursor: pointer;
 }
 
-.link {
+.link,
+.dotted-link {
 	@include inh.link;
 
 	&:focus {
 		@include inh.focus-outline(blue);
 	}
+}
+
+.dotted-link {
+	border-bottom-style: dashed;
+	cursor: pointer;
 }
 
 .link--current {

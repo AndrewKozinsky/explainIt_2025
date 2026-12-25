@@ -1,7 +1,7 @@
-import { getR2EnvironmentPrefix } from 'infrastructure/cloudflareS3/r2EnvironmentPrefix'
+import { getS3EnvironmentPrefix } from 'infrastructure/s3Adapter/environmentPrefix'
 
 export function getGeneratedDialogueImagesPrefix(mode: string | undefined): string {
-	return getR2EnvironmentPrefix('ai-dialogue-images-generated', mode)
+	return getS3EnvironmentPrefix('ai-dialogue-images-generated', mode)
 }
 
 /** Проверяет префикс окружения и формат полного ключа. */

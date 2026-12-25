@@ -1,25 +1,29 @@
 import { Injectable } from '@nestjs/common'
-import { AiModel, AIProviderName, DEFAULT_FLASH_AI_MODEL, getProviderFromModel } from 'types/AIModels'
+import { AiModel, AIProviderName, getProviderFromModel } from 'types/AIModels'
 import { withTimeout } from 'utils/withTimeout'
 import { CustomError } from 'infrastructure/exceptions/customErrors'
 import { errorMessage } from 'infrastructure/exceptions/errorMessage'
 import { ErrorStatusCode } from 'infrastructure/exceptions/errorStatusCode'
+import { MainConfigService } from 'infrastructure/mainConfig/mainConfig.service'
 import { ChatGptLlmProvider } from './ChatGptLlmProvider.service'
 import { DeepSeekLlmProvider } from './DeepSeekLlmProvider.service'
 import { GeminiLlmProvider } from './GeminiLlmProvider.service'
+import { createLlmProfiles, LlmProfiles } from './llmProfiles'
 import { LlmGenerateInput, LlmGenerateOutput, LlmProvider, LlmStreamInput } from './LlmProvider.interface'
 import { MimoLlmProvider } from './MimoLlmProvider.service'
 import { ZaiLlmProvider } from './ZaiLlmProvider.service'
+import type { LlmTokenUsage } from './llmTokenUsage'
 
-/**
- * Единый фасад для вызова любого LLM-провайдера.
- *
- * Провайдер определяется из model (enum). Если model не указана — используется DEFAULT_FLASH_AI_MODEL.
- *
- * Использование:
- *   llmAdapter.generate({ model: OpenAIModels.Standard, messages: [...] })
- *   llmAdapter.generate({ messages: [...] })  // DEFAULT_FLASH_AI_MODEL
- */
+export type LlmRequest = Omit<LlmGenerateInput, 'model' | 'reasoningEffort'> & {
+	profile: Exclude<keyof LlmProfiles, 'sentenceChat'>
+}
+
+export type LlmStreamUsage = LlmTokenUsage & { model: AiModel }
+type StreamRequest = Omit<LlmStreamInput, 'onUsage'> & {
+	profile: 'sentenceChat'
+	onUsage?: (usage: LlmStreamUsage | null) => void
+}
+
 @Injectable()
 export class LlmAdapterService {
 	/**
@@ -32,7 +36,8 @@ export class LlmAdapterService {
 	 */
 	private static readonly GENERATE_TIMEOUT_MS = 60 * 60 * 1000 // 1 час
 
-	private providerMap: Record<AIProviderName, LlmProvider>
+	private readonly profiles: LlmProfiles
+	private readonly providerMap: Record<AIProviderName, LlmProvider>
 
 	constructor(
 		gemini: GeminiLlmProvider,
@@ -40,7 +45,9 @@ export class LlmAdapterService {
 		deepSeek: DeepSeekLlmProvider,
 		zai: ZaiLlmProvider,
 		mimo: MimoLlmProvider,
+		config: MainConfigService,
 	) {
+		this.profiles = createLlmProfiles(config.get().region)
 		this.providerMap = {
 			gemini,
 			chatgpt: chatGpt,
@@ -51,12 +58,13 @@ export class LlmAdapterService {
 	}
 
 	/** Возвращает ответ, токены и модель, которая на самом деле ответила (нужна для расчёта стоимости). */
-	async generate(input: LlmGenerateInput): Promise<LlmGenerateOutput & { model: AiModel }> {
-		const model = input.model ?? DEFAULT_FLASH_AI_MODEL
+	async generate({ profile, ...input }: LlmRequest): Promise<LlmGenerateOutput & { model: AiModel }> {
+		const settings = this.profiles[profile]
+		const { model } = settings
 		const provider = getProviderFromModel(model)
 
 		const output = await withTimeout(
-			this.providerMap[provider].generate(input),
+			this.providerMap[provider].generate({ ...input, ...settings }),
 			input.timeoutMs ?? LlmAdapterService.GENERATE_TIMEOUT_MS,
 			() => new CustomError(errorMessage.llm.llmTimeout, ErrorStatusCode.GatewayTimeout_504),
 		)
@@ -64,10 +72,14 @@ export class LlmAdapterService {
 		return { ...output, model }
 	}
 
-	async *stream(input: LlmStreamInput): AsyncGenerator<string, void, void> {
-		const provider = getProviderFromModel(input.model ?? DEFAULT_FLASH_AI_MODEL)
-		for await (const chunk of this.providerMap[provider].stream(input)) {
-			yield chunk
-		}
+	async *stream({ profile, model: requested, onUsage, ...input }: StreamRequest): AsyncGenerator<string, void, void> {
+		const settings = this.profiles[profile]
+		const model = settings.allowModelOverride && requested ? requested : settings.model
+		const provider = getProviderFromModel(model)
+		yield* this.providerMap[provider].stream({
+			...input,
+			model,
+			onUsage: (usage) => onUsage?.(usage && { ...usage, model }),
+		})
 	}
 }

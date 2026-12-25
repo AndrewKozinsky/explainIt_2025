@@ -606,6 +606,108 @@ export type EnumAiDialogueAudioStatusWithAggregatesFilter<$PrismaModel = never> 
   _max?: Prisma.NestedEnumAiDialogueAudioStatusFilter<$PrismaModel>
 }
 
+export type JsonNullableFilter<$PrismaModel = never> =
+| Prisma.PatchUndefined<
+    Prisma.Either<Required<JsonNullableFilterBase<$PrismaModel>>, Exclude<keyof Required<JsonNullableFilterBase<$PrismaModel>>, 'path'>>,
+    Required<JsonNullableFilterBase<$PrismaModel>>
+  >
+| Prisma.OptionalFlat<Omit<Required<JsonNullableFilterBase<$PrismaModel>>, 'path'>>
+
+export type JsonNullableFilterBase<$PrismaModel = never> = {
+  equals?: runtime.InputJsonValue | Prisma.JsonFieldRefInput<$PrismaModel> | Prisma.JsonNullValueFilter
+  path?: string[]
+  mode?: Prisma.QueryMode | Prisma.EnumQueryModeFieldRefInput<$PrismaModel>
+  string_contains?: string | Prisma.StringFieldRefInput<$PrismaModel>
+  string_starts_with?: string | Prisma.StringFieldRefInput<$PrismaModel>
+  string_ends_with?: string | Prisma.StringFieldRefInput<$PrismaModel>
+  array_starts_with?: runtime.InputJsonValue | Prisma.JsonFieldRefInput<$PrismaModel> | null
+  array_ends_with?: runtime.InputJsonValue | Prisma.JsonFieldRefInput<$PrismaModel> | null
+  array_contains?: runtime.InputJsonValue | Prisma.JsonFieldRefInput<$PrismaModel> | null
+  lt?: runtime.InputJsonValue | Prisma.JsonFieldRefInput<$PrismaModel>
+  lte?: runtime.InputJsonValue | Prisma.JsonFieldRefInput<$PrismaModel>
+  gt?: runtime.InputJsonValue | Prisma.JsonFieldRefInput<$PrismaModel>
+  gte?: runtime.InputJsonValue | Prisma.JsonFieldRefInput<$PrismaModel>
+  not?: runtime.InputJsonValue | Prisma.JsonFieldRefInput<$PrismaModel> | Prisma.JsonNullValueFilter
+}
+
+export type EnumLessonVisibilityFilter<$PrismaModel = never> = {
+  equals?: $Enums.LessonVisibility | Prisma.EnumLessonVisibilityFieldRefInput<$PrismaModel>
+  in?: $Enums.LessonVisibility[] | Prisma.ListEnumLessonVisibilityFieldRefInput<$PrismaModel>
+  notIn?: $Enums.LessonVisibility[] | Prisma.ListEnumLessonVisibilityFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumLessonVisibilityFilter<$PrismaModel> | $Enums.LessonVisibility
+}
+
+export type EnumLessonStatusFilter<$PrismaModel = never> = {
+  equals?: $Enums.LessonStatus | Prisma.EnumLessonStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.LessonStatus[] | Prisma.ListEnumLessonStatusFieldRefInput<$PrismaModel>
+  notIn?: $Enums.LessonStatus[] | Prisma.ListEnumLessonStatusFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumLessonStatusFilter<$PrismaModel> | $Enums.LessonStatus
+}
+
+export type JsonNullableWithAggregatesFilter<$PrismaModel = never> =
+| Prisma.PatchUndefined<
+    Prisma.Either<Required<JsonNullableWithAggregatesFilterBase<$PrismaModel>>, Exclude<keyof Required<JsonNullableWithAggregatesFilterBase<$PrismaModel>>, 'path'>>,
+    Required<JsonNullableWithAggregatesFilterBase<$PrismaModel>>
+  >
+| Prisma.OptionalFlat<Omit<Required<JsonNullableWithAggregatesFilterBase<$PrismaModel>>, 'path'>>
+
+export type JsonNullableWithAggregatesFilterBase<$PrismaModel = never> = {
+  equals?: runtime.InputJsonValue | Prisma.JsonFieldRefInput<$PrismaModel> | Prisma.JsonNullValueFilter
+  path?: string[]
+  mode?: Prisma.QueryMode | Prisma.EnumQueryModeFieldRefInput<$PrismaModel>
+  string_contains?: string | Prisma.StringFieldRefInput<$PrismaModel>
+  string_starts_with?: string | Prisma.StringFieldRefInput<$PrismaModel>
+  string_ends_with?: string | Prisma.StringFieldRefInput<$PrismaModel>
+  array_starts_with?: runtime.InputJsonValue | Prisma.JsonFieldRefInput<$PrismaModel> | null
+  array_ends_with?: runtime.InputJsonValue | Prisma.JsonFieldRefInput<$PrismaModel> | null
+  array_contains?: runtime.InputJsonValue | Prisma.JsonFieldRefInput<$PrismaModel> | null
+  lt?: runtime.InputJsonValue | Prisma.JsonFieldRefInput<$PrismaModel>
+  lte?: runtime.InputJsonValue | Prisma.JsonFieldRefInput<$PrismaModel>
+  gt?: runtime.InputJsonValue | Prisma.JsonFieldRefInput<$PrismaModel>
+  gte?: runtime.InputJsonValue | Prisma.JsonFieldRefInput<$PrismaModel>
+  not?: runtime.InputJsonValue | Prisma.JsonFieldRefInput<$PrismaModel> | Prisma.JsonNullValueFilter
+  _count?: Prisma.NestedIntNullableFilter<$PrismaModel>
+  _min?: Prisma.NestedJsonNullableFilter<$PrismaModel>
+  _max?: Prisma.NestedJsonNullableFilter<$PrismaModel>
+}
+
+export type EnumLessonVisibilityWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.LessonVisibility | Prisma.EnumLessonVisibilityFieldRefInput<$PrismaModel>
+  in?: $Enums.LessonVisibility[] | Prisma.ListEnumLessonVisibilityFieldRefInput<$PrismaModel>
+  notIn?: $Enums.LessonVisibility[] | Prisma.ListEnumLessonVisibilityFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumLessonVisibilityWithAggregatesFilter<$PrismaModel> | $Enums.LessonVisibility
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumLessonVisibilityFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumLessonVisibilityFilter<$PrismaModel>
+}
+
+export type EnumLessonStatusWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.LessonStatus | Prisma.EnumLessonStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.LessonStatus[] | Prisma.ListEnumLessonStatusFieldRefInput<$PrismaModel>
+  notIn?: $Enums.LessonStatus[] | Prisma.ListEnumLessonStatusFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumLessonStatusWithAggregatesFilter<$PrismaModel> | $Enums.LessonStatus
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumLessonStatusFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumLessonStatusFilter<$PrismaModel>
+}
+
+export type EnumTranslationVerdictFilter<$PrismaModel = never> = {
+  equals?: $Enums.TranslationVerdict | Prisma.EnumTranslationVerdictFieldRefInput<$PrismaModel>
+  in?: $Enums.TranslationVerdict[] | Prisma.ListEnumTranslationVerdictFieldRefInput<$PrismaModel>
+  notIn?: $Enums.TranslationVerdict[] | Prisma.ListEnumTranslationVerdictFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumTranslationVerdictFilter<$PrismaModel> | $Enums.TranslationVerdict
+}
+
+export type EnumTranslationVerdictWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.TranslationVerdict | Prisma.EnumTranslationVerdictFieldRefInput<$PrismaModel>
+  in?: $Enums.TranslationVerdict[] | Prisma.ListEnumTranslationVerdictFieldRefInput<$PrismaModel>
+  notIn?: $Enums.TranslationVerdict[] | Prisma.ListEnumTranslationVerdictFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumTranslationVerdictWithAggregatesFilter<$PrismaModel> | $Enums.TranslationVerdict
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumTranslationVerdictFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumTranslationVerdictFilter<$PrismaModel>
+}
+
 export type NestedIntFilter<$PrismaModel = never> = {
   equals?: number | Prisma.IntFieldRefInput<$PrismaModel>
   in?: number[] | Prisma.ListIntFieldRefInput<$PrismaModel>
@@ -1182,6 +1284,81 @@ export type NestedEnumAiDialogueAudioStatusWithAggregatesFilter<$PrismaModel = n
   _count?: Prisma.NestedIntFilter<$PrismaModel>
   _min?: Prisma.NestedEnumAiDialogueAudioStatusFilter<$PrismaModel>
   _max?: Prisma.NestedEnumAiDialogueAudioStatusFilter<$PrismaModel>
+}
+
+export type NestedEnumLessonVisibilityFilter<$PrismaModel = never> = {
+  equals?: $Enums.LessonVisibility | Prisma.EnumLessonVisibilityFieldRefInput<$PrismaModel>
+  in?: $Enums.LessonVisibility[] | Prisma.ListEnumLessonVisibilityFieldRefInput<$PrismaModel>
+  notIn?: $Enums.LessonVisibility[] | Prisma.ListEnumLessonVisibilityFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumLessonVisibilityFilter<$PrismaModel> | $Enums.LessonVisibility
+}
+
+export type NestedEnumLessonStatusFilter<$PrismaModel = never> = {
+  equals?: $Enums.LessonStatus | Prisma.EnumLessonStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.LessonStatus[] | Prisma.ListEnumLessonStatusFieldRefInput<$PrismaModel>
+  notIn?: $Enums.LessonStatus[] | Prisma.ListEnumLessonStatusFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumLessonStatusFilter<$PrismaModel> | $Enums.LessonStatus
+}
+
+export type NestedJsonNullableFilter<$PrismaModel = never> =
+| Prisma.PatchUndefined<
+    Prisma.Either<Required<NestedJsonNullableFilterBase<$PrismaModel>>, Exclude<keyof Required<NestedJsonNullableFilterBase<$PrismaModel>>, 'path'>>,
+    Required<NestedJsonNullableFilterBase<$PrismaModel>>
+  >
+| Prisma.OptionalFlat<Omit<Required<NestedJsonNullableFilterBase<$PrismaModel>>, 'path'>>
+
+export type NestedJsonNullableFilterBase<$PrismaModel = never> = {
+  equals?: runtime.InputJsonValue | Prisma.JsonFieldRefInput<$PrismaModel> | Prisma.JsonNullValueFilter
+  path?: string[]
+  mode?: Prisma.QueryMode | Prisma.EnumQueryModeFieldRefInput<$PrismaModel>
+  string_contains?: string | Prisma.StringFieldRefInput<$PrismaModel>
+  string_starts_with?: string | Prisma.StringFieldRefInput<$PrismaModel>
+  string_ends_with?: string | Prisma.StringFieldRefInput<$PrismaModel>
+  array_starts_with?: runtime.InputJsonValue | Prisma.JsonFieldRefInput<$PrismaModel> | null
+  array_ends_with?: runtime.InputJsonValue | Prisma.JsonFieldRefInput<$PrismaModel> | null
+  array_contains?: runtime.InputJsonValue | Prisma.JsonFieldRefInput<$PrismaModel> | null
+  lt?: runtime.InputJsonValue | Prisma.JsonFieldRefInput<$PrismaModel>
+  lte?: runtime.InputJsonValue | Prisma.JsonFieldRefInput<$PrismaModel>
+  gt?: runtime.InputJsonValue | Prisma.JsonFieldRefInput<$PrismaModel>
+  gte?: runtime.InputJsonValue | Prisma.JsonFieldRefInput<$PrismaModel>
+  not?: runtime.InputJsonValue | Prisma.JsonFieldRefInput<$PrismaModel> | Prisma.JsonNullValueFilter
+}
+
+export type NestedEnumLessonVisibilityWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.LessonVisibility | Prisma.EnumLessonVisibilityFieldRefInput<$PrismaModel>
+  in?: $Enums.LessonVisibility[] | Prisma.ListEnumLessonVisibilityFieldRefInput<$PrismaModel>
+  notIn?: $Enums.LessonVisibility[] | Prisma.ListEnumLessonVisibilityFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumLessonVisibilityWithAggregatesFilter<$PrismaModel> | $Enums.LessonVisibility
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumLessonVisibilityFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumLessonVisibilityFilter<$PrismaModel>
+}
+
+export type NestedEnumLessonStatusWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.LessonStatus | Prisma.EnumLessonStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.LessonStatus[] | Prisma.ListEnumLessonStatusFieldRefInput<$PrismaModel>
+  notIn?: $Enums.LessonStatus[] | Prisma.ListEnumLessonStatusFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumLessonStatusWithAggregatesFilter<$PrismaModel> | $Enums.LessonStatus
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumLessonStatusFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumLessonStatusFilter<$PrismaModel>
+}
+
+export type NestedEnumTranslationVerdictFilter<$PrismaModel = never> = {
+  equals?: $Enums.TranslationVerdict | Prisma.EnumTranslationVerdictFieldRefInput<$PrismaModel>
+  in?: $Enums.TranslationVerdict[] | Prisma.ListEnumTranslationVerdictFieldRefInput<$PrismaModel>
+  notIn?: $Enums.TranslationVerdict[] | Prisma.ListEnumTranslationVerdictFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumTranslationVerdictFilter<$PrismaModel> | $Enums.TranslationVerdict
+}
+
+export type NestedEnumTranslationVerdictWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.TranslationVerdict | Prisma.EnumTranslationVerdictFieldRefInput<$PrismaModel>
+  in?: $Enums.TranslationVerdict[] | Prisma.ListEnumTranslationVerdictFieldRefInput<$PrismaModel>
+  notIn?: $Enums.TranslationVerdict[] | Prisma.ListEnumTranslationVerdictFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumTranslationVerdictWithAggregatesFilter<$PrismaModel> | $Enums.TranslationVerdict
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumTranslationVerdictFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumTranslationVerdictFilter<$PrismaModel>
 }
 
 

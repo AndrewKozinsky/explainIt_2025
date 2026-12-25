@@ -1,7 +1,6 @@
 import { Logger } from '@nestjs/common'
-import { DEFAULT_FLASH_AI_MODEL } from 'types/AIModels'
-import { VIDEO_TOPICS } from 'utils/videoTopics'
 import { Language, pickValidLanguage } from 'utils/languages'
+import { VIDEO_TOPICS } from 'utils/videoTopics'
 import { LlmAdapterService } from 'infrastructure/llmProviderAdapter/LlmAdapter.service'
 import { SubtitlesService } from 'infrastructure/subtitles/SubtitlesService'
 
@@ -146,7 +145,7 @@ export async function analyzeVideoMetadata(
 
 	try {
 		const result = await llmAdapter.generate({
-			model: DEFAULT_FLASH_AI_MODEL,
+			profile: 'videoMetadata',
 			responseFormat: 'json_object',
 			messages: [
 				{ role: 'system', content: SYSTEM_PROMPT },

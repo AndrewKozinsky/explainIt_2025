@@ -12,8 +12,8 @@ import { PrismaService } from '../src/db/prisma.service'
 import { CreateAiDialogueScenariosHandler } from '../src/features/aiDialogueScenario/CreateAiDialogueScenarios.command'
 import { aiDialogueScenarioGroups } from '../src/features/aiDialogueScenario/groups'
 import { getPublicScenarioCoverKey } from '../src/features/aiDialogueScenario/publicScenarioCoverKey'
-import { CloudflareS3Service } from '../src/infrastructure/cloudflareS3/cloudflareS3.service'
 import { MainConfigService } from '../src/infrastructure/mainConfig/mainConfig.service'
+import { S3AdapterService } from '../src/infrastructure/s3Adapter/S3Adapter.service'
 import { AiDialogueScenarioRepository } from '../src/repo/aiDialogueScenario/aiDialogueScenario.repository'
 import { AiDialogueScenarioGroupQueryRepository } from '../src/repo/aiDialogueScenarioGroup/aiDialogueScenarioGroup.queryRepository'
 import { AiDialogueScenarioGroupModule } from '../src/routes/aiDialogueScenarioGroup/aiDialogueScenarioGroup.module'
@@ -32,9 +32,9 @@ const storage = { getFileUrl: async (key: string) => `https://covers.example/${k
 @Module({
 	providers: [
 		{ provide: MainConfigService, useValue: config },
-		{ provide: CloudflareS3Service, useValue: storage },
+		{ provide: S3AdapterService, useValue: storage },
 	],
-	exports: [MainConfigService, CloudflareS3Service],
+	exports: [MainConfigService, S3AdapterService],
 })
 class TestDependenciesModule {}
 
@@ -229,15 +229,13 @@ async function checkGroups(prisma: PrismaClient) {
 
 	await prisma.aiDialogueScenarioGroup.updateMany({ data: { created_at: sameDate } })
 	await prisma.aiDialogueScenario.updateMany({ where: { user_id: null }, data: { created_at: sameDate } })
-	const repository = new AiDialogueScenarioGroupQueryRepository(
-		prisma as PrismaService,
-		storage as CloudflareS3Service,
-	)
+	const repository = new AiDialogueScenarioGroupQueryRepository(prisma as PrismaService, storage as S3AdapterService)
 	const groups = await repository.getPublicScenarioGroups('en')
 	// Порядок групп и сценариев совпадает с getScenariosData(), а не с датой создания.
 	const seedSlugs = new CreateAiDialogueScenariosHandler({} as never, config as MainConfigService)
 		.getScenariosData()
 		.map((seed) => seed.slug)
+
 	assert.deepEqual(
 		groups.flatMap((group) => group.scenarios.map((scenario) => scenario.slug)),
 		seedSlugs,

@@ -9,6 +9,7 @@ export function useGetOnLoginFormSubmit(
 	setFieldError: (field: keyof LoginFormData, params: any) => void,
 	setFormStatus: React.Dispatch<React.SetStateAction<FormStatus>>,
 	setFormError: React.Dispatch<React.SetStateAction<string | null>>,
+	onSuccess: () => void,
 ) {
 	const { mutateAsync: loginUser } = useMutation(authQueries.login())
 	const setUser = useSetUser()
@@ -39,7 +40,8 @@ export function useGetOnLoginFormSubmit(
 
 			setUser(result.data)
 			setFormStatus('success')
+			onSuccess()
 		},
-		[loginUser, setUser, setFieldError, setFormError, setFormStatus],
+		[loginUser, setUser, setFieldError, setFormError, setFormStatus, onSuccess],
 	)
 }

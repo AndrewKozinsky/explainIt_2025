@@ -1,10 +1,6 @@
-import { DeepSeekModels, OpenAIModels } from 'types/AIModels'
 import { OpenAIImageModels } from 'types/imageGenerationModels'
 import { LLM_TRANSLATION_TIMEOUT_MS } from 'utils/time'
 import { WordSenseVisualAspect, WordSenseVisualKind } from 'models/universalPhraseTranslation/wordSense.service.model'
-
-export const DICTIONARY_ROUTER_MODEL = DeepSeekModels.Flash
-export const DICTIONARY_WRITER_MODEL = OpenAIModels.Mini
 
 /** Маршрутизатор и писатель вместе обязаны уложиться в общий синхронный лимит запроса. */
 export const DICTIONARY_ROUTER_TIMEOUT_MS = 8_000

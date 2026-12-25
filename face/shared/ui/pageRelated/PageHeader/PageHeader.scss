@@ -1,0 +1,16 @@
+@use '@/styles/mixins' as mix;
+
+.page-header {
+	display: flex;
+	flex-direction: column;
+	gap: .4rem;
+
+	@include mix.page-width(700px) {
+		gap: .6rem;
+	}
+}
+
+.page-header__subheader {
+	line-height: 2.2rem;
+	font-weight: 300;
+}

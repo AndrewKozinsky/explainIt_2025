@@ -10,7 +10,7 @@ import { getConfig } from './fn/getConfig'
 
 type PrivateVideosListProps = {
 	videos: VideoLiteModel[]
-	addVideo?: () => Promise<ApiResult<VideoLiteModel>>
+	addVideo?: () => Promise<ApiResult<VideoLiteModel> | undefined>
 }
 
 function PrivateVideosList(props: PrivateVideosListProps) {

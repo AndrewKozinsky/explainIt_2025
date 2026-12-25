@@ -3,13 +3,14 @@
 
 .modal {
 	position: fixed;
-	z-index: 4;
-	top: 0;
-	left: 0;
-	display: flex;
+	inset: 0;
 	width: 100%;
+	max-width: none;
 	height: 100dvh;
-	background-color: rgba(0, 0, 0, 0.5);
+	max-height: none;
+	margin: 0;
+	border: 0;
+	color: inherit;
 	overflow: auto;
 	box-sizing: border-box;
 	padding: 1rem;
@@ -17,6 +18,14 @@
 	@include mix.page-width(700px) {
 		padding: 2rem;
 	}
+}
+
+.modal[open] {
+	display: flex;
+}
+
+.modal::backdrop {
+	background-color: rgba(0, 0, 0, 0.5);
 }
 
 .modal__body {

@@ -1,6 +1,6 @@
 jest.mock('@nestjs/cqrs', () => ({ CommandHandler: () => (target: unknown) => target }))
 jest.mock('repo/aiDialogue/aiDialogueAudio.repository', () => ({ AiDialogueAudioRepository: class {} }))
-jest.mock('infrastructure/cloudflareS3/cloudflareS3.service', () => ({ CloudflareS3Service: class {} }))
+jest.mock('infrastructure/s3Adapter/S3Adapter.service', () => ({ S3AdapterService: class {} }))
 jest.mock('infrastructure/mainConfig/mainConfig.service', () => ({ MainConfigService: class {} }))
 jest.mock('infrastructure/ttsProviderAdapter/TtsAdapter.service', () => ({ TtsAdapterService: class {} }))
 jest.mock('models/aiDialogue/aiDialogueAudio.out.model', () => ({}))

@@ -2,11 +2,11 @@ import { Injectable } from '@nestjs/common'
 import { Language } from 'utils/languages'
 import { pickLocalized, pickLocalizedList } from 'utils/pickLocalized'
 import { PrismaService } from 'db/prisma.service'
-import { CloudflareS3Service } from 'infrastructure/cloudflareS3/cloudflareS3.service'
 import CatchDbError from 'infrastructure/exceptions/CatchDBErrors'
 import { CustomError } from 'infrastructure/exceptions/customErrors'
 import { errorMessage } from 'infrastructure/exceptions/errorMessage'
 import { ErrorStatusCode } from 'infrastructure/exceptions/errorStatusCode'
+import { S3AdapterService } from 'infrastructure/s3Adapter/S3Adapter.service'
 import {
 	AiDialogueScenarioGroupOutModel,
 	PublicAiDialogueScenarioOutModel,
@@ -23,13 +23,14 @@ const scenarioSelect = {
 	trained_skills: true,
 	cover_s3_key: true,
 } as const
+
 type PublicScenarioDb = Prisma.AiDialogueScenarioGetPayload<{ select: typeof scenarioSelect }>
 
 @Injectable()
 export class AiDialogueScenarioGroupQueryRepository {
 	constructor(
 		private prisma: PrismaService,
-		private storage: CloudflareS3Service,
+		private storage: S3AdapterService,
 	) {}
 
 	/** @param locale язык интерфейса, на котором возвращаются названия и описания групп и сценариев. */
