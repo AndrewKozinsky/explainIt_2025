@@ -1,7 +1,7 @@
 jest.mock('@nestjs/common', () => ({ Injectable: () => (target: unknown) => target }))
 jest.mock('@nestjs/swagger', () => ({ ApiProperty: () => () => undefined }))
 jest.mock('db/prisma.service', () => ({ PrismaService: class {} }))
-jest.mock('infrastructure/cloudflareS3/cloudflareS3.service', () => ({ CloudflareS3Service: class {} }))
+jest.mock('infrastructure/s3Adapter/S3Adapter.service', () => ({ S3AdapterService: class {} }))
 
 import { AiDialogueListQueryRepository } from './aiDialogueList.queryRepository'
 
@@ -62,6 +62,7 @@ function harness() {
 	}
 
 	const storage = {
+		region: 'intl',
 		getFileUrl: jest.fn(async (key: string) => {
 			expect(reading).toBe(false)
 			return `https://signed.example/${key}`

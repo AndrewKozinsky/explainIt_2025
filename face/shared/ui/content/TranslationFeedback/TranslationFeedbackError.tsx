@@ -1,4 +1,4 @@
-import type { ComponentPropsWithoutRef } from 'react'
+import type { ComponentPropsWithoutRef, ReactNode } from 'react'
 import cn from 'classnames'
 import StyledMarkdown from '@/shared/ui/StyledMarkdown/StyledMarkdown'
 import './TranslationFeedback.scss'
@@ -9,6 +9,7 @@ type TranslationFeedbackErrorProps = Omit<ComponentPropsWithoutRef<'li'>, 'child
 	explanation?: string | null
 	number?: number
 	strikeFragment?: boolean
+	action?: ReactNode
 }
 
 export default function TranslationFeedbackError({
@@ -17,6 +18,7 @@ export default function TranslationFeedbackError({
 	explanation,
 	number,
 	strikeFragment = true,
+	action,
 	className,
 	...props
 }: TranslationFeedbackErrorProps) {
@@ -45,6 +47,7 @@ export default function TranslationFeedbackError({
 					)}
 				</p>
 				{explanation && <StyledMarkdown className='translation-feedback__explanation' content={explanation} />}
+				{action}
 			</div>
 		</li>
 	)

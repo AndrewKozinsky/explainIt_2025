@@ -27,11 +27,5 @@
     "examDescription": "Mettiti alla prova in questa situazione: puoi solo ascoltare le battute del dialogo e le tue risposte non vengono corrette. Il livello scelto non si può cambiare.",
     "initialTextLevel": "Difficoltà iniziale",
     "initialTextLevelDescription": "Scegli la difficoltà all’inizio della conversazione"
-  },
-  "loginModal": {
-    "header": "Accedi al tuo account",
-    "text": "Accedi per iniziare una conversazione con personaggi IA.",
-    "login": "Accedi",
-    "register": "Registrati"
   }
 }

@@ -1,0 +1,7 @@
+@use '@/styles/variables' as vars;
+
+.content-note {
+	padding: clamp(1rem, 3cqi, 1.6rem);
+	border-radius: vars.$radius-2;
+	background: vars.$grayColor-1;
+}

@@ -20,12 +20,15 @@ export async function fetchDictionaryArticle(phrase: string): Promise<void> {
 	abortController = new AbortController()
 	const signal = abortController.signal
 
-	usePhraseDictionaryStore.getState().setInputText(text)
-	usePhraseDictionaryStore.getState().setStatusLoading()
+	usePhraseDictionaryStore.getState().startLookup(text)
 
 	try {
 		// 1. Получаем или создаём UniversalPhrase (сервис сам кэширует и дедуплицирует)
 		const phraseResult = await universalPhraseService.getPhrase(text, languageCode)
+
+		if (signal.aborted) {
+			return
+		}
 
 		if (!phraseResult.ok) {
 			usePhraseDictionaryStore.getState().setError(phraseResult.errorMessage)
@@ -42,6 +45,7 @@ export async function fetchDictionaryArticle(phrase: string): Promise<void> {
 			signal,
 		)
 
+		if (signal.aborted) return
 		if (!translationResult.ok) {
 			if (translationResult.nonExistentWord) {
 				usePhraseDictionaryStore.getState().setNonExistentWord()
@@ -71,7 +75,7 @@ export async function fetchDictionaryArticle(phrase: string): Promise<void> {
 
 		usePhraseDictionaryStore.getState().setTranslationResult(translationData, transcriptionModel, audioUrl)
 	} catch (error: unknown) {
-		if (isAbortError(error)) return
+		if (signal.aborted || isAbortError(error)) return
 		usePhraseDictionaryStore.getState().setError(null)
 	}
 }

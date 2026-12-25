@@ -14,7 +14,7 @@ export default function MyAiDialogues({ userId }: MyAiDialoguesProps) {
 	const t = useTranslations('aiDialoguesPage')
 
 	return (
-		<div className="my-ai-dialogues">
+		<div className='my-ai-dialogues'>
 			<Header hTag={3} hStyle={4}>
 				{t('myDialoguesHeader')}
 			</Header>

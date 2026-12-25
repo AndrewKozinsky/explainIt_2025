@@ -2,14 +2,13 @@ import { Injectable, MessageEvent } from '@nestjs/common'
 import { Observable, Subscriber } from 'rxjs'
 import { SentenceChatMessageRepository } from 'repo/sentenceChatMessage.repository'
 import { SentenceChatThreadRepository } from 'repo/sentenceChatThread.repository'
-import { AiModel, DEFAULT_FLASH_AI_MODEL } from 'types/AIModels'
+import { AiModel } from 'types/AIModels'
 import { UserBalanceService } from 'features/billing/UserBalance.service'
 import { CustomError } from 'infrastructure/exceptions/customErrors'
 import { errorMessage, serializeErrorMessage } from 'infrastructure/exceptions/errorMessage'
 import { ErrorStatusCode } from 'infrastructure/exceptions/errorStatusCode'
-import { LlmAdapterService } from 'infrastructure/llmProviderAdapter/LlmAdapter.service'
+import { LlmAdapterService, type LlmStreamUsage } from 'infrastructure/llmProviderAdapter/LlmAdapter.service'
 import { LlmMessage } from 'infrastructure/llmProviderAdapter/LlmProvider.interface'
-import { LlmTokenUsage } from 'infrastructure/llmProviderAdapter/llmTokenUsage'
 import { SentenceChatMessage, SentenceChatThread } from 'prisma/generated/client'
 import { SentenceChatMessageStatus } from 'prisma/generated/enums'
 import { ActiveSentenceChatGenerationRegistry } from './ActiveSentenceChatGenerationRegistry.service'
@@ -25,7 +24,7 @@ const HISTORY_LIMIT = 10
 export type StreamSentenceChatAssistantInput = {
 	userId: number
 	threadId: number
-	/** Если не указана — адаптер использует DeepSeek по умолчанию. */
+	/** Запрошенная модель учитывается, если профиль разрешает её выбор. */
 	model?: AiModel
 }
 
@@ -66,7 +65,7 @@ export class StreamSentenceChatAssistantCommand {
 				abortController: null as null | AbortController,
 				assistantMessageId: null as null | number,
 				accumulatedContent: '',
-				usage: null as null | LlmTokenUsage,
+				usage: null as null | LlmStreamUsage,
 			}
 
 			this.runStream(input, subscriber, state).catch((error) => {
@@ -94,7 +93,7 @@ export class StreamSentenceChatAssistantCommand {
 			abortController: null | AbortController
 			assistantMessageId: null | number
 			accumulatedContent: string
-			usage: null | LlmTokenUsage
+			usage: null | LlmStreamUsage
 		},
 	) {
 		try {
@@ -130,7 +129,7 @@ export class StreamSentenceChatAssistantCommand {
 			finished: boolean
 			assistantMessageId: null | number
 			accumulatedContent: string
-			usage: null | LlmTokenUsage
+			usage: null | LlmStreamUsage
 			abortController: null | AbortController
 		},
 		error: unknown,
@@ -242,13 +241,14 @@ export class StreamSentenceChatAssistantCommand {
 		state: {
 			aborted: boolean
 			accumulatedContent: string
-			usage: null | LlmTokenUsage
+			usage: null | LlmStreamUsage
 			abortController: null | AbortController
 		},
 		prompt: PromptPayload,
 		model?: AiModel,
 	): Promise<void> {
 		const stream = this.llmAdapter.stream({
+			profile: 'sentenceChat',
 			model,
 			messages: prompt.messages,
 			abortSignal: state.abortController?.signal,
@@ -273,7 +273,7 @@ export class StreamSentenceChatAssistantCommand {
 			finished: boolean
 			assistantMessageId: null | number
 			accumulatedContent: string
-			usage: null | LlmTokenUsage
+			usage: null | LlmStreamUsage
 		},
 		opts: { status: FinalStatus; errorText?: string },
 	): Promise<void> {
@@ -286,8 +286,14 @@ export class StreamSentenceChatAssistantCommand {
 			errorText: opts.errorText,
 		})
 
-		const model: AiModel = input.model ?? DEFAULT_FLASH_AI_MODEL
-		await this.chargeTokenUsage(input.userId, state.usage, model)
+		if (state.usage) {
+			await this.userBalanceService.chargeLlm({
+				userId: input.userId,
+				feature: 'sentenceChat',
+				model: state.usage.model,
+				usage: state.usage,
+			})
+		}
 
 		if (state.assistantMessageId !== null) {
 			this.activeGenerationRegistry.unregister(state.assistantMessageId)
@@ -316,10 +322,6 @@ export class StreamSentenceChatAssistantCommand {
 		} catch (error) {
 			console.log('Failed to persist final assistant message', { error })
 		}
-	}
-
-	private async chargeTokenUsage(userId: number, usage: null | LlmTokenUsage, model: AiModel): Promise<void> {
-		await this.userBalanceService.chargeLlm({ userId, feature: 'sentenceChat', model, usage })
 	}
 
 	private emitDoneEvent(

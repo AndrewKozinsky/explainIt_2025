@@ -1,21 +1,24 @@
-import React from 'react'
-import cn from 'classnames'
-import BaseButton from '@/shared/ui/formRelated/buttons/BaseButton/BaseButton'
+import Button from '@/shared/ui/formRelated/buttons/Button/Button'
 import { CloseIcon } from '@/shared/ui/icons/common/CloseIcon'
-import './CloseButton.scss'
 
 type CloseButtonProps = {
 	extraClass?: string
 	onClick: () => void
+	'aria-label'?: string
 }
 
 function CloseButton(props: CloseButtonProps) {
-	const { extraClass, onClick } = props
+	const { extraClass, onClick, 'aria-label': ariaLabel } = props
 
 	return (
-		<BaseButton extraClass={cn('close-button', extraClass)} onClick={onClick}>
-			<CloseIcon />
-		</BaseButton>
+		<Button
+			size='medium'
+			rounded
+			icon={<CloseIcon />}
+			extraClass={extraClass}
+			onClick={onClick}
+			aria-label={ariaLabel}
+		/>
 	)
 }
 

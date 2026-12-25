@@ -1,0 +1,11 @@
+.exercise-review {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	gap: 2rem;
+}
+
+.exercise-review__empty {
+	display: grid;
+	justify-items: start;
+	gap: 1.2rem;
+}

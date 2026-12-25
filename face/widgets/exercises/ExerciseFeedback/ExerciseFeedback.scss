@@ -1,0 +1,56 @@
+@use '@/styles/variables' as vars;
+
+.exercise-feedback {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	overflow-wrap: break-word;
+	gap: 1rem;
+	line-height: 1.5;
+}
+
+.exercise-feedback__grade {
+	font-weight: 400;
+	padding-top: 0.5rem;
+	font-size: 1.5rem;
+}
+
+.exercise-feedback__grade--correct {
+	color: vars.$successColor-3;
+}
+
+.exercise-feedback__grade--incorrect {
+	color: #b52c12;
+}
+
+.exercise-feedback__grade--off_target {
+	color: #985000;
+}
+
+.exercise-feedback__label {
+	color: vars.$grayColor-5;
+}
+
+.exercise-feedback__variants {
+	display: grid;
+	gap: 0.6rem;
+	font-size: 2rem;
+	line-height: 2.6rem;
+}
+
+.exercise-feedback__tabs {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.4rem;
+}
+
+.exercise-feedback__tab {
+	color: vars.$grayColor-5;
+	font-size: 1.4rem;
+	padding: 0.3rem 0.9rem;
+	border-radius: vars.$radius-1;
+
+	&[aria-pressed='true'] {
+		background: vars.$accentColor-1;
+		color: vars.$accentColor-3;
+	}
+}

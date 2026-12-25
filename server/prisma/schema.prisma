@@ -9,24 +9,27 @@ datasource db {
 }
 
 model User {
-    id                                      Int                  @id @default(autoincrement())
-    email                                   String               @unique
+    id                                      Int                        @id @default(autoincrement())
+    email                                   String                     @unique
     password                                String?
     email_confirmation_code                 String?
     email_confirmation_code_expiration_date String?
-    is_email_confirmed                      Boolean              @default(false)
-    is_user_confirmed                       Boolean              @default(false)
-    balance                                 Int                  @default(0)
-    gender                                  UserGender           @default(MALE)
-    avatar_preset_id                        String?              @default("male-1")
+    is_email_confirmed                      Boolean                    @default(false)
+    is_user_confirmed                       Boolean                    @default(false)
+    balance                                 Int                        @default(0)
+    gender                                  UserGender                 @default(MALE)
+    avatar_preset_id                        String?                    @default("male-1")
     avatar_s3_key                           String?
-    preferences                            Json                 @default("{}")
+    preferences                             Json                       @default("{}")
     Book                                    Book[]
     Video                                   Video[]
     SentenceChatThread                      SentenceChatThread[]
     AiDialogueScenario                      AiDialogueScenario[]
     AiDialogue                              AiDialogue[]
-    created_at                              DateTime             @default(now())
+    Lesson                                  Lesson[]
+    UserLesson                              UserLesson[]
+    ExerciseSentenceProgress                ExerciseSentenceProgress[]
+    created_at                              DateTime                   @default(now())
 }
 
 model Book {
@@ -434,6 +437,86 @@ model AiDialogueAudio {
     @@unique([message_id, action_index])
 }
 
+model Lesson {
+    id                     Int              @id @default(autoincrement())
+    author                 User             @relation(fields: [author_id], references: [id], onDelete: Cascade)
+    author_id              Int
+    prompt                 String
+    title                  String?
+    native_language_code   LanguageCode
+    learning_language_code LanguageCode
+    content                Json?
+    schema_version         Int              @default(1)
+    visibility             LessonVisibility @default(private)
+    status                 LessonStatus     @default(pending)
+    UserLesson             UserLesson[]
+    LessonExercise         LessonExercise[]
+    created_at             DateTime         @default(now())
+    updated_at             DateTime         @default(now())
+
+    @@index([author_id])
+}
+
+model UserLesson {
+    user      User     @relation(fields: [user_id], references: [id], onDelete: Cascade)
+    user_id   Int
+    lesson    Lesson   @relation(fields: [lesson_id], references: [id], onDelete: Cascade)
+    lesson_id Int
+    added_at  DateTime @default(now())
+
+    @@id([user_id, lesson_id])
+    @@index([lesson_id])
+}
+
+model LessonExercise {
+    id               Int                @id @default(autoincrement())
+    lesson           Lesson             @relation(fields: [lesson_id], references: [id], onDelete: Cascade)
+    lesson_id        Int
+    key              String
+    order_index      Int
+    ExerciseSentence ExerciseSentence[]
+
+    @@unique([lesson_id, key])
+}
+
+model ExerciseSentence {
+    id                          Int                           @id @default(autoincrement())
+    exercise                    LessonExercise                @relation(fields: [exercise_id], references: [id], onDelete: Cascade)
+    exercise_id                 Int
+    text                        String
+    guidance                    String?
+    order_index                 Int
+    ExerciseSentenceTranslation ExerciseSentenceTranslation[]
+    ExerciseSentenceProgress    ExerciseSentenceProgress[]
+
+    @@unique([exercise_id, order_index])
+}
+
+model ExerciseSentenceTranslation {
+    id          Int                @id @default(autoincrement())
+    sentence    ExerciseSentence   @relation(fields: [sentence_id], references: [id], onDelete: Cascade)
+    sentence_id Int
+    text        String
+    verdict     TranslationVerdict
+    explanation String?
+
+    @@unique([sentence_id, text])
+}
+
+model ExerciseSentenceProgress {
+    user           User             @relation(fields: [user_id], references: [id], onDelete: Cascade)
+    user_id        Int
+    sentence       ExerciseSentence @relation(fields: [sentence_id], references: [id], onDelete: Cascade)
+    sentence_id    Int
+    revision       Int              @default(0)
+    correct_streak Int              @default(0)
+    next_review_at DateTime?
+
+    @@id([user_id, sentence_id])
+    @@index([user_id, next_review_at])
+    @@index([sentence_id])
+}
+
 enum UserGender {
     MALE
     FEMALE
@@ -561,4 +644,22 @@ enum AiDialogueAudioStatus {
     generating
     ready
     failed
+}
+
+enum LessonVisibility {
+    private
+    public
+}
+
+enum LessonStatus {
+    pending
+    generating
+    ready
+    failed
+}
+
+enum TranslationVerdict {
+    correct
+    off_target
+    incorrect
 }

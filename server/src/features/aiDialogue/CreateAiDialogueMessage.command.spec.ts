@@ -49,7 +49,7 @@ function harness() {
 	}
 	const prisma = { aiDialogueMessage: rows } as never
 	const messages = new AiDialogueMessageRepository(prisma)
-	const query = new AiDialogueQueryRepository(prisma, {} as never)
+	const query = new AiDialogueQueryRepository(prisma, { region: 'intl' } as never, {} as never)
 	const llm = {
 		generate: jest.fn().mockResolvedValue({
 			content: JSON.stringify({ parts: [correction, suggestion] }),

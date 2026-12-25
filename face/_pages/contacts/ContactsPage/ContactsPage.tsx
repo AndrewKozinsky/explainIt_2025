@@ -1,8 +1,8 @@
 import { useTranslations } from 'next-intl'
 import mainConfig from '@/shared/consts/mainConfig'
-import Header from '@/shared/ui/Header/Header'
 import { BreadCrumbs } from '@/shared/ui/pageRelated/BreadCrumbs/BreadCrumbs'
 import { PageContentWrapper } from '@/shared/ui/pageRelated/PageContentWrapper/PageContentWrapper'
+import { PageHeader } from '@/shared/ui/pageRelated/PageHeader/PageHeader'
 import { PageWrapper } from '@/shared/ui/pageRelated/PageWrapper/PageWrapper'
 import { pageUrls } from '@/shared/utils/pageUrls'
 
@@ -15,7 +15,7 @@ function ContactsPage() {
 		<PageWrapper withTop withBottom>
 			<PageContentWrapper>
 				<BreadCrumbs />
-				<Header>{tPageUrls(pageUrls.contacts.nameKey)}</Header>
+				<PageHeader header={tPageUrls(pageUrls.contacts.nameKey)} />
 				<p>
 					{t.rich('text', {
 						telegramUsername: mainConfig.supportTelegramUsername,

@@ -15,7 +15,6 @@ import { LlmMessage } from 'infrastructure/llmProviderAdapter/LlmProvider.interf
 import { AiDialogueMessageOutModel } from 'models/aiDialogue/aiDialogueMessage.out.model'
 import { GENERATE_SCENE_IMAGE } from 'models/user/userPreferences'
 import { ActiveAiDialogueGenerationRegistry } from './ActiveAiDialogueGenerationRegistry.service'
-import { AI_DIALOGUE_MODEL } from './aiDialogueModelConfig'
 import { AiDialogueSseHub } from './AiDialogueSseHub.service'
 import { buildAiDialoguePrompt } from './buildAiDialoguePrompt'
 import { parseAiDialogueEvents } from './parseAiDialogueEvents'
@@ -167,7 +166,7 @@ export class GenerateAiDialogueTurn {
 		for (let attempt = 0; attempt < MAX_PARSE_ATTEMPTS; attempt += 1) {
 			const messages = attempt === 0 ? prompt : appendRetryHint(prompt, input.mode)
 			const output = await this.llmAdapter.generate({
-				model: AI_DIALOGUE_MODEL,
+				profile: 'dialogueTurn',
 				messages,
 				responseFormat: 'text',
 			})

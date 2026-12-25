@@ -9,12 +9,12 @@ import { Language } from 'utils/languages'
 import { divideTextIntoSentences } from 'features/common/divideTextIntoSentences'
 import { generateSentencesAndSaveToDB } from 'features/common/generateSentencesAndSaveToDB'
 import { VideoBase } from 'features/video/VideoBase'
-import { CloudflareS3Service } from 'infrastructure/cloudflareS3/cloudflareS3.service'
-import { getR2EnvironmentPrefix } from 'infrastructure/cloudflareS3/r2EnvironmentPrefix'
 import { CustomError } from 'infrastructure/exceptions/customErrors'
 import { errorMessage } from 'infrastructure/exceptions/errorMessage'
 import { ErrorStatusCode } from 'infrastructure/exceptions/errorStatusCode'
 import { MainConfigService } from 'infrastructure/mainConfig/mainConfig.service'
+import { getS3EnvironmentPrefix } from 'infrastructure/s3Adapter/environmentPrefix'
+import { S3AdapterService } from 'infrastructure/s3Adapter/S3Adapter.service'
 import { CueWithOffset } from 'infrastructure/subtitles/subtitles.types'
 import { SubtitlesService } from 'infrastructure/subtitles/SubtitlesService'
 import { UpdateVideoOutModel } from 'models/video/updateVideo.out.model'
@@ -57,7 +57,7 @@ export class UpdateVideoHandler extends VideoBase implements ICommandHandler<Upd
 		private sentenceRepository: SentenceRepository,
 		private subtitleSentenceInitRepository: SubtitleSentenceInitRepository,
 		private dbRepository: DBRepository,
-		private cloudflareS3Service: CloudflareS3Service,
+		private s3Adapter: S3AdapterService,
 		mainConfig: MainConfigService,
 		subtitlesService: SubtitlesService,
 	) {
@@ -169,6 +169,126 @@ export class UpdateVideoHandler extends VideoBase implements ICommandHandler<Upd
 		}
 	}
 
+	async getUploadCoverUrlAndFileDetails(
+		videoForUpdating: {
+			type: 'public' | 'private'
+			coverFileS3Key: null | string
+			isCoverFileUploaded: boolean
+			coverFileName: null | string
+		},
+		updateVideoInput: UpdateVideoInput,
+	): Promise<{
+		coverFileName: null | string
+		coverFileS3Key: null | string
+		isCoverFileUploaded: boolean
+		uploadCoverUrl: null | string
+	}> {
+		// Deleting the cover
+		if (updateVideoInput.coverFileName === null || updateVideoInput.isCoverFileUploaded === false) {
+			if (videoForUpdating.isCoverFileUploaded && videoForUpdating.coverFileS3Key) {
+				await this.s3Adapter.deleteFile(videoForUpdating.coverFileS3Key)
+			}
+
+			return {
+				coverFileName: null,
+				coverFileS3Key: null,
+				isCoverFileUploaded: false,
+				uploadCoverUrl: null,
+			}
+		}
+
+		// Confirm that the file has been uploaded
+		if (updateVideoInput.isCoverFileUploaded) {
+			return {
+				coverFileName: videoForUpdating.coverFileName,
+				coverFileS3Key: videoForUpdating.coverFileS3Key,
+				isCoverFileUploaded: true,
+				uploadCoverUrl: null,
+			}
+		}
+
+		// Generate upload URL for a new cover
+		if (
+			updateVideoInput.coverFileName &&
+			updateVideoInput.coverFileMimeType &&
+			!videoForUpdating.isCoverFileUploaded
+		) {
+			const s3FileKey = this.createCoverFileUrl(updateVideoInput.coverFileName, videoForUpdating.type)
+			const uploadCoverUrl = await this.s3Adapter.createUploadUrl(s3FileKey, updateVideoInput.coverFileMimeType)
+
+			return {
+				coverFileName: updateVideoInput.coverFileName,
+				coverFileS3Key: s3FileKey,
+				isCoverFileUploaded: false,
+				uploadCoverUrl,
+			}
+		}
+
+		return {
+			coverFileName: videoForUpdating.coverFileName,
+			coverFileS3Key: videoForUpdating.coverFileS3Key,
+			isCoverFileUploaded: videoForUpdating.isCoverFileUploaded,
+			uploadCoverUrl: null,
+		}
+	}
+
+	async getUploadFileUrlAndFileDetails(
+		videoForUpdating: VideoLiteOutModel,
+		updateVideoInput: UpdateVideoInput,
+	): Promise<{
+		fileName: null | string
+		fileS3Key: null | string
+		isFileUploaded: boolean
+		uploadUrl: null | string
+	}> {
+		if (updateVideoInput.fileName === null || updateVideoInput.isFileUploaded === false) {
+			if (videoForUpdating.isFileUploaded && videoForUpdating.fileS3Key) {
+				await this.s3Adapter.deleteFile(videoForUpdating.fileS3Key)
+			}
+
+			return {
+				fileName: null,
+				fileS3Key: null,
+				isFileUploaded: false,
+				uploadUrl: null,
+			}
+		}
+
+		if (updateVideoInput.isFileUploaded) {
+			return {
+				fileName: videoForUpdating.fileName,
+				fileS3Key: videoForUpdating.fileS3Key,
+				isFileUploaded: true,
+				uploadUrl: null,
+			}
+		}
+
+		if (updateVideoInput.fileName && updateVideoInput.fileMimeType && !videoForUpdating.isFileUploaded) {
+			const { s3FileKey, uploadUrl } = await this.prepareFileKeyAndUploadUrl(
+				{
+					fileName: updateVideoInput.fileName,
+					fileMimeType: updateVideoInput.fileMimeType,
+					fileDestinationType: 'video',
+				},
+				this.s3Adapter,
+			)
+
+			return {
+				fileName: updateVideoInput.fileName,
+				fileS3Key: s3FileKey,
+				isFileUploaded: false,
+				uploadUrl,
+			}
+		}
+
+		return {
+			fileName: videoForUpdating.fileName,
+			fileS3Key: videoForUpdating.fileS3Key,
+			isFileUploaded: videoForUpdating.isFileUploaded,
+			uploadUrl: null,
+		}
+	}
+
 	private async updateVideoTextData(dto: {
 		videoId: number
 		processedContent: null | string
@@ -214,132 +334,9 @@ export class UpdateVideoHandler extends VideoBase implements ICommandHandler<Upd
 		})
 	}
 
-	async getUploadCoverUrlAndFileDetails(
-		videoForUpdating: {
-			type: 'public' | 'private'
-			coverFileS3Key: null | string
-			isCoverFileUploaded: boolean
-			coverFileName: null | string
-		},
-		updateVideoInput: UpdateVideoInput,
-	): Promise<{
-		coverFileName: null | string
-		coverFileS3Key: null | string
-		isCoverFileUploaded: boolean
-		uploadCoverUrl: null | string
-	}> {
-		// Deleting the cover
-		if (updateVideoInput.coverFileName === null || updateVideoInput.isCoverFileUploaded === false) {
-			if (videoForUpdating.isCoverFileUploaded && videoForUpdating.coverFileS3Key) {
-				await this.cloudflareS3Service.deleteFile(videoForUpdating.coverFileS3Key)
-			}
-
-			return {
-				coverFileName: null,
-				coverFileS3Key: null,
-				isCoverFileUploaded: false,
-				uploadCoverUrl: null,
-			}
-		}
-
-		// Confirm that the file has been uploaded
-		if (updateVideoInput.isCoverFileUploaded) {
-			return {
-				coverFileName: videoForUpdating.coverFileName,
-				coverFileS3Key: videoForUpdating.coverFileS3Key,
-				isCoverFileUploaded: true,
-				uploadCoverUrl: null,
-			}
-		}
-
-		// Generate upload URL for a new cover
-		if (
-			updateVideoInput.coverFileName &&
-			updateVideoInput.coverFileMimeType &&
-			!videoForUpdating.isCoverFileUploaded
-		) {
-			const s3FileKey = this.createCoverFileUrl(updateVideoInput.coverFileName, videoForUpdating.type)
-			const uploadCoverUrl = await this.cloudflareS3Service.createUploadUrl(
-				s3FileKey,
-				updateVideoInput.coverFileMimeType,
-			)
-
-			return {
-				coverFileName: updateVideoInput.coverFileName,
-				coverFileS3Key: s3FileKey,
-				isCoverFileUploaded: false,
-				uploadCoverUrl,
-			}
-		}
-
-		return {
-			coverFileName: videoForUpdating.coverFileName,
-			coverFileS3Key: videoForUpdating.coverFileS3Key,
-			isCoverFileUploaded: videoForUpdating.isCoverFileUploaded,
-			uploadCoverUrl: null,
-		}
-	}
-
 	private createCoverFileUrl(coverFileName: string, videoType: 'public' | 'private'): string {
 		const folder = videoType === 'public' ? 'publicVideoCovers' : 'privateVideoCovers'
-		const prefix = getR2EnvironmentPrefix(folder, this.mainConfig.get().mode)
+		const prefix = getS3EnvironmentPrefix(folder, this.mainConfig.get().mode)
 		return `${prefix}${crypto.randomUUID()}-${coverFileName}`
-	}
-
-	async getUploadFileUrlAndFileDetails(
-		videoForUpdating: VideoLiteOutModel,
-		updateVideoInput: UpdateVideoInput,
-	): Promise<{
-		fileName: null | string
-		fileS3Key: null | string
-		isFileUploaded: boolean
-		uploadUrl: null | string
-	}> {
-		if (updateVideoInput.fileName === null || updateVideoInput.isFileUploaded === false) {
-			if (videoForUpdating.isFileUploaded && videoForUpdating.fileS3Key) {
-				await this.cloudflareS3Service.deleteFile(videoForUpdating.fileS3Key)
-			}
-
-			return {
-				fileName: null,
-				fileS3Key: null,
-				isFileUploaded: false,
-				uploadUrl: null,
-			}
-		}
-
-		if (updateVideoInput.isFileUploaded) {
-			return {
-				fileName: videoForUpdating.fileName,
-				fileS3Key: videoForUpdating.fileS3Key,
-				isFileUploaded: true,
-				uploadUrl: null,
-			}
-		}
-
-		if (updateVideoInput.fileName && updateVideoInput.fileMimeType && !videoForUpdating.isFileUploaded) {
-			const { s3FileKey, uploadUrl } = await this.prepareFileKeyAndUploadUrl(
-				{
-					fileName: updateVideoInput.fileName,
-					fileMimeType: updateVideoInput.fileMimeType,
-					fileDestinationType: 'video',
-				},
-				this.cloudflareS3Service,
-			)
-
-			return {
-				fileName: updateVideoInput.fileName,
-				fileS3Key: s3FileKey,
-				isFileUploaded: false,
-				uploadUrl,
-			}
-		}
-
-		return {
-			fileName: videoForUpdating.fileName,
-			fileS3Key: videoForUpdating.fileS3Key,
-			isFileUploaded: videoForUpdating.isFileUploaded,
-			uploadUrl: null,
-		}
 	}
 }

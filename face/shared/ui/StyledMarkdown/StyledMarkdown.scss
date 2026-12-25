@@ -1,5 +1,23 @@
 @use '@/styles/variables' as vars;
 
+.styled-markdown a,
+.styled-markdown__link {
+	text-decoration: underline;
+}
+
+.styled-markdown strong,
+.styled-markdown__strong {
+	font-weight: 500;
+}
+
+.styled-markdown code,
+.styled-markdown__code {
+	font-family: monospace;
+	padding: 0.1em 0.25em;
+	border-radius: vars.$radius-1;
+	background: vars.$grayColor-1;
+}
+
 .styled-markdown {
 	font-size: 1em;
 	line-height: 1.6em;
@@ -49,18 +67,12 @@
 		margin-block-start: 0.75em;
 	}
 
-	a {
-		text-decoration: underline;
+	em {
+		font-style: italic;
 	}
 
-	strong {
-		font-weight: 500;
-	}
-
-	code {
-		padding: 0.1em 0.25em;
-		border-radius: vars.$radius-1;
-		background: vars.$grayColor-1;
+	del {
+		text-decoration: line-through;
 	}
 
 	pre {

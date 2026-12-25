@@ -17,25 +17,17 @@ function YouTubeSearch(props: YouTubeSearchBarProps) {
 	const isEmptyQuery = !query.trim()
 	const isSearchDisabled = isEmptyQuery || loading
 
-	function handleKeyDown(e: React.KeyboardEvent<HTMLInputElement>) {
-		if (e.key === 'Enter' && !isSearchDisabled) {
-			onSearch()
-		}
-	}
-
 	return (
 		<div className='youtube-search'>
 			<div className='youtube-search__input'>
 				<UnderlinedInput
-					inputProps={{
-						value: query,
-						onChange: function (e) {
-							onQueryChange(e.target.value)
-						},
-						onKeyDown: handleKeyDown,
-						placeholder: 'Название или адрес видео на youtube.com',
-						autoFocus: true,
+					value={query}
+					onChange={onQueryChange}
+					onEnter={() => {
+						if (!isSearchDisabled) onSearch()
 					}}
+					placeholder='Название или адрес видео на youtube.com'
+					autoFocus
 				/>
 			</div>
 			<Button theme='outline' size='big' onClick={() => onSearch()} disabled={isSearchDisabled} loading={loading}>

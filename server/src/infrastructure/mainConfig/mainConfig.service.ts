@@ -1,5 +1,6 @@
 import { Injectable } from '@nestjs/common'
 import { ConfigService } from '@nestjs/config'
+import { Region } from 'types/region'
 import { llmTokenPrice } from './llmTokenPrice'
 
 @Injectable()
@@ -24,7 +25,7 @@ export class MainConfigService {
 			telegramFromExplainBotToken: enVariables.telegramFromExplainBotToken,
 			telegramFromExplainBotChatId: enVariables.telegramFromExplainBotChatId,
 			get site() {
-				if (enVariables.region === 'ru') {
+				if (enVariables.region === Region.Ru) {
 					return {
 						name: 'ExplainIt',
 						// Основной домен. В отличие от domainRoot не зависит от режима запуска (localhost, dev.*)
@@ -188,8 +189,7 @@ export class MainConfigService {
 				s3: {
 					keyId: enVariables.cloudRu.keyId,
 					secretKey: enVariables.cloudRu.secretKey,
-					bucketName: 'explain',
-					bucketUrl: 'https://s3.cloud.ru/explain',
+					bucketName: enVariables.cloudRu.s3.bucketName,
 					tenantId: enVariables.cloudRu.s3.tenantId,
 				},
 			},
@@ -232,7 +232,7 @@ export class MainConfigService {
 
 	getEnVariables() {
 		return {
-			region: this.configService.get<'intl' | 'ru'>('REGION'),
+			region: this.configService.get<Region>('REGION'),
 			mode: this.configService.get<string>('MODE'),
 			port: this.configService.get<number>('PORT') || 3001,
 			// gigaChatClientId: this.configService.get<string>('GIGA_CHAT_CLIENT_ID') || '',
@@ -308,6 +308,7 @@ export class MainConfigService {
 				keyId: this.configService.get<string>('CLOUD_RU_KEY_ID') as string,
 				secretKey: this.configService.get<string>('CLOUD_RU_SECRET_KEY') as string,
 				s3: {
+					bucketName: this.configService.get<string>('CLOUD_RU_S3_BUCKET_NAME') as string,
 					tenantId: this.configService.get<string>('CLOUD_RU_S3_TENANT_ID') as string,
 				},
 			},

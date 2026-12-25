@@ -8,7 +8,7 @@ import './PhraseTranslationResult.scss'
 function PhraseTranslationResult() {
 	const status = usePhraseDictionaryStore((s) => s.status)
 	const translation = usePhraseDictionaryStore((s) => s.translation)
-	const inputText = usePhraseDictionaryStore((s) => s.inputText)
+	const lookedUpText = usePhraseDictionaryStore((s) => s.lookedUpText)
 	const languageCode = usePhraseDictionaryStore((s) => s.languageCode)
 
 	if (status !== 'ready' || !translation || translation.blocks.length === 0) return null
@@ -22,7 +22,7 @@ function PhraseTranslationResult() {
 				<WordFormsCard
 					key={JSON.stringify([wordForms.kind, wordForms.forms])}
 					wordForms={wordForms}
-					lookedUpText={inputText}
+					lookedUpText={lookedUpText}
 					languageCode={languageCode}
 				/>
 			))}

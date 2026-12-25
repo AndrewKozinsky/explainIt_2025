@@ -13,6 +13,7 @@ export type SwitcherItem = {
 
 type SwitcherProps = {
 	label?: string
+	className?: string
 	type: 'fit' | 'block'
 	orientation: 'horizontal' | 'vertical'
 	size?: 'small' | 'medium' | 'big'
@@ -22,17 +23,20 @@ type SwitcherProps = {
 }
 
 function Switcher(props: SwitcherProps) {
-	const { label, type, orientation, size = 'medium', widePaddings, items, disabled } = props
+	const { label, className, type, orientation, size = 'medium', widePaddings, items, disabled } = props
 
 	return (
 		<LabelWithField label={label}>
 			<div
+				role={label ? 'group' : undefined}
+				aria-label={label}
 				className={cn(
 					'switcher',
 					`switcher--size-${size}`,
 					'switcher--' + orientation,
 					'switcher--' + type,
 					widePaddings && 'switcher--wide-paddings',
+					className,
 				)}
 			>
 				{items.map((item, i) => {
@@ -60,6 +64,7 @@ function SwitcherButton(props: SwitcherButtonProps) {
 			theme='plain'
 			disabled={disabled || item.isCurrent}
 			aria-label={item.ariaLabel}
+			aria-pressed={item.isCurrent}
 		>
 			{item.content}
 		</BaseButton>

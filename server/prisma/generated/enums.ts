@@ -196,3 +196,30 @@ export const AiDialogueAudioStatus = {
 } as const
 
 export type AiDialogueAudioStatus = (typeof AiDialogueAudioStatus)[keyof typeof AiDialogueAudioStatus]
+
+
+export const LessonVisibility = {
+  private: 'private',
+  public: 'public'
+} as const
+
+export type LessonVisibility = (typeof LessonVisibility)[keyof typeof LessonVisibility]
+
+
+export const LessonStatus = {
+  pending: 'pending',
+  generating: 'generating',
+  ready: 'ready',
+  failed: 'failed'
+} as const
+
+export type LessonStatus = (typeof LessonStatus)[keyof typeof LessonStatus]
+
+
+export const TranslationVerdict = {
+  correct: 'correct',
+  off_target: 'off_target',
+  incorrect: 'incorrect'
+} as const
+
+export type TranslationVerdict = (typeof TranslationVerdict)[keyof typeof TranslationVerdict]

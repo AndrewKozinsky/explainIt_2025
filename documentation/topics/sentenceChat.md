@@ -39,8 +39,9 @@
 | `POST /sentence-chat/threads/:threadId/messages` (тело `{ threadId, question }`) | добавить вопрос пользователя, вернуть созданное сообщение               |
 | `GET /sentence-chat/threads/:threadId/assistant-stream?model=` (SSE)             | сгенерировать ответ ассистента и стримить чанки                         |
 
-Query-параметр `model` — идентификатор модели из `AiModel` (`server/src/types/AIModels.ts`). По нему
-`LlmAdapterService` выбирает провайдера. Если `model` не передан, используется `DEFAULT_FLASH_AI_MODEL` (MiMo Flash).
+Профиль `sentenceChat` использует DeepSeek Flash. На `intl` клиент может передать другую модель
+через `?model=` из `AiModel`. На `ru` сервер всегда использует модель профиля. Вместе с токенами
+адаптер передаёт в биллинг фактически выбранную модель.
 
 Первые три маршрута описаны в OpenAPI (`openAPI.decorators.ts`); клиентские функции для них генерирует Orval.
 SSE-маршрут в OpenAPI не описан, клиент открывает его через `EventSource`.
@@ -75,7 +76,7 @@ SSE-маршрут сам создаёт streaming-заготовку `assistant
 5. **Только после** успешного построения промпта создаёт пустую streaming-заготовку `assistant`-сообщения — чтобы
    при ранней ошибке в БД не оставалось зависших `streaming`-записей.
 6. Регистрирует `AbortController` в `ActiveSentenceChatGenerationRegistry`.
-7. Вызывает `LlmAdapterService.stream({ model, messages, abortSignal, onUsage })`. Для каждого чанка отправляет
+7. Вызывает `LlmAdapterService.stream({ profile: 'sentenceChat', model, messages, abortSignal, onUsage })`. Для каждого чанка отправляет
    SSE-событие `{ type: 'chunk', chunk }`.
 8. По завершении вызывает `finalize(...)`:
     - обновляет assistant-сообщение (`content`, `status`, `error_message`);
@@ -118,9 +119,11 @@ System-prompt добавляется первым сообщением с `role:
 
 Все вызовы LLM идут через `LlmAdapterService` (`server/src/infrastructure/llmProviderAdapter/`):
 
-- `generate({ model, messages, ... })` — обычный ответ;
-- `stream({ model, messages, abortSignal, onUsage })` — потоковый ответ.
+- `generate({ profile, messages, ... })` — обычный ответ;
+- `stream({ profile: 'sentenceChat', model, messages, abortSignal, onUsage })` — потоковый ответ.
 
+При запуске модуля адаптер получает каталог из [llmProfiles.ts](../../server/src/infrastructure/llmProviderAdapter/llmProfiles.ts).
+Задача задаёт имя профиля, сообщения, формат ответа и таймаут. Профиль выбирает модель и параметры рассуждения.
 Провайдер определяется по `model` через `getProviderFromModel`: `GeminiLlmProvider`, `ChatGptLlmProvider`,
 `DeepSeekLlmProvider`, `ZaiLlmProvider` или `MimoLlmProvider`. Модуль `LlmProviderModule` экспортирует только
 `LlmAdapterService` и
@@ -128,7 +131,7 @@ System-prompt добавляется первым сообщением с `role:
 
 ### Рассуждение
 
-`reasoningEffort` в `generate` включает рассуждение у моделей, которые его поддерживают. Если параметр не передан (и
+`reasoningEffort` в профиле включает рассуждение у моделей, которые его поддерживают. Если параметр не передан (и
 всегда в `stream`), DeepSeek и MiMo вызываются с выключенным рассуждением (`thinking: { type: 'disabled' }`): иначе их
 API рассуждает по умолчанию, что дороже и медленнее. DeepSeek получает уровень через `reasoning_effort`, MiMo уровни
 не поддерживает и только включает рассуждение.
@@ -188,7 +191,7 @@ API рассуждает по умолчанию, что дороже и мед�
 `ui/LlmProviderSwitch/` — кнопки DeepSeek, Gemini, ChatGPT (`getProviders()`); значение хранится в
 `sentenceChatStore.llmProvider` (по умолчанию `deepseek`). Клиент добавляет его в URL стрима как `?provider=...`, а
 сервер читает параметр `model`, поэтому выбор сейчас не влияет на генерацию: всегда используется
-`DEFAULT_FLASH_AI_MODEL`.
+профиль `sentenceChat`.
 
 ### Исчерпанный лимит
 

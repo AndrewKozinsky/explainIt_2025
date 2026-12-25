@@ -27,11 +27,5 @@
     "examDescription": "Test yourself in this situation: the dialogue is audio-only, and your answers won’t be corrected. You can’t change the level you choose.",
     "initialTextLevel": "Starting difficulty",
     "initialTextLevelDescription": "Choose the difficulty at the start of the conversation"
-  },
-  "loginModal": {
-    "header": "Sign in to your account",
-    "text": "Sign in to start a conversation with AI characters.",
-    "login": "Log in",
-    "register": "Sign up"
   }
 }

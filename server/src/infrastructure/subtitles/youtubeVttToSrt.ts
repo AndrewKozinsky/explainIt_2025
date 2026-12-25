@@ -1,5 +1,4 @@
 import { Logger } from '@nestjs/common'
-import { DEFAULT_FLASH_AI_MODEL } from 'types/AIModels'
 import { dryText } from 'utils/stringUtils'
 import { LlmAdapterService } from 'infrastructure/llmProviderAdapter/LlmAdapter.service'
 import { formatSrtTimeMs } from './srtFormat'
@@ -183,7 +182,7 @@ async function groupWordsToSentences(
 	llmAdapter: LlmAdapterService,
 ): Promise<SentenceBoundary[]> {
 	const llmResult = await llmAdapter.generate({
-		model: DEFAULT_FLASH_AI_MODEL,
+		profile: 'subtitleGrouping',
 		responseFormat: 'json_object',
 		messages: [
 			{ role: 'system', content: WORDS_TO_SENTENCES_SYSTEM_PROMPT },

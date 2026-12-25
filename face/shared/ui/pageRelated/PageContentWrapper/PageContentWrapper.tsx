@@ -7,15 +7,16 @@ type PageContentWrapperProps = {
 
 export function PageContentWrapper(props: PageContentWrapperProps) {
 	const { children } = props
-	const header = children[0] || 'Header is required'
-	const breadCrumbs = children[1] || 'BreadCrumbs is required'
+
+	const breadCrumbs = children[0] || 'BreadCrumbs is required'
+	const header = children[1] || 'Header is required'
 	const content = children[2] || 'Content is required'
 
 	return (
 		<article className='page-content-wrapper'>
 			<div className='page-content-wrapper__top'>
+				{/*{breadCrumbs}*/}
 				{header}
-				{breadCrumbs}
 			</div>
 			{content}
 		</article>

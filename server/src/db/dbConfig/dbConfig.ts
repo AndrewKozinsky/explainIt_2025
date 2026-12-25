@@ -128,8 +128,8 @@ export const bdConfig = {
 			avatar_s3_key: {
 				type: 'string',
 				required: false,
-				description: 'R2 key of the last uploaded user photo, retained when a preset is selected',
-				example: 'user-avatars/uploads/ru/localdev/1/uuid.webp',
+				description: 'S3 key of the last uploaded user photo, retained when a preset is selected',
+				example: 'user-avatars/uploads/localdev/1/uuid.webp',
 			},
 			preferences: {
 				type: 'json',
@@ -151,6 +151,9 @@ export const bdConfig = {
 			AiDialogue: {
 				type: 'oneToMany',
 			},
+			Lesson: { type: 'oneToMany' },
+			UserLesson: { type: 'oneToMany' },
+			ExerciseSentenceProgress: { type: 'oneToMany' },
 			created_at: {
 				type: 'createdAt',
 			},
@@ -1289,7 +1292,7 @@ export const bdConfig = {
 			coverUrl: {
 				type: 'string',
 				required: true,
-				description: 'Temporary signed URL of the public scenario cover in R2',
+				description: 'Temporary signed URL of the public scenario cover in S3',
 				example: 'https://r2.example/passport-control.webp?signature=temporary',
 			},
 		},
@@ -1348,7 +1351,7 @@ export const bdConfig = {
 				type: 'string',
 				required: false,
 				description:
-					'JSON object mapping all five levels A1–C1 to scenario medal R2 object keys; null when medals are not configured.',
+					'JSON object mapping all five levels A1–C1 to scenario medal S3 object keys; null when medals are not configured.',
 				example: '{"A1":"ai-dialogue-scenario-medals/localdev/passport-control/A1.webp"}',
 			},
 			trained_skills: {
@@ -1381,7 +1384,7 @@ export const bdConfig = {
 			cover_s3_key: {
 				type: 'string',
 				required: false,
-				description: 'R2 object key; required for public scenarios, optional for user scenarios (SQL CHECK)',
+				description: 'S3 object key; required for public scenarios, optional for user scenarios (SQL CHECK)',
 				example: 'ai-dialogue-public-scenarios-covers/localdev/passport-control.webp',
 			},
 			user_id: {
@@ -1745,7 +1748,7 @@ export const bdConfig = {
 			url: {
 				type: 'string',
 				required: true,
-				description: 'Временная подписанная ссылка на готовое изображение в R2.',
+				description: 'Временная подписанная ссылка на готовое изображение в S3.',
 				example: 'https://r2.example/image.png?signature=temporary',
 			},
 			generationStatus: {
@@ -1794,7 +1797,7 @@ export const bdConfig = {
 				maxLength: 100,
 			},
 			s3_key: {
-				description: 'Ключ объекта в Cloudflare R2, а не временная подписанная ссылка.',
+				description: 'Ключ объекта в S3, а не временная подписанная ссылка.',
 				type: 'string',
 				required: true,
 				unique: true,
@@ -2001,6 +2004,159 @@ export const bdConfig = {
 			},
 			created_at: { type: 'createdAt' },
 			updated_at: { type: 'updatedAt' },
+		},
+	},
+	Lesson: {
+		dtoProps: {},
+		indexes: [{ fields: ['author_id'] }],
+		dbFields: {
+			id: { type: 'index' },
+			author_id: {
+				type: 'manyToOne',
+				thisField: 'author_id',
+				foreignTable: 'User',
+				foreignField: 'id',
+				required: true,
+				onDelete: 'Cascade',
+			},
+			prompt: { type: 'string', required: true },
+			title: { type: 'string', required: false },
+			native_language_code: { type: 'enum', enumName: 'LanguageCode', variants: languagesArr, required: true },
+			learning_language_code: { type: 'enum', enumName: 'LanguageCode', variants: languagesArr, required: true },
+			content: { type: 'json', required: false },
+			schema_version: { type: 'number', required: true, default: 1 },
+			visibility: {
+				type: 'enum',
+				enumName: 'LessonVisibility',
+				variants: ['private', 'public'],
+				required: true,
+				default: 'private',
+			},
+			status: {
+				type: 'enum',
+				enumName: 'LessonStatus',
+				variants: ['pending', 'generating', 'ready', 'failed'],
+				required: true,
+				default: 'pending',
+			},
+			UserLesson: { type: 'oneToMany' },
+			LessonExercise: { type: 'oneToMany' },
+			created_at: { type: 'createdAt' },
+			updated_at: { type: 'updatedAt' },
+		},
+	},
+	UserLesson: {
+		dtoProps: {},
+		primaryKey: ['user_id', 'lesson_id'],
+		indexes: [{ fields: ['lesson_id'] }],
+		dbFields: {
+			user_id: {
+				type: 'manyToOne',
+				thisField: 'user_id',
+				foreignTable: 'User',
+				foreignField: 'id',
+				required: true,
+				onDelete: 'Cascade',
+			},
+			lesson_id: {
+				type: 'manyToOne',
+				thisField: 'lesson_id',
+				foreignTable: 'Lesson',
+				foreignField: 'id',
+				required: true,
+				onDelete: 'Cascade',
+			},
+			added_at: { type: 'createdAt' },
+		},
+	},
+	LessonExercise: {
+		dtoProps: {},
+		indexes: [{ fields: ['lesson_id', 'key'], unique: true }],
+		dbFields: {
+			id: { type: 'index' },
+			lesson_id: {
+				type: 'manyToOne',
+				thisField: 'lesson_id',
+				foreignTable: 'Lesson',
+				foreignField: 'id',
+				required: true,
+				onDelete: 'Cascade',
+			},
+			key: { type: 'string', required: true },
+			order_index: { type: 'number', required: true },
+			ExerciseSentence: { type: 'oneToMany' },
+		},
+	},
+	ExerciseSentence: {
+		dtoProps: {},
+		indexes: [{ fields: ['exercise_id', 'order_index'], unique: true }],
+		dbFields: {
+			id: { type: 'index' },
+			exercise_id: {
+				type: 'manyToOne',
+				thisField: 'exercise_id',
+				foreignTable: 'LessonExercise',
+				foreignField: 'id',
+				required: true,
+				onDelete: 'Cascade',
+			},
+			text: { type: 'string', required: true },
+			guidance: { type: 'string', required: false },
+			order_index: { type: 'number', required: true },
+			ExerciseSentenceTranslation: { type: 'oneToMany' },
+			ExerciseSentenceProgress: { type: 'oneToMany' },
+		},
+	},
+	ExerciseSentenceTranslation: {
+		dtoProps: {},
+		indexes: [{ fields: ['sentence_id', 'text'], unique: true }],
+		dbFields: {
+			id: { type: 'index' },
+			sentence_id: {
+				type: 'manyToOne',
+				thisField: 'sentence_id',
+				foreignTable: 'ExerciseSentence',
+				foreignField: 'id',
+				required: true,
+				onDelete: 'Cascade',
+			},
+			text: { type: 'string', required: true },
+			verdict: {
+				type: 'enum',
+				enumName: 'TranslationVerdict',
+				variants: ['correct', 'off_target', 'incorrect'],
+				required: true,
+			},
+			explanation: { type: 'string', required: false },
+		},
+	},
+	ExerciseSentenceProgress: {
+		dtoProps: {},
+		primaryKey: ['user_id', 'sentence_id'],
+		indexes: [{ fields: ['user_id', 'next_review_at'] }, { fields: ['sentence_id'] }],
+		dbFields: {
+			user_id: {
+				type: 'manyToOne',
+				thisField: 'user_id',
+				foreignTable: 'User',
+				foreignField: 'id',
+				required: true,
+				onDelete: 'Cascade',
+			},
+			sentence_id: {
+				type: 'manyToOne',
+				thisField: 'sentence_id',
+				foreignTable: 'ExerciseSentence',
+				foreignField: 'id',
+				required: true,
+				onDelete: 'Cascade',
+			},
+			// Версия прогресса пользователя по этому предложению. До первой попытки равна 0.
+			// Каждая учтённая попытка увеличивает её на 1. Повторный запрос с прежней версией
+			// игнорируется, даже если после ошибки предложение уже доступно для повторения.
+			revision: { type: 'number', required: true, default: 0 },
+			correct_streak: { type: 'number', required: true, default: 0 },
+			next_review_at: { type: 'dateTime', required: false },
 		},
 	},
 } satisfies BdConfig.Root

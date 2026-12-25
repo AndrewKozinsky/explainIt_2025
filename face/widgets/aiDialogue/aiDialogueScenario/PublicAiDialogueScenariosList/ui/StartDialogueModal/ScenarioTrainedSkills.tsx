@@ -1,5 +1,5 @@
 import { useTranslations } from 'next-intl'
-import ContentHeaderWithChildren from '@/shared/ui/content/ContentHeaderWithChildren/ContentHeaderWithChildren'
+import ContentHeader from '@/shared/ui/content/ContentHeader/ContentHeader'
 import ContentText from '@/shared/ui/content/ContentText/ContentText'
 import type { ScenarioCardConfig } from '../../fn/getScenarioGroupsConfig'
 
@@ -13,8 +13,9 @@ export default function ScenarioTrainedSkills({ trainedSkills }: Props) {
 	}
 
 	return (
-		<ContentHeaderWithChildren title={t('trainedSkills')} hTag={5}>
+		<>
+			<ContentHeader title={t('trainedSkills')} hTag={5} />
 			<ContentText size='small'>{trainedSkills}</ContentText>
-		</ContentHeaderWithChildren>
+		</>
 	)
 }

@@ -1,5 +1,5 @@
 jest.mock('@nestjs/common', () => ({ Injectable: () => (target: unknown) => target, Logger: class {} }))
-jest.mock('infrastructure/cloudflareS3/cloudflareS3.service', () => ({ CloudflareS3Service: class {} }))
+jest.mock('infrastructure/s3Adapter/S3Adapter.service', () => ({ S3AdapterService: class {} }))
 jest.mock('infrastructure/mainConfig/mainConfig.service', () => ({ MainConfigService: class {} }))
 
 import { CleanupAiDialogueAudio } from './CleanupAiDialogueAudio.service'

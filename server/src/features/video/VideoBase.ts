@@ -3,12 +3,12 @@ import { SubtitleRepository } from 'repo/subtitle.repository'
 import { SubtitleSentenceInitRepository } from 'repo/subtitleSentenceInit.repository'
 import { Language } from 'utils/languages'
 import { divideTextIntoSentences } from 'features/common/divideTextIntoSentences'
-import { CloudflareS3Service } from 'infrastructure/cloudflareS3/cloudflareS3.service'
-import { getR2EnvironmentPrefix } from 'infrastructure/cloudflareS3/r2EnvironmentPrefix'
 import { CustomError } from 'infrastructure/exceptions/customErrors'
 import { errorMessage } from 'infrastructure/exceptions/errorMessage'
 import { ErrorStatusCode } from 'infrastructure/exceptions/errorStatusCode'
 import { MainConfigService } from 'infrastructure/mainConfig/mainConfig.service'
+import { getS3EnvironmentPrefix } from 'infrastructure/s3Adapter/environmentPrefix'
+import { S3AdapterService } from 'infrastructure/s3Adapter/S3Adapter.service'
 import { CueWithOffset } from 'infrastructure/subtitles/subtitles.types'
 import { SubtitlesService } from 'infrastructure/subtitles/SubtitlesService'
 import { dryText, removeAlignmentTags, removeBOM, removeItalicTags, removeLeadingDashes } from '../mediaCommon'
@@ -28,19 +28,19 @@ export class VideoBase {
 			fileMimeType: string
 			fileDestinationType: FileDestinationType
 		},
-		cloudflareS3Service: CloudflareS3Service,
+		s3Adapter: S3AdapterService,
 	) {
 		const s3FileKey = this.createVideoFileUrl({
 			fileName: params.fileName,
 			fileDestinationType: params.fileDestinationType,
 		})
-		const uploadUrl = await cloudflareS3Service.createUploadUrl(s3FileKey, params.fileMimeType)
+		const uploadUrl = await s3Adapter.createUploadUrl(s3FileKey, params.fileMimeType)
 
 		return { s3FileKey, uploadUrl }
 	}
 
 	protected createVideoFileUrl(input: { fileName: string; fileDestinationType: FileDestinationType }) {
-		const prefix = getR2EnvironmentPrefix(input.fileDestinationType, this.mainConfig.get().mode)
+		const prefix = getS3EnvironmentPrefix(input.fileDestinationType, this.mainConfig.get().mode)
 		return `${prefix}${crypto.randomUUID()}-${input.fileName}`
 	}
 
@@ -208,6 +208,7 @@ export class VideoBase {
 			while (sentencePointer > 0 && sentenceRanges[sentencePointer - 1].end > subtitleStart) {
 				sentencePointer--
 			}
+
 			while (sentencePointer < sentenceRanges.length && sentenceRanges[sentencePointer].end <= subtitleStart) {
 				sentencePointer++
 			}

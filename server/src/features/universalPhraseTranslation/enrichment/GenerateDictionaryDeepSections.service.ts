@@ -2,7 +2,6 @@ import { Injectable } from '@nestjs/common'
 import { UniversalPhraseTranslationRepository } from 'repo/universalPhrase/universalPhraseTranslation.repository'
 import { LlmAdapterService } from 'infrastructure/llmProviderAdapter/LlmAdapter.service'
 import { buildDictionaryDeepSectionsPrompt } from '../buildDictionaryDeepSectionsPrompt'
-import { DICTIONARY_WRITER_MODEL } from '../dictionaryArticleConfig'
 import { parseDeepSectionsResult } from '../parseUniversalPhraseTranslationResult'
 
 /** Дописывает к готовой статье дополнительные разделы; пользователь увидит их при следующем открытии. */
@@ -18,7 +17,7 @@ export class GenerateDictionaryDeepSections {
 		if (!article?.translation || article.deepSections !== null) return
 
 		const llmResponse = await this.llmAdapter.generate({
-			model: DICTIONARY_WRITER_MODEL,
+			profile: 'dictionaryDeepSections',
 			messages: [
 				{
 					role: 'system',
@@ -32,7 +31,6 @@ export class GenerateDictionaryDeepSections {
 				{ role: 'user', content: article.phraseText },
 			],
 			responseFormat: 'json_object',
-			reasoningEffort: 'low',
 			lowPriority: true,
 		})
 

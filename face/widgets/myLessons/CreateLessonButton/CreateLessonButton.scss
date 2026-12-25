@@ -1,0 +1,23 @@
+@use '@/styles/variables' as vars;
+
+.create-lesson-button__status,
+.create-lesson-button__link,
+.create-lesson-button__error {
+	font-size: 1.4rem;
+	line-height: 2rem;
+}
+
+.create-lesson-button__status {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.2rem 0.8rem;
+	align-items: baseline;
+	padding: 0.3rem 0.8rem;
+	border-radius: vars.$radius-1;
+	background: vars.$grayColor-1;
+	color: vars.$grayColor-6;
+}
+
+.create-lesson-button__error {
+	color: vars.$dangerColor-1;
+}

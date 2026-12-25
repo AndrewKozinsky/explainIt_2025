@@ -16,8 +16,15 @@ function harness() {
 			findMany: jest.fn(),
 		},
 	}
+
 	const repository = new AiDialogueRepository(prisma as never)
-	const query = new AiDialogueQueryRepository(prisma as never, { mapDbToOutModel: () => ({ id: 2 }) } as never)
+
+	const query = new AiDialogueQueryRepository(
+		prisma as never,
+		{ region: 'intl' } as never,
+		{ mapDbToOutModel: () => ({ id: 2 }) } as never,
+	)
+
 	return { prisma, repository, query }
 }
 

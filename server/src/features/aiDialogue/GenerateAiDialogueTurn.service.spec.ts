@@ -13,21 +13,22 @@ jest.mock('repo/aiDialogueScenario/aiDialogueScenario.repository', () => ({ AiDi
 jest.mock('infrastructure/llmProviderAdapter/LlmAdapter.service', () => ({ LlmAdapterService: class {} }))
 jest.mock('./SummarizeAiDialogue.service', () => ({ SummarizeAiDialogue: class {} }))
 jest.mock('repo/user.repository', () => ({ UserRepository: class {} }))
-import { LlmGenerateInput } from 'infrastructure/llmProviderAdapter/LlmProvider.interface'
+
+import { DeepSeekModels } from 'types/AIModels'
+import type { LlmRequest } from 'infrastructure/llmProviderAdapter/LlmAdapter.service'
 import { GENERATE_SCENE_IMAGE } from 'models/user/userPreferences'
-import { AI_DIALOGUE_MODEL } from './aiDialogueModelConfig'
 import { GenerateAiDialogueTurn } from './GenerateAiDialogueTurn.service'
 
 function harness(footer = '\n\nwordMaps:\n{"content":"Hello","groups":[]}') {
 	const timeline: string[] = []
 	const output = {
 		content: 'help\nHello\nПривет' + footer,
-		model: AI_DIALOGUE_MODEL,
+		model: DeepSeekModels.Flash,
 		inputTokens: 1000,
 		cachedInputTokens: 800,
 		outputTokens: 50,
 	}
-	const llm = { generate: jest.fn(async (_input: LlmGenerateInput) => output) }
+	const llm = { generate: jest.fn(async (_input: LlmRequest) => output) }
 
 	const dialogue = {
 		getDialogueById: jest.fn().mockResolvedValue({

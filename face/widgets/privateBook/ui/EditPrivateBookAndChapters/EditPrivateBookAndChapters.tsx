@@ -1,7 +1,7 @@
 import React from 'react'
 import type { BookModel } from '@/entities/book/repository/BooksRepository'
 import EditChapterForm from '@/entities/chapter/ui/editChapter/EditChapterForm/EditChapterForm'
-import Divider from '@/shared/ui/Divider/Divider'
+import ContentDivider from '@/shared/ui/content/ContentDivider/ContentDivider'
 import Button from '@/shared/ui/formRelated/buttons/Button/Button'
 import EditBookForm from '../EditPrivateBookForm/EditPrivateBookForm'
 
@@ -25,7 +25,7 @@ export function EditPrivateBookAndChapters(props: EditPrivateBookAndChaptersProp
 			{chapters.map(function (chapter) {
 				return (
 					<React.Fragment key={chapter.id}>
-						<Divider />
+						<ContentDivider />
 						<EditChapterForm
 							chapterLite={chapter}
 							bookId={book.id}

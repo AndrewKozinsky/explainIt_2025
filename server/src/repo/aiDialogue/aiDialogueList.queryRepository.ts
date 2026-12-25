@@ -1,8 +1,8 @@
 import { Injectable } from '@nestjs/common'
 import { Language } from 'utils/languages'
 import { PrismaService } from 'db/prisma.service'
-import { CloudflareS3Service } from 'infrastructure/cloudflareS3/cloudflareS3.service'
 import CatchDbError from 'infrastructure/exceptions/CatchDBErrors'
+import { S3AdapterService } from 'infrastructure/s3Adapter/S3Adapter.service'
 import { AiDialoguesPageOutModel } from 'models/aiDialogue/aiDialogueList.out.model'
 import { mapAiDialogueListPage, readAiDialogueListPage } from './aiDialogueList.queryRepository.helpers'
 import type { PaginationParams } from 'types/pagination'
@@ -11,7 +11,7 @@ import type { PaginationParams } from 'types/pagination'
 export class AiDialogueListQueryRepository {
 	constructor(
 		private readonly prisma: PrismaService,
-		private readonly storage: CloudflareS3Service,
+		private readonly storage: S3AdapterService,
 	) {}
 
 	/**
@@ -28,6 +28,12 @@ export class AiDialogueListQueryRepository {
 			isolationLevel: 'RepeatableRead',
 		})
 
-		return mapAiDialogueListPage(snapshot, pagination, (key) => this.storage.getFileUrl(key), locale)
+		return mapAiDialogueListPage(
+			snapshot,
+			pagination,
+			(key) => this.storage.getFileUrl(key),
+			locale,
+			this.storage.region,
+		)
 	}
 }

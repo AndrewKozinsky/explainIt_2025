@@ -1,4 +1,4 @@
-import { getR2EnvironmentPrefix, isR2EnvironmentSegment } from 'infrastructure/cloudflareS3/r2EnvironmentPrefix'
+import { getS3EnvironmentPrefix, isS3EnvironmentSegment } from 'infrastructure/s3Adapter/environmentPrefix'
 import type { UserGender } from 'prisma/generated/client'
 
 const avatarPresetCategory = 'user-avatars-shared'
@@ -18,7 +18,7 @@ export function getDefaultAvatarPresetId(gender: UserGender): (typeof avatarPres
 }
 
 export function getAvatarPresetS3Key(preset: (typeof avatarPresets)[number], mode: string | undefined): string {
-	return `${getR2EnvironmentPrefix(avatarPresetCategory, mode)}${preset.file}`
+	return `${getS3EnvironmentPrefix(avatarPresetCategory, mode)}${preset.file}`
 }
 
 export function isAvatarPresetS3Key(key: string): boolean {
@@ -26,7 +26,7 @@ export function isAvatarPresetS3Key(key: string): boolean {
 
 	return (
 		category === avatarPresetCategory &&
-		isR2EnvironmentSegment(mode) &&
+		isS3EnvironmentSegment(mode) &&
 		extra === undefined &&
 		avatarPresets.some((preset) => preset.file === file)
 	)
@@ -37,10 +37,14 @@ export function getUserAvatarS3Key(
 	user: { avatar_preset_id: string | null; avatar_s3_key: string | null },
 	mode: string | undefined,
 ): string {
-	if (user.avatar_preset_id === null && user.avatar_s3_key) return user.avatar_s3_key
+	if (user.avatar_preset_id === null && user.avatar_s3_key) {
+		return user.avatar_s3_key
+	}
 
 	const preset = user.avatar_preset_id !== null ? getAvatarPreset(user.avatar_preset_id) : undefined
-	if (preset) return getAvatarPresetS3Key(preset, mode)
+	if (preset) {
+		return getAvatarPresetS3Key(preset, mode)
+	}
 
 	throw new Error('User avatar is not configured')
 }

@@ -2,12 +2,12 @@ import { randomUUID } from 'node:crypto'
 import { CommandHandler, ICommand, ICommandHandler } from '@nestjs/cqrs'
 import { UserQueryRepository } from 'repo/user.queryRepository'
 import { UserRepository } from 'repo/user.repository'
-import { CloudflareS3Service } from 'infrastructure/cloudflareS3/cloudflareS3.service'
 import { CustomError } from 'infrastructure/exceptions/customErrors'
 import { errorMessage } from 'infrastructure/exceptions/errorMessage'
 import { ErrorStatusCode } from 'infrastructure/exceptions/errorStatusCode'
 import { ImageProcessingService } from 'infrastructure/imageProcessing/imageProcessing.service'
 import { MainConfigService } from 'infrastructure/mainConfig/mainConfig.service'
+import { S3AdapterService } from 'infrastructure/s3Adapter/S3Adapter.service'
 import { CleanupUserAvatars } from './CleanupUserAvatars.service'
 import {
 	getUserAvatarUploadPrefix,
@@ -31,7 +31,7 @@ export class UploadUserAvatarHandler implements ICommandHandler<UploadUserAvatar
 	constructor(
 		private readonly repository: UserRepository,
 		private readonly queryRepository: UserQueryRepository,
-		private readonly storage: CloudflareS3Service,
+		private readonly storage: S3AdapterService,
 		private readonly images: ImageProcessingService,
 		private readonly cleanup: CleanupUserAvatars,
 		config: MainConfigService,
@@ -45,6 +45,7 @@ export class UploadUserAvatarHandler implements ICommandHandler<UploadUserAvatar
 
 		const processed = await this.preparePhoto(buffer)
 		const key = `${this.prefix}${command.userId}/${randomUUID()}.webp`
+
 		await this.storage.uploadFile(key, processed, 'image/webp', 60_000)
 
 		// Never delete the new key on DB/PUT errors: commit confirmation may be lost.
@@ -53,6 +54,7 @@ export class UploadUserAvatarHandler implements ICommandHandler<UploadUserAvatar
 			avatar_s3_key: key,
 			avatar_preset_id: null,
 		})
+
 		if (!result) {
 			throw new CustomError(errorMessage.user.notFound, ErrorStatusCode.NotFound_404)
 		}

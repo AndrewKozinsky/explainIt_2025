@@ -15,6 +15,11 @@
 	border-radius: 1.6rem;
 }
 
+.button--block {
+	box-sizing: border-box;
+	width: 100%;
+}
+
 .button--size-small {
 	--button-padding-block: .3rem;
 
@@ -41,8 +46,6 @@
 
 .button--icon-only {
 	padding-inline: var(--button-padding-block);
-	// Ширина не меньше высоты: строка + вертикальные отступы + рамка 1px с двух сторон.
-	min-width: calc(1lh + 2 * var(--button-padding-block) + 2px);
 }
 
 .button__icon {

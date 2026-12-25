@@ -2,8 +2,8 @@ jest.mock('@nestjs/common', () => ({ Injectable: () => (target: unknown) => targ
 jest.mock('@nestjs/config', () => ({ ConfigService: class {} }))
 
 import { PrismaService } from 'db/prisma.service'
-import { CloudflareS3Service } from 'infrastructure/cloudflareS3/cloudflareS3.service'
 import { MainConfigService } from 'infrastructure/mainConfig/mainConfig.service'
+import { S3AdapterService } from 'infrastructure/s3Adapter/S3Adapter.service'
 import { GENERATE_SCENE_IMAGE } from 'models/user/userPreferences'
 import { User } from 'prisma/generated/client'
 import { UserQueryRepository } from './user.queryRepository'
@@ -43,7 +43,7 @@ describe('user output mapping', () => {
 
 		const repository = new UserQueryRepository(
 			prisma as unknown as PrismaService,
-			storage as unknown as CloudflareS3Service,
+			storage as unknown as S3AdapterService,
 			config,
 		)
 

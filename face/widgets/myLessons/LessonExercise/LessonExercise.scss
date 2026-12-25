@@ -1,0 +1,60 @@
+@use '@/styles/variables' as vars;
+
+.lesson-exercise {
+	box-sizing: border-box;
+	width: 100%;
+	padding: 1.2rem 1.7rem;
+	border: 2px solid vars.$textColor;
+	border-radius: vars.$radius-2;
+}
+
+.lesson-exercise--closed {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) auto;
+	gap: 1.6rem;
+	text-align: start;
+	line-height: 1.65;
+
+	&:hover {
+		border-color: vars.$textColor !important;
+	}
+}
+
+.lesson-exercise--opened {
+}
+
+.lesson-exercise__title {
+	display: block;
+	font-size: 2.4rem;
+	line-height: 1.25;
+	font-weight: 500;
+	padding-bottom: .6rem;
+}
+
+.lesson-exercise__plus {
+	position: relative;
+	box-sizing: border-box;
+	width: 60px;
+	color: vars.$textColor;
+	border-left: 1px solid currentColor;
+
+	&::before,
+	&::after {
+		position: absolute;
+		top: 50%;
+		left: calc(50% + 7px);
+		background-color: currentColor;
+		content: '';
+		transform: translate(-50%, -50%);
+	}
+
+	&::before {
+		width: 17px;
+		height: 2px;
+	}
+
+	&::after {
+		width: 2px;
+		height: 17px;
+	}
+}

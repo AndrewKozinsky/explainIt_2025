@@ -79,6 +79,10 @@ export function createTable(tableName: string, tableConfig: BdConfig.Table) {
 		}
 	}
 
+	if (tableConfig.primaryKey) {
+		columnsArr.push(`\t@@id([${tableConfig.primaryKey.join(', ')}])`)
+	}
+
 	if (tableConfig.indexes?.length) {
 		for (const indexConfig of tableConfig.indexes) {
 			const fields = indexConfig.fields.join(', ')

@@ -6,16 +6,15 @@ import { Job } from 'bullmq'
 import { VideoRepository } from 'repo/video/video.repository'
 import { UserBalanceService } from 'features/billing/UserBalance.service'
 import { UpdateVideoCommand } from 'features/video/UpdateVideo.command'
-import { CloudflareS3Service } from 'infrastructure/cloudflareS3/cloudflareS3.service'
 import { DeepgramSttService } from 'infrastructure/deepgramStt/deepgramStt.service'
 import { MainConfigService } from 'infrastructure/mainConfig/mainConfig.service'
 import {
 	SubtitlesGenerationJobData,
 	SubtitlesGenerationJobResult,
 } from 'infrastructure/queues/subtitlesGeneration.types'
+import { S3AdapterService } from 'infrastructure/s3Adapter/S3Adapter.service'
 import { SubtitlesService } from 'infrastructure/subtitles/SubtitlesService'
 import { SubtitlesStatus } from 'prisma/generated/client'
-import { downloadS3ObjectToFile } from '../downloadS3File'
 import { extractMonoWav16k, probeDurationSec } from '../shared/ffmpeg.utils'
 import { classifyError } from '../utils/classifyError'
 
@@ -31,7 +30,7 @@ export class S3SubtitlesStrategy {
 
 	constructor(
 		private readonly videoRepository: VideoRepository,
-		private readonly cloudflareS3Service: CloudflareS3Service,
+		private readonly s3Adapter: S3AdapterService,
 		private readonly deepgramSttService: DeepgramSttService,
 		private readonly subtitlesService: SubtitlesService,
 		private readonly mainConfig: MainConfigService,
@@ -50,6 +49,7 @@ export class S3SubtitlesStrategy {
 
 		const { tmpDir, maxVideoSeconds } = this.mainConfig.get().generateSubtitles
 		const jobTmpDir = join(tmpDir, `video-${videoId}-${job.id}`)
+
 		let videoExists = false
 
 		try {
@@ -72,7 +72,7 @@ export class S3SubtitlesStrategy {
 
 			this.logger.log(`Job ${job.id}: downloading S3 key ${state.fileS3Key}`)
 
-			await downloadS3ObjectToFile(this.cloudflareS3Service, this.mainConfig, state.fileS3Key, videoPath)
+			await this.s3Adapter.downloadToFile(state.fileS3Key, videoPath)
 
 			this.logger.log(`Job ${job.id}: probing duration`)
 			const durationSec = await probeDurationSec(videoPath)

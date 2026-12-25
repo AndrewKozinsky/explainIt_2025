@@ -9,7 +9,6 @@ import { ErrorStatusCode } from 'infrastructure/exceptions/errorStatusCode'
 import { LlmAdapterService } from 'infrastructure/llmProviderAdapter/LlmAdapter.service'
 import type { LlmGenerateInput, LlmMessage } from 'infrastructure/llmProviderAdapter/LlmProvider.interface'
 import type { AiDialogue } from 'prisma/generated/client'
-import { AI_DIALOGUE_MESSAGE_CHECK_MODEL, AI_DIALOGUE_MESSAGE_CHECK_REASONING_EFFORT } from '../aiDialogueModelConfig'
 import {
 	type AiDialogueUserMessageAnalysisContext,
 	buildAiDialogueUserMessageCheckPrompt,
@@ -84,7 +83,7 @@ export class AiDialogueUserMessageAnalysis {
 		const summary = parseAiDialogueSummary(dialogue.summary)?.at(-1)
 
 		const output = await this.llmAdapter.generate({
-			model: AI_DIALOGUE_MESSAGE_CHECK_MODEL,
+			profile: 'dialogueMessageCheck',
 			messages: buildPrompt({
 				sourceLanguageCode: dialogue.source_language_code,
 				targetLanguageCode: dialogue.target_language_code,
@@ -92,7 +91,6 @@ export class AiDialogueUserMessageAnalysis {
 				context: { ...context, summary: summary?.history?.slice(-3_000) ?? '' },
 			}),
 			responseFormat,
-			reasoningEffort: AI_DIALOGUE_MESSAGE_CHECK_REASONING_EFFORT,
 			timeoutMs: 45_000,
 		})
 

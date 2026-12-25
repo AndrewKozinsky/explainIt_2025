@@ -1,10 +1,10 @@
 import { Injectable } from '@nestjs/common'
 import { PrismaService } from 'db/prisma.service'
 import { getUserAvatarS3Key } from 'features/user/avatarPresets'
-import { CloudflareS3Service } from 'infrastructure/cloudflareS3/cloudflareS3.service'
-import { getPublicFileUrl } from 'infrastructure/cloudflareS3/publicFileUrl'
 import CatchDbError from 'infrastructure/exceptions/CatchDBErrors'
 import { MainConfigService } from 'infrastructure/mainConfig/mainConfig.service'
+import { getPublicFileUrl } from 'infrastructure/s3Adapter/publicFileUrl'
+import { S3AdapterService } from 'infrastructure/s3Adapter/S3Adapter.service'
 import { UserOutModel } from 'models/user/user.out.model'
 import { readUserPreferences } from 'models/user/userPreferences'
 import { User } from 'prisma/generated/client'
@@ -13,7 +13,7 @@ import { User } from 'prisma/generated/client'
 export class UserQueryRepository {
 	constructor(
 		private prisma: PrismaService,
-		private readonly storage: CloudflareS3Service,
+		private readonly storage: S3AdapterService,
 		private readonly config: MainConfigService,
 	) {}
 
@@ -36,7 +36,6 @@ export class UserQueryRepository {
 			const user = await this.prisma.user.findUnique({
 				where: { email },
 			})
-
 			if (!user) return null
 
 			return this.mapDbUserToOutUser(user)
@@ -46,10 +45,11 @@ export class UserQueryRepository {
 	}
 
 	async mapDbUserToOutUser(dbUser: User): Promise<UserOutModel> {
-		const avatarKey = getUserAvatarS3Key(dbUser, this.config.get().mode)
+		const { region, mode } = this.config.get()
+		const avatarKey = getUserAvatarS3Key(dbUser, mode)
 
 		const uploadedAvatarUrl = dbUser.avatar_s3_key ? await this.storage.getFileUrl(dbUser.avatar_s3_key) : null
-		const avatarUrl = dbUser.avatar_preset_id === null ? uploadedAvatarUrl! : getPublicFileUrl(avatarKey)
+		const avatarUrl = dbUser.avatar_preset_id === null ? uploadedAvatarUrl! : getPublicFileUrl(avatarKey, region)
 
 		return {
 			id: dbUser.id,

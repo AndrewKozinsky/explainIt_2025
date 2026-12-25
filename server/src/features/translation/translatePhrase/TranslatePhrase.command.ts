@@ -247,6 +247,7 @@ export class TranslatePhraseHandler implements ICommandHandler<TranslatePhraseCo
 		})
 
 		return this.llmAdapter.generate({
+			profile: 'translatePhrase',
 			messages: [
 				{ role: 'system', content: systemPrompt },
 				{ role: 'user', content: input.text },
