@@ -11,7 +11,7 @@ import { oliverTwistBookData, oliverTwistChapters } from 'features/bookPublic/en
 // 	theLittlePrinceBookData,
 // 	theLittlePrinceChapters,
 // } from 'features/bookPublic/french/theLittlePrince/theLittlePrinceBook'
-// import { processBookData, processChapters } from 'features/bookPublic/german/process/process'
+import { processBookData, processChapters } from 'features/bookPublic/german/process/process'
 import {
 	theTransformationBookData,
 	theTransformationChapters,
@@ -19,7 +19,7 @@ import {
 // import { heartBookData, heartChapters } from 'features/bookPublic/italian/heart/heart'
 // import { pinocchioBookData, pinocchioChapters } from 'features/bookPublic/italian/pinocchio/pinocchio'
 // import { donQuixoteBookData, donQuixoteChapters } from 'features/bookPublic/spanish/donQuixote/donQuixote'
-// import { jungleTalesBookData, jungleTalesChapters } from 'features/bookPublic/spanish/jungleTales/jungleTales'
+import { jungleTalesBookData, jungleTalesChapters } from 'features/bookPublic/spanish/jungleTales/jungleTales'
 import { CustomError } from 'infrastructure/exceptions/customErrors'
 import { errorMessage } from 'infrastructure/exceptions/errorMessage'
 import { ErrorStatusCode } from 'infrastructure/exceptions/errorStatusCode'
@@ -111,15 +111,15 @@ export class CreatePublicBooksHandler implements ICommandHandler<CreatePublicBoo
 				book: theTransformationBookData(s3FolderName + 'german/'),
 				chapters: theTransformationChapters,
 			},
-			/*{
+			{
 				book: processBookData(s3FolderName + 'german/'),
 				chapters: processChapters,
-			},*/
+			},
 			// Spanish
-			/*{
+			{
 				book: jungleTalesBookData(s3FolderName + 'spanish/'),
 				chapters: jungleTalesChapters,
-			},*/
+			},
 			/*{
 				book: donQuixoteBookData(s3FolderName + 'spanish/'),
 				chapters: donQuixoteChapters,
