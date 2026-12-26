@@ -22,6 +22,7 @@ const messageNamespaces = [
 	'mainPageBanner',
 	'mainPageBooksBenefits',
 	'mainPageBooksHeader',
+	'mainPageBooksUpload',
 	'mainPageCallToAction',
 	'mainPageDemoChapter',
 	'mainPageDemoVideo',

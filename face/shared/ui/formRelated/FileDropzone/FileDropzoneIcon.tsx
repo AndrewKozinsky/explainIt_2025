@@ -1,3 +1,5 @@
+import './FileDropzoneIcon.scss'
+
 const fileShape = 'M5.5 0.5h20l14 14v31a5 5 0 0 1-5 5h-29a5 5 0 0 1-5-5v-40a5 5 0 0 1 5-5Z'
 const foldShape = 'M25.5 0.5v11a3 3 0 0 0 3 3h11'
 
