@@ -1,0 +1,41 @@
+@use '@/styles/variables' as vars;
+@use '@/styles/mixins' as mix;
+
+.main-page-books-languages {
+	align-items: center;
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	gap: 1.6rem 2.4rem;
+	padding-top: clamp(0rem, 10vw - 8rem, 7rem);
+	color: vars.$grayColor-6;
+	font-size: 1.2rem;
+	line-height: 1.8rem;
+	text-transform: uppercase;
+
+	@include mix.page-width(1300px) {
+		justify-content: space-between;
+	}
+}
+
+.main-page-books-languages__name {
+	flex: none;
+	white-space: nowrap;
+}
+
+.main-page-books-languages__flag {
+	flex: none;
+}
+
+.main-page-books-languages__image {
+	display: block;
+	overflow: hidden;
+	width: auto;
+	height: 30px;
+	object-fit: cover;
+	border-radius: 999px;
+
+	@include mix.page-width(vars.$tablet-width) {
+		height: 38px;
+	}
+}
