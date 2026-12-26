@@ -3,6 +3,7 @@ import MainPageBooksHeader from '../MainPageBooksHeader/MainPageBooksHeader'
 import MainPageBooksLanguages from '../MainPageBooksLanguages/MainPageBooksLanguages'
 import MainPageBooksUpload from '../MainPageBooksUpload/MainPageBooksUpload'
 import MainPageDemoChapter from '../MainPageDemoChapter/MainPageDemoChapter'
+import MainPagePublicBooks from '../MainPagePublicBooks/MainPagePublicBooks'
 
 export default function BooksMainPage() {
 	return (
@@ -13,6 +14,7 @@ export default function BooksMainPage() {
 			<MainPageBooksBenefits />
 			<MainPageBooksLanguages />
 			<MainPageBooksUpload />
+			<MainPagePublicBooks />
 		</main>
 	)
 }

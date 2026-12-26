@@ -29,6 +29,7 @@ const messageNamespaces = [
 	'mainPageFaq',
 	'mainPageFeatures',
 	'mainPageNoTrip',
+	'mainPagePublicBooks',
 	'mainPageScenarios',
 	'mePage',
 	'myLessons',

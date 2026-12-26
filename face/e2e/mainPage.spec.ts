@@ -63,3 +63,41 @@ test('demo controls fit on desktop and mobile', async ({ page }) => {
 		else expect(select!.y).toBeGreaterThanOrEqual(title!.y + title!.height)
 	}
 })
+
+test('all public books regardless of interface or selected language', async ({ page }) => {
+	const books = ['ru', 'es', 'de', 'it', 'fr', 'tr', 'en', 'en', 'de', 'en'].map((languageCode, i) => ({
+		languageCode,
+		id: i + 1,
+		type: i === 7 ? 'private' : 'public',
+		name: 'Book ' + i,
+		author: 'Author ' + i,
+		chapters: i ? [{ id: 100 + i }] : [],
+	}))
+	await page.route('**/api/book', (r) => r.fulfill({ json: books }))
+	await page.goto('/ru', { waitUntil: 'domcontentloaded' })
+	const block = page.locator('.main-page-books-upload + .main-page-public-books')
+	const links = block.getByRole('link')
+	await expect(block.locator('.main-page-public-books__title')).toHaveText(
+		[6, 9, 1, 4, 2, 8, 3, 5, 0].map((id) => 'Book ' + id),
+	)
+	await expect(links.first()).toHaveAttribute('href', '/ru/books/7/106')
+	await expect(links.last()).toHaveAttribute('href', '/ru/books/1')
+	await expect(block).not.toContainText('Book 7')
+	for (const [width, cols] of [
+		[1500, 5],
+		[1000, 4],
+		[768, 3],
+		[500, 2],
+		[390, 1],
+		[320, 1],
+	]) {
+		await page.setViewportSize({ width, height: 950 })
+		if (width >= 1000) await expect(block.locator('.main-page-public-books__grid')).toHaveCSS('gap', '35px')
+		expect(await block.evaluate((el) => el.scrollWidth <= el.clientWidth)).toBe(true)
+		expect(
+			await links.evaluateAll(
+				(a) => a.filter((el) => el.getBoundingClientRect().top === a[0].getBoundingClientRect().top).length,
+			),
+		).toBe(cols)
+	}
+})

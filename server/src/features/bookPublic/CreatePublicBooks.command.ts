@@ -2,7 +2,7 @@ import { CommandBus, CommandHandler, ICommand, ICommandHandler } from '@nestjs/c
 import { BookRepository } from 'repo/book/book.repository'
 import { BookChapterRepository } from 'repo/bookChapter/bookChapter.repository'
 import { CreateBookChapterCommand } from 'features/bookChapter/CreateBookChapter.command'
-// import { oliverTwistBookData, oliverTwistChapters } from 'features/bookPublic/english/oliverTwist/Oliver Twist'
+import { oliverTwistBookData, oliverTwistChapters } from 'features/bookPublic/english/oliverTwist/Oliver Twist'
 // import {
 // 	theCountOfMonteCristoBookData,
 // 	theCountOfMonteCristoChapters,
@@ -12,10 +12,10 @@ import { CreateBookChapterCommand } from 'features/bookChapter/CreateBookChapter
 // 	theLittlePrinceChapters,
 // } from 'features/bookPublic/french/theLittlePrince/theLittlePrinceBook'
 // import { processBookData, processChapters } from 'features/bookPublic/german/process/process'
-// import {
-// 	theTransformationBookData,
-// 	theTransformationChapters,
-// } from 'features/bookPublic/german/theTransformation/theTransformation'
+import {
+	theTransformationBookData,
+	theTransformationChapters,
+} from 'features/bookPublic/german/theTransformation/theTransformation'
 // import { heartBookData, heartChapters } from 'features/bookPublic/italian/heart/heart'
 // import { pinocchioBookData, pinocchioChapters } from 'features/bookPublic/italian/pinocchio/pinocchio'
 // import { donQuixoteBookData, donQuixoteChapters } from 'features/bookPublic/spanish/donQuixote/donQuixote'
@@ -27,25 +27,25 @@ import { MainConfigService } from 'infrastructure/mainConfig/mainConfig.service'
 import { getS3EnvironmentPrefix } from 'infrastructure/s3Adapter/environmentPrefix'
 import { ChapterData } from './common/common'
 import { CreateBookPublicInput, CreatePublicBookCommand } from './CreatePublicBook.command'
-// import {
-// 	aStudyInScarletPartOneBookData,
-// 	aStudyInScarletPartOneChapters,
-// } from './english/aStudyInScarletPartOne/aStudyInScarletPartOneBook'
-// import {
-// 	aStudyInScarletPartTwoBookData,
-// 	aStudyInScarletPartTwoChapters,
-// } from './english/aStudyInScarletPartTwo/aStudyInScarletPartTwoBook'
+import {
+	aStudyInScarletPartOneBookData,
+	aStudyInScarletPartOneChapters,
+} from './english/aStudyInScarletPartOne/aStudyInScarletPartOneBook'
+import {
+	aStudyInScarletPartTwoBookData,
+	aStudyInScarletPartTwoChapters,
+} from './english/aStudyInScarletPartTwo/aStudyInScarletPartTwoBook'
 // import { secretCluesBookData, secretCluesChapters } from './english/secretClues/secretCluesBook'
 import { solomonMinesBookData, solomonMinesChapters } from './english/solomonMines/solomonMinesBook'
 import { wizardOfOzBookData, wizardOfOzChapters } from './english/wizardOfOz/wizardOfOzBook'
-// import {
-// 	littleRedRidingHoodBookData,
-// 	littleRedRidingHoodChapters,
-// } from './german/littleRedRidingHood/littleRedRidingHood'
-// import {
-// 	nasreddinHodjaStoriesBookData,
-// 	nasreddinHodjaStoriesChapters,
-// } from './turkish/nasreddinHodjaStories/nasreddinHodjaStories'
+import {
+	littleRedRidingHoodBookData,
+	littleRedRidingHoodChapters,
+} from './german/littleRedRidingHood/littleRedRidingHood'
+import {
+	nasreddinHodjaStoriesBookData,
+	nasreddinHodjaStoriesChapters,
+} from './turkish/nasreddinHodjaStories/nasreddinHodjaStories'
 
 export class CreatePublicBooksCommand implements ICommand {
 	constructor() {}
@@ -90,27 +90,27 @@ export class CreatePublicBooksHandler implements ICommandHandler<CreatePublicBoo
 				book: solomonMinesBookData(s3FolderName + 'english/'),
 				chapters: solomonMinesChapters,
 			},
-			/*{
+			{
 				book: oliverTwistBookData(s3FolderName + 'english/'),
 				chapters: oliverTwistChapters,
-			},*/
-			/*{
+			},
+			{
 				book: aStudyInScarletPartOneBookData(s3FolderName + 'english/'),
 				chapters: aStudyInScarletPartOneChapters,
-			},*/
-			/*{
+			},
+			{
 				book: aStudyInScarletPartTwoBookData(s3FolderName + 'english/'),
 				chapters: aStudyInScarletPartTwoChapters,
-			},*/
+			},
 			// German
-			/*{
+			{
 				book: littleRedRidingHoodBookData(s3FolderName + 'german/'),
 				chapters: littleRedRidingHoodChapters,
-			},*/
-			/*{
+			},
+			{
 				book: theTransformationBookData(s3FolderName + 'german/'),
 				chapters: theTransformationChapters,
-			},*/
+			},
 			/*{
 				book: processBookData(s3FolderName + 'german/'),
 				chapters: processChapters,
@@ -143,10 +143,10 @@ export class CreatePublicBooksHandler implements ICommandHandler<CreatePublicBoo
 				chapters: pinocchioChapters,
 			},*/
 			// Turkish
-			/*{
+			{
 				book: nasreddinHodjaStoriesBookData(s3FolderName + 'turkish/'),
 				chapters: nasreddinHodjaStoriesChapters,
-			},*/
+			},
 		]
 	}
 

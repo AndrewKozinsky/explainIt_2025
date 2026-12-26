@@ -1,0 +1,49 @@
+'use client'
+
+import { useQuery } from '@tanstack/react-query'
+import { useTranslations } from 'next-intl'
+import { booksQueries } from '@/entities/book/BooksQueryFacade'
+import { Link } from '@/i18n/routing'
+import { languageKeys } from '@/shared/utils/languages'
+import { pageUrls } from '@/shared/utils/pageUrls'
+import './MainPagePublicBooks.scss'
+
+export default function MainPagePublicBooks() {
+	const t = useTranslations('mainPagePublicBooks')
+	const { data } = useQuery(booksQueries.getBooks())
+	if (!data?.public.length) return null
+
+	const books = languageKeys.flatMap((code) => data.public.filter((book) => book.languageCode === code))
+
+	return (
+		<section className='main-page-public-books'>
+			<h2 className='main-page-public-books__header'>{t('header')}</h2>
+			<ul className='main-page-public-books__grid'>
+				{books.map((book) => {
+					const urls = pageUrls.books.book(book.id)
+					const firstChapter = book.chapters[0]
+					const href = firstChapter ? urls.chapter(firstChapter.id).path : urls.path
+
+					return (
+						<li key={book.id}>
+							<Link className='main-page-public-books__link' href={href} prefetch={false}>
+								<div className='main-page-public-books__cover'>
+									{book.coverUrl && (
+										<img
+											className='main-page-public-books__image'
+											src={book.coverUrl}
+											loading='lazy'
+											alt=''
+										/>
+									)}
+								</div>
+								{book.author && <p className='main-page-public-books__author'>{book.author}</p>}
+								<h3 className='main-page-public-books__title'>{book.name || t('untitled')}</h3>
+							</Link>
+						</li>
+					)
+				})}
+			</ul>
+		</section>
+	)
+}
