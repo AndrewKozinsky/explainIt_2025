@@ -16,9 +16,15 @@
 
 .main-page-books-benefits__row {
 	display: grid;
-	gap: 0.6rem;
+	overflow-wrap: anywhere;
+	row-gap: 0.6rem;
 	font-size: 2.2rem;
 	line-height: 1.45;
+
+	@include mix.container-width(750px) {
+		grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+		column-gap: 6%;
+	}
 
 	h3 {
 		font-weight: 500;
@@ -28,10 +34,5 @@
 		margin-top: var(--row-spacing);
 		padding-top: var(--row-spacing);
 		border-top: 1px solid vars.$grayColor-2;
-	}
-
-	@include mix.container-width(750px) {
-		grid-template-columns: 38fr 94fr;
-		column-gap: 6%;
 	}
 }

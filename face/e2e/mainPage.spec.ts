@@ -7,7 +7,7 @@ test('the demo excludes the interface language and translates the selected phras
 	const main = page.getByRole('main')
 	const sentences = main.locator('.sentence-block')
 	await expect(main.getByRole('textbox')).toBeVisible({ timeout: 15000 })
-	await expect(main.locator('.main-page-banner, .main-page-faq')).toHaveCount(0)
+	await expect(main.locator('.main-page-banner')).toHaveCount(0)
 	await expect(main.getByRole('link', { name: 'Загрузить свою книгу' })).toHaveAttribute('href', '/ru/books')
 	await expect(sentences).toHaveCount(13)
 	await sentences.first().getByRole('button', { name: 'handcuffs', exact: true }).click()
@@ -135,4 +135,25 @@ test('public book cards omit missing titles and highlight the entire link', asyn
 	await expect.poll(background).not.toBe('rgba(0, 0, 0, 0)')
 	await expect.poll(() => card.evaluate((el) => parseFloat(getComputedStyle(el, '::before').top))).toBeLessThan(0)
 	await expect(card.getByRole('heading')).toHaveCSS('text-decoration-line', 'none')
+})
+
+test('book FAQ starts closed and toggles answers on mobile', async ({ page }) => {
+	await page.route('**/api/book', (route) =>
+		route.fulfill({ json: [{ id: 1, type: 'public', languageCode: 'en', name: 'Book', chapters: [] }] }),
+	)
+	await page.setViewportSize({ width: 320, height: 900 })
+	await page.goto('/ru', { waitUntil: 'domcontentloaded' })
+	await page.addLocatorHandler(page.getByRole('button', { name: 'Отклонить' }), (button) => button.click())
+	const faq = page.locator('.main-page-public-books + .main-page-faq')
+	await expect(faq.locator('.faq__question')).toHaveCount(4)
+	await expect(faq.locator('.faq__answer-paragraph')).toHaveCount(0)
+	await faq.getByRole('button', { name: 'Это бесплатно?' }).click()
+	await expect(faq.locator('.faq__answer-paragraph')).toHaveText(
+		'Вы можете читать как публичные, так и свои книги бесплатно.',
+	)
+	await faq.getByRole('button', { name: 'Это бесплатно?' }).click()
+	await expect(faq.locator('.faq__answer-paragraph')).toHaveCount(0)
+	await faq.getByText('Какие файлы можно загрузить?').click()
+	await expect(faq.locator('.faq__answer-paragraph')).toContainText('Мои книги')
+	expect(await faq.evaluate((el) => el.scrollWidth <= el.clientWidth)).toBe(true)
 })

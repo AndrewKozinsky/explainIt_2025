@@ -1,32 +1,22 @@
 @use '@/styles/mixins' as mix;
 
-// Ширина блока, после которой заголовок встаёт слева от вопросов.
-// Совпадает с $left-offset-width в MainPageNoTrip.scss, чтобы вопросы начинались вровень с блоком над ними
-$side-header-width: 100rem;
-
-// Ширина колонки с заголовком. Совпадает с отступом слева в MainPageNoTrip.scss
-$header-column-width: 30rem;
-
-// Содержимое блока подстраивается под ширину блока, а не окна
 .main-page-faq {
 	container-type: inline-size;
 }
 
-// На узком блоке заголовок над вопросами, на широком — в колонке слева
 .main-page-faq__content {
-	display: flex;
-	flex-direction: column;
-	gap: 1.2rem;
+	display: grid;
+	overflow-wrap: anywhere;
+	row-gap: 2rem;
 
-	@include mix.container-width($side-header-width) {
-		display: grid;
-		grid-template-columns: $header-column-width minmax(0, 1fr);
-		gap: 0;
+	@include mix.container-width(750px) {
+		grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+		column-gap: 6%;
 	}
 }
 
-.main-page-faq__header {
-	@include mix.container-width($side-header-width) {
-		padding-right: 2rem;
-	}
+.main-page-faq .main-page-faq__header {
+	font-size: clamp(2.8rem, 5cqi, 4rem);
+	line-height: 1.25;
+	text-wrap: balance;
 }

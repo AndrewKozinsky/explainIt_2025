@@ -17,7 +17,7 @@ import {
 	theTransformationChapters,
 } from 'features/bookPublic/german/theTransformation/theTransformation'
 import { heartBookData, heartChapters } from 'features/bookPublic/italian/heart/heart'
-// import { pinocchioBookData, pinocchioChapters } from 'features/bookPublic/italian/pinocchio/pinocchio'
+import { pinocchioBookData, pinocchioChapters } from 'features/bookPublic/italian/pinocchio/pinocchio'
 import { donQuixoteBookData, donQuixoteChapters } from 'features/bookPublic/spanish/donQuixote/donQuixote'
 import { jungleTalesBookData, jungleTalesChapters } from 'features/bookPublic/spanish/jungleTales/jungleTales'
 import { CustomError } from 'infrastructure/exceptions/customErrors'
@@ -138,10 +138,10 @@ export class CreatePublicBooksHandler implements ICommandHandler<CreatePublicBoo
 				book: heartBookData(s3FolderName + 'italian/'),
 				chapters: heartChapters,
 			},
-			/*{
+			{
 				book: pinocchioBookData(s3FolderName + 'italian/'),
 				chapters: pinocchioChapters,
-			},*/
+			},
 			// Turkish
 			{
 				book: nasreddinHodjaStoriesBookData(s3FolderName + 'turkish/'),

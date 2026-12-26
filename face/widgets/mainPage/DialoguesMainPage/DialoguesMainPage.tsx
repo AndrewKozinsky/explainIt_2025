@@ -2,7 +2,6 @@ import MainPageAnyLevel from '../mainPageAnyLevel/MainPageAnyLevel/MainPageAnyLe
 import MainPageBanner from '../MainPageBanner/MainPageBanner/MainPageBanner'
 import MainPageCallToAction from '../MainPageCallToAction/MainPageCallToAction'
 import MainPageDemoVideo from '../MainPageDemoVideo/MainPageDemoVideo/MainPageDemoVideo'
-import MainPageFaq from '../MainPageFaq/MainPageFaq'
 import MainPageFeatures from '../mainPageFeatures/MainPageFeatures/MainPageFeatures'
 import MainPageNoTrip from '../mainPageNoTrip/MainPageNoTrip/MainPageNoTrip'
 import MainPageScenarios from '../mainPageScenarios/MainPageScenarios/MainPageScenarios'
@@ -18,7 +17,6 @@ export default function DialoguesMainPage() {
 			<MainPageFeatures />
 			<MainPageNoTrip />
 			<MainPageCallToAction />
-			<MainPageFaq />
 		</main>
 	)
 }

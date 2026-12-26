@@ -2,83 +2,27 @@
   "header": "Sıkça sorulan sorular",
   "items": [
     {
-      "question": "ChatGPT ile yazışmaktan farkı ne?",
+      "question": "Hangi kitapları önerirsiniz?",
       "answer": [
-        "Bir botla yazışmıyorsunuz, bir sahnenin içine giriyorsunuz. Karakterler rollerinden çıkmaz, hikâye sizin sözlerinize ve davranışlarınıza göre ilerler ve her yeni sahne resimlenir.",
-        "Dil öğrenmek için gereken her şey hazır: dokununca çeviri, bağlamı anlayan bir sözlük, seslendirilmiş replikler ve göndermeden önce cevabınızın kontrolü."
+        "Daha önce kendi dilinde okuduğun bir kitapla başla. Olay örgüsünü bilmek yeni kelimeleri anlamanı kolaylaştırır. Kısa bir şeyler okumak istersen bir masal veya öykü deneyebilirsin."
       ]
     },
     {
-      "question": "Dili öğrenmeye yeni başladım. Başarabilir miyim?",
+      "question": "Ücretsiz mi?",
       "answer": [
-        "Evet. A1 seviyesini seçin, karakterler kısa ve basit cümlelerle konuşsun. Her cümlenin çevirisi bir dokunuşla açılır, seviyeyi de konuşmanın ortasında değiştirebilirsiniz."
+        "Hem herkese açık kitapları hem de kendi kitaplarını ücretsiz okuyabilirsin."
       ]
     },
     {
-      "question": "Ne demek istediğimi nasıl söyleyeceğimi bilmiyorsam?",
+      "question": "Dili hiç bilmiyorsam kullanabilir miyim?",
       "answer": [
-        "Nasıl yazabiliyorsanız öyle yazın, isterseniz ana dilinizle karıştırarak: “I want cappuccino, paket olsun”. Kontrol, doğru söylenişi gösterir ve neyin değiştiğini Türkçe açıklar."
+        "Evet. Bildiğin kısa bir metinle başla ve cümle cümle oku. Cümlenin çevirisini ve kullanım örneklerini görmek için bilmediğin bir kelimeye dokun."
       ]
     },
     {
-      "question": "Hata yapmaktan korkuyorum. Beni düzeltecekler mi?",
+      "question": "Hangi dosyaları yükleyebilirim?",
       "answer": [
-        "Cevabınız gönderilmeden önce hatalara karşı kontrol edilir. Hata varsa nasıl düzelteceğinizi görürsünüz; cevabı sohbete ancak tüm dil bilgisi hataları düzeltildikten sonra gönderebilirsiniz.",
-        "Böylece konuşmaya yalnızca doğru replikler gider ve hatalarınızı yalnızca siz görürsünüz. Karakterler sizi düzeltmez ve sahneyi derse çevirmez: hikâye kaldığı yerden devam eder."
-      ]
-    },
-    {
-      "question": "Sesli konuşmak zorunda mıyım?",
-      "answer": [
-        "Hayır, cevabınızı yazabilirsiniz. Konuşma pratiği yapmak isterseniz dikteyi açın: hem öğrendiğiniz dili hem de ana dilinizi anlar, yani cümlenin ortasında birinden diğerine geçebilirsiniz."
-      ]
-    },
-    {
-      "question": "Karakterler seslendirilmiş mi?",
-      "answer": [
-        "Evet, her birinin kendi sesi var. Replikler ve sahne açıklamaları hazır olur olmaz kendiliğinden çalar, istediğiniz cümleyi yanındaki düğmeyle tekrar dinleyebilirsiniz."
-      ]
-    },
-    {
-      "question": "Senaryonun dışına çıkarsam ne olur?",
-      "answer": [
-        "Hiç sorun değil. Senaryo yalnızca başlangıcı belirler, sonrasında hikâye size uyum sağlar. Konuştuğunuz kişiden sıkıldınız mı? Konuşmadan uzaklaşın, yeni bir karakter ortaya çıksın."
-      ]
-    },
-    {
-      "question": "Bilmediğim bir kelimeyi nasıl anlarım?",
-      "answer": [
-        "Üzerine dokunun, sözlük kelimenin tam o cümledeki anlamını göstersin. Kelime “put … away” örneğindeki gibi başka kelimelerle birlikte anlam kazanıyorsa sözlük ifadenin tamamını gösterir."
-      ]
-    },
-    {
-      "question": "Ara verip sonra devam edebilir miyim?",
-      "answer": [
-        "Evet. Tüm sohbetleriniz “Sohbetlerim” bölümünde saklanır, kaldığınız yerden devam edebilirsiniz."
-      ]
-    },
-    {
-      "question": "Hangi dilleri öğrenebilirim?",
-      "answer": [
-        "Şu anda öğrenebileceğiniz diller: {languages}. Dili bir senaryoyu başlatırken seçersiniz; çeviriler ve açıklamalar sitenin arayüz dilinde gösterilir."
-      ]
-    },
-    {
-      "question": "Kayıt olmam gerekiyor mu?",
-      "answer": [
-        "Evet, konuşmalarınızın kaydedilmesi için. Senaryolara giriş yapmadan da göz atabilirsiniz."
-      ]
-    },
-    {
-      "question": "Telefonda çalışıyor mu?",
-      "answer": [
-        "Evet, site telefon ve tabletlere uyarlanmıştır. Ayrı bir uygulama yok: siteyi tarayıcınızda açmanız yeterli."
-      ]
-    },
-    {
-      "question": "Kendi senaryomu oluşturabilir miyim?",
-      "answer": [
-        "Şimdilik hazır senaryolardan birini seçebilirsiniz. Kendi senaryonuzu oluşturma imkânı daha sonra gelecek."
+        "Henüz kitabın tamamını dosya olarak yükleyemezsin. Giriş yap, “Kitaplarım” bölümünde bir kitap oluştur ve ilk bölümün metnini yapıştır. Sonra diğer bölümleri tek tek ekleyebilirsin."
       ]
     }
   ]
