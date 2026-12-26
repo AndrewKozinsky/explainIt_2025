@@ -167,15 +167,27 @@ test('book recommendations switch independently of the demo language', async ({ 
 	await page.goto('/ru', { waitUntil: 'domcontentloaded' })
 	const faq = page.locator('.main-page-public-books + .main-page-faq')
 	await faq.getByRole('button', { name: 'Какие интересные книги можно прочесть?' }).press('Enter')
-	const select = faq.getByRole('combobox', { name: 'Язык книги' })
-	await expect(select).toHaveValue('en')
+	const languages = faq.getByRole('group', { name: 'Язык книги' })
+	await expect(languages.getByRole('button')).toHaveCount(7)
+	await expect(languages.getByRole('button', { name: 'en', exact: true })).toHaveAttribute('aria-pressed', 'true')
 	const titles = faq.locator('.book-recommendations__title')
-	for (const code of ['en', 'ru', 'it', 'fr', 'de', 'es', 'tr']) {
-		await select.selectOption(code)
-		await expect(titles).toHaveCount(3)
+	const additions = {
+		en: 'The Guest List',
+		ru: 'Явь',
+		it: 'La ragazza nella nebbia',
+		fr: 'À retardement',
+		de: 'Das Paket',
+		es: 'La chica de nieve',
+		tr: 'Sakın Yalan Söyleme',
+	}
+	for (const [code, title] of Object.entries(additions)) {
+		const button = languages.getByRole('button', { name: code, exact: true })
+		if (code !== 'en') await button.press('Enter')
+		await expect(button).toHaveAttribute('aria-pressed', 'true')
+		await expect(titles).toHaveCount(4)
 		await expect(titles.first()).toHaveAttribute('lang', code)
+		await expect(titles.last()).toHaveText(title)
 		expect(await faq.evaluate((el) => el.scrollWidth <= el.clientWidth)).toBe(true)
 	}
-	await expect(titles.last()).toHaveText('Serenad')
 	await expect(page.locator('.main-page-demo-chapter select')).toHaveValue('en')
 })

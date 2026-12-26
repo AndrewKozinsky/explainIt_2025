@@ -1,32 +1,26 @@
 'use client'
 
 import { useState } from 'react'
-import { useLocale, useTranslations } from 'next-intl'
-import Select from '@/shared/ui/formRelated/Select/Select'
-import { getLocalizedLanguageName, languageKeys } from '@/shared/utils/languages'
+import { useTranslations } from 'next-intl'
+import LanguageSwitch from '@/shared/ui/LanguageSwitch/LanguageSwitch'
+import { languageKeys } from '@/shared/utils/languages'
 import { useLearningLanguage } from '@/shared/utils/useLearningLanguage'
 import { books } from './books'
 import './BookRecommendations.scss'
 
 export default function BookRecommendations() {
 	const t = useTranslations('mainPageFaq.recommendations')
-	const locale = useLocale()
 	const { language } = useLearningLanguage()
 	const [selected, setSelected] = useState(language)
 
 	return (
 		<div className='book-recommendations'>
 			<p>{t('intro')}</p>
-			<Select
-				options={languageKeys.map((value) => ({ value, label: getLocalizedLanguageName(value, locale) }))}
-				selectProps={{
-					'aria-label': t('language'),
-					value: selected,
-					onChange: (event) => {
-						const code = languageKeys.find((key) => key === event.target.value)
-						if (code) setSelected(code)
-					},
-				}}
+			<LanguageSwitch
+				label={t('language')}
+				languages={languageKeys}
+				currentLang={selected}
+				onChange={setSelected}
 			/>
 			<ul className='book-recommendations__list' aria-live='polite'>
 				{books[selected].map(({ id, title, author, level }) => (
