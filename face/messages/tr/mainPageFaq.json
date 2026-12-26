@@ -2,28 +2,118 @@
   "header": "Sıkça sorulan sorular",
   "items": [
     {
-      "question": "Hangi kitapları önerirsiniz?",
+      "question": "İlk olarak hangi kitabı seçmeliyim?",
       "answer": [
-        "Daha önce kendi dilinde okuduğun bir kitapla başla. Olay örgüsünü bilmek yeni kelimeleri anlamanı kolaylaştırır. Kısa bir şeyler okumak istersen bir masal veya öykü deneyebilirsin."
+        "Uzun zamandır okumak istediğin ama henüz okumadığın bir kitabı seç. Sonra ne olacağını merak ettiğin bir hikâyeyle başla.",
+        "Olay örgüsünü zaten biliyorsan okumak zorlaştığında kitabı bir kenara bırakmak kolaydır. Katilin kim olduğunu ya da kahramanın zor durumdan nasıl kurtulacağını merak ediyorsan okumaya devam etmek için bir nedenin daha olur."
       ]
     },
     {
-      "question": "Ücretsiz mi?",
+      "question": "Kitap ne kadar zor olmalı?",
       "answer": [
-        "Hem herkese açık kitapları hem de kendi kitaplarını ücretsiz okuyabilirsin."
+        "Seviyenin biraz üzerinde bir kitap seç. Birkaç kelimeyi bilmesen bile cümlenin ana fikrini anlayabiliyorsan doğru yoldasın.",
+        "Her zorluk düzeyindeki metni çevirebilirsin. Ancak neredeyse her kelimenin anlamına bakman gerekirse hikâyenin akışını kaçırabilir ve okuma zevkini kaybedebilirsin.",
+        "Birkaç sayfa okumayı dene. Sonrasını merak ediyorsan ve yeni kelimeler dikkatini fazla dağıtmıyorsa kitap sana uygundur."
       ]
     },
     {
       "question": "Dili hiç bilmiyorsam kullanabilir miyim?",
       "answer": [
-        "Evet. Bildiğin kısa bir metinle başla ve cümle cümle oku. Cümlenin çevirisini ve kullanım örneklerini görmek için bilmediğin bir kelimeye dokun."
+        "Sıfırdan başlıyorsan önce başlangıç seviyesinde bir kursa gitmeni, temel dil bilgisini ve en sık kullanılan bin kelimeyi öğrenmeni öneririz.",
+        "Bu temel sayesinde cümlelerin nasıl kurulduğunu daha kolay anlar ve okumaktan daha çok keyif alırsın."
       ]
     },
     {
-      "question": "Hangi dosyaları yükleyebilirim?",
+      "question": "Bilmediğim her kelimeyi çevirmeli miyim?",
       "answer": [
-        "Henüz kitabın tamamını dosya olarak yükleyemezsin. Giriş yap, “Kitaplarım” bölümünde bir kitap oluştur ve ilk bölümün metnini yapıştır. Sonra diğer bölümleri tek tek ekleyebilirsin."
+        "Gerek yok. Ne olduğunu anlıyor ve hikâyeyi takip edebiliyorsan okumaya devam et.",
+        "Anlamanı zorlaştıran veya merakını uyandıran kelimelere bak. Hikâye için önemli olan kelimeler muhtemelen tekrar karşına çıkacaktır."
+      ]
+    },
+    {
+      "question": "Yeni kelimeleri ayrıca ezberlemem gerekiyor mu?",
+      "answer": [
+        "Şart değil. Yazarlar kitap boyunca aynı kelimeleri ve ifadeleri sık sık kullanır. Her seferinde onları biraz farklı bir bağlamda görürsün.",
+        "Bugün anlamını öğrenmek için bir kelimeye dokunursun. Yarın onu daha önce gördüğünü hatırlarsın. Birkaç bölüm sonra belki de çevirisini düşünmeden anlarsın."
+      ]
+    },
+    {
+      "question": "Her gün ne kadar okumalıyım?",
+      "answer": [
+        "Sayfaları saymana gerek yok. Gerçekten okumak istediğin bir kitap bulman yeterli.",
+        "Kahramanların başına ne geleceğini merak edince boş bir an bulur bulmaz elin kitaba gider. Böylece okumak zamanla alışkanlık hâline gelir."
+      ]
+    },
+    {
+      "question": "Kendi kitaplarımı okuyabilir miyim?",
+      "answer": [
+        "Evet. Kendi kitabını ekleyebilir veya kütüphanemizden bir kitap seçebilirsin.",
+        "Roman, polisiye, popüler bilim kitabı veya öykü derlemesi olabilir. Önemli olan okurken keyif alman."
+      ]
+    },
+    {
+      "question": "Kendi kitabımı nasıl yüklerim?",
+      "answer": [
+        "Bir e-kitap satın almadan önce metni kopyalayabildiğinden emin ol. Bazı mağazalar ve okuma uygulamaları kopyalamayı kısıtlar. Kitabın metnini bölüm bölüm yapıştırman gerekiyor.",
+        "1. Giriş yap veya hesap oluştur.",
+        "2. “Kitaplar” bölümünden “Kitaplarım” sekmesini aç.",
+        "3. Bir kitap oluştur, adını, yazarını ve dilini girip değişiklikleri kaydet.",
+        "4. Kitabı okuma uygulamanda aç ve ilk bölümün metnini kopyala.",
+        "5. Metni bölüm düzenleyicisine yapıştır ve kaydet.",
+        "Diğer bölümleri okudukça ekleyebilirsin."
+      ]
+    },
+    {
+      "question": "Ücretsiz mi?",
+      "answer": [
+        "Evet, hizmet tamamen ücretsiz. Herkese açık kitapları okuyabilir, kendi kitaplarını ekleyebilir, cümleleri çevirebilir ve sözlüğü kullanabilirsin. Ödeme yapman veya abone olman gerekmez."
+      ]
+    },
+    {
+      "question": "Kayıt olmam gerekiyor mu?",
+      "answer": [
+        "Herkese açık kitapları kayıt olmadan okuyabilirsin. Kendi kitabını eklemek için hesap açman gerekir."
+      ]
+    },
+    {
+      "question": "Hangi dilleri öğrenebilirim?",
+      "answer": [
+        "Şu anda öğrenebileceğin diller: {languages}. Çevirileri ve açıklamaları arayüz dilinde görürsün."
+      ]
+    },
+    {
+      "question": "Telefondan okuyabilir miyim?",
+      "answer": [
+        "Evet. Hizmet bilgisayarlarda, tabletlerde ve telefonlarda çalışır. Siteyi tarayıcıda açman yeterli."
       ]
     }
-  ]
+  ],
+  "recommendations": {
+    "question": "Hangi sürükleyici kitapları önerirsiniz?",
+    "language": "Kitabın dili",
+    "intro": "Seviyeler yaklaşık olarak verilmiştir. İlgini çeken bir hikâye seç ve dilinin sana uygun olup olmadığını anlamak için orijinal dilinde birkaç sayfa oku.",
+    "descriptions": {
+      "holes": "Bir genç her gün çukur kazmak zorunda olduğu bir ıslah kampına gönderilir.",
+      "housemaid": "Bir hizmetçi herkesin sır sakladığı bir evde işe başlar.",
+      "patient": "Bir kadın kocasını öldürür ve konuşmayı bırakır. Bir psikoterapist bu sessizliğin nedenini anlamaya çalışır.",
+      "alice": "Gelecekten gelen bir kızın bilim kurgu maceraları.",
+      "suitcase": "Bavuldaki her eşya anlatıcıya hayatından komik bir anıyı hatırlatır.",
+      "nightWatch": "Moskova’daki büyücülerin gizli yaşamını anlatan fantastik bir roman.",
+      "milk": "Okul, ilk aşk ve bir gencin hazırlıksız yakalandığı bir sınav.",
+      "fear": "İtalya’da bir köyde yaşayan bir çocuk tesadüfen korkunç bir sır keşfeder.",
+      "primes": "İki yalnız insan yıllar boyunca birbirine yaklaşıp uzaklaşır.",
+      "nicolas": "Küçük Nicolas’nın gözünden okul ve arkadaşları hakkında eğlenceli hikâyeler.",
+      "ghost": "Bir hayaletle beklenmedik bir karşılaşmayla başlayan aşk hikâyesi.",
+      "night": "Eski arkadaşlar yıllar önce bir kızın kaybolduğu okula döner.",
+      "emil": "Emil ve yeni arkadaşları Berlin’de bir hırsızın peşine düşer.",
+      "tschick": "İki genç çalıntı bir arabayla yolculuğa çıkar.",
+      "therapy": "Bir psikiyatristin kızının kaybolmasını konu alan psikolojik gerilim romanı.",
+      "marina": "Barselona’nın eski sokaklarında geçen gizemli bir hikâye.",
+      "chronicle": "Herkesin önceden bildiği bir cinayeti anlatan kısa bir roman.",
+      "queen": "Sıra dışı bir ikilinin yürüttüğü soruşturmayı anlatan sürükleyici bir polisiye.",
+      "children": "İki çocuk mektuplarında yetişkinlerle ilgili gözlemlerini mizahi bir dille paylaşır.",
+      "madonna": "Bir adam mutsuz bir aşkın hikâyesini günlüğüne yazar.",
+      "serenade": "Yaşlı bir profesörle tanışmak, savaş yıllarından kalma bir sırrın açığa çıkmasını sağlar."
+    }
+  }
 }

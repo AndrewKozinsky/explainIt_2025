@@ -2,28 +2,118 @@
   "header": "Questions fréquentes",
   "items": [
     {
-      "question": "Quels livres conseillez-vous ?",
+      "question": "Par quel livre commencer ?",
       "answer": [
-        "Commencez par un livre que vous avez déjà lu dans votre langue. Connaître l’intrigue vous aidera à comprendre les mots nouveaux. Pour une lecture courte, essayez un conte ou une nouvelle."
+        "Choisissez un livre que vous avez envie de lire depuis longtemps et que vous n’avez pas encore lu. L’idéal est une histoire dont vous avez hâte de connaître la suite.",
+        "Quand on connaît déjà l’intrigue, il est tentant de refermer le livre dès que la lecture se complique. Vouloir découvrir qui est le coupable ou comment le héros va s’en sortir donne une raison de plus de continuer."
+      ]
+    },
+    {
+      "question": "Quel niveau de difficulté choisir ?",
+      "answer": [
+        "Choisissez un livre légèrement au-dessus de votre niveau. L’idéal est de comprendre l’idée principale d’une phrase même si quelques mots vous échappent.",
+        "Le service peut traduire des textes de toute difficulté. Mais si vous devez chercher presque chaque mot, vous risquez de perdre le fil de l’histoire et le plaisir de lire.",
+        "Lisez quelques pages. Si vous avez envie de connaître la suite et que les mots inconnus ne vous distraient pas trop, le livre vous convient."
+      ]
+    },
+    {
+      "question": "Puis-je utiliser le service si je débute complètement ?",
+      "answer": [
+        "Si vous partez de zéro, nous vous conseillons de suivre d’abord un cours pour débutants, de découvrir les bases de la grammaire et d’apprendre les mille mots les plus fréquents.",
+        "Vous comprendrez alors plus facilement la construction des phrases et prendrez davantage plaisir à lire."
+      ]
+    },
+    {
+      "question": "Faut-il traduire chaque mot inconnu ?",
+      "answer": [
+        "Pas forcément. Si vous comprenez ce qui se passe et que le mot ne vous empêche pas de suivre l’histoire, poursuivez votre lecture.",
+        "Cherchez les mots qui gênent votre compréhension ou éveillent votre curiosité. Ceux qui comptent pour l’intrigue reviendront probablement."
+      ]
+    },
+    {
+      "question": "Faut-il apprendre les mots nouveaux par cœur ?",
+      "answer": [
+        "Pas nécessairement. Les auteurs reprennent souvent les mêmes mots et expressions au fil du livre. Vous les retrouvez chaque fois dans un contexte un peu différent.",
+        "Aujourd’hui, vous touchez un mot pour en découvrir le sens. Demain, vous le reconnaîtrez. Quelques chapitres plus loin, vous le comprendrez peut-être sans même penser à sa traduction."
+      ]
+    },
+    {
+      "question": "Combien faut-il lire chaque jour ?",
+      "answer": [
+        "Inutile de compter les pages. Trouvez un livre que vous avez vraiment envie de lire.",
+        "Quand on a hâte de savoir ce qui va arriver aux personnages, on reprend son livre dès qu’on a un moment de libre. La lecture devient ainsi une habitude."
+      ]
+    },
+    {
+      "question": "Puis-je lire mes propres livres ?",
+      "answer": [
+        "Oui. Vous pouvez ajouter votre propre livre ou en choisir un dans notre bibliothèque.",
+        "Roman, polar, ouvrage de vulgarisation scientifique ou recueil de nouvelles, l’essentiel est de prendre plaisir à lire."
+      ]
+    },
+    {
+      "question": "Comment importer mon livre ?",
+      "answer": [
+        "Avant d’acheter un livre numérique, vérifiez que vous pouvez en copier le texte. Certaines librairies et applications de lecture limitent cette fonction. Vous devrez coller le texte chapitre par chapitre.",
+        "1. Connectez-vous ou créez un compte.",
+        "2. Dans « Livres », ouvrez « Mes livres ».",
+        "3. Créez un livre, indiquez le titre, l’auteur et la langue, puis enregistrez les modifications.",
+        "4. Ouvrez le livre dans votre application de lecture et copiez le texte du premier chapitre.",
+        "5. Collez le texte dans l’éditeur du chapitre et enregistrez-le.",
+        "Vous pouvez ajouter les autres chapitres au fil de votre lecture."
       ]
     },
     {
       "question": "Est-ce gratuit ?",
       "answer": [
-        "Vous pouvez lire gratuitement les livres de la bibliothèque publique ainsi que vos propres livres."
+        "Oui, le service est entièrement gratuit. Vous pouvez lire les livres de la bibliothèque, ajouter les vôtres, traduire des phrases et utiliser le dictionnaire sans frais ni abonnement."
       ]
     },
     {
-      "question": "Est-ce adapté aux grands débutants ?",
+      "question": "Faut-il s’inscrire ?",
       "answer": [
-        "Oui. Commencez par un texte court que vous connaissez et lisez une phrase à la fois. Touchez un mot inconnu pour voir la traduction de la phrase et des exemples d’emploi."
+        "Vous pouvez lire les livres de la bibliothèque sans inscription. Pour ajouter vos propres livres, il vous faut un compte."
       ]
     },
     {
-      "question": "Quels fichiers puis-je importer ?",
+      "question": "Quelles langues puis-je apprendre ?",
       "answer": [
-        "Vous ne pouvez pas encore importer un livre entier sous forme de fichier. Connectez-vous, créez un livre dans « Mes livres » et collez le texte du premier chapitre. Ajoutez ensuite les autres chapitres un par un."
+        "Langues disponibles actuellement : {languages}. Les traductions et les explications s’affichent dans la langue de l’interface."
+      ]
+    },
+    {
+      "question": "Puis-je lire sur mon téléphone ?",
+      "answer": [
+        "Oui. Le service fonctionne sur ordinateur, tablette et téléphone. Il suffit d’ouvrir le site dans votre navigateur."
       ]
     }
-  ]
+  ],
+  "recommendations": {
+    "question": "Quels livres me conseillez-vous ?",
+    "language": "Langue du livre",
+    "intro": "Les niveaux sont indicatifs. Choisissez une histoire qui vous intrigue et lisez quelques pages en version originale pour voir si le niveau vous convient.",
+    "descriptions": {
+      "holes": "Un adolescent est envoyé dans un camp de redressement où il doit creuser des trous tous les jours.",
+      "housemaid": "Une femme de ménage trouve un emploi dans une maison où chacun a ses secrets.",
+      "patient": "Une femme tue son mari et cesse de parler. Un psychothérapeute tente de comprendre son silence.",
+      "alice": "Les aventures de science-fiction d’une petite fille venue du futur.",
+      "suitcase": "Chaque objet d’une valise rappelle au narrateur une anecdote amusante de sa vie.",
+      "nightWatch": "Un roman de fantasy urbaine sur la vie secrète des magiciens à Moscou.",
+      "milk": "Le lycée, le premier amour et une épreuve à laquelle un adolescent n’est pas préparé.",
+      "fear": "Dans un village italien, un garçon découvre par hasard un terrible secret.",
+      "primes": "Deux êtres solitaires se rapprochent et s’éloignent au fil des années.",
+      "nicolas": "L’école et les copains vus par le petit Nicolas dans une série de récits pleins d’humour.",
+      "ghost": "Une histoire d’amour qui commence par une rencontre inattendue avec un fantôme.",
+      "night": "D’anciens amis retournent au lycée où une jeune fille a disparu des années plus tôt.",
+      "emil": "Emil et ses nouveaux amis suivent la piste d’un voleur à Berlin.",
+      "tschick": "Deux adolescents partent en voyage dans une voiture volée.",
+      "therapy": "Un thriller psychologique sur la disparition de la fille d’un psychiatre.",
+      "marina": "Un récit mystérieux dans les rues de la vieille Barcelone.",
+      "chronicle": "Un court roman sur un meurtre dont tout le monde était prévenu.",
+      "queen": "Un polar au rythme soutenu avec un duo d’enquêteurs atypique.",
+      "children": "Deux enfants échangent des lettres pleines de remarques amusantes sur les adultes.",
+      "madonna": "Un homme confie à son journal l’histoire d’un amour malheureux.",
+      "serenade": "La rencontre avec un vieux professeur permet de découvrir un secret qui remonte à la guerre."
+    }
+  }
 }

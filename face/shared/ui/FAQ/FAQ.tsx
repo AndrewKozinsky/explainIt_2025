@@ -54,6 +54,7 @@ function FaqItem(props: FaqItemProps) {
 				)}
 			</div>
 			<CloseButton
+				aria-label={faqItemData.question.type === 'plain' ? faqItemData.question.value : undefined}
 				onClick={openAnswer}
 				extraClass={cn('faq__button', faqItemData.isAnswerOpen && 'faq__button--pushed')}
 			/>

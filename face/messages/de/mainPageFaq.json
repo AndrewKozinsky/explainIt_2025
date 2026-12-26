@@ -2,28 +2,118 @@
   "header": "Häufig gestellte Fragen",
   "items": [
     {
-      "question": "Welche Bücher empfehlt ihr?",
+      "question": "Mit welchem Buch soll ich anfangen?",
       "answer": [
-        "Fang mit einem Buch an, das du schon in deiner Muttersprache gelesen hast. Wenn du die Handlung kennst, verstehst du neue Wörter leichter. Für den Einstieg eignen sich auch Märchen oder Kurzgeschichten."
+        "Wähle ein Buch, das du schon lange lesen wolltest, aber noch nicht kennst. Am besten eine Geschichte, bei der du unbedingt wissen willst, wie es weitergeht.",
+        "Wenn du die Handlung schon kennst, legst du das Buch leichter weg, sobald es schwierig wird. Die Neugier darauf, wer der Täter ist oder wie sich die Hauptfigur aus der Klemme befreit, gibt dir einen Grund mehr weiterzulesen."
+      ]
+    },
+    {
+      "question": "Wie anspruchsvoll sollte das Buch sein?",
+      "answer": [
+        "Wähle ein Buch, das etwas über deinem Sprachniveau liegt. Am besten verstehst du den Sinn eines Satzes auch dann, wenn du ein paar Wörter noch nicht kennst.",
+        "Der Dienst kann Texte jeder Schwierigkeitsstufe übersetzen. Wenn du aber fast jedes Wort nachschlagen musst, verlierst du leicht den Faden und die Freude am Lesen.",
+        "Lies ein paar Seiten zur Probe. Wenn du wissen willst, wie es weitergeht, und die neuen Wörter dich kaum ablenken, passt das Buch zu dir."
+      ]
+    },
+    {
+      "question": "Kann ich auch ganz ohne Vorkenntnisse anfangen?",
+      "answer": [
+        "Wenn du bei null anfängst, empfehlen wir dir, zuerst einen Anfängerkurs zu besuchen. Mach dich mit den Grundlagen der Grammatik vertraut und lerne die tausend häufigsten Wörter.",
+        "Mit dieser Grundlage verstehst du den Satzbau leichter und hast mehr Freude am Lesen."
+      ]
+    },
+    {
+      "question": "Muss ich jedes unbekannte Wort übersetzen?",
+      "answer": [
+        "Nein. Wenn du verstehst, was passiert, und der Handlung gut folgen kannst, lies einfach weiter.",
+        "Schlag die Wörter nach, die dir das Verständnis erschweren oder dich neugierig machen. Wichtige Wörter tauchen wahrscheinlich wieder auf."
+      ]
+    },
+    {
+      "question": "Muss ich neue Wörter extra auswendig lernen?",
+      "answer": [
+        "Nicht unbedingt. In einem Buch begegnen dir oft dieselben Wörter und Wendungen in jeweils etwas anderen Zusammenhängen.",
+        "Heute tippst du auf ein Wort, um seine Bedeutung zu erfahren. Morgen erkennst du es wieder. Ein paar Kapitel später verstehst du es vielleicht schon, ohne an die Übersetzung zu denken."
+      ]
+    },
+    {
+      "question": "Wie viel sollte ich jeden Tag lesen?",
+      "answer": [
+        "Du brauchst keine Seiten zu zählen. Such dir ein Buch aus, das du wirklich lesen möchtest.",
+        "Wenn du wissen willst, wie es mit den Figuren weitergeht, greifst du in jeder freien Minute zum Buch. So wird das Lesen mit der Zeit zur Gewohnheit."
+      ]
+    },
+    {
+      "question": "Kann ich meine eigenen Bücher lesen?",
+      "answer": [
+        "Ja. Du kannst dein eigenes Buch hinzufügen oder eines aus unserer Bibliothek auswählen.",
+        "Ob Roman, Krimi, Sachbuch oder Kurzgeschichten, Hauptsache, du hast Spaß am Lesen."
+      ]
+    },
+    {
+      "question": "Wie lade ich mein Buch hoch?",
+      "answer": [
+        "Prüfe vor dem Kauf eines E-Books, ob du den Text kopieren kannst. Manche Shops und Lese-Apps schränken das Kopieren ein. Du musst den Text kapitelweise einfügen.",
+        "1. Melde dich an oder registriere dich.",
+        "2. Gehe zu „Bücher“ und öffne „Meine Bücher“.",
+        "3. Erstelle ein Buch, gib Titel, Autor und Sprache an und speichere die Änderungen.",
+        "4. Öffne das Buch in deiner Lese-App und kopiere den Text des ersten Kapitels.",
+        "5. Füge den Text in den Kapiteleditor ein und speichere ihn.",
+        "Die übrigen Kapitel kannst du nach und nach beim Lesen hinzufügen."
       ]
     },
     {
       "question": "Ist das kostenlos?",
       "answer": [
-        "Du kannst sowohl öffentliche als auch eigene Bücher kostenlos lesen."
+        "Ja, der Dienst ist komplett kostenlos. Du kannst öffentliche Bücher lesen, eigene hinzufügen, Sätze übersetzen und das Wörterbuch nutzen. Dafür brauchst du kein Abo und zahlst nichts."
       ]
     },
     {
-      "question": "Eignet sich das auch für absolute Anfänger?",
+      "question": "Muss ich mich registrieren?",
       "answer": [
-        "Ja. Fang mit einem kurzen, vertrauten Text an und lies Satz für Satz. Tippe auf ein unbekanntes Wort, um die Satzübersetzung und Beispiele zu sehen."
+        "Öffentliche Bücher kannst du ohne Anmeldung lesen. Für eigene Bücher brauchst du ein Konto."
       ]
     },
     {
-      "question": "Welche Dateien kann ich hochladen?",
+      "question": "Welche Sprachen kann ich lernen?",
       "answer": [
-        "Ein ganzes Buch als Datei hochzuladen ist noch nicht möglich. Melde dich an, erstelle unter „Meine Bücher“ ein Buch und füge den Text des ersten Kapitels ein. Danach kannst du die weiteren Kapitel einzeln hinzufügen."
+        "Zurzeit kannst du {languages} lernen. Übersetzungen und Erklärungen erscheinen in der Sprache der Benutzeroberfläche."
+      ]
+    },
+    {
+      "question": "Kann ich auf dem Handy lesen?",
+      "answer": [
+        "Ja. Der Dienst funktioniert auf Computern, Tablets und Handys. Öffne einfach die Website im Browser."
       ]
     }
-  ]
+  ],
+  "recommendations": {
+    "question": "Welche spannenden Bücher könnt ihr empfehlen?",
+    "language": "Sprache des Buches",
+    "intro": "Die Niveaustufen dienen zur Orientierung. Such dir eine Geschichte aus, die dich neugierig macht, und lies ein paar Seiten im Original, um zu sehen, ob das Niveau passt.",
+    "descriptions": {
+      "holes": "Ein Jugendlicher kommt in ein Erziehungslager, in dem er jeden Tag Löcher graben muss.",
+      "housemaid": "Eine Haushaltshilfe nimmt eine Stelle in einem Haus an, in dem jeder etwas zu verbergen hat.",
+      "patient": "Eine Frau tötet ihren Mann und spricht danach kein Wort mehr. Ein Psychotherapeut will ihr Schweigen verstehen.",
+      "alice": "Die Science-Fiction-Abenteuer eines Mädchens aus der Zukunft.",
+      "suitcase": "Jeder Gegenstand im Koffer erinnert den Erzähler an eine lustige Begebenheit aus seinem Leben.",
+      "nightWatch": "Ein Fantasyroman über das geheime Leben von Magiern in Moskau.",
+      "milk": "Schule, erste Liebe und eine Herausforderung, auf die ein Jugendlicher nicht vorbereitet ist.",
+      "fear": "Ein Junge in einem italienischen Dorf entdeckt zufällig ein schreckliches Geheimnis.",
+      "primes": "Zwei einsame Menschen kommen sich über die Jahre immer wieder näher und entfernen sich voneinander.",
+      "nicolas": "Lustige Geschichten über die Schule und die Freunde aus der Sicht des kleinen Nicolas.",
+      "ghost": "Eine Liebesgeschichte, die mit einer unerwarteten Begegnung mit einem Geist beginnt.",
+      "night": "Alte Freunde kehren an die Schule zurück, an der vor Jahren ein Mädchen verschwand.",
+      "emil": "Emil und seine neuen Freunde verfolgen einen Dieb durch Berlin.",
+      "tschick": "Zwei Jugendliche fahren in einem gestohlenen Auto quer durchs Land.",
+      "therapy": "Ein Psychothriller über das Verschwinden der Tochter eines Psychiaters.",
+      "marina": "Eine geheimnisvolle Geschichte in den alten Gassen Barcelonas.",
+      "chronicle": "Ein kurzer Roman über einen Mord, von dem alle im Voraus wussten.",
+      "queen": "Ein temporeicher Krimi mit einem ungewöhnlichen Ermittlerduo.",
+      "children": "Zwei Kinder schreiben einander Briefe mit witzigen Beobachtungen über Erwachsene.",
+      "madonna": "Ein Mann vertraut seinem Tagebuch die Geschichte einer unglücklichen Liebe an.",
+      "serenade": "Die Begegnung mit einem alten Professor hilft, ein Geheimnis aus der Kriegszeit zu lüften."
+    }
+  }
 }

@@ -2,28 +2,118 @@
   "header": "Frequently asked questions",
   "items": [
     {
-      "question": "Which books do you recommend?",
+      "question": "Which book should I start with?",
       "answer": [
-        "Start with a book you’ve read in your own language. Knowing the plot will help you understand new words. For a shorter read, try a fairy tale or a short story."
+        "Pick a book you’ve always wanted to read but haven’t read yet. Choose a story that makes you curious about what happens next.",
+        "When you already know the plot, it’s easy to put the book down as soon as the reading gets tough. Wanting to find out who the killer is or how the hero gets out of trouble gives you another reason to keep reading."
+      ]
+    },
+    {
+      "question": "How challenging should the book be?",
+      "answer": [
+        "Choose a book just above your current level. Ideally, you can follow the main idea of a sentence even if a few words are unfamiliar.",
+        "The service can translate texts of any difficulty. But if you have to look up almost every word, it’s easy to lose track of the story and stop enjoying it.",
+        "Try a couple of pages. If you’re curious about what happens next and unfamiliar words don’t distract you too much, you’ve found a good fit."
+      ]
+    },
+    {
+      "question": "Can I use the service as a complete beginner?",
+      "answer": [
+        "If you’re starting from scratch, we recommend taking a beginner’s course first. Get familiar with basic grammar and learn the 1,000 most common words.",
+        "With that foundation, it’ll be easier to understand how sentences fit together and enjoy the story."
+      ]
+    },
+    {
+      "question": "Do I need to translate every unfamiliar word?",
+      "answer": [
+        "No. If you understand what’s happening and the word doesn’t get in the way, keep reading.",
+        "Look up words that leave you confused or make you curious. Words that matter to the story will probably come up again."
+      ]
+    },
+    {
+      "question": "Do I need to memorize new words separately?",
+      "answer": [
+        "Not necessarily. Authors often use the same words and expressions throughout a book. Each time, you see them in a slightly different context.",
+        "Today you might tap a word to look it up. Tomorrow you’ll recognize it. A few chapters later, you may understand it without even thinking about the translation."
+      ]
+    },
+    {
+      "question": "How much should I read each day?",
+      "answer": [
+        "There’s no need to count pages. Find a book you really want to read.",
+        "When you want to know what happens to the characters, you’ll reach for the book whenever you have a spare moment. That’s how reading gradually becomes a habit."
+      ]
+    },
+    {
+      "question": "Can I read my own books?",
+      "answer": [
+        "Yes. You can add your own book or pick one from our library.",
+        "Try a novel, a mystery, a popular science book or a collection of short stories. What matters is that you enjoy reading it."
+      ]
+    },
+    {
+      "question": "How do I upload my own book?",
+      "answer": [
+        "Before buying an ebook, make sure you can copy text from it. Some stores and reading apps restrict copying. You’ll need to paste the text one chapter at a time.",
+        "1. Sign in or create an account.",
+        "2. Go to “Books” and open “My books”.",
+        "3. Create a book, enter the title, author and language, and save your changes.",
+        "4. Open the book in your reading app and copy the first chapter.",
+        "5. Paste the text into the chapter editor and save it.",
+        "You can add the remaining chapters as you read."
       ]
     },
     {
       "question": "Is it free?",
       "answer": [
-        "You can read both public books and your own books for free."
+        "Yes, the service is completely free. You can read public books, add your own, translate sentences and use the dictionary without paying or subscribing."
       ]
     },
     {
-      "question": "Can I use it as a complete beginner?",
+      "question": "Do I need an account?",
       "answer": [
-        "Yes. Start with a short, familiar text and read one sentence at a time. Tap an unfamiliar word to see the sentence translation and examples of how the word is used."
+        "You can read public books without signing up. You’ll need an account to add your own books."
       ]
     },
     {
-      "question": "What files can I upload?",
+      "question": "Which languages can I learn?",
       "answer": [
-        "You can’t upload a whole book as a file yet. Sign in, create a book in “My books” and paste the text of the first chapter. Then add the other chapters one at a time."
+        "You can currently learn {languages}. Translations and explanations appear in your interface language."
+      ]
+    },
+    {
+      "question": "Can I read on my phone?",
+      "answer": [
+        "Yes. The service works on computers, tablets and phones. Just open the site in your browser."
       ]
     }
-  ]
+  ],
+  "recommendations": {
+    "question": "What are some good books to read?",
+    "language": "Book language",
+    "intro": "The levels are approximate. Pick a story that interests you and try a few pages in the original language to see how it feels.",
+    "descriptions": {
+      "holes": "A teenager is sent to a detention camp where he has to dig holes every day.",
+      "housemaid": "A housemaid takes a job in a home where everyone has secrets.",
+      "patient": "A woman kills her husband and stops speaking. A psychotherapist tries to understand her silence.",
+      "alice": "The science fiction adventures of a girl from the future.",
+      "suitcase": "Each item in a suitcase brings back a funny story from the narrator’s life.",
+      "nightWatch": "An urban fantasy about the secret lives of magicians in Moscow.",
+      "milk": "School, first love and a challenge a teenager isn’t ready for.",
+      "fear": "A boy in an Italian village stumbles upon a terrible secret.",
+      "primes": "Two lonely people grow close and drift apart over the years.",
+      "nicolas": "Funny stories about school and friends through the eyes of little Nicolas.",
+      "ghost": "A romance that begins with an unexpected encounter with a ghost.",
+      "night": "Old friends return to the school where a girl disappeared years ago.",
+      "emil": "Emil and his new friends track down a thief in Berlin.",
+      "tschick": "Two teenagers take a road trip in a stolen car.",
+      "therapy": "A psychological thriller about the disappearance of a psychiatrist’s daughter.",
+      "marina": "A mysterious tale set in the streets of old Barcelona.",
+      "chronicle": "A short novel about a murder everyone knew about in advance.",
+      "queen": "A fast-paced crime thriller featuring an unlikely investigative duo.",
+      "children": "Two children exchange letters full of funny observations about adults.",
+      "madonna": "A man confides the story of an unhappy love affair to his diary.",
+      "serenade": "A meeting with an elderly professor helps uncover a wartime secret."
+    }
+  }
 }

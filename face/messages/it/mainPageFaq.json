@@ -2,28 +2,118 @@
   "header": "Domande frequenti",
   "items": [
     {
-      "question": "Quali libri consigliate?",
+      "question": "Da quale libro mi consigliate di iniziare?",
       "answer": [
-        "Inizia con un libro che hai già letto nella tua lingua. Conoscere la trama ti aiuterà a capire le parole nuove. Se preferisci qualcosa di breve, prova una fiaba o un racconto."
+        "Scegli un libro che desideri leggere da tempo e che non hai ancora letto. Cerca una storia che ti faccia venire voglia di scoprire cosa succederà.",
+        "Se conosci già la trama, è facile mettere da parte il libro appena la lettura si complica. La curiosità di scoprire chi è il colpevole o come se la caverà il protagonista ti dà un motivo in più per continuare."
+      ]
+    },
+    {
+      "question": "Quanto dovrebbe essere difficile il libro?",
+      "answer": [
+        "Scegli un libro leggermente al di sopra del tuo livello. L’ideale è riuscire a cogliere il senso di una frase anche se non conosci qualche parola.",
+        "Il servizio può tradurre testi di qualsiasi difficoltà. Ma se devi cercare quasi ogni parola, rischi di perdere il filo della storia e il piacere della lettura.",
+        "Prova a leggere un paio di pagine. Se vuoi sapere come va avanti la storia e le parole nuove non ti distraggono troppo, il libro fa per te."
+      ]
+    },
+    {
+      "question": "Posso usare il servizio se parto da zero?",
+      "answer": [
+        "Se parti da zero, ti consigliamo di seguire prima un corso per principianti, imparare le basi della grammatica e memorizzare le mille parole più comuni.",
+        "Con queste basi ti sarà più facile capire come si costruiscono le frasi e goderti la lettura."
+      ]
+    },
+    {
+      "question": "Devo tradurre ogni parola che non conosco?",
+      "answer": [
+        "Non per forza. Se capisci cosa sta succedendo e la parola non ti impedisce di seguire la trama, continua a leggere.",
+        "Cerca le parole che ti impediscono di capire o che ti incuriosiscono. Quelle importanti per la storia probabilmente torneranno."
+      ]
+    },
+    {
+      "question": "Devo imparare a memoria le parole nuove?",
+      "answer": [
+        "Non necessariamente. Gli autori usano spesso le stesse parole ed espressioni nel corso del libro. Ogni volta le ritrovi in un contesto leggermente diverso.",
+        "Oggi tocchi una parola per scoprirne il significato. Domani la riconoscerai. Qualche capitolo dopo potresti capirla senza nemmeno pensare alla traduzione."
+      ]
+    },
+    {
+      "question": "Quanto dovrei leggere ogni giorno?",
+      "answer": [
+        "Non serve contare le pagine. Trova un libro che hai davvero voglia di leggere.",
+        "Quando vuoi sapere cosa succederà ai personaggi, riprendi il libro appena hai un momento libero. Così, a poco a poco, la lettura diventa un’abitudine."
+      ]
+    },
+    {
+      "question": "Posso leggere i miei libri?",
+      "answer": [
+        "Sì. Puoi aggiungere un tuo libro o sceglierne uno dalla nostra biblioteca.",
+        "Può essere un romanzo, un giallo, un libro di divulgazione scientifica o una raccolta di racconti. L’importante è che ti piaccia leggerlo."
+      ]
+    },
+    {
+      "question": "Come carico un mio libro?",
+      "answer": [
+        "Prima di acquistare un ebook, verifica di poterne copiare il testo. Alcuni negozi e app di lettura limitano questa funzione. Dovrai incollare il testo un capitolo alla volta.",
+        "1. Accedi o crea un account.",
+        "2. Vai su «Libri» e apri «I miei libri».",
+        "3. Crea un libro, inserisci titolo, autore e lingua e salva le modifiche.",
+        "4. Apri il libro nella tua app di lettura e copia il testo del primo capitolo.",
+        "5. Incolla il testo nell’editor del capitolo e salvalo.",
+        "Puoi aggiungere gli altri capitoli man mano che leggi."
       ]
     },
     {
       "question": "È gratis?",
       "answer": [
-        "Puoi leggere gratuitamente sia i libri pubblici sia i tuoi."
+        "Sì, il servizio è completamente gratuito. Puoi leggere i libri pubblici, aggiungere i tuoi, tradurre frasi e usare il dizionario senza pagare né abbonarti."
       ]
     },
     {
-      "question": "Va bene anche se parto da zero?",
+      "question": "Devo registrarmi?",
       "answer": [
-        "Sì. Inizia con un testo breve che conosci e leggi una frase alla volta. Tocca una parola che non conosci per vedere la traduzione della frase e alcuni esempi d’uso."
+        "Puoi leggere i libri pubblici senza registrarti. Per aggiungere i tuoi libri ti serve un account."
       ]
     },
     {
-      "question": "Quali file posso caricare?",
+      "question": "Quali lingue posso imparare?",
       "answer": [
-        "Non puoi ancora caricare un libro intero come file. Accedi, crea un libro in «I miei libri» e incolla il testo del primo capitolo. Poi aggiungi gli altri capitoli uno alla volta."
+        "Al momento puoi imparare queste lingue: {languages}. Le traduzioni e le spiegazioni appaiono nella lingua dell’interfaccia."
+      ]
+    },
+    {
+      "question": "Posso leggere dal telefono?",
+      "answer": [
+        "Sì. Il servizio funziona su computer, tablet e telefoni. Basta aprire il sito nel browser."
       ]
     }
-  ]
+  ],
+  "recommendations": {
+    "question": "Quali libri interessanti mi consigliate?",
+    "language": "Lingua del libro",
+    "intro": "I livelli sono indicativi. Scegli una storia che ti incuriosisce e leggi un paio di pagine in lingua originale per capire se il livello fa per te.",
+    "descriptions": {
+      "holes": "Un ragazzo finisce in un campo di rieducazione dove deve scavare buche ogni giorno.",
+      "housemaid": "Una domestica trova lavoro in una casa dove tutti nascondono qualcosa.",
+      "patient": "Una donna uccide il marito e smette di parlare. Uno psicoterapeuta cerca di capire il suo silenzio.",
+      "alice": "Le avventure fantascientifiche di una bambina del futuro.",
+      "suitcase": "Ogni oggetto nella valigia ricorda al narratore un episodio divertente della sua vita.",
+      "nightWatch": "Un fantasy urbano sulla vita segreta dei maghi a Mosca.",
+      "milk": "La scuola, il primo amore e una prova che un adolescente non è pronto ad affrontare.",
+      "fear": "Un bambino scopre per caso un terribile segreto in un paesino italiano.",
+      "primes": "Due persone solitarie si avvicinano e si allontanano nel corso degli anni.",
+      "nicolas": "Storie divertenti sulla scuola e sugli amici viste con gli occhi del piccolo Nicolas.",
+      "ghost": "Una storia d’amore che inizia con un incontro inatteso con un fantasma.",
+      "night": "Vecchi amici tornano al liceo dove anni prima è scomparsa una ragazza.",
+      "emil": "Emil e i suoi nuovi amici seguono le tracce di un ladro a Berlino.",
+      "tschick": "Due adolescenti partono per un viaggio su un’auto rubata.",
+      "therapy": "Un thriller psicologico sulla scomparsa della figlia di uno psichiatra.",
+      "marina": "Una storia misteriosa per le vie della vecchia Barcellona.",
+      "chronicle": "Un breve romanzo su un omicidio di cui tutti erano già al corrente.",
+      "queen": "Un thriller poliziesco dal ritmo serrato con un’insolita coppia di investigatori.",
+      "children": "Due bambini si scambiano lettere piene di osservazioni divertenti sugli adulti.",
+      "madonna": "Un uomo affida al diario la storia di un amore infelice.",
+      "serenade": "L’incontro con un anziano professore aiuta a svelare un segreto che risale alla guerra."
+    }
+  }
 }

@@ -145,15 +145,37 @@ test('book FAQ starts closed and toggles answers on mobile', async ({ page }) =>
 	await page.goto('/ru', { waitUntil: 'domcontentloaded' })
 	await page.addLocatorHandler(page.getByRole('button', { name: 'Отклонить' }), (button) => button.click())
 	const faq = page.locator('.main-page-public-books + .main-page-faq')
-	await expect(faq.locator('.faq__question')).toHaveCount(4)
+	await expect(faq.locator('.faq__question')).toHaveCount(13)
 	await expect(faq.locator('.faq__answer-paragraph')).toHaveCount(0)
 	await faq.getByRole('button', { name: 'Это бесплатно?' }).click()
-	await expect(faq.locator('.faq__answer-paragraph')).toHaveText(
-		'Вы можете читать как публичные, так и свои книги бесплатно.',
-	)
+	await expect(faq.locator('.faq__answer-paragraph')).toContainText('сервис полностью бесплатный')
 	await faq.getByRole('button', { name: 'Это бесплатно?' }).click()
 	await expect(faq.locator('.faq__answer-paragraph')).toHaveCount(0)
-	await faq.getByText('Какие файлы можно загрузить?').click()
-	await expect(faq.locator('.faq__answer-paragraph')).toContainText('Мои книги')
+	await faq.getByText('Сколько нужно читать каждый день?').click()
+	await expect(faq).toContainText('Считать страницы не нужно')
+	await faq.getByText('Как загрузить свою книгу?').click()
+	await expect(faq).toContainText('Перед покупкой электронной книги')
+	await expect(faq).toContainText('Мои книги')
 	expect(await faq.evaluate((el) => el.scrollWidth <= el.clientWidth)).toBe(true)
+})
+
+test('book recommendations switch independently of the demo language', async ({ page }) => {
+	await page.setViewportSize({ width: 320, height: 900 })
+	await page.route('**/api/book', (r) =>
+		r.fulfill({ json: [{ id: 1, type: 'public', languageCode: 'en', name: 'Book', chapters: [] }] }),
+	)
+	await page.goto('/ru', { waitUntil: 'domcontentloaded' })
+	const faq = page.locator('.main-page-public-books + .main-page-faq')
+	await faq.getByRole('button', { name: 'Какие интересные книги можно прочесть?' }).press('Enter')
+	const select = faq.getByRole('combobox', { name: 'Язык книги' })
+	await expect(select).toHaveValue('en')
+	const titles = faq.locator('.book-recommendations__title')
+	for (const code of ['en', 'ru', 'it', 'fr', 'de', 'es', 'tr']) {
+		await select.selectOption(code)
+		await expect(titles).toHaveCount(3)
+		await expect(titles.first()).toHaveAttribute('lang', code)
+		expect(await faq.evaluate((el) => el.scrollWidth <= el.clientWidth)).toBe(true)
+	}
+	await expect(titles.last()).toHaveText('Serenad')
+	await expect(page.locator('.main-page-demo-chapter select')).toHaveValue('en')
 })
