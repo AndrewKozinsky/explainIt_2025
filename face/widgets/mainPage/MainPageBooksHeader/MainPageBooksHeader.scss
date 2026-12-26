@@ -1,4 +1,4 @@
-.books-hero {
+.main-page-books-header {
 	display: flex;
 	flex-direction: column;
 	align-items: center;
@@ -11,11 +11,11 @@
 	overflow-wrap: anywhere;
 }
 
-.books-hero__icon {
+.main-page-books-header__icon {
 	width: clamp(5rem, 7.3vw, 7.3rem);
 }
 
-.books-hero__title {
+.main-page-books-header__title {
 	max-width: 88.1rem;
 	font-size: clamp(3.2rem, 8vw, 6rem);
 	font-weight: 700;
@@ -27,11 +27,11 @@
 	}
 }
 
-.books-hero__text {
+.main-page-books-header__text {
 	max-width: 74rem;
 }
 
-.books-hero .books-hero__button {
+.main-page-books-header .main-page-books-header__button {
 	max-width: 100%;
 	border-radius: 10rem;
 	padding: clamp(1.3rem, 1.9vw, 1.9rem) clamp(2rem, 3vw, 3rem);

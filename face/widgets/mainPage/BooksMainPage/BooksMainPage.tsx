@@ -1,10 +1,10 @@
+import MainPageBooksHeader from '../MainPageBooksHeader/MainPageBooksHeader'
 import MainPageDemoChapter from '../MainPageDemoChapter/MainPageDemoChapter'
-import BooksHero from './BooksHero'
 
 export default function BooksMainPage() {
 	return (
 		<main className='main-page'>
-			<BooksHero />
+			<MainPageBooksHeader />
 			<MainPageDemoChapter />
 		</main>
 	)

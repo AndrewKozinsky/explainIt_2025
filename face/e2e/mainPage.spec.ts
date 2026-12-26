@@ -1,19 +1,65 @@
 import { expect, test } from '@playwright/test'
 
-test('the homepage shows only the book demo and translates words locally', async ({ page }) => {
+test('the demo excludes the interface language and translates the selected phrase', async ({ page }) => {
 	await page.route('**/api/universal-phrase**', (route) => route.abort())
 	await page.route('**/api/translate/**', (route) => route.abort())
 	await page.goto('/ru', { waitUntil: 'domcontentloaded' })
 	const main = page.getByRole('main')
-	const first = main.locator('.sentence-block').first()
+	const sentences = main.locator('.sentence-block')
 	await expect(main.getByRole('textbox')).toBeVisible({ timeout: 15000 })
 	await expect(main.locator('.main-page-banner, .main-page-faq')).toHaveCount(0)
-	await first.getByRole('button', { name: 'taxi', exact: true }).click()
-	await expect(first.locator('.sentence-translation')).toHaveText('Такси остановилось перед отелем.')
-	await expect(first.locator('.sentence-phrase-example')).toHaveCount(2)
-	await expect(main.getByRole('textbox')).toHaveValue('taxi')
+	await expect(main.getByRole('link', { name: 'Загрузить свою книгу' })).toHaveAttribute('href', '/ru/books')
+	await expect(sentences).toHaveCount(13)
+	await sentences.first().getByRole('button', { name: 'handcuffs', exact: true }).click()
+	await expect(main.getByRole('textbox')).toHaveValue('handcuffs')
+	await expect(sentences.first().locator('.sentence-translation')).toHaveText(
+		'Если я выйду из этого дома, то только в наручниках.',
+	)
+	await expect(sentences.first().locator('.sentence-phrase-example')).toHaveCount(2)
+	const languages = main.getByRole('combobox', { name: 'Язык книги' })
+	await expect(main.getByRole('heading', { name: 'Нажмите на любое слово' })).toBeVisible()
+	await expect(languages).toHaveValue('en')
+	await expect(languages.getByRole('option')).toHaveCount(6)
+	await expect(languages.locator('option[value=ru]')).toHaveCount(0)
 
 	await page.setViewportSize({ width: 375, height: 812 })
 	await expect(main.locator('.page-columns__right')).toBeHidden()
-	await expect(first.locator('.sentence-translation')).toBeVisible()
+	await expect(sentences.last()).toContainText('more than one rip in the seams.')
+	await sentences.nth(8).getByRole('button', { name: 'gray', exact: true }).click()
+	await expect(sentences.nth(8).locator('.sentence-phrase')).toContainText('threaded with gray')
+	await languages.selectOption('tr')
+	await expect(main.locator('.sentence-translation')).toHaveCount(0)
+	await sentences.nth(1).getByRole('button', { name: 'Fırsatım', exact: true }).click()
+	await expect(sentences.nth(1).locator('.sentence-translation')).toHaveText(
+		'Надо было бежать, пока у меня была возможность.',
+	)
+	await expect(sentences.nth(1).locator('.sentence-phrase')).toContainText('пока у меня была возможность')
+})
+
+test('each interface offers exactly the six other book languages', async ({ page }) => {
+	const codes = ['en', 'es', 'fr', 'de', 'it', 'tr', 'ru']
+	for (const locale of codes) {
+		await page.goto('/' + locale, { waitUntil: 'domcontentloaded' })
+		const select = page.getByRole('main').getByRole('combobox')
+		await expect(select).toBeVisible()
+		const choices = select.locator('option')
+		await expect(choices).toHaveCount(6)
+		expect(await choices.evaluateAll((options) => options.map((o) => o.getAttribute('value')))).toEqual(
+			codes.filter((code) => code !== locale),
+		)
+	}
+})
+
+test('demo controls fit on desktop and mobile', async ({ page }) => {
+	await page.goto('/ru', { waitUntil: 'domcontentloaded' })
+	const top = page.locator('.main-page-demo-chapter__top')
+	for (const width of [1440, 375, 320]) {
+		await page.setViewportSize({ width, height: 900 })
+		await expect(top).toBeVisible()
+		const title = await top.locator('h2').boundingBox()
+		const select = await top.getByRole('combobox').boundingBox()
+		expect(select!.x + select!.width).toBeLessThanOrEqual(width)
+		if (width > 600) expect(select!.y).toBeLessThan(title!.y + title!.height)
+		else expect(select!.y).toBeGreaterThanOrEqual(title!.y + title!.height)
+	}
 })
