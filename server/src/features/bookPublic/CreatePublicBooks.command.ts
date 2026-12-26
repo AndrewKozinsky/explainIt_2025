@@ -3,14 +3,14 @@ import { BookRepository } from 'repo/book/book.repository'
 import { BookChapterRepository } from 'repo/bookChapter/bookChapter.repository'
 import { CreateBookChapterCommand } from 'features/bookChapter/CreateBookChapter.command'
 import { oliverTwistBookData, oliverTwistChapters } from 'features/bookPublic/english/oliverTwist/Oliver Twist'
-// import {
-// 	theCountOfMonteCristoBookData,
-// 	theCountOfMonteCristoChapters,
-// } from 'features/bookPublic/french/theCountOfMonteCristo/theCountOfMonteCristoBook'
-// import {
-// 	theLittlePrinceBookData,
-// 	theLittlePrinceChapters,
-// } from 'features/bookPublic/french/theLittlePrince/theLittlePrinceBook'
+import {
+	theCountOfMonteCristoBookData,
+	theCountOfMonteCristoChapters,
+} from 'features/bookPublic/french/theCountOfMonteCristo/theCountOfMonteCristoBook'
+import {
+	theLittlePrinceBookData,
+	theLittlePrinceChapters,
+} from 'features/bookPublic/french/theLittlePrince/theLittlePrinceBook'
 import { processBookData, processChapters } from 'features/bookPublic/german/process/process'
 import {
 	theTransformationBookData,
@@ -18,7 +18,7 @@ import {
 } from 'features/bookPublic/german/theTransformation/theTransformation'
 // import { heartBookData, heartChapters } from 'features/bookPublic/italian/heart/heart'
 // import { pinocchioBookData, pinocchioChapters } from 'features/bookPublic/italian/pinocchio/pinocchio'
-// import { donQuixoteBookData, donQuixoteChapters } from 'features/bookPublic/spanish/donQuixote/donQuixote'
+import { donQuixoteBookData, donQuixoteChapters } from 'features/bookPublic/spanish/donQuixote/donQuixote'
 import { jungleTalesBookData, jungleTalesChapters } from 'features/bookPublic/spanish/jungleTales/jungleTales'
 import { CustomError } from 'infrastructure/exceptions/customErrors'
 import { errorMessage } from 'infrastructure/exceptions/errorMessage'
@@ -120,19 +120,19 @@ export class CreatePublicBooksHandler implements ICommandHandler<CreatePublicBoo
 				book: jungleTalesBookData(s3FolderName + 'spanish/'),
 				chapters: jungleTalesChapters,
 			},
-			/*{
+			{
 				book: donQuixoteBookData(s3FolderName + 'spanish/'),
 				chapters: donQuixoteChapters,
-			},*/
+			},
 			// French
-			/*{
+			{
 				book: theLittlePrinceBookData(s3FolderName + 'french/'),
 				chapters: theLittlePrinceChapters,
-			},*/
-			/*{
+			},
+			{
 				book: theCountOfMonteCristoBookData(s3FolderName + 'french/'),
 				chapters: theCountOfMonteCristoChapters,
-			},*/
+			},
 			// Italian
 			/*{
 				book: heartBookData(s3FolderName + 'italian/'),

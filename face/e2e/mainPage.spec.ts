@@ -70,7 +70,7 @@ test('all public books regardless of interface or selected language', async ({ p
 		id: i + 1,
 		type: i === 7 ? 'private' : 'public',
 		name: 'Book ' + i,
-		author: 'Author ' + i,
+		author: i === 0 ? null : 'Henry Rider Haggard ' + i,
 		chapters: i ? [{ id: 100 + i }] : [],
 	}))
 	await page.route('**/api/book', (r) => r.fulfill({ json: books }))
@@ -82,6 +82,17 @@ test('all public books regardless of interface or selected language', async ({ p
 	)
 	await expect(links.first()).toHaveAttribute('href', '/ru/books/7/106')
 	await expect(links.last()).toHaveAttribute('href', '/ru/books/1')
+	await expect(block.locator('.main-page-public-books__language')).toHaveText([
+		'en',
+		'en',
+		'es',
+		'fr',
+		'de',
+		'de',
+		'it',
+		'tr',
+		'ru',
+	])
 	await expect(block).not.toContainText('Book 7')
 	for (const [width, cols] of [
 		[1500, 5],
@@ -114,7 +125,8 @@ test('public book cards omit missing titles and highlight the entire link', asyn
 	await page.route('**/api/book', (route) => route.fulfill({ json: books }))
 	await page.goto('/ru', { waitUntil: 'domcontentloaded' })
 	const links = page.locator('.main-page-public-books__link')
-	await expect(links.first()).toHaveText('Author')
+	await expect(links.first()).toContainText('Author')
+	await expect(links.first().locator('.main-page-public-books__language')).toHaveText('en')
 	await expect(links.first().getByRole('heading')).toHaveCount(0)
 	const card = links.last()
 	const background = () => card.evaluate((el) => getComputedStyle(el, '::before').backgroundColor)

@@ -1,5 +1,6 @@
 @use '@/styles/variables' as vars;
 @use '@/styles/mixins' as mix;
+@use '@/styles/inherit' as inh;
 
 .main-page-public-books {
 	container-type: inline-size;
@@ -27,6 +28,7 @@
 	isolation: isolate;
 	display: block;
 	height: 100%;
+	border-radius: vars.$radius-2;
 	overflow-wrap: anywhere;
 
 	&::before {
@@ -44,9 +46,18 @@
 	}
 
 	&:hover::before,
-	&:focus-visible::before {
+	&:focus::before {
 		inset: -0.8rem;
 		background-color: vars.$grayColor-1;
+	}
+
+	&:focus {
+		outline: none;
+
+		&::before {
+			@include inh.focus-outline;
+			outline-offset: -4px;
+		}
 	}
 }
 
@@ -67,9 +78,22 @@
 }
 
 .main-page-public-books__author {
+	display: flex;
+	align-items: baseline;
+	gap: 0.6rem;
 	margin-bottom: 0.2rem;
 	font-size: 1.6rem;
 	line-height: 2.4rem;
+}
+
+.main-page-public-books__language {
+	color: vars.$grayColor-6;
+	font-size: 1.2rem;
+	line-height: 1.6rem;
+	transform: translateY(-1px);
+	padding: 0 0.5rem;
+	border: 1px solid vars.$grayColor-3;
+	border-radius: vars.$radius-1;
 }
 
 .main-page-public-books__title {
