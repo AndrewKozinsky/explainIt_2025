@@ -20,6 +20,7 @@ const messageNamespaces = [
 	'fileDropzone',
 	'mainPageAnyLevel',
 	'mainPageBanner',
+	'mainPageBooksBenefits',
 	'mainPageBooksHeader',
 	'mainPageCallToAction',
 	'mainPageDemoChapter',
