@@ -87,6 +87,7 @@
 }
 
 .main-page-public-books__language {
+	flex: none;
 	color: vars.$grayColor-6;
 	font-size: 1.2rem;
 	line-height: 1.6rem;
