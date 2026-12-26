@@ -101,3 +101,26 @@ test('all public books regardless of interface or selected language', async ({ p
 		).toBe(cols)
 	}
 })
+
+test('public book cards omit missing titles and highlight the entire link', async ({ page }) => {
+	const books = [null, 'A book'].map((name, id) => ({
+		id: id + 1,
+		type: 'public',
+		languageCode: 'en',
+		name,
+		author: 'Author',
+		chapters: [],
+	}))
+	await page.route('**/api/book', (route) => route.fulfill({ json: books }))
+	await page.goto('/ru', { waitUntil: 'domcontentloaded' })
+	const links = page.locator('.main-page-public-books__link')
+	await expect(links.first()).toHaveText('Author')
+	await expect(links.first().getByRole('heading')).toHaveCount(0)
+	const card = links.last()
+	const background = () => card.evaluate((el) => getComputedStyle(el, '::before').backgroundColor)
+	await expect.poll(background).toBe('rgba(0, 0, 0, 0)')
+	await card.hover()
+	await expect.poll(background).not.toBe('rgba(0, 0, 0, 0)')
+	await expect.poll(() => card.evaluate((el) => parseFloat(getComputedStyle(el, '::before').top))).toBeLessThan(0)
+	await expect(card.getByRole('heading')).toHaveCSS('text-decoration-line', 'none')
+})

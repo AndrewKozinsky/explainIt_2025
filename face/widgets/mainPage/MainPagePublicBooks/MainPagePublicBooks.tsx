@@ -38,7 +38,7 @@ export default function MainPagePublicBooks() {
 									)}
 								</div>
 								{book.author && <p className='main-page-public-books__author'>{book.author}</p>}
-								<h3 className='main-page-public-books__title'>{book.name || t('untitled')}</h3>
+								{book.name?.trim() && <h3 className='main-page-public-books__title'>{book.name}</h3>}
 							</Link>
 						</li>
 					)
