@@ -64,11 +64,6 @@
 }
 
 .faq__answer-paragraph {
-	font-size: 1.5rem;
-	line-height: 2.3rem;
-
-	@include mix.page-width(vars.$tablet-width) {
-		font-size: 1.6rem;
-		line-height: 2.6rem;
-	}
+	font-size: 1.6rem;
+	line-height: 2.6rem;
 }
