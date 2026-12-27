@@ -49,20 +49,6 @@
 	border-color: currentColor;
 }
 
-.file-dropzone__icon {
-	position: relative;
-	flex: none;
-	width: 4rem;
-	height: 5.1rem;
-	color: vars.$grayColor-5;
-
-	.file-dropzone--dragging &,
-	.file-dropzone--uploading &,
-	.file-dropzone--error & {
-		color: inherit;
-	}
-}
-
 .file-dropzone__message,
 .file-dropzone__caption {
 	margin: 0;

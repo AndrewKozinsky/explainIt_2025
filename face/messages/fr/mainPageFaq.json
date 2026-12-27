@@ -2,84 +2,125 @@
   "header": "Questions fréquentes",
   "items": [
     {
-      "question": "Quelle différence avec une conversation sur ChatGPT ?",
+      "question": "Par quel livre commencer ?",
       "answer": [
-        "Vous n’échangez pas des messages avec un robot : vous entrez dans une scène. Les personnages restent fidèles à leur rôle, l’histoire avance selon vos paroles et vos actes, et chaque nouvelle scène est illustrée.",
-        "Tout ce qu’il faut pour apprendre est déjà intégré : traduction d’un simple toucher, dictionnaire qui tient compte du contexte, répliques sonorisées et vérification de votre réponse avant l’envoi."
+        "Choisissez un livre que vous avez envie de lire depuis longtemps et que vous n’avez pas encore lu. L’idéal est une histoire dont vous avez hâte de connaître la suite.",
+        "Quand on connaît déjà l’intrigue, il est tentant de refermer le livre dès que la lecture se complique. Vouloir découvrir qui est le coupable ou comment le héros va s’en sortir donne une raison de plus de continuer."
       ]
     },
     {
-      "question": "Je débute dans la langue. Est-ce que j’y arriverai ?",
+      "question": "Quel niveau de difficulté choisir ?",
       "answer": [
-        "Oui. Choisissez le niveau A1 et les personnages parleront avec des phrases courtes et simples. La traduction de chaque phrase s’affiche d’un toucher, et vous pouvez changer de niveau en pleine conversation."
+        "Choisissez un livre légèrement au-dessus de votre niveau. L’idéal est de comprendre l’idée principale d’une phrase même si quelques mots vous échappent.",
+        "Le service peut traduire des textes de toute difficulté. Mais si vous devez chercher presque chaque mot, vous risquez de perdre le fil de l’histoire et le plaisir de lire.",
+        "Lisez quelques pages. Si vous avez envie de connaître la suite et que les mots inconnus ne vous distraient pas trop, le livre vous convient."
       ]
     },
     {
-      "question": "Et si je ne sais pas comment dire ce que je veux ?",
+      "question": "Puis-je utiliser le service si je débute complètement ?",
       "answer": [
-        "Écrivez comme vous pouvez, même en mélangeant avec votre langue maternelle : « I want cappuccino, à emporter ». La vérification montre la bonne formulation et explique en français ce qui a changé."
+        "Si vous partez de zéro, nous vous conseillons de suivre d’abord un cours pour débutants, de découvrir les bases de la grammaire et d’apprendre les mille mots les plus fréquents.",
+        "Vous comprendrez alors plus facilement la construction des phrases et prendrez davantage plaisir à lire."
       ]
     },
     {
-      "question": "J’ai peur de faire des fautes. Vais-je être corrigé ?",
+      "question": "Faut-il traduire chaque mot inconnu ?",
       "answer": [
-        "Votre réponse est vérifiée avant l’envoi. S’il y a des fautes, vous voyez comment les corriger, et vous ne pouvez envoyer la réponse dans la conversation qu’une fois toutes les fautes de grammaire corrigées.",
-        "Seules des répliques correctes arrivent donc dans la conversation, et vous seul voyez vos fautes. Les personnages ne vous corrigent pas et ne transforment pas la scène en cours : l’histoire continue, tout simplement."
+        "Pas forcément. Si vous comprenez ce qui se passe et que le mot ne vous empêche pas de suivre l’histoire, poursuivez votre lecture.",
+        "Cherchez les mots qui gênent votre compréhension ou éveillent votre curiosité. Ceux qui comptent pour l’intrigue reviendront probablement."
       ]
     },
     {
-      "question": "Faut-il parler à voix haute ?",
+      "question": "Faut-il apprendre les mots nouveaux par cœur ?",
       "answer": [
-        "Non, vous pouvez taper votre réponse. Pour travailler l’oral, activez la dictée : elle comprend la langue que vous apprenez et votre langue maternelle, vous pouvez donc passer de l’une à l’autre au milieu d’une phrase."
+        "Pas nécessairement. Les auteurs reprennent souvent les mêmes mots et expressions au fil du livre. Vous les retrouvez chaque fois dans un contexte un peu différent.",
+        "Aujourd’hui, vous touchez un mot pour en découvrir le sens. Demain, vous le reconnaîtrez. Quelques chapitres plus loin, vous le comprendrez peut-être sans même penser à sa traduction."
       ]
     },
     {
-      "question": "Les personnages ont-ils une voix ?",
+      "question": "Combien faut-il lire chaque jour ?",
       "answer": [
-        "Oui, et chacun a la sienne. Les répliques et les descriptions de scène se lisent automatiquement dès qu’elles sont prêtes, et vous pouvez réécouter n’importe quelle phrase avec le bouton à côté."
+        "Inutile de compter les pages. Trouvez un livre que vous avez vraiment envie de lire.",
+        "Quand on a hâte de savoir ce qui va arriver aux personnages, on reprend son livre dès qu’on a un moment de libre. La lecture devient ainsi une habitude."
       ]
     },
     {
-      "question": "Et si je sors du scénario ?",
+      "question": "Puis-je lire mes propres livres ?",
       "answer": [
-        "Allez-y. L’intrigue ne fixe que le point de départ, ensuite l’histoire s’adapte à vous. Votre interlocuteur vous lasse ? Quittez la conversation et un nouveau personnage apparaîtra."
+        "Oui. Vous pouvez ajouter votre propre livre ou en choisir un dans notre bibliothèque.",
+        "Roman, polar, ouvrage de vulgarisation scientifique ou recueil de nouvelles, l’essentiel est de prendre plaisir à lire."
       ]
     },
     {
-      "question": "Comment comprendre un mot inconnu ?",
+      "question": "Comment importer mon livre ?",
       "answer": [
-        "Touchez-le : le dictionnaire montre son sens dans cette phrase précise. Si le mot fonctionne avec d’autres, comme « put … away », le dictionnaire affiche l’expression entière."
+        "Avant d’acheter un livre numérique, vérifiez que vous pouvez en copier le texte. Certaines librairies et applications de lecture limitent cette fonction. Vous devrez coller le texte chapitre par chapitre.",
+        "1. Connectez-vous ou créez un compte.",
+        "2. Dans « Livres », ouvrez « Mes livres ».",
+        "3. Créez un livre, indiquez le titre, l’auteur et la langue, puis enregistrez les modifications.",
+        "4. Ouvrez le livre dans votre application de lecture et copiez le texte du premier chapitre.",
+        "5. Collez le texte dans l’éditeur du chapitre et enregistrez-le.",
+        "Vous pouvez ajouter les autres chapitres au fil de votre lecture."
       ]
     },
     {
-      "question": "Puis-je faire une pause et reprendre plus tard ?",
+      "question": "Est-ce gratuit ?",
       "answer": [
-        "Oui. Toutes vos conversations sont enregistrées dans « Mes conversations », et vous reprenez exactement là où vous vous êtes arrêté."
+        "Oui, le service est entièrement gratuit. Vous pouvez lire les livres de la bibliothèque, ajouter les vôtres, traduire des phrases et utiliser le dictionnaire sans frais ni abonnement."
+      ]
+    },
+    {
+      "question": "Faut-il s’inscrire ?",
+      "answer": [
+        "Vous pouvez lire les livres de la bibliothèque sans inscription. Pour ajouter vos propres livres, il vous faut un compte."
       ]
     },
     {
       "question": "Quelles langues puis-je apprendre ?",
       "answer": [
-        "Langues disponibles : {languages}. Vous choisissez la langue au lancement d’une intrigue ; les traductions et les explications s’affichent dans la langue de l’interface du site."
+        "Langues disponibles actuellement : {languages}. Les traductions et les explications s’affichent dans la langue de l’interface."
       ]
     },
     {
-      "question": "Faut-il créer un compte ?",
+      "question": "Puis-je lire sur mon téléphone ?",
       "answer": [
-        "Oui, pour que vos conversations soient enregistrées. Vous pouvez parcourir les intrigues sans vous connecter."
-      ]
-    },
-    {
-      "question": "Est-ce que ça marche sur téléphone ?",
-      "answer": [
-        "Oui, le site est adapté aux téléphones et aux tablettes. Il n’y a pas d’application à part : ouvrez simplement le site dans votre navigateur."
-      ]
-    },
-    {
-      "question": "Puis-je créer ma propre intrigue ?",
-      "answer": [
-        "Pour l’instant, vous pouvez choisir parmi les intrigues proposées. La création de vos propres intrigues arrivera plus tard."
+        "Oui. Le service fonctionne sur ordinateur, tablette et téléphone. Il suffit d’ouvrir le site dans votre navigateur."
       ]
     }
-  ]
+  ],
+  "recommendations": {
+    "question": "Quels livres me conseillez-vous ?",
+    "language": "Langue du livre",
+    "intro": "Les niveaux sont indicatifs. Choisissez une histoire qui vous intrigue et lisez quelques pages en version originale pour voir si le niveau vous convient.",
+    "descriptions": {
+      "holes": "Un adolescent est envoyé dans un camp de redressement où il doit creuser des trous tous les jours.",
+      "housemaid": "Une femme de ménage trouve un emploi dans une maison où chacun a ses secrets.",
+      "patient": "Une femme tue son mari et cesse de parler. Un psychothérapeute tente de comprendre son silence.",
+      "alice": "Les aventures de science-fiction d’une petite fille venue du futur.",
+      "suitcase": "Chaque objet d’une valise rappelle au narrateur une anecdote amusante de sa vie.",
+      "nightWatch": "Un roman de fantasy urbaine sur la vie secrète des magiciens à Moscou.",
+      "milk": "Le lycée, le premier amour et une épreuve à laquelle un adolescent n’est pas préparé.",
+      "fear": "Dans un village italien, un garçon découvre par hasard un terrible secret.",
+      "primes": "Deux êtres solitaires se rapprochent et s’éloignent au fil des années.",
+      "nicolas": "L’école et les copains vus par le petit Nicolas dans une série de récits pleins d’humour.",
+      "ghost": "Une histoire d’amour qui commence par une rencontre inattendue avec un fantôme.",
+      "night": "D’anciens amis retournent au lycée où une jeune fille a disparu des années plus tôt.",
+      "emil": "Emil et ses nouveaux amis suivent la piste d’un voleur à Berlin.",
+      "tschick": "Deux adolescents partent en voyage dans une voiture volée.",
+      "therapy": "Un thriller psychologique sur la disparition de la fille d’un psychiatre.",
+      "marina": "Un récit mystérieux dans les rues de la vieille Barcelone.",
+      "chronicle": "Un court roman sur un meurtre dont tout le monde était prévenu.",
+      "queen": "Un polar au rythme soutenu avec un duo d’enquêteurs atypique.",
+      "children": "Deux enfants échangent des lettres pleines de remarques amusantes sur les adultes.",
+      "madonna": "Un homme confie à son journal l’histoire d’un amour malheureux.",
+      "serenade": "La rencontre avec un vieux professeur permet de découvrir un secret qui remonte à la guerre.",
+      "guests": "Un meurtre interrompt un mariage sur une île isolée. Chaque invité a sa version des faits.",
+      "yav": "Les étranges missions confiées par un client mettent Lera sur la piste d’un manuscrit disparu de son père.",
+      "fog": "Une jeune fille disparaît dans un village de montagne. Pendant que la police la cherche, les médias s’emparent de l’affaire.",
+      "delay": "Pourquoi un inconnu a-t-il poussé un passager sur les rails ? Une psychiatre et la police cherchent un lien entre deux crimes.",
+      "parcel": "Emma accepte un colis destiné à un voisin dont elle n’a jamais entendu parler. À qui est-il vraiment destiné ?",
+      "snow": "Une petite fille disparaît pendant un défilé à New York. Une étudiante en journalisme mène sa propre enquête.",
+      "lie": "Une tempête de neige bloque deux jeunes mariés chez une psychothérapeute disparue. Ils y trouvent des enregistrements de ses séances."
+    }
+  }
 }

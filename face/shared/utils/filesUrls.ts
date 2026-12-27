@@ -41,6 +41,15 @@ export const filesUrls = {
 			tr: '/images/flags/flag-tr.webp',
 			ru: '/images/flags/flag-ru.webp',
 		} satisfies Record<LanguageCode, string>,
+		rectangularFlags: {
+			en: '/images/flags/4x3/gb.svg',
+			es: '/images/flags/4x3/es.svg',
+			fr: '/images/flags/4x3/fr.svg',
+			de: '/images/flags/4x3/de.svg',
+			it: '/images/flags/4x3/it.svg',
+			tr: '/images/flags/4x3/tr.svg',
+			ru: '/images/flags/4x3/ru.svg',
+		} satisfies Record<LanguageCode, string>,
 	},
 	mainPage: {
 		// Иллюстрации баннера, передающие дух каждого языка

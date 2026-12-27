@@ -1,0 +1,33 @@
+@use '@/styles/variables' as vars;
+
+.book-recommendations,
+.book-recommendations__list {
+	display: grid;
+	gap: 1.6rem;
+	font-size: 1.6rem;
+	line-height: 1.5;
+}
+
+.book-recommendations__heading {
+	display: flex;
+	align-items: baseline;
+	justify-content: space-between;
+	gap: 1rem;
+}
+
+.book-recommendations__title {
+	font-size: 1.8rem;
+	font-weight: 500;
+}
+
+.book-recommendations__level {
+	flex: none;
+	white-space: nowrap;
+	font-size: 1.4rem;
+	color: vars.$grayColor-6;
+}
+
+.book-recommendations__author {
+	color: vars.$grayColor-6;
+	margin-bottom: 0.4rem;
+}

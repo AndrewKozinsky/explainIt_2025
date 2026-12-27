@@ -2,84 +2,125 @@
   "header": "Preguntas frecuentes",
   "items": [
     {
-      "question": "¿En qué se diferencia de chatear con ChatGPT?",
+      "question": "¿Con qué libro empiezo?",
       "answer": [
-        "No te escribes con un bot: entras en una escena. Los personajes mantienen su papel, la historia avanza según lo que dices y haces, y cada nueva escena se ilustra.",
-        "Todo lo necesario para aprender ya está integrado: traducción con un toque, un diccionario que entiende el contexto, réplicas con voz y una revisión de tu respuesta antes de enviarla."
+        "Elige un libro que lleves tiempo queriendo leer y que aún no hayas leído. Busca una historia que te haga preguntarte qué pasará después.",
+        "Si ya conoces la trama, es fácil dejar el libro cuando la lectura se complica. La curiosidad por descubrir quién es el asesino o cómo saldrá el protagonista de un apuro te da una razón más para seguir leyendo."
       ]
     },
     {
-      "question": "Acabo de empezar con el idioma. ¿Podré hacerlo?",
+      "question": "¿Qué nivel de dificultad debería tener el libro?",
       "answer": [
-        "Sí. Elige el nivel A1 y los personajes hablarán con frases cortas y sencillas. La traducción de cualquier frase aparece con un toque, y puedes cambiar el nivel en plena conversación."
+        "Elige un libro un poco por encima de tu nivel. Lo ideal es entender la idea principal de cada oración aunque desconozcas algunas palabras.",
+        "El servicio puede traducir textos de cualquier dificultad. Pero si tienes que buscar casi todas las palabras, es fácil perder el hilo de la historia y dejar de disfrutarla.",
+        "Prueba a leer un par de páginas. Si quieres saber qué pasa después y las palabras nuevas no te distraen demasiado, has elegido bien."
       ]
     },
     {
-      "question": "¿Y si no sé cómo decir lo que quiero?",
+      "question": "¿Me servirá si empiezo de cero?",
       "answer": [
-        "Escribe como te salga, incluso mezclando con tu idioma materno: «I want cappuccino, para llevar». La revisión te muestra cómo suena correctamente y te explica en español qué ha cambiado."
+        "Si empiezas de cero, te recomendamos hacer primero un curso para principiantes, familiarizarte con la gramática básica y aprender las mil palabras más frecuentes.",
+        "Con esa base te resultará mucho más fácil entender cómo se construyen las oraciones y disfrutar de la lectura."
       ]
     },
     {
-      "question": "Me da miedo equivocarme. ¿Me van a corregir?",
+      "question": "¿Tengo que traducir cada palabra que no conozca?",
       "answer": [
-        "Tu respuesta se revisa antes de enviarla. Si tiene errores, verás cómo corregirlos, y solo podrás enviarla a la conversación cuando hayas corregido todos los errores gramaticales.",
-        "Así, a la conversación solo llegan réplicas correctas, y los errores solo los ves tú. Los personajes no te corrigen ni convierten la escena en una clase: la historia sigue sin más."
+        "No hace falta. Si entiendes lo que ocurre y la palabra no te impide seguir la trama, sigue leyendo.",
+        "Busca las palabras que te dificulten la comprensión o te despierten curiosidad. Las importantes para la historia probablemente volverán a aparecer."
       ]
     },
     {
-      "question": "¿Tengo que hablar en voz alta?",
+      "question": "¿Tengo que memorizar las palabras nuevas por separado?",
       "answer": [
-        "No, puedes escribir tu respuesta. Si quieres practicar la expresión oral, activa el dictado: entiende tanto el idioma que aprendes como el tuyo, así que puedes cambiar de uno a otro en mitad de una frase."
+        "No necesariamente. Los autores suelen repetir palabras y expresiones a lo largo del libro. Cada vez las encuentras en un contexto ligeramente distinto.",
+        "Hoy tocas una palabra para saber qué significa. Mañana recordarás haberla visto. Unos capítulos después, quizá la entiendas sin pensar en la traducción."
       ]
     },
     {
-      "question": "¿Los personajes tienen voz?",
+      "question": "¿Cuánto debería leer al día?",
       "answer": [
-        "Sí, y cada uno tiene la suya. Las réplicas y las descripciones de escena suenan solas en cuanto están listas, y puedes volver a escuchar cualquier frase con el botón de al lado."
+        "No hace falta contar páginas. Busca un libro que de verdad tengas ganas de leer.",
+        "Cuando quieres saber qué les pasará a los personajes, vuelves al libro en cuanto tienes un rato libre. Así, la lectura se convierte poco a poco en un hábito."
       ]
     },
     {
-      "question": "¿Y si me salgo del guion?",
+      "question": "¿Puedo leer mis propios libros?",
       "answer": [
-        "Adelante. La trama solo marca el comienzo; después, la historia se adapta a ti. ¿Te has cansado de tu interlocutor? Aléjate de la conversación y aparecerá un personaje nuevo."
+        "Sí. Puedes añadir tu propio libro o elegir uno de nuestra biblioteca.",
+        "Puede ser una novela, un misterio, un libro de divulgación científica o una colección de cuentos. Lo importante es que disfrutes de la lectura."
       ]
     },
     {
-      "question": "¿Cómo entiendo una palabra desconocida?",
+      "question": "¿Cómo subo mi propio libro?",
       "answer": [
-        "Tócala y el diccionario mostrará su significado en esa frase concreta. Si la palabra va unida a otras, como en «put … away», el diccionario muestra la expresión completa."
+        "Antes de comprar un libro electrónico, comprueba que puedes copiar el texto. Algunas tiendas y aplicaciones de lectura lo restringen. Tendrás que pegar el texto capítulo a capítulo.",
+        "1. Inicia sesión o crea una cuenta.",
+        "2. Ve a «Libros» y abre «Mis libros».",
+        "3. Crea un libro, indica el título, el autor y el idioma y guarda los cambios.",
+        "4. Abre el libro en tu aplicación de lectura y copia el texto del primer capítulo.",
+        "5. Pega el texto en el editor del capítulo y guárdalo.",
+        "Puedes añadir los demás capítulos a medida que leas."
       ]
     },
     {
-      "question": "¿Puedo hacer una pausa y seguir más tarde?",
+      "question": "¿Es gratis?",
       "answer": [
-        "Sí. Todas tus conversaciones se guardan en «Mis conversaciones» y puedes continuar justo donde lo dejaste."
+        "Sí, el servicio es totalmente gratuito. Puedes leer libros públicos, añadir los tuyos, traducir oraciones y usar el diccionario sin pagar ni suscribirte."
+      ]
+    },
+    {
+      "question": "¿Tengo que registrarme?",
+      "answer": [
+        "Puedes leer libros públicos sin registrarte. Para añadir tus propios libros necesitas una cuenta."
       ]
     },
     {
       "question": "¿Qué idiomas puedo aprender?",
       "answer": [
-        "Idiomas disponibles: {languages}. El idioma se elige al empezar una trama; las traducciones y explicaciones aparecen en el idioma de la interfaz del sitio."
+        "Actualmente puedes aprender {languages}. Las traducciones y explicaciones aparecen en el idioma de la interfaz."
       ]
     },
     {
-      "question": "¿Hace falta registrarse?",
+      "question": "¿Puedo leer desde el móvil?",
       "answer": [
-        "Sí, para que tus conversaciones se guarden. Puedes ver las tramas sin iniciar sesión."
-      ]
-    },
-    {
-      "question": "¿Funciona en el móvil?",
-      "answer": [
-        "Sí, el sitio está adaptado a móviles y tabletas. No hay una aplicación aparte: basta con abrir el sitio en el navegador."
-      ]
-    },
-    {
-      "question": "¿Puedo crear mi propia trama?",
-      "answer": [
-        "Por ahora puedes elegir entre las tramas disponibles. La opción de crear las tuyas llegará más adelante."
+        "Sí. El servicio funciona en ordenadores, tabletas y móviles. Solo tienes que abrir el sitio en tu navegador."
       ]
     }
-  ]
+  ],
+  "recommendations": {
+    "question": "¿Qué libros interesantes puedo leer?",
+    "language": "Idioma del libro",
+    "intro": "Los niveles son orientativos. Elige una historia que te atraiga y lee un par de páginas en el idioma original para ver si te resulta cómoda.",
+    "descriptions": {
+      "holes": "Un adolescente llega a un correccional donde tiene que cavar hoyos cada día.",
+      "housemaid": "Una empleada doméstica empieza a trabajar en una casa donde todos guardan secretos.",
+      "patient": "Una mujer mata a su marido y deja de hablar. Un psicoterapeuta intenta entender su silencio.",
+      "alice": "Las aventuras de ciencia ficción de una niña del futuro.",
+      "suitcase": "Cada objeto de una maleta le recuerda al narrador una anécdota divertida de su vida.",
+      "nightWatch": "Fantasía urbana sobre la vida secreta de los magos en Moscú.",
+      "milk": "El colegio, el primer amor y un reto para el que un adolescente no está preparado.",
+      "fear": "Un niño descubre por casualidad un terrible secreto en un pueblo italiano.",
+      "primes": "Dos personas solitarias se acercan y se distancian a lo largo de los años.",
+      "nicolas": "Historias divertidas sobre el colegio y los amigos desde la mirada del pequeño Nicolás.",
+      "ghost": "Una historia de amor que empieza con un encuentro inesperado con un fantasma.",
+      "night": "Unos viejos amigos vuelven al colegio donde desapareció una chica años atrás.",
+      "emil": "Emil y sus nuevos amigos siguen la pista de un ladrón en Berlín.",
+      "tschick": "Dos adolescentes se van de viaje en un coche robado.",
+      "therapy": "Un thriller psicológico sobre la desaparición de la hija de un psiquiatra.",
+      "marina": "Una historia de misterio en las calles de la Barcelona antigua.",
+      "chronicle": "Una novela breve sobre un asesinato que todos conocían de antemano.",
+      "queen": "Un thriller policíaco de ritmo rápido con una pareja de investigadores poco común.",
+      "children": "Dos niños se cuentan por carta sus divertidas observaciones sobre los adultos.",
+      "madonna": "Un hombre confía a su diario la historia de un amor desdichado.",
+      "serenade": "Un encuentro con un profesor anciano ayuda a descubrir un secreto de la época de la guerra.",
+      "guests": "Un asesinato interrumpe una boda en una isla remota. Cada invitado tiene su propia versión de los hechos.",
+      "yav": "Los extraños encargos de un cliente ponen a Lera tras la pista de un manuscrito perdido de su padre.",
+      "fog": "Una chica desaparece en un pueblo de montaña. Mientras la policía la busca, el caso se convierte en un espectáculo mediático.",
+      "delay": "¿Por qué empujó un desconocido a un pasajero a las vías? Una psiquiatra y la policía buscan la conexión entre dos crímenes.",
+      "parcel": "Emma acepta un paquete para un vecino del que nunca ha oído hablar. ¿A quién va dirigido en realidad?",
+      "snow": "Una niña desaparece en un desfile en Nueva York. Una estudiante de periodismo inicia su propia investigación.",
+      "lie": "Una tormenta de nieve atrapa a dos recién casados en casa de una psicoterapeuta desaparecida. Allí encuentran grabaciones de sus sesiones."
+    }
+  }
 }

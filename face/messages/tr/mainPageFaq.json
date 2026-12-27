@@ -2,84 +2,125 @@
   "header": "Sıkça sorulan sorular",
   "items": [
     {
-      "question": "ChatGPT ile yazışmaktan farkı ne?",
+      "question": "İlk olarak hangi kitabı seçmeliyim?",
       "answer": [
-        "Bir botla yazışmıyorsunuz, bir sahnenin içine giriyorsunuz. Karakterler rollerinden çıkmaz, hikâye sizin sözlerinize ve davranışlarınıza göre ilerler ve her yeni sahne resimlenir.",
-        "Dil öğrenmek için gereken her şey hazır: dokununca çeviri, bağlamı anlayan bir sözlük, seslendirilmiş replikler ve göndermeden önce cevabınızın kontrolü."
+        "Uzun zamandır okumak istediğin ama henüz okumadığın bir kitabı seç. Sonra ne olacağını merak ettiğin bir hikâyeyle başla.",
+        "Olay örgüsünü zaten biliyorsan okumak zorlaştığında kitabı bir kenara bırakmak kolaydır. Katilin kim olduğunu ya da kahramanın zor durumdan nasıl kurtulacağını merak ediyorsan okumaya devam etmek için bir nedenin daha olur."
       ]
     },
     {
-      "question": "Dili öğrenmeye yeni başladım. Başarabilir miyim?",
+      "question": "Kitap ne kadar zor olmalı?",
       "answer": [
-        "Evet. A1 seviyesini seçin, karakterler kısa ve basit cümlelerle konuşsun. Her cümlenin çevirisi bir dokunuşla açılır, seviyeyi de konuşmanın ortasında değiştirebilirsiniz."
+        "Seviyenin biraz üzerinde bir kitap seç. Birkaç kelimeyi bilmesen bile cümlenin ana fikrini anlayabiliyorsan doğru yoldasın.",
+        "Her zorluk düzeyindeki metni çevirebilirsin. Ancak neredeyse her kelimenin anlamına bakman gerekirse hikâyenin akışını kaçırabilir ve okuma zevkini kaybedebilirsin.",
+        "Birkaç sayfa okumayı dene. Sonrasını merak ediyorsan ve yeni kelimeler dikkatini fazla dağıtmıyorsa kitap sana uygundur."
       ]
     },
     {
-      "question": "Ne demek istediğimi nasıl söyleyeceğimi bilmiyorsam?",
+      "question": "Dili hiç bilmiyorsam kullanabilir miyim?",
       "answer": [
-        "Nasıl yazabiliyorsanız öyle yazın, isterseniz ana dilinizle karıştırarak: “I want cappuccino, paket olsun”. Kontrol, doğru söylenişi gösterir ve neyin değiştiğini Türkçe açıklar."
+        "Sıfırdan başlıyorsan önce başlangıç seviyesinde bir kursa gitmeni, temel dil bilgisini ve en sık kullanılan bin kelimeyi öğrenmeni öneririz.",
+        "Bu temel sayesinde cümlelerin nasıl kurulduğunu daha kolay anlar ve okumaktan daha çok keyif alırsın."
       ]
     },
     {
-      "question": "Hata yapmaktan korkuyorum. Beni düzeltecekler mi?",
+      "question": "Bilmediğim her kelimeyi çevirmeli miyim?",
       "answer": [
-        "Cevabınız gönderilmeden önce hatalara karşı kontrol edilir. Hata varsa nasıl düzelteceğinizi görürsünüz; cevabı sohbete ancak tüm dil bilgisi hataları düzeltildikten sonra gönderebilirsiniz.",
-        "Böylece konuşmaya yalnızca doğru replikler gider ve hatalarınızı yalnızca siz görürsünüz. Karakterler sizi düzeltmez ve sahneyi derse çevirmez: hikâye kaldığı yerden devam eder."
+        "Gerek yok. Ne olduğunu anlıyor ve hikâyeyi takip edebiliyorsan okumaya devam et.",
+        "Anlamanı zorlaştıran veya merakını uyandıran kelimelere bak. Hikâye için önemli olan kelimeler muhtemelen tekrar karşına çıkacaktır."
       ]
     },
     {
-      "question": "Sesli konuşmak zorunda mıyım?",
+      "question": "Yeni kelimeleri ayrıca ezberlemem gerekiyor mu?",
       "answer": [
-        "Hayır, cevabınızı yazabilirsiniz. Konuşma pratiği yapmak isterseniz dikteyi açın: hem öğrendiğiniz dili hem de ana dilinizi anlar, yani cümlenin ortasında birinden diğerine geçebilirsiniz."
+        "Şart değil. Yazarlar kitap boyunca aynı kelimeleri ve ifadeleri sık sık kullanır. Her seferinde onları biraz farklı bir bağlamda görürsün.",
+        "Bugün anlamını öğrenmek için bir kelimeye dokunursun. Yarın onu daha önce gördüğünü hatırlarsın. Birkaç bölüm sonra belki de çevirisini düşünmeden anlarsın."
       ]
     },
     {
-      "question": "Karakterler seslendirilmiş mi?",
+      "question": "Her gün ne kadar okumalıyım?",
       "answer": [
-        "Evet, her birinin kendi sesi var. Replikler ve sahne açıklamaları hazır olur olmaz kendiliğinden çalar, istediğiniz cümleyi yanındaki düğmeyle tekrar dinleyebilirsiniz."
+        "Sayfaları saymana gerek yok. Gerçekten okumak istediğin bir kitap bulman yeterli.",
+        "Kahramanların başına ne geleceğini merak edince boş bir an bulur bulmaz elin kitaba gider. Böylece okumak zamanla alışkanlık hâline gelir."
       ]
     },
     {
-      "question": "Senaryonun dışına çıkarsam ne olur?",
+      "question": "Kendi kitaplarımı okuyabilir miyim?",
       "answer": [
-        "Hiç sorun değil. Senaryo yalnızca başlangıcı belirler, sonrasında hikâye size uyum sağlar. Konuştuğunuz kişiden sıkıldınız mı? Konuşmadan uzaklaşın, yeni bir karakter ortaya çıksın."
+        "Evet. Kendi kitabını ekleyebilir veya kütüphanemizden bir kitap seçebilirsin.",
+        "Roman, polisiye, popüler bilim kitabı veya öykü derlemesi olabilir. Önemli olan okurken keyif alman."
       ]
     },
     {
-      "question": "Bilmediğim bir kelimeyi nasıl anlarım?",
+      "question": "Kendi kitabımı nasıl yüklerim?",
       "answer": [
-        "Üzerine dokunun, sözlük kelimenin tam o cümledeki anlamını göstersin. Kelime “put … away” örneğindeki gibi başka kelimelerle birlikte anlam kazanıyorsa sözlük ifadenin tamamını gösterir."
+        "Bir e-kitap satın almadan önce metni kopyalayabildiğinden emin ol. Bazı mağazalar ve okuma uygulamaları kopyalamayı kısıtlar. Kitabın metnini bölüm bölüm yapıştırman gerekiyor.",
+        "1. Giriş yap veya hesap oluştur.",
+        "2. “Kitaplar” bölümünden “Kitaplarım” sekmesini aç.",
+        "3. Bir kitap oluştur, adını, yazarını ve dilini girip değişiklikleri kaydet.",
+        "4. Kitabı okuma uygulamanda aç ve ilk bölümün metnini kopyala.",
+        "5. Metni bölüm düzenleyicisine yapıştır ve kaydet.",
+        "Diğer bölümleri okudukça ekleyebilirsin."
       ]
     },
     {
-      "question": "Ara verip sonra devam edebilir miyim?",
+      "question": "Ücretsiz mi?",
       "answer": [
-        "Evet. Tüm sohbetleriniz “Sohbetlerim” bölümünde saklanır, kaldığınız yerden devam edebilirsiniz."
-      ]
-    },
-    {
-      "question": "Hangi dilleri öğrenebilirim?",
-      "answer": [
-        "Şu anda öğrenebileceğiniz diller: {languages}. Dili bir senaryoyu başlatırken seçersiniz; çeviriler ve açıklamalar sitenin arayüz dilinde gösterilir."
+        "Evet, hizmet tamamen ücretsiz. Herkese açık kitapları okuyabilir, kendi kitaplarını ekleyebilir, cümleleri çevirebilir ve sözlüğü kullanabilirsin. Ödeme yapman veya abone olman gerekmez."
       ]
     },
     {
       "question": "Kayıt olmam gerekiyor mu?",
       "answer": [
-        "Evet, konuşmalarınızın kaydedilmesi için. Senaryolara giriş yapmadan da göz atabilirsiniz."
+        "Herkese açık kitapları kayıt olmadan okuyabilirsin. Kendi kitabını eklemek için hesap açman gerekir."
       ]
     },
     {
-      "question": "Telefonda çalışıyor mu?",
+      "question": "Hangi dilleri öğrenebilirim?",
       "answer": [
-        "Evet, site telefon ve tabletlere uyarlanmıştır. Ayrı bir uygulama yok: siteyi tarayıcınızda açmanız yeterli."
+        "Şu anda öğrenebileceğin diller: {languages}. Çevirileri ve açıklamaları arayüz dilinde görürsün."
       ]
     },
     {
-      "question": "Kendi senaryomu oluşturabilir miyim?",
+      "question": "Telefondan okuyabilir miyim?",
       "answer": [
-        "Şimdilik hazır senaryolardan birini seçebilirsiniz. Kendi senaryonuzu oluşturma imkânı daha sonra gelecek."
+        "Evet. Hizmet bilgisayarlarda, tabletlerde ve telefonlarda çalışır. Siteyi tarayıcıda açman yeterli."
       ]
     }
-  ]
+  ],
+  "recommendations": {
+    "question": "Hangi sürükleyici kitapları önerirsiniz?",
+    "language": "Kitabın dili",
+    "intro": "Seviyeler yaklaşık olarak verilmiştir. İlgini çeken bir hikâye seç ve dilinin sana uygun olup olmadığını anlamak için orijinal dilinde birkaç sayfa oku.",
+    "descriptions": {
+      "holes": "Bir genç her gün çukur kazmak zorunda olduğu bir ıslah kampına gönderilir.",
+      "housemaid": "Bir hizmetçi herkesin sır sakladığı bir evde işe başlar.",
+      "patient": "Bir kadın kocasını öldürür ve konuşmayı bırakır. Bir psikoterapist bu sessizliğin nedenini anlamaya çalışır.",
+      "alice": "Gelecekten gelen bir kızın bilim kurgu maceraları.",
+      "suitcase": "Bavuldaki her eşya anlatıcıya hayatından komik bir anıyı hatırlatır.",
+      "nightWatch": "Moskova’daki büyücülerin gizli yaşamını anlatan fantastik bir roman.",
+      "milk": "Okul, ilk aşk ve bir gencin hazırlıksız yakalandığı bir sınav.",
+      "fear": "İtalya’da bir köyde yaşayan bir çocuk tesadüfen korkunç bir sır keşfeder.",
+      "primes": "İki yalnız insan yıllar boyunca birbirine yaklaşıp uzaklaşır.",
+      "nicolas": "Küçük Nicolas’nın gözünden okul ve arkadaşları hakkında eğlenceli hikâyeler.",
+      "ghost": "Bir hayaletle beklenmedik bir karşılaşmayla başlayan aşk hikâyesi.",
+      "night": "Eski arkadaşlar yıllar önce bir kızın kaybolduğu okula döner.",
+      "emil": "Emil ve yeni arkadaşları Berlin’de bir hırsızın peşine düşer.",
+      "tschick": "İki genç çalıntı bir arabayla yolculuğa çıkar.",
+      "therapy": "Bir psikiyatristin kızının kaybolmasını konu alan psikolojik gerilim romanı.",
+      "marina": "Barselona’nın eski sokaklarında geçen gizemli bir hikâye.",
+      "chronicle": "Herkesin önceden bildiği bir cinayeti anlatan kısa bir roman.",
+      "queen": "Sıra dışı bir ikilinin yürüttüğü soruşturmayı anlatan sürükleyici bir polisiye.",
+      "children": "İki çocuk mektuplarında yetişkinlerle ilgili gözlemlerini mizahi bir dille paylaşır.",
+      "madonna": "Bir adam mutsuz bir aşkın hikâyesini günlüğüne yazar.",
+      "serenade": "Yaşlı bir profesörle tanışmak, savaş yıllarından kalma bir sırrın açığa çıkmasını sağlar.",
+      "guests": "Issız bir adadaki düğünde bir cinayet işlenir. Her davetli olayları farklı anlatır.",
+      "yav": "Bir müşterinin verdiği tuhaf görevler Lera’yı babasının kayıp el yazmasının izine götürür.",
+      "fog": "Bir dağ köyünde genç bir kız kaybolur. Polis onu ararken olay medyada büyük yankı uyandırır.",
+      "delay": "Bir yabancı neden bir yolcuyu raylara itti? Bir psikiyatrist ve polis iki suç arasındaki bağlantıyı araştırır.",
+      "parcel": "Emma adını hiç duymadığı bir komşusu için bir paket teslim alır. Paketin asıl alıcısı kimdir?",
+      "snow": "New York’taki bir geçit töreninde küçük bir kız kaybolur. Bir gazetecilik öğrencisi kendi araştırmasına başlar.",
+      "lie": "Kar fırtınası yüzünden yeni evli bir çift kayıp bir psikoterapistin evinde mahsur kalır. Evde terapi seanslarının kayıtlarını bulurlar."
+    }
+  }
 }

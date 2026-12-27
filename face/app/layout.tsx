@@ -1,6 +1,16 @@
 import React from 'react'
+import { Google_Sans } from 'next/font/google'
 import { getLocale, getTranslations } from 'next-intl/server'
 import type { Metadata } from 'next'
+
+const googleSans = Google_Sans({
+	subsets: ['latin', 'latin-ext', 'cyrillic'],
+	style: ['normal', 'italic'],
+	weight: 'variable',
+	display: 'swap',
+	adjustFontFallback: false,
+	fallback: ['sans-serif'],
+})
 
 /** Заголовок вкладки, описание и ключевые слова сайта на языке интерфейса. Страницы могут задать свои */
 export async function generateMetadata(): Promise<Metadata> {
@@ -33,7 +43,7 @@ export default async function RootLayout({
 				<meta name='google-site-verification' content='5OljJ97EI98yn2tlM7Vziu_9l0c5ujOn8F3VxahktD4' />
 				<meta name='yandex-verification' content='b8b37674c9ce501f' />
 			</head>
-			<body>{children}</body>
+			<body className={googleSans.className}>{children}</body>
 		</html>
 	)
 }

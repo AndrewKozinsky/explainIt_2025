@@ -6,20 +6,20 @@ export function MainMenu() {
 	return (
 		<nav>
 			<ul className='main-menu__ul'>
-				<li>
+				{/*<li>
 					<MainMenuLink
 						linkData={{ nameKey: pageUrls.aiDialogues.nameKey, path: pageUrls.aiDialogues.path }}
 					/>
-				</li>
-				<li>
+				</li>*/}
+				{/*<li>
 					<MainMenuLink linkData={{ nameKey: pageUrls.myLessons.nameKey, path: pageUrls.myLessons.path }} />
-				</li>
-				<li>
+				</li>*/}
+				{/*<li>
 					<MainMenuLink linkData={{ nameKey: pageUrls.exercises.nameKey, path: pageUrls.exercises.path }} />
-				</li>
-				<li>
+				</li>*/}
+				{/*<li>
 					<MainMenuLink linkData={{ nameKey: pageUrls.videos.nameKey, path: pageUrls.videos.path }} />
-				</li>
+				</li>*/}
 				<li>
 					<MainMenuLink linkData={{ nameKey: pageUrls.books.nameKey, path: pageUrls.books.path }} />
 				</li>
