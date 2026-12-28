@@ -1,6 +1,7 @@
 import React from 'react'
 import { Google_Sans } from 'next/font/google'
 import { getLocale, getTranslations } from 'next-intl/server'
+import { getRuntimeRegion } from '@/shared/utils/getRuntimeRegion'
 import type { Metadata } from 'next'
 
 const googleSans = Google_Sans({
@@ -16,10 +17,25 @@ const googleSans = Google_Sans({
 export async function generateMetadata(): Promise<Metadata> {
 	const locale = await getLocale()
 	const t = await getTranslations({ locale, namespace: 'siteMeta' })
+	const isRu = getRuntimeRegion() === 'ru'
+	const siteName = isRu ? 'Explain it' : 'Immersia'
+	const title = `${t('title')} | ${siteName}`
+	const description = t('description')
+	const images = [{ url: '/images/common/logo.png', width: 512, height: 512, alt: siteName }]
 
 	return {
-		title: t('title'),
-		description: t('description'),
+		metadataBase: new URL(isRu ? 'https://explainit.ru' : 'https://immersia.site'),
+		title,
+		description,
+		openGraph: {
+			type: 'website',
+			url: './',
+			siteName,
+			title,
+			description,
+			images,
+		},
+		twitter: { card: 'summary', title, description, images },
 		verification: {
 			yandex: '1611c5fab3b46857',
 		},
