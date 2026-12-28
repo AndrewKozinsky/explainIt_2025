@@ -16,9 +16,9 @@ export function createLlmProfiles(region: Region | undefined) {
 		translatePhrase: { model: DeepSeekModels.Flash },
 		translateSentence: { model: DeepSeekModels.Flash },
 		phraseTranscription: { model: DeepSeekModels.Flash },
-		dictionaryRouter: { model: OpenAIModels.Nano },
-		dictionaryWriter: { model: DeepSeekModels.Flash, reasoningEffort: 'medium' },
-		dictionaryDeepSections: { model: DeepSeekModels.Flash, reasoningEffort: 'medium' },
+		dictionaryRouter: { model: DeepSeekModels.Flash },
+		dictionaryWriter: { model: DeepSeekModels.Flash, reasoningEffort: 'low' },
+		dictionaryDeepSections: { model: DeepSeekModels.Flash, reasoningEffort: 'low' },
 
 		// Для хода диалога важно соблюдение построчного формата.
 		dialogueTurn: { model: DeepSeekModels.Flash },
