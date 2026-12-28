@@ -7,8 +7,8 @@ import MediaPageContentTabs from '@/shared/ui/media/MediaPageContentTabs/MediaPa
 import MediaPageContentWrapper from '@/shared/ui/media/MediaPageContentWrapper/MediaPageContentWrapper'
 import { BreadCrumbs } from '@/shared/ui/pageRelated/BreadCrumbs/BreadCrumbs'
 import { pageUrls } from '@/shared/utils/pageUrls'
-import { PrivateBooksListWithAdd } from '@/widgets/book/PrivateBooksListWithAdd/PrivateBooksListWithAdd'
-import PublicBooksList from '@/widgets/book/PublicBooksList/PublicBooksList'
+import { PrivateBooksListWithAdd } from '@/widgets/book/ui/PrivateBooksListWithAdd/PrivateBooksListWithAdd'
+import PublicBooksList from '@/widgets/book/ui/PublicBooksList/PublicBooksList'
 import { useBooksPageTabs } from './fn/useBooksPageTabs'
 
 export default function BooksPage() {

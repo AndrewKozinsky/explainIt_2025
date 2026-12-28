@@ -1,5 +1,37 @@
 import { expect, test } from '@playwright/test'
 
+for (const name of ['Загрузить свою книгу', 'Загрузите книгу, которую хотели давно прочитать']) {
+	test(`book upload via ${name} opens login for guests and creates a book after login`, async ({ page }) => {
+		const email = 'reader@example.com'
+		await page.route('**/api/auth/login', (route) =>
+			route.fulfill({ json: { id: 1, email, isUserConfirmed: true, balance: 100 } }),
+		)
+		const creations: unknown[] = []
+		await page.route('**/api/book', (route) => {
+			if (route.request().method() !== 'POST') return route.fulfill({ json: [] })
+			const input = route.request().postDataJSON()
+			creations.push(input)
+			return route.fulfill({ status: 201, json: { ...input, id: 98765, type: 'private', chapters: [] } })
+		})
+		const booksLoaded = page.waitForResponse('**/api/book')
+		await page.goto('/ru', { waitUntil: 'domcontentloaded' })
+		await booksLoaded
+		const upload = page.getByRole('button', { name, exact: true })
+		await upload.click()
+		const form = page.locator('.auth-form-content form')
+		await expect(form).toBeVisible()
+		await expect(page).toHaveURL('/ru')
+		await form.locator('[name=email]').fill(email)
+		await form.locator('[name=password]').fill('Test123456!')
+		await form.getByRole('button', { name: 'Войти' }).click()
+		await expect(form).toBeHidden()
+		expect(creations).toHaveLength(0)
+		await upload.click()
+		await expect(page).toHaveURL('/ru/books/98765', { timeout: 15000 })
+		expect(creations).toEqual([{ name: null, author: null, about: null, languageCode: 'en' }])
+	})
+}
+
 test('the demo excludes the interface language and translates the selected phrase', async ({ page }) => {
 	await page.route('**/api/universal-phrase**', (route) => route.abort())
 	await page.route('**/api/translate/**', (route) => route.abort())
@@ -8,7 +40,7 @@ test('the demo excludes the interface language and translates the selected phras
 	const sentences = main.locator('.sentence-block')
 	await expect(main.getByRole('textbox')).toBeVisible({ timeout: 15000 })
 	await expect(main.locator('.main-page-banner')).toHaveCount(0)
-	await expect(main.getByRole('link', { name: 'Загрузить свою книгу' })).toHaveAttribute('href', '/ru/books')
+	await expect(main.getByRole('button', { name: 'Загрузить свою книгу', exact: true })).toBeVisible()
 	await expect(sentences).toHaveCount(13)
 	await sentences.first().getByRole('button', { name: 'handcuffs', exact: true }).click()
 	await expect(main.getByRole('textbox')).toHaveValue('handcuffs')
