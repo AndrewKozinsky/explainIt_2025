@@ -10,7 +10,6 @@ export function WarningButtonIcon({ extraClass }: ButtonIconProps) {
 			viewBox='0 0 20 20'
 			xmlns='http://www.w3.org/2000/svg'
 		>
-			<rect fill='#D8D8D8' opacity='0.1' x='0' y='0' width='20' height='20' />
 			<path
 				d='M10,1 C14.9705627,1 19,5.02943725 19,10 C19,14.9705627 14.9705627,19 10,19 C5.02943725,19 1,14.9705627 1,10 C1,5.02943725 5.02943725,1 10,1 Z M10,2 C5.581722,2 2,5.581722 2,10 C2,14.418278 5.581722,18 10,18 C14.418278,18 18,14.418278 18,10 C18,5.581722 14.418278,2 10,2 Z'
 				fill='currentColor'

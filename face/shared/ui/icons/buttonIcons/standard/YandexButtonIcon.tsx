@@ -11,7 +11,6 @@ export function YandexButtonIcon({ extraClass }: ButtonIconProps) {
 			xmlns='http://www.w3.org/2000/svg'
 		>
 			<g stroke='none' fill='none'>
-				<rect fill='#D8D8D8' fillRule='evenodd' opacity='0.100000001' x='0' y='0' width='20' height='20' />
 				<path
 					d='M1,10 C1,5.0293 5.0284,1 10,1 C14.9698,1 19,5.0293 19,10 C19,14.9707 14.9698,19 10,19 C5.0284,19 1,14.9707 1,10 Z'
 					fill='#FC3F1D'
