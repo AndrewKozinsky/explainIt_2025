@@ -1,8 +1,8 @@
 'use client'
 
 import type { BookModel } from '@/entities/book/repository/BooksRepository'
-import PrivateBooksList from '@/widgets/book/PrivateBooksList/PrivateBooksList'
-import { useGetAddBook } from './fn/useGetAddBook'
+import { useGetAddBook } from '@/widgets/book/lib/useGetAddBook'
+import PrivateBooksList from '@/widgets/book/ui/PrivateBooksList/PrivateBooksList'
 
 type PrivateBooksWithAddProps = {
 	books: BookModel[]

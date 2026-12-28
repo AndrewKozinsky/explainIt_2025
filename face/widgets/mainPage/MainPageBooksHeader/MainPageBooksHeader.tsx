@@ -1,10 +1,13 @@
+'use client'
+
 import { useTranslations } from 'next-intl'
 import BaseButton from '@/shared/ui/formRelated/buttons/BaseButton/BaseButton'
-import { pageUrls } from '@/shared/utils/pageUrls'
+import { useAddBookButton } from '@/widgets/book/lib/useAddBookButton'
 import './MainPageBooksHeader.scss'
 
 export default function MainPageBooksHeader() {
 	const t = useTranslations('mainPageBooksHeader')
+	const addBookButton = useAddBookButton()
 
 	return (
 		<section className='main-page-books-header'>
@@ -24,7 +27,7 @@ export default function MainPageBooksHeader() {
 				{t('title')}
 			</h1>
 			<p className='main-page-books-header__text'>{t('text')}</p>
-			<BaseButton theme='accent' href={pageUrls.books.path} extraClass='main-page-books-header__button'>
+			<BaseButton theme='accent' {...addBookButton} extraClass='main-page-books-header__button'>
 				{t('button')}
 			</BaseButton>
 			<p>{t('note')}</p>
