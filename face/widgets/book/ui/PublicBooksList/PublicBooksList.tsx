@@ -5,6 +5,7 @@ import MediaCardWrapper from '@/entities/mediaCard/MediaCardWrapper/MediaCardWra
 import { InfoIcon } from '@/shared/ui/icons/common/InfoIcon'
 import LanguageSwitch from '@/shared/ui/LanguageSwitch/LanguageSwitch'
 import ItemsGrid from '@/shared/ui/media/ItemsGrid/ItemsGrid'
+import { useLanguagesToLearn } from '@/shared/utils/useLanguagesToLearn'
 import { getBookCardsConfig } from './fn/getBookCardsConfig'
 import { useLanguageChange } from './fn/useLanguageChange'
 import './PublicBooksList.scss'
@@ -16,19 +17,19 @@ type PublicBooksList = {
 function PublicBooksList(props: PublicBooksList) {
 	const { books } = props
 
-	const languages = books.map((item) => item.languageCode)
-	const languagesSet = new Set(languages)
+	const languagesToLearn = useLanguagesToLearn()
+	const languages = Array.from(new Set(books.map((book) => book.languageCode))).filter((code) =>
+		languagesToLearn.includes(code),
+	)
 	const { currentLang, onLanguageChange } = useLanguageChange(languages)
+
+	if (!currentLang) return null
 
 	const bookCardsConfig = getBookCardsConfig(books, currentLang)
 
 	return (
 		<div className='public-books-list'>
-			<LanguageSwitch
-				languages={Array.from(languagesSet)}
-				currentLang={currentLang}
-				onChange={onLanguageChange}
-			/>
+			<LanguageSwitch languages={languages} currentLang={currentLang} onChange={onLanguageChange} />
 			<ItemsGrid>
 				{bookCardsConfig.map((book) => {
 					return (
