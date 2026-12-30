@@ -1,5 +1,6 @@
 import { type ReactNode, useId } from 'react'
 import BaseButton from '@/shared/ui/formRelated/buttons/BaseButton/BaseButton'
+import StyledMarkdown from '@/shared/ui/StyledMarkdown/StyledMarkdown'
 import './ContentCardGrid.scss'
 
 type ContentCardGridProps = {
@@ -74,7 +75,7 @@ function ContentCardBody({ title, titleId, description, descriptionId }: Content
 			</span>
 			{descriptionId && (
 				<span id={descriptionId} className='content-card-grid__description'>
-					{description}
+					{typeof description === 'string' ? <StyledMarkdown inline content={description} /> : description}
 				</span>
 			)}
 		</>
