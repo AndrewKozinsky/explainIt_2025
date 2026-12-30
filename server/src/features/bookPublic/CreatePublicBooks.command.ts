@@ -43,6 +43,7 @@ import {
 	littleRedRidingHoodChapters,
 } from './german/littleRedRidingHood/littleRedRidingHood'
 import { kashtankaBookData, kashtankaChapters } from './russian/kashtanka/kashtankaBook'
+import { mumuBookData, mumuChapters } from './russian/mumu/mumuBook'
 import {
 	theCaptainsDaughterBookData,
 	theCaptainsDaughterChapters,
@@ -165,6 +166,10 @@ export class CreatePublicBooksHandler implements ICommandHandler<CreatePublicBoo
 			{
 				book: theCaptainsDaughterBookData(s3FolderName + 'russian/'),
 				chapters: theCaptainsDaughterChapters,
+			},
+			{
+				book: mumuBookData(s3FolderName + 'russian/'),
+				chapters: mumuChapters,
 			},
 			// Turkish
 			{
