@@ -42,6 +42,8 @@ import {
 	littleRedRidingHoodBookData,
 	littleRedRidingHoodChapters,
 } from './german/littleRedRidingHood/littleRedRidingHood'
+import { kashtankaBookData, kashtankaChapters } from './russian/kashtanka/kashtankaBook'
+import { theTravellingFrogBookData, theTravellingFrogChapters } from './russian/theTravellingFrog/theTravellingFrogBook'
 import {
 	nasreddinHodjaStoriesBookData,
 	nasreddinHodjaStoriesChapters,
@@ -141,6 +143,15 @@ export class CreatePublicBooksHandler implements ICommandHandler<CreatePublicBoo
 			{
 				book: pinocchioBookData(s3FolderName + 'italian/'),
 				chapters: pinocchioChapters,
+			},
+			// Russian
+			{
+				book: theTravellingFrogBookData(s3FolderName + 'russian/'),
+				chapters: theTravellingFrogChapters,
+			},
+			{
+				book: kashtankaBookData(s3FolderName + 'russian/'),
+				chapters: kashtankaChapters,
 			},
 			// Turkish
 			{
