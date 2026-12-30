@@ -27,12 +27,6 @@
 	line-height: 2.4rem;
 }
 
-.translation-word-forms__part {
-	display: inline-flex;
-	max-width: 100%;
-	gap: 0.6rem;
-}
-
 .translation-word-forms__item {
 	display: flex;
 	flex-direction: column;
@@ -47,5 +41,5 @@
 
 .translation-word-forms__arrow {
 	flex-shrink: 0;
-	transform: translateY(1px);
+	transform: translateY(5px);
 }

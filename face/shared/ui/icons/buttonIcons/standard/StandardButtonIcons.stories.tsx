@@ -1,6 +1,6 @@
 import { iconStoryArgs, iconStoryArgTypes, renderIcon, renderIconGallery } from '../../../../../.storybook/iconStories'
+import { ActionIcon } from '../../common/ActionIcon'
 import { ActionButtonIcon } from './ActionButtonIcon'
-import { ActionIcon } from './ActionIcon'
 import ArrowRightPureButtonIcon from './ArrowRightPureButtonIcon'
 import ArrowUpPureButtonIcon from './ArrowUpPureButtonIcon'
 import CheckButtonIcon from './CheckButtonIcon'
