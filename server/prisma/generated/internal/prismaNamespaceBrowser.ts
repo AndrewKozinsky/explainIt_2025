@@ -128,6 +128,7 @@ export const BookScalarFieldEnum = {
   name: 'name',
   source_language_code: 'source_language_code',
   about: 'about',
+  about_translations: 'about_translations',
   cover_file_name: 'cover_file_name',
   cover_file_s3_key: 'cover_file_s3_key',
   cover_file_s3_provider_name: 'cover_file_s3_provider_name',

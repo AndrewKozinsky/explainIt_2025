@@ -1,7 +1,7 @@
 'use client'
 
 import { useQuery } from '@tanstack/react-query'
-import { useTranslations } from 'next-intl'
+import { useLocale, useTranslations } from 'next-intl'
 import { booksQueries } from '@/entities/book/BooksQueryFacade'
 import MediaPageContentTabs from '@/shared/ui/media/MediaPageContentTabs/MediaPageContentTabs'
 import MediaPageContentWrapper from '@/shared/ui/media/MediaPageContentWrapper/MediaPageContentWrapper'
@@ -14,7 +14,9 @@ import { useBooksPageTabs } from './fn/useBooksPageTabs'
 export default function BooksPage() {
 	const tMedia = useTranslations('mediaUi')
 	const t = useTranslations('pageUrls')
-	const { data: allBooks } = useQuery(booksQueries.getBooks())
+	const locale = useLocale()
+
+	const { data: allBooks } = useQuery(booksQueries.getBooks(locale))
 
 	const { defaultTab, onTabChange } = useBooksPageTabs()
 

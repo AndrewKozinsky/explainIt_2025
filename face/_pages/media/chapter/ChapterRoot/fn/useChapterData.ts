@@ -1,4 +1,5 @@
 import { useQuery } from '@tanstack/react-query'
+import { useLocale } from 'next-intl'
 import { booksQueries } from '@/entities/book/BooksQueryFacade'
 import { chaptersQueries } from '@/entities/chapter/ChaptersQueryFacade'
 
@@ -10,7 +11,8 @@ import { chaptersQueries } from '@/entities/chapter/ChaptersQueryFacade'
  * возвращаются как читаемый текст, чтобы компонент сам решал, что показать.
  */
 export function useChapterData(bookId: number, chapterId: number) {
-	const bookQuery = useQuery(booksQueries.getBook(bookId))
+	const locale = useLocale()
+	const bookQuery = useQuery(booksQueries.getBook(bookId, locale))
 	const chapterQuery = useQuery(chaptersQueries.getChapter(chapterId))
 
 	return {

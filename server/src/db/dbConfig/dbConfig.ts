@@ -238,6 +238,10 @@ export const bdConfig = {
 				required: false,
 				maxLength: 2000,
 			},
+			about_translations: {
+				type: 'json',
+				required: false,
+			},
 			cover_file_name: {
 				type: 'string',
 				description: 'Name of the book cover file',

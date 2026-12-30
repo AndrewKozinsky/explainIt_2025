@@ -1,3 +1,4 @@
+import { isDeepStrictEqual } from 'node:util'
 import { CommandBus, CommandHandler, ICommand, ICommandHandler } from '@nestjs/cqrs'
 import { BookRepository } from 'repo/book/book.repository'
 import { BookChapterRepository } from 'repo/bookChapter/bookChapter.repository'
@@ -185,11 +186,21 @@ export class CreatePublicBooksHandler implements ICommandHandler<CreatePublicBoo
 	}
 
 	async getOrCreateBook(bookData: CreateBookPublicInput) {
-		const { name, author, coverFileName, coverFileS3Key } = bookData
-		const existingBook = await this.bookRepository.getBook({ type: 'public', name, author })
+		const { name, author, about, coverFileName, coverFileS3Key } = bookData
+		const existingBook = await this.bookRepository.getPublicBookMetadata(name, author)
 		if (existingBook) {
-			if (existingBook.coverFileName !== coverFileName || existingBook.coverFileS3Key !== coverFileS3Key) {
-				await this.bookRepository.updateBookById(existingBook.id, { coverFileName, coverFileS3Key })
+			if (
+				existingBook.cover_file_name !== coverFileName ||
+				existingBook.cover_file_s3_key !== coverFileS3Key ||
+				existingBook.about !== about.ru ||
+				!isDeepStrictEqual(existingBook.about_translations, about)
+			) {
+				await this.bookRepository.updateBookById(existingBook.id, {
+					coverFileName,
+					coverFileS3Key,
+					about: about.ru,
+					aboutTranslations: about,
+				})
 			}
 			return existingBook.id
 		}

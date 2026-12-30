@@ -41,6 +41,7 @@ model Book {
     name                        String?
     source_language_code        LanguageCode
     about                       String?
+    about_translations          Json?
     cover_file_name             String?
     cover_file_s3_key           String?
     cover_file_s3_provider_name S3ProviderName?

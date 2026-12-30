@@ -1,7 +1,7 @@
 'use client'
 
 import { useQuery } from '@tanstack/react-query'
-import { useTranslations } from 'next-intl'
+import { useLocale, useTranslations } from 'next-intl'
 import { booksQueries } from '@/entities/book/BooksQueryFacade'
 import { Link } from '@/i18n/routing'
 import { languageKeys } from '@/shared/utils/languages'
@@ -10,7 +10,8 @@ import './MainPagePublicBooks.scss'
 
 export default function MainPagePublicBooks() {
 	const t = useTranslations('mainPagePublicBooks')
-	const { data } = useQuery(booksQueries.getBooks())
+	const locale = useLocale()
+	const { data } = useQuery(booksQueries.getBooks(locale))
 	if (!data?.public.length) return null
 
 	const books = languageKeys.flatMap((code) => data.public.filter((book) => book.languageCode === code))

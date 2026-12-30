@@ -16,6 +16,7 @@ import { ApiTags } from '@nestjs/swagger'
 import { Request } from 'express'
 import { CreateBookInput } from 'routes/book/input/createBook.input'
 import { UpdateBookInput } from 'routes/book/input/updateBook.input'
+import { Language } from 'utils/languages'
 import { CreateBookWithEmptyChapterCommand } from 'features/bookPrivate/CreateBookWithEmptyChapter.command'
 import { DeletePrivateBookCommand } from 'features/bookPrivate/DeletePrivateBook.command'
 import { GetBookCommand } from 'features/bookPrivate/GetBook.command'
@@ -25,6 +26,7 @@ import { GetPublicBookCommand } from 'features/bookPublic/GetPublicBook.command'
 import { GetPublicBooksCommand } from 'features/bookPublic/GetPublicBooks.command'
 import { CheckSessionCookieGuard } from 'infrastructure/guards/checkSessionCookie.guard'
 import { OptionalSessionUserGuard } from 'infrastructure/guards/optionalSessionUser.guard'
+import { RequestLocale } from 'infrastructure/requestLocale/requestLocale.decorator'
 import { BookOutModel } from 'models/book/book.out.model'
 import { ApiCreateBook, ApiDeleteBook, ApiGetBook, ApiGetBooks, ApiUpdateBook } from './openAPI.decorators'
 
@@ -37,8 +39,8 @@ export class BookController {
 	@ApiGetBooks()
 	@HttpCode(HttpStatus.OK)
 	@Get()
-	async getBooks(@Req() request: Request): Promise<BookOutModel[]> {
-		const publicBooks = await this.commandBus.execute(new GetPublicBooksCommand())
+	async getBooks(@RequestLocale() locale: Language, @Req() request: Request): Promise<BookOutModel[]> {
+		const publicBooks = await this.commandBus.execute(new GetPublicBooksCommand(locale))
 		let userBooks: BookOutModel[] = []
 
 		const userId = request.user?.id
@@ -52,11 +54,15 @@ export class BookController {
 	@ApiGetBook()
 	@HttpCode(HttpStatus.OK)
 	@Get(':id')
-	async getBook(@Param('id', ParseIntPipe) id: number, @Req() request: Request): Promise<BookOutModel> {
+	async getBook(
+		@Param('id', ParseIntPipe) id: number,
+		@RequestLocale() locale: Language,
+		@Req() request: Request,
+	): Promise<BookOutModel> {
 		const userId = request.session?.userId
 
 		// Try public book first
-		const publicBook = await this.commandBus.execute(new GetPublicBookCommand(id))
+		const publicBook = await this.commandBus.execute(new GetPublicBookCommand(id, locale))
 		if (publicBook) {
 			return publicBook
 		}

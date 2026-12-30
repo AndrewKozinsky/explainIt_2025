@@ -74,6 +74,7 @@ export type BookCountAggregateOutputType = {
   name: number
   source_language_code: number
   about: number
+  about_translations: number
   cover_file_name: number
   cover_file_s3_key: number
   cover_file_s3_provider_name: number
@@ -131,6 +132,7 @@ export type BookCountAggregateInputType = {
   name?: true
   source_language_code?: true
   about?: true
+  about_translations?: true
   cover_file_name?: true
   cover_file_s3_key?: true
   cover_file_s3_provider_name?: true
@@ -233,6 +235,7 @@ export type BookGroupByOutputType = {
   name: string | null
   source_language_code: $Enums.LanguageCode
   about: string | null
+  about_translations: runtime.JsonValue | null
   cover_file_name: string | null
   cover_file_s3_key: string | null
   cover_file_s3_provider_name: $Enums.S3ProviderName | null
@@ -271,6 +274,7 @@ export type BookWhereInput = {
   name?: Prisma.StringNullableFilter<"Book"> | string | null
   source_language_code?: Prisma.EnumLanguageCodeFilter<"Book"> | $Enums.LanguageCode
   about?: Prisma.StringNullableFilter<"Book"> | string | null
+  about_translations?: Prisma.JsonNullableFilter<"Book">
   cover_file_name?: Prisma.StringNullableFilter<"Book"> | string | null
   cover_file_s3_key?: Prisma.StringNullableFilter<"Book"> | string | null
   cover_file_s3_provider_name?: Prisma.EnumS3ProviderNameNullableFilter<"Book"> | $Enums.S3ProviderName | null
@@ -288,6 +292,7 @@ export type BookOrderByWithRelationInput = {
   name?: Prisma.SortOrderInput | Prisma.SortOrder
   source_language_code?: Prisma.SortOrder
   about?: Prisma.SortOrderInput | Prisma.SortOrder
+  about_translations?: Prisma.SortOrderInput | Prisma.SortOrder
   cover_file_name?: Prisma.SortOrderInput | Prisma.SortOrder
   cover_file_s3_key?: Prisma.SortOrderInput | Prisma.SortOrder
   cover_file_s3_provider_name?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -308,6 +313,7 @@ export type BookWhereUniqueInput = Prisma.AtLeast<{
   name?: Prisma.StringNullableFilter<"Book"> | string | null
   source_language_code?: Prisma.EnumLanguageCodeFilter<"Book"> | $Enums.LanguageCode
   about?: Prisma.StringNullableFilter<"Book"> | string | null
+  about_translations?: Prisma.JsonNullableFilter<"Book">
   cover_file_name?: Prisma.StringNullableFilter<"Book"> | string | null
   cover_file_s3_key?: Prisma.StringNullableFilter<"Book"> | string | null
   cover_file_s3_provider_name?: Prisma.EnumS3ProviderNameNullableFilter<"Book"> | $Enums.S3ProviderName | null
@@ -325,6 +331,7 @@ export type BookOrderByWithAggregationInput = {
   name?: Prisma.SortOrderInput | Prisma.SortOrder
   source_language_code?: Prisma.SortOrder
   about?: Prisma.SortOrderInput | Prisma.SortOrder
+  about_translations?: Prisma.SortOrderInput | Prisma.SortOrder
   cover_file_name?: Prisma.SortOrderInput | Prisma.SortOrder
   cover_file_s3_key?: Prisma.SortOrderInput | Prisma.SortOrder
   cover_file_s3_provider_name?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -348,6 +355,7 @@ export type BookScalarWhereWithAggregatesInput = {
   name?: Prisma.StringNullableWithAggregatesFilter<"Book"> | string | null
   source_language_code?: Prisma.EnumLanguageCodeWithAggregatesFilter<"Book"> | $Enums.LanguageCode
   about?: Prisma.StringNullableWithAggregatesFilter<"Book"> | string | null
+  about_translations?: Prisma.JsonNullableWithAggregatesFilter<"Book">
   cover_file_name?: Prisma.StringNullableWithAggregatesFilter<"Book"> | string | null
   cover_file_s3_key?: Prisma.StringNullableWithAggregatesFilter<"Book"> | string | null
   cover_file_s3_provider_name?: Prisma.EnumS3ProviderNameNullableWithAggregatesFilter<"Book"> | $Enums.S3ProviderName | null
@@ -361,6 +369,7 @@ export type BookCreateInput = {
   name?: string | null
   source_language_code: $Enums.LanguageCode
   about?: string | null
+  about_translations?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   cover_file_name?: string | null
   cover_file_s3_key?: string | null
   cover_file_s3_provider_name?: $Enums.S3ProviderName | null
@@ -378,6 +387,7 @@ export type BookUncheckedCreateInput = {
   name?: string | null
   source_language_code: $Enums.LanguageCode
   about?: string | null
+  about_translations?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   cover_file_name?: string | null
   cover_file_s3_key?: string | null
   cover_file_s3_provider_name?: $Enums.S3ProviderName | null
@@ -392,6 +402,7 @@ export type BookUpdateInput = {
   name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   source_language_code?: Prisma.EnumLanguageCodeFieldUpdateOperationsInput | $Enums.LanguageCode
   about?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  about_translations?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   cover_file_name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   cover_file_s3_key?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   cover_file_s3_provider_name?: Prisma.NullableEnumS3ProviderNameFieldUpdateOperationsInput | $Enums.S3ProviderName | null
@@ -409,6 +420,7 @@ export type BookUncheckedUpdateInput = {
   name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   source_language_code?: Prisma.EnumLanguageCodeFieldUpdateOperationsInput | $Enums.LanguageCode
   about?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  about_translations?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   cover_file_name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   cover_file_s3_key?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   cover_file_s3_provider_name?: Prisma.NullableEnumS3ProviderNameFieldUpdateOperationsInput | $Enums.S3ProviderName | null
@@ -425,6 +437,7 @@ export type BookCreateManyInput = {
   name?: string | null
   source_language_code: $Enums.LanguageCode
   about?: string | null
+  about_translations?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   cover_file_name?: string | null
   cover_file_s3_key?: string | null
   cover_file_s3_provider_name?: $Enums.S3ProviderName | null
@@ -438,6 +451,7 @@ export type BookUpdateManyMutationInput = {
   name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   source_language_code?: Prisma.EnumLanguageCodeFieldUpdateOperationsInput | $Enums.LanguageCode
   about?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  about_translations?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   cover_file_name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   cover_file_s3_key?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   cover_file_s3_provider_name?: Prisma.NullableEnumS3ProviderNameFieldUpdateOperationsInput | $Enums.S3ProviderName | null
@@ -453,6 +467,7 @@ export type BookUncheckedUpdateManyInput = {
   name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   source_language_code?: Prisma.EnumLanguageCodeFieldUpdateOperationsInput | $Enums.LanguageCode
   about?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  about_translations?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   cover_file_name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   cover_file_s3_key?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   cover_file_s3_provider_name?: Prisma.NullableEnumS3ProviderNameFieldUpdateOperationsInput | $Enums.S3ProviderName | null
@@ -478,6 +493,7 @@ export type BookCountOrderByAggregateInput = {
   name?: Prisma.SortOrder
   source_language_code?: Prisma.SortOrder
   about?: Prisma.SortOrder
+  about_translations?: Prisma.SortOrder
   cover_file_name?: Prisma.SortOrder
   cover_file_s3_key?: Prisma.SortOrder
   cover_file_s3_provider_name?: Prisma.SortOrder
@@ -612,6 +628,7 @@ export type BookCreateWithoutUserInput = {
   name?: string | null
   source_language_code: $Enums.LanguageCode
   about?: string | null
+  about_translations?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   cover_file_name?: string | null
   cover_file_s3_key?: string | null
   cover_file_s3_provider_name?: $Enums.S3ProviderName | null
@@ -627,6 +644,7 @@ export type BookUncheckedCreateWithoutUserInput = {
   name?: string | null
   source_language_code: $Enums.LanguageCode
   about?: string | null
+  about_translations?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   cover_file_name?: string | null
   cover_file_s3_key?: string | null
   cover_file_s3_provider_name?: $Enums.S3ProviderName | null
@@ -672,6 +690,7 @@ export type BookScalarWhereInput = {
   name?: Prisma.StringNullableFilter<"Book"> | string | null
   source_language_code?: Prisma.EnumLanguageCodeFilter<"Book"> | $Enums.LanguageCode
   about?: Prisma.StringNullableFilter<"Book"> | string | null
+  about_translations?: Prisma.JsonNullableFilter<"Book">
   cover_file_name?: Prisma.StringNullableFilter<"Book"> | string | null
   cover_file_s3_key?: Prisma.StringNullableFilter<"Book"> | string | null
   cover_file_s3_provider_name?: Prisma.EnumS3ProviderNameNullableFilter<"Book"> | $Enums.S3ProviderName | null
@@ -685,6 +704,7 @@ export type BookCreateWithoutBookChapterInput = {
   name?: string | null
   source_language_code: $Enums.LanguageCode
   about?: string | null
+  about_translations?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   cover_file_name?: string | null
   cover_file_s3_key?: string | null
   cover_file_s3_provider_name?: $Enums.S3ProviderName | null
@@ -701,6 +721,7 @@ export type BookUncheckedCreateWithoutBookChapterInput = {
   name?: string | null
   source_language_code: $Enums.LanguageCode
   about?: string | null
+  about_translations?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   cover_file_name?: string | null
   cover_file_s3_key?: string | null
   cover_file_s3_provider_name?: $Enums.S3ProviderName | null
@@ -730,6 +751,7 @@ export type BookUpdateWithoutBookChapterInput = {
   name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   source_language_code?: Prisma.EnumLanguageCodeFieldUpdateOperationsInput | $Enums.LanguageCode
   about?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  about_translations?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   cover_file_name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   cover_file_s3_key?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   cover_file_s3_provider_name?: Prisma.NullableEnumS3ProviderNameFieldUpdateOperationsInput | $Enums.S3ProviderName | null
@@ -746,6 +768,7 @@ export type BookUncheckedUpdateWithoutBookChapterInput = {
   name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   source_language_code?: Prisma.EnumLanguageCodeFieldUpdateOperationsInput | $Enums.LanguageCode
   about?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  about_translations?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   cover_file_name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   cover_file_s3_key?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   cover_file_s3_provider_name?: Prisma.NullableEnumS3ProviderNameFieldUpdateOperationsInput | $Enums.S3ProviderName | null
@@ -760,6 +783,7 @@ export type BookCreateManyUserInput = {
   name?: string | null
   source_language_code: $Enums.LanguageCode
   about?: string | null
+  about_translations?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   cover_file_name?: string | null
   cover_file_s3_key?: string | null
   cover_file_s3_provider_name?: $Enums.S3ProviderName | null
@@ -773,6 +797,7 @@ export type BookUpdateWithoutUserInput = {
   name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   source_language_code?: Prisma.EnumLanguageCodeFieldUpdateOperationsInput | $Enums.LanguageCode
   about?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  about_translations?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   cover_file_name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   cover_file_s3_key?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   cover_file_s3_provider_name?: Prisma.NullableEnumS3ProviderNameFieldUpdateOperationsInput | $Enums.S3ProviderName | null
@@ -788,6 +813,7 @@ export type BookUncheckedUpdateWithoutUserInput = {
   name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   source_language_code?: Prisma.EnumLanguageCodeFieldUpdateOperationsInput | $Enums.LanguageCode
   about?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  about_translations?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   cover_file_name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   cover_file_s3_key?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   cover_file_s3_provider_name?: Prisma.NullableEnumS3ProviderNameFieldUpdateOperationsInput | $Enums.S3ProviderName | null
@@ -803,6 +829,7 @@ export type BookUncheckedUpdateManyWithoutUserInput = {
   name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   source_language_code?: Prisma.EnumLanguageCodeFieldUpdateOperationsInput | $Enums.LanguageCode
   about?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  about_translations?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   cover_file_name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   cover_file_s3_key?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   cover_file_s3_provider_name?: Prisma.NullableEnumS3ProviderNameFieldUpdateOperationsInput | $Enums.S3ProviderName | null
@@ -849,6 +876,7 @@ export type BookSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   name?: boolean
   source_language_code?: boolean
   about?: boolean
+  about_translations?: boolean
   cover_file_name?: boolean
   cover_file_s3_key?: boolean
   cover_file_s3_provider_name?: boolean
@@ -867,6 +895,7 @@ export type BookSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensio
   name?: boolean
   source_language_code?: boolean
   about?: boolean
+  about_translations?: boolean
   cover_file_name?: boolean
   cover_file_s3_key?: boolean
   cover_file_s3_provider_name?: boolean
@@ -883,6 +912,7 @@ export type BookSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensio
   name?: boolean
   source_language_code?: boolean
   about?: boolean
+  about_translations?: boolean
   cover_file_name?: boolean
   cover_file_s3_key?: boolean
   cover_file_s3_provider_name?: boolean
@@ -899,6 +929,7 @@ export type BookSelectScalar = {
   name?: boolean
   source_language_code?: boolean
   about?: boolean
+  about_translations?: boolean
   cover_file_name?: boolean
   cover_file_s3_key?: boolean
   cover_file_s3_provider_name?: boolean
@@ -906,7 +937,7 @@ export type BookSelectScalar = {
   created_at?: boolean
 }
 
-export type BookOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "type" | "user_id" | "author" | "name" | "source_language_code" | "about" | "cover_file_name" | "cover_file_s3_key" | "cover_file_s3_provider_name" | "is_cover_file_uploaded" | "created_at", ExtArgs["result"]["book"]>
+export type BookOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "type" | "user_id" | "author" | "name" | "source_language_code" | "about" | "about_translations" | "cover_file_name" | "cover_file_s3_key" | "cover_file_s3_provider_name" | "is_cover_file_uploaded" | "created_at", ExtArgs["result"]["book"]>
 export type BookInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   user?: boolean | Prisma.Book$userArgs<ExtArgs>
   BookChapter?: boolean | Prisma.Book$BookChapterArgs<ExtArgs>
@@ -933,6 +964,7 @@ export type $BookPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     name: string | null
     source_language_code: $Enums.LanguageCode
     about: string | null
+    about_translations: runtime.JsonValue | null
     cover_file_name: string | null
     cover_file_s3_key: string | null
     cover_file_s3_provider_name: $Enums.S3ProviderName | null
@@ -1370,6 +1402,7 @@ export interface BookFieldRefs {
   readonly name: Prisma.FieldRef<"Book", 'String'>
   readonly source_language_code: Prisma.FieldRef<"Book", 'LanguageCode'>
   readonly about: Prisma.FieldRef<"Book", 'String'>
+  readonly about_translations: Prisma.FieldRef<"Book", 'Json'>
   readonly cover_file_name: Prisma.FieldRef<"Book", 'String'>
   readonly cover_file_s3_key: Prisma.FieldRef<"Book", 'String'>
   readonly cover_file_s3_provider_name: Prisma.FieldRef<"Book", 'S3ProviderName'>

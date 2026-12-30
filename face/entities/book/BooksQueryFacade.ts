@@ -1,5 +1,6 @@
 import { queryOptions } from '@tanstack/react-query'
 import { unwrapApiResult } from '@/shared/utils/fetchData/unwrapApiResult'
+import type { LanguageCode } from '@/shared/utils/languages'
 import { booksService } from './BooksService'
 import type { BooksService } from './BooksService'
 
@@ -8,8 +9,8 @@ import type { BooksService } from './BooksService'
  */
 export const booksQueryKeys = {
 	all: ['books'] as const,
-	list: () => [...booksQueryKeys.all, 'list'] as const,
-	detail: (id: number) => [...booksQueryKeys.all, 'detail', id] as const,
+	list: (locale: LanguageCode) => [...booksQueryKeys.all, 'list', locale] as const,
+	detail: (id: number, locale: LanguageCode) => [...booksQueryKeys.all, 'detail', id, locale] as const,
 }
 
 /**
@@ -21,16 +22,16 @@ export const booksQueryKeys = {
 export class BooksQueryFacade {
 	constructor(private readonly service: BooksService) {}
 
-	getBooks() {
+	getBooks(locale: LanguageCode) {
 		return queryOptions({
-			queryKey: booksQueryKeys.list(),
+			queryKey: booksQueryKeys.list(locale),
 			queryFn: () => unwrapApiResult(this.service.getBooks()),
 		})
 	}
 
-	getBook(id: number) {
+	getBook(id: number, locale: LanguageCode) {
 		return queryOptions({
-			queryKey: booksQueryKeys.detail(id),
+			queryKey: booksQueryKeys.detail(id, locale),
 			queryFn: () => unwrapApiResult(this.service.getBook(id)),
 		})
 	}

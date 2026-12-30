@@ -9,7 +9,7 @@ import { ErrorStatusCode } from 'infrastructure/exceptions/errorStatusCode'
 export type CreateBookPublicInput = {
 	author?: string
 	name: string
-	about: string
+	about: Record<Language, string>
 	coverFileName: string
 	coverFileS3Key: string
 	languageCode: Language
@@ -27,9 +27,14 @@ export class CreateBookPublicHandler implements ICommandHandler<CreatePublicBook
 	) {}
 
 	async execute(command: CreatePublicBookCommand) {
-		const { createBookInput } = command
+		const { about, ...book } = command.createBookInput
 
-		const newBook = await this.bookRepository.createBook({ type: 'public', ...createBookInput })
+		const newBook = await this.bookRepository.createBook({
+			type: 'public',
+			...book,
+			about: about.ru,
+			aboutTranslations: about,
+		})
 		if (!newBook) {
 			throw new CustomError(errorMessage.book.notCreated, ErrorStatusCode.InternalServerError_500)
 		}

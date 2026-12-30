@@ -18,6 +18,7 @@ export class BookRepository {
 		author?: null | string
 		name?: null | string
 		about?: null | string
+		aboutTranslations?: Record<Language, string>
 		languageCode: Language
 		coverFileName?: null | string
 		coverFileS3Key?: null | string
@@ -29,6 +30,7 @@ export class BookRepository {
 				name: dto.name,
 				source_language_code: dto.languageCode,
 				about: dto.about,
+				about_translations: dto.aboutTranslations,
 				user_id: dto.userId ?? null,
 				cover_file_name: dto.coverFileName,
 				cover_file_s3_key: dto.coverFileS3Key,
@@ -48,6 +50,7 @@ export class BookRepository {
 			name?: null | string
 			languageCode?: null | Language
 			about?: null | string
+			aboutTranslations?: Record<Language, string>
 			coverFileName?: null | string
 			coverFileS3Key?: null | string
 			isCoverFileUploaded?: boolean
@@ -59,6 +62,7 @@ export class BookRepository {
 				author: dto.author,
 				name: dto.name,
 				about: dto.about,
+				about_translations: dto.aboutTranslations,
 				...(dto.languageCode ? { source_language_code: dto.languageCode } : {}),
 				cover_file_name: dto.coverFileName,
 				cover_file_s3_key: dto.coverFileS3Key,
@@ -80,6 +84,20 @@ export class BookRepository {
 		await this.prisma.book.delete({
 			where: { id: bookId },
 			include: { BookChapter: true },
+		})
+	}
+
+	@CatchDbError()
+	async getPublicBookMetadata(name: string, author?: string) {
+		return this.prisma.book.findFirst({
+			where: { type: 'public', name, author },
+			select: {
+				id: true,
+				about: true,
+				about_translations: true,
+				cover_file_name: true,
+				cover_file_s3_key: true,
+			},
 		})
 	}
 

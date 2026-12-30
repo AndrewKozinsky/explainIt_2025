@@ -155,7 +155,8 @@ export function nasreddinHodjaStoriesBookData(s3FolderName: string) {
 
 	return {
 		name: 'Nasreddin Hoca hikâyeleri',
-		about: `Сборник состоит из коротких юмористических историй о Насреддине Ходже — одном из самых известных персонажей турецкой народной культуры. Насреддин Ходжа обычно изображается как мудрый, остроумный и немного хитрый человек, который попадает в разные бытовые ситуации и отвечает на них неожиданным образом.
+		about: {
+			ru: `Сборник состоит из коротких юмористических историй о Насреддине Ходже — одном из самых известных персонажей турецкой народной культуры. Насреддин Ходжа обычно изображается как мудрый, остроумный и немного хитрый человек, который попадает в разные бытовые ситуации и отвечает на них неожиданным образом.
 
 В этих историях он разговаривает с соседями, спорит с богатыми людьми, даёт советы, шутит над жадностью, глупостью, самоуверенностью или несправедливостью. Часто рассказ строится очень просто: сначала описывается обычная ситуация, затем следует короткий диалог, а в конце — неожиданная фраза или смешной поворот, который меняет смысл всей истории.
 
@@ -166,6 +167,73 @@ export function nasreddinHodjaStoriesBookData(s3FolderName: string) {
 Короткая форма помогает читать по одному рассказу за раз и быстро видеть результат. При этом юмор иногда зависит от игры слов, культурного контекста или неожиданной логики героя, поэтому некоторые шутки могут быть понятны не сразу.
 
 Рекомендуемый уровень A2–B1`,
+			en: `These short comic tales feature Nasreddin Hodja, one of the best-known figures in Turkish folklore. Wise, witty and a little sly, the Hodja responds to everyday situations in unexpected ways.
+
+He chats with neighbours, argues with the rich, offers advice and makes fun of greed, foolishness, overconfidence and injustice. Many tales follow a simple pattern. An ordinary scene leads to a brief exchange, then a surprising remark or comic twist changes the meaning of the whole story.
+
+Their appeal lies in the blend of humour and folk wisdom. The jokes reveal quirks of human behaviour and touch on common sense, justice, poverty and wealth, family, neighbours, power and daily life. Many read like miniature parables, over in a moment but leaving you with something to ponder.
+
+The short, lifelike scenes are especially helpful for learners of Turkish. They’re rich in everyday words for home, village life, the market, family, food, animals, money and social interaction. You’ll often encounter simple conversations, questions, answers, requests, objections and typical spoken expressions.
+
+Reading one story at a time gives you a quick sense of progress. Some jokes take a little longer to sink in because they turn on wordplay, cultural references or the Hodja’s surprising logic.
+
+Recommended level A2–B1`,
+			de: `Diese kurzen, humorvollen Geschichten handeln von Nasreddin Hodscha, einer der bekanntesten Gestalten der türkischen Volkskultur. Weise, schlagfertig und ein wenig verschmitzt reagiert er auf Alltagssituationen auf unerwartete Weise.
+
+Er plaudert mit Nachbarn, streitet mit Reichen, gibt Ratschläge und spottet über Gier, Dummheit, Selbstüberschätzung und Ungerechtigkeit. Der Aufbau ist oft einfach. Auf eine Alltagsszene folgt ein kurzer Dialog, dann gibt eine überraschende Bemerkung oder Pointe der Geschichte eine neue Bedeutung.
+
+Der Reiz liegt in der Verbindung von Humor und Volksweisheit. Die Geschichten legen menschliche Eigenheiten offen. Scherzend geht es um gesunden Menschenverstand, Gerechtigkeit, Armut und Reichtum, Familie, Nachbarn, Macht und Alltag. Viele lesen sich wie kleine Gleichnisse, die trotz ihrer Kürze zum Nachdenken anregen.
+
+Beim Türkischlernen helfen die kurzen, lebensnahen Szenen. Sie vermitteln Grundwortschatz zu Haus, Dorf, Markt, Familie, Essen, Tieren, Geld und dem Umgang miteinander. Häufig begegnet man einfachen Dialogen, Fragen, Antworten, Bitten, Einwänden und typischen umgangssprachlichen Wendungen.
+
+Wer eine Geschichte nach der anderen liest, merkt rasch seine Fortschritte. Manche Pointen erschließen sich erst später, weil sie auf Wortspielen, kulturellen Anspielungen oder der überraschenden Logik des Hodscha beruhen.
+
+Empfohlenes Niveau A2–B1`,
+			fr: `Ces courtes histoires drôles mettent en scène Nasreddin Hodja, l’un des personnages les plus célèbres de la culture populaire turque. Sage, spirituel et un brin rusé, il réagit de façon inattendue aux situations du quotidien.
+
+Il bavarde avec ses voisins, se dispute avec les riches, donne des conseils et se moque de l’avidité, de la bêtise, de l’excès de confiance ou de l’injustice. Souvent, une scène ordinaire est suivie d’un bref dialogue, puis une réplique inattendue ou une chute amusante donne un sens nouveau à toute l’histoire.
+
+Le charme vient du mélange d’humour et de sagesse populaire. Ces récits éclairent les travers humains. Par la plaisanterie, ils abordent le bon sens, la justice, la pauvreté et la richesse, la famille, le voisinage, le pouvoir et la vie quotidienne. Beaucoup sont de petites paraboles qui laissent à réfléchir malgré leur brièveté.
+
+Pour qui apprend le turc, ces scènes courtes et vivantes offrent le vocabulaire de base de la maison, du village, du marché, de la famille, des repas, des animaux, de l’argent et des relations humaines. On rencontre souvent des dialogues simples, des questions, des réponses, des demandes, des objections et des tournures familières.
+
+Lire une histoire à la fois permet de mesurer vite ses progrès. Certaines plaisanteries demandent un peu de temps, car elles reposent sur des jeux de mots, des références culturelles ou la logique surprenante du héros.
+
+Niveau recommandé A2–B1`,
+			es: `Esta colección de relatos humorísticos breves gira en torno a Nasreddin Hoca, uno de los personajes más conocidos de la cultura popular turca. Sabio, ingenioso y algo astuto, reacciona de forma inesperada ante situaciones cotidianas.
+
+Habla con los vecinos, discute con los ricos, da consejos y se burla de la codicia, la necedad, el exceso de confianza o la injusticia. La estructura suele ser sencilla. A una escena corriente le sigue un breve diálogo y al final una frase inesperada o un giro cómico cambia el sentido de toda la historia.
+
+El encanto nace de la mezcla de humor y sabiduría popular. Las bromas revelan peculiaridades de la conducta humana y hablan de sentido común, justicia, pobreza y riqueza, familia, vecinos, poder y vida diaria. Muchos relatos son pequeñas parábolas que, pese a su brevedad, dejan algo en que pensar.
+
+Para quienes aprenden turco son muy útiles estas escenas breves y vivas. Abunda el vocabulario básico de la casa, el pueblo, el mercado, la familia, la comida, los animales, el dinero y las relaciones personales. Aparecen diálogos sencillos, preguntas, respuestas, peticiones, objeciones y expresiones coloquiales típicas.
+
+Leer un cuento cada vez permite notar enseguida el progreso. Algunas bromas tardan en entenderse porque dependen de juegos de palabras, referencias culturales o la lógica inesperada del protagonista.
+
+Nivel recomendado A2–B1`,
+			it: `Questa raccolta di brevi storie umoristiche ha per protagonista Nasreddin Hoca, uno dei personaggi più noti della cultura popolare turca. Saggio, arguto e un po’ furbo, reagisce in modo inatteso alle situazioni quotidiane.
+
+Chiacchiera con i vicini, discute con i ricchi, dà consigli e si prende gioco dell’avidità, della stupidità, dell’eccessiva sicurezza o dell’ingiustizia. Spesso lo schema è semplice. A una scena ordinaria segue un breve dialogo, poi una battuta inattesa o un risvolto comico cambia il senso di tutta la storia.
+
+Il fascino sta nell’unione di umorismo e saggezza popolare. Le battute svelano aspetti del comportamento umano e parlano di buon senso, giustizia, povertà e ricchezza, famiglia, vicini, potere e vita quotidiana. Molti racconti sono piccole parabole che, pur nella loro brevità, lasciano qualcosa su cui riflettere.
+
+Chi studia turco trova particolarmente utili queste brevi scene di vita. Abbonda il lessico di base della casa, del villaggio, del mercato, della famiglia, del cibo, degli animali, del denaro e dei rapporti umani. Ricorrono dialoghi semplici, domande, risposte, richieste, obiezioni e tipiche espressioni colloquiali.
+
+Leggere un racconto alla volta permette di vedere subito i progressi. Alcune battute si capiscono solo dopo un po’, perché dipendono da giochi di parole, riferimenti culturali o dalla logica sorprendente del protagonista.
+
+Livello consigliato A2–B1`,
+			tr: `Bu derleme Türk halk kültürünün en tanınmış kişilerinden Nasreddin Hoca’yı konu alan kısa fıkralardan oluşur. Hoca genellikle bilge, hazırcevap ve biraz kurnaz biri olarak karşımıza çıkar. Gündelik olaylara beklenmedik tepkiler verir.
+
+Komşularıyla sohbet eder, zenginlerle tartışır, öğüt verir, açgözlülükle, aptallıkla, kendine fazla güvenmekle ya da haksızlıkla alay eder. Fıkraların yapısı çoğunlukla basittir. Önce sıradan bir durum anlatılır, ardından kısa bir konuşma gelir. Sonunda beklenmedik bir söz ya da komik bir gelişme bütün hikâyenin anlamını değiştirir.
+
+Fıkraların çekiciliği mizahla halk bilgeliğini bir araya getirmelerindedir. Güldürürken insan davranışlarının inceliklerini gösterirler. Şakalar aracılığıyla sağduyu, adalet, yoksulluk ve zenginlik, aile, komşular, iktidar ve günlük yaşam ele alınır. Pek çoğu kısa olmasına rağmen insanı düşündüren küçük kıssalar gibidir.
+
+Kısa ve hayatın içinden sahneler Türkçe öğrenenler için özellikle yararlıdır. Ev, köy, pazar, aile, yemek, hayvanlar, para ve insan ilişkileriyle ilgili pek çok temel sözcük geçer. Basit diyaloglar, sorular, cevaplar, ricalar, itirazlar ve günlük konuşma kalıpları sıkça görülür.
+
+Her seferinde bir fıkra okuyarak ilerlemenizi hemen görebilirsiniz. Bazı espriler kelime oyunlarına, kültürel bağlama ya da Hoca’nın şaşırtıcı mantığına dayandığı için ilk anda anlaşılmayabilir.
+
+Önerilen seviye A2–B1`,
+		},
 		languageCode: languages.tr.code,
 		coverFileName: coverFileName,
 		coverFileS3Key: s3FolderName + coverFileName,
