@@ -53,7 +53,7 @@ import { chapter_8 } from './chapter_8'
 import { chapter_9 } from './chapter_9'
 
 export function oliverTwistBookData(s3FolderName: string) {
-	const coverFileName = 'oliver_twist.jpg'
+	const coverFileName = 'oliver_twist.webp'
 
 	return {
 		author: 'Charles Dickens',

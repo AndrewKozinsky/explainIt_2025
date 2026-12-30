@@ -9,7 +9,7 @@ import { chapter_7 } from './chapter_7'
 import { chapter_8 } from './chapter_8'
 
 export function jungleTalesBookData(s3FolderName: string) {
-	const coverFileName = 'jungleTales.jpg'
+	const coverFileName = 'jungleTales.webp'
 
 	return {
 		author: 'Horacio Quiroga',

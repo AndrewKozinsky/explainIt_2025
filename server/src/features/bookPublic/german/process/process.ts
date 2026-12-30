@@ -12,7 +12,7 @@ import { chapter_8 } from './chapter_8'
 import { chapter_9 } from './chapter_9'
 
 export function processBookData(s3FolderName: string) {
-	const coverFileName = 'process.jpg'
+	const coverFileName = 'process.webp'
 
 	return {
 		author: 'Franz Kafka',

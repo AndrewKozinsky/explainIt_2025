@@ -185,8 +185,14 @@ export class CreatePublicBooksHandler implements ICommandHandler<CreatePublicBoo
 	}
 
 	async getOrCreateBook(bookData: CreateBookPublicInput) {
-		const existingBook = await this.bookRepository.getBook({ name: bookData.name, author: bookData.author })
-		if (existingBook) return existingBook.id
+		const { name, author, coverFileName, coverFileS3Key } = bookData
+		const existingBook = await this.bookRepository.getBook({ type: 'public', name, author })
+		if (existingBook) {
+			if (existingBook.coverFileName !== coverFileName || existingBook.coverFileS3Key !== coverFileS3Key) {
+				await this.bookRepository.updateBookById(existingBook.id, { coverFileName, coverFileS3Key })
+			}
+			return existingBook.id
+		}
 
 		const book = await this.commandBus.execute(new CreatePublicBookCommand(bookData))
 		if (!book) {

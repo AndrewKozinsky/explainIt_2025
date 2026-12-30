@@ -7,7 +7,7 @@ import { chapter_5 } from './chapter_5'
 import { chapter_6 } from './chapter_6'
 
 export function theElephantBookData(s3FolderName: string) {
-	const coverFileName = 'the_elephant.jpg'
+	const coverFileName = 'the_elephant.webp'
 
 	return {
 		author: 'Александр Куприн',

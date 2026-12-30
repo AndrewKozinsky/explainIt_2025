@@ -5,7 +5,7 @@ import { chapter_3 } from './chapter_3'
 import { chapter_4 } from './chapter_4'
 
 export function theTravellingFrogBookData(s3FolderName: string) {
-	const coverFileName = 'the_travelling_frog.jpg'
+	const coverFileName = 'the_travelling_frog.webp'
 
 	return {
 		author: 'Всеволод Гаршин',

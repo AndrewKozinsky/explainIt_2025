@@ -9,7 +9,7 @@ import { chapter_7 } from './chapter_7'
 import { chapter_8 } from './chapter_8'
 
 export function mumuBookData(s3FolderName: string) {
-	const coverFileName = 'mumu.jpg'
+	const coverFileName = 'mumu.webp'
 
 	return {
 		author: 'Иван Тургенев',

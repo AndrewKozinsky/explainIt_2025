@@ -84,7 +84,7 @@ export class BookRepository {
 	}
 
 	@CatchDbError()
-	async getBook(input: { id?: number; author?: string; name?: string }) {
+	async getBook(input: { id?: number; author?: string; name?: string; type?: 'public' | 'private' }) {
 		let book: BookWithChapters | null = null
 
 		if (typeof input.id === 'number') {
@@ -93,7 +93,7 @@ export class BookRepository {
 				include: { BookChapter: { orderBy: { created_at: 'asc' } } },
 			})
 		} else {
-			const where: Prisma.BookWhereInput = {}
+			const where: Prisma.BookWhereInput = { type: input.type }
 			if (typeof input.author === 'string') where.author = input.author
 			if (typeof input.name === 'string') where.name = input.name
 

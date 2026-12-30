@@ -25,7 +25,7 @@ import { chapter_23 } from './chapter_23'
 import { chapter_24 } from './chapter_24'
 
 export function annaKareninaBookData(s3FolderName: string) {
-	const coverFileName = 'anna_karenina.jpg'
+	const coverFileName = 'anna_karenina.webp'
 
 	return {
 		author: 'Лев Толстой',

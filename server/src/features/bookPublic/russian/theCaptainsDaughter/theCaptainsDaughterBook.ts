@@ -15,7 +15,7 @@ import { chapter_13 } from './chapter_13'
 import { chapter_14 } from './chapter_14'
 
 export function theCaptainsDaughterBookData(s3FolderName: string) {
-	const coverFileName = 'the_captains_daughter.jpg'
+	const coverFileName = 'the_captains_daughter.webp'
 
 	return {
 		author: 'Александр Пушкин',

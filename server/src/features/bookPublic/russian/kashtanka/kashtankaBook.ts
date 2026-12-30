@@ -8,7 +8,7 @@ import { chapter_6 } from './chapter_6'
 import { chapter_7 } from './chapter_7'
 
 export function kashtankaBookData(s3FolderName: string) {
-	const coverFileName = 'kashtanka.jpg'
+	const coverFileName = 'kashtanka.webp'
 
 	return {
 		author: 'Антон Чехов',
