@@ -43,6 +43,7 @@ import {
 	littleRedRidingHoodChapters,
 } from './german/littleRedRidingHood/littleRedRidingHood'
 import { kashtankaBookData, kashtankaChapters } from './russian/kashtanka/kashtankaBook'
+import { theElephantBookData, theElephantChapters } from './russian/theElephant/theElephantBook'
 import { theTravellingFrogBookData, theTravellingFrogChapters } from './russian/theTravellingFrog/theTravellingFrogBook'
 import {
 	nasreddinHodjaStoriesBookData,
@@ -152,6 +153,10 @@ export class CreatePublicBooksHandler implements ICommandHandler<CreatePublicBoo
 			{
 				book: kashtankaBookData(s3FolderName + 'russian/'),
 				chapters: kashtankaChapters,
+			},
+			{
+				book: theElephantBookData(s3FolderName + 'russian/'),
+				chapters: theElephantChapters,
 			},
 			// Turkish
 			{
