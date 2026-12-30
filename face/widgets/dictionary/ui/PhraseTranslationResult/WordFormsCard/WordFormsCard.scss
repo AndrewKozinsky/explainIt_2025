@@ -22,14 +22,13 @@
 .translation-word-forms__forms {
 	display: flex;
 	flex-wrap: wrap;
-	column-gap: 0.4rem;
-	font-size: 2rem;
+	column-gap: 0.6rem;
+	font-size: 2.2rem;
 	line-height: 2.4rem;
 }
 
 .translation-word-forms__part {
 	display: inline-flex;
-	align-items: center;
 	max-width: 100%;
 	gap: 0.6rem;
 }
