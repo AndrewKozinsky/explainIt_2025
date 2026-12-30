@@ -32,7 +32,11 @@ export default function ContentCardGrid({ items }: ContentCardGridProps) {
 
 				if (selected || !onClick) {
 					return (
-						<div key={id} className='content-card-grid__card' aria-current={selected || undefined}>
+						<div
+							key={id}
+							className='content-card-grid__card content-card-grid__card--current'
+							aria-current={selected || undefined}
+						>
 							{content}
 						</div>
 					)
@@ -42,7 +46,7 @@ export default function ContentCardGrid({ items }: ContentCardGridProps) {
 					<BaseButton
 						key={id}
 						theme='outline'
-						extraClass='content-card-grid__card'
+						extraClass='content-card-grid__card content-card-grid__card--clickable'
 						onClick={onClick}
 						aria-labelledby={titleId}
 						aria-describedby={descriptionId}
