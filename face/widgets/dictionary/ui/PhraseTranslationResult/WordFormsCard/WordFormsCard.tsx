@@ -2,7 +2,8 @@ import { useTranslations } from 'next-intl'
 import type { WordFormsKind, WordFormsModel } from '@/entities/universalPhrase/repository/PhraseTranslationRepository'
 import { ActionIcon } from '@/shared/ui/icons/buttonIcons/standard/ActionIcon'
 import type { LanguageCode } from '@/shared/utils/languages'
-import WordForm, { normalizeWordFormText } from '../WordForm/WordForm'
+import { normalizeWordFormText } from '../WordForm/fn/getWordFormVariants'
+import WordForm from '../WordForm/WordForm'
 import './WordFormsCard.scss'
 
 type WordFormsCardProps = {
