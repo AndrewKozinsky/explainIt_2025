@@ -11,10 +11,17 @@ import './MainPagePublicBooks.scss'
 export default function MainPagePublicBooks() {
 	const t = useTranslations('mainPagePublicBooks')
 	const locale = useLocale()
-	const { data } = useQuery(booksQueries.getBooks(locale))
-	if (!data?.public.length) return null
 
-	const books = languageKeys.flatMap((code) => data.public.filter((book) => book.languageCode === code))
+	const { data } = useQuery(booksQueries.getBooks(locale))
+
+	const publicBooks = data?.public ?? []
+	const books = languageKeys
+		.filter((code) => code !== locale)
+		.flatMap((code) => publicBooks.filter((book) => book.languageCode === code))
+
+	if (!books.length) {
+		return null
+	}
 
 	return (
 		<section className='main-page-public-books'>

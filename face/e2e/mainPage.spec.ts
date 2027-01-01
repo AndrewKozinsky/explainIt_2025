@@ -96,7 +96,7 @@ test('demo controls fit on desktop and mobile', async ({ page }) => {
 	}
 })
 
-test('all public books regardless of interface or selected language', async ({ page }) => {
+test('public books exclude the interface language and keep language order', async ({ page }) => {
 	const books = ['ru', 'es', 'de', 'it', 'fr', 'tr', 'en', 'en', 'de', 'en'].map((languageCode, i) => ({
 		languageCode,
 		id: i + 1,
@@ -110,10 +110,9 @@ test('all public books regardless of interface or selected language', async ({ p
 	const block = page.locator('.main-page-books-upload + .main-page-public-books')
 	const links = block.getByRole('link')
 	await expect(block.locator('.main-page-public-books__title')).toHaveText(
-		[6, 9, 1, 4, 2, 8, 3, 5, 0].map((id) => 'Book ' + id),
+		[6, 9, 1, 4, 2, 8, 3, 5].map((id) => 'Book ' + id),
 	)
 	await expect(links.first()).toHaveAttribute('href', '/ru/books/7/106')
-	await expect(links.last()).toHaveAttribute('href', '/ru/books/1')
 	await expect(block.locator('.main-page-public-books__language')).toHaveText([
 		'en',
 		'en',
@@ -123,7 +122,6 @@ test('all public books regardless of interface or selected language', async ({ p
 		'de',
 		'it',
 		'tr',
-		'ru',
 	])
 	await expect(block).not.toContainText('Book 7')
 	for (const [width, cols] of [
@@ -143,6 +141,12 @@ test('all public books regardless of interface or selected language', async ({ p
 			),
 		).toBe(cols)
 	}
+
+	await page.goto('/en', { waitUntil: 'domcontentloaded' })
+	await expect(block.locator('.main-page-public-books__title')).toHaveText(
+		[1, 4, 2, 8, 3, 5, 0].map((id) => 'Book ' + id),
+	)
+	await expect(links.last()).toHaveAttribute('href', '/en/books/1')
 })
 
 test('public book cards omit missing titles and highlight the entire link', async ({ page }) => {
