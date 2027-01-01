@@ -1,3 +1,4 @@
+import { isUsablePhrase } from 'utils/phraseSpan'
 import { Injectable } from '@nestjs/common'
 import { PrismaService } from 'db/prisma.service'
 import CatchDbError from 'infrastructure/exceptions/CatchDBErrors'
@@ -33,6 +34,7 @@ export class SentencePhraseTranslationRepository {
 		})
 
 		const phrase = phrases
+			.filter(isUsablePhrase)
 			.map(this.mapDbToService)
 			.sort(
 				(a, b) =>
@@ -53,7 +55,7 @@ export class SentencePhraseTranslationRepository {
 			},
 		})
 
-		return rows.map(this.mapDbToService)
+		return rows.filter(isUsablePhrase).map(this.mapDbToService)
 	}
 
 	@CatchDbError()
@@ -75,7 +77,7 @@ export class SentencePhraseTranslationRepository {
 			},
 		})
 
-		return rows.map(this.mapDbToService)
+		return rows.filter(isUsablePhrase).map(this.mapDbToService)
 	}
 
 	@CatchDbError()

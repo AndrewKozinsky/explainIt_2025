@@ -1,3 +1,4 @@
+import type { LanguageCode } from 'prisma/generated/enums'
 import { Injectable } from '@nestjs/common'
 import { SentenceRepository } from 'repo/sentence.repository'
 import { CustomError } from 'infrastructure/exceptions/customErrors'
@@ -22,7 +23,7 @@ export class SentenceTranslationAccessService {
 	async resolveAccessOrThrow(input: {
 		userId: null | number
 		sentenceId: number
-	}): Promise<SentenceTranslationAccess> {
+	}): Promise<SentenceTranslationAccess & { sourceLanguageCode?: LanguageCode }> {
 		const sentenceDb = await this.sentenceRepository.getSentenceDbById(input.sentenceId)
 		if (!sentenceDb) {
 			throw new CustomError(errorMessage.sentence.notFound, ErrorStatusCode.NotFound_404)
@@ -32,15 +33,19 @@ export class SentenceTranslationAccessService {
 		const isPublicVideo = Boolean(sentenceDb.video_id)
 		const isPublicMaterial = isPublicBook || isPublicVideo
 
-		if (isPublicMaterial) {
-			return this.resolvePublicMaterialAccess()
-		}
+		const access = isPublicMaterial
+			? await this.resolvePublicMaterialAccess()
+			: await this.resolvePrivateMaterialAccess({
+					userId: input.userId,
+					privateBookOwnerId: sentenceDb.bookChapter?.book?.user_id ?? null,
+					privateVideoOwnerId: sentenceDb.video?.user_id ?? null,
+				})
 
-		return await this.resolvePrivateMaterialAccess({
-			userId: input.userId,
-			privateBookOwnerId: sentenceDb.bookChapter?.book?.user_id ?? null,
-			privateVideoOwnerId: sentenceDb.video?.user_id ?? null,
-		})
+		return {
+			...access,
+			sourceLanguageCode:
+				sentenceDb.bookChapter?.book?.source_language_code ?? sentenceDb.video?.source_language_code,
+		}
 	}
 
 	private async resolvePublicMaterialAccess(): Promise<SentenceTranslationAccess> {

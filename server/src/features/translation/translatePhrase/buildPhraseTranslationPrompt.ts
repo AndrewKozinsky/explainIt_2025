@@ -1,3 +1,4 @@
+import { MAX_PHRASE_WORDS } from 'utils/phraseSpan'
 import { Language, languages } from 'utils/languages'
 
 type BuildPhraseTranslationPromptInput = {
@@ -34,10 +35,12 @@ The user selected a word:
 - startOffset: ${input.selectedWordStartOffset}
 - endOffset: ${input.selectedWordEndOffset}
 
-Your task:
-1) Determine the meaningful phrase the selection belongs to.
-2) Translate this phrase into ${targetLanguage}.
-3) Give short examples.
+Find the SMALLEST translation unit containing this exact occurrence of the selected word.
+- First check whether the word belongs to an idiom, phrasal verb, reflexive verb or fixed expression whose meaning would be distorted by separate translation. If so, include the whole expression, even when the user clicked a noun or particle in it.
+- Otherwise return the selected word ALONE, translated in context. Never add modifiers, subjects, objects or clauses merely to explain the context.
+- Copy a single continuous span verbatim, preserving spelling, case and inflection. No skipped words, surrounding punctuation or more than ${MAX_PHRASE_WORDS} words.
+- Examples of selection only: "She read the book" + "read" -> "read"; "She gave up smoking" + "gave" -> "gave up"; "Se sentó junto a mí" + "sentó" -> "Se sentó"; "Ella metió la pata ayer" + "pata" -> "metió la pata".
+- Translate ONLY the chosen unit into ${targetLanguage} as used here. Give two short new examples using the same sense.
 
 Return the answer strictly as multi-line text without markdown and without explanations:
 - Line 1: the phrase in the source language.
@@ -47,7 +50,6 @@ Return the answer strictly as multi-line text without markdown and without expla
 - Lines 5+ following the same pattern in pairs (example / translation of the example).
 
 Rules:
-- phrase must be a substring of the source sentence.
 - Do not add line numbering, headings, JSON, or field keys.
 - If there are no examples, return only the first 2 lines.`
 }

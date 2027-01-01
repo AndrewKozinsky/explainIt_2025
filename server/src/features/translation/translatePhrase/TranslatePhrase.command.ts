@@ -1,5 +1,6 @@
 import { CommandHandler, ICommand, ICommandHandler } from '@nestjs/cqrs'
 import { SentencePhraseTranslationRepository } from 'repo/sentencePhraseTranslation.repository'
+import { resolvePhraseSpan } from 'utils/phraseSpan'
 import { UserBalanceService } from 'features/billing/UserBalance.service'
 import { CustomError } from 'infrastructure/exceptions/customErrors'
 import { errorMessage } from 'infrastructure/exceptions/errorMessage'
@@ -64,20 +65,12 @@ export class TranslatePhraseHandler implements ICommandHandler<TranslatePhraseCo
 
 		const pendingPhrase = await this.ensurePendingPhraseRow(command.input)
 
-		const sourceLanguageCode = command.input.sourceLanguageCode ?? 'en'
+		const sourceLanguageCode = access.sourceLanguageCode ?? command.input.sourceLanguageCode ?? 'en'
 
 		try {
-			const generated = await this.generatePhraseTranslation({
-				text: command.input.text,
-				selectedWord: command.input.selectedWord,
-				selectedWordStartOffset: command.input.selectedWordStartOffset,
-				selectedWordEndOffset: command.input.selectedWordEndOffset,
+			const { generated, parsed, resolvedPhrase } = await this.generatePhraseTranslation({
+				...command.input,
 				sourceLanguageCode,
-				targetLanguageCode: command.input.targetLanguageCode,
-				bookName: command.input.bookName,
-				bookAuthor: command.input.bookAuthor,
-				videoName: command.input.videoName,
-				videoYear: command.input.videoYear,
 			})
 
 			if (userIdToCharge !== null) {
@@ -89,19 +82,6 @@ export class TranslatePhraseHandler implements ICommandHandler<TranslatePhraseCo
 					lowPriority: true,
 				})
 			}
-
-			const parsed = parsePhraseTranslationResult(generated.content)
-			if (!parsed || !parsed.translate) {
-				throw new CustomError(errorMessage.unknownOpenAIError, ErrorStatusCode.InternalServerError_500)
-			}
-
-			const resolvedPhrase = this.resolvePhraseBySentence({
-				sentenceText: command.input.text,
-				fallbackPhrase: pendingPhrase.phrase,
-				fallbackStartOffset: pendingPhrase.phraseStartOffset,
-				fallbackEndOffset: pendingPhrase.phraseEndOffset,
-				llmPhrase: parsed.phrase,
-			})
 
 			const savedPhrase = await this.sentencePhraseTranslationRepository.updatePhraseById(pendingPhrase.id, {
 				phrase: resolvedPhrase.phrase,
@@ -158,101 +138,39 @@ export class TranslatePhraseHandler implements ICommandHandler<TranslatePhraseCo
 		})
 	}
 
-	private resolvePhraseBySentence(input: {
-		sentenceText: string
-		fallbackPhrase: string
-		fallbackStartOffset: number
-		fallbackEndOffset: number
-		llmPhrase: string
-	}) {
-		const llmPhrase = input.llmPhrase.trim()
-		if (!llmPhrase) {
-			return {
-				phrase: input.fallbackPhrase,
-				phraseStartOffset: input.fallbackStartOffset,
-				phraseEndOffset: input.fallbackEndOffset,
+	private async generatePhraseTranslation(input: TranslatePhraseInput & { sourceLanguageCode: LanguageCode }) {
+		const systemPrompt = buildPhraseTranslationPrompt({ ...input, sentenceText: input.text })
+
+		// Never attach a translation of a rejected span to the clicked word. Regenerate the pair once.
+		for (let attempt = 0; attempt < 2; attempt++) {
+			const generated = await this.llmAdapter.generate({
+				profile: 'translatePhrase',
+				messages: [
+					{ role: 'system', content: systemPrompt },
+					{
+						role: 'user',
+						content:
+							attempt === 0
+								? input.text
+								: `For this request, line 1 must be exactly "${input.selectedWord}". Translate only that word in context.`,
+					},
+				],
+				lowPriority: true,
+			})
+			const parsed = parsePhraseTranslationResult(generated.content)
+			if (!parsed) continue
+
+			const resolvedPhrase = resolvePhraseSpan(
+				input.text,
+				input.selectedWordStartOffset,
+				input.selectedWordEndOffset,
+				parsed.phrase,
+			)
+			if (resolvedPhrase) {
+				return { generated, parsed, resolvedPhrase }
 			}
 		}
 
-		// Exact contiguous match
-		const exactStart = input.sentenceText.indexOf(llmPhrase)
-		if (exactStart >= 0) {
-			return {
-				phrase: llmPhrase,
-				phraseStartOffset: exactStart,
-				phraseEndOffset: exactStart + llmPhrase.length,
-			}
-		}
-
-		// Non-contiguous match: all words of llmPhrase appear in order in the sentence
-		const phraseWords = llmPhrase.split(/\s+/)
-		if (phraseWords.length > 1) {
-			let searchFrom = 0
-			let firstWordStart = -1
-			let lastWordEnd = -1
-			let allFound = true
-
-			for (const word of phraseWords) {
-				const pos = input.sentenceText.indexOf(word, searchFrom)
-				if (pos < 0) {
-					allFound = false
-					break
-				}
-				if (firstWordStart < 0) {
-					firstWordStart = pos
-				}
-				lastWordEnd = pos + word.length
-				searchFrom = pos + word.length
-			}
-
-			if (allFound && firstWordStart >= 0) {
-				return {
-					phrase: llmPhrase,
-					phraseStartOffset: firstWordStart,
-					phraseEndOffset: lastWordEnd,
-				}
-			}
-		}
-
-		return {
-			phrase: input.fallbackPhrase,
-			phraseStartOffset: input.fallbackStartOffset,
-			phraseEndOffset: input.fallbackEndOffset,
-		}
-	}
-
-	private async generatePhraseTranslation(input: {
-		text: string
-		selectedWord: string
-		selectedWordStartOffset: number
-		selectedWordEndOffset: number
-		sourceLanguageCode: LanguageCode
-		targetLanguageCode: LanguageCode
-		bookName?: string
-		bookAuthor?: string
-		videoName?: string
-		videoYear?: string | number
-	}) {
-		const systemPrompt = buildPhraseTranslationPrompt({
-			sourceLanguageCode: input.sourceLanguageCode,
-			targetLanguageCode: input.targetLanguageCode,
-			sentenceText: input.text,
-			selectedWord: input.selectedWord,
-			selectedWordStartOffset: input.selectedWordStartOffset,
-			selectedWordEndOffset: input.selectedWordEndOffset,
-			bookName: input.bookName,
-			bookAuthor: input.bookAuthor,
-			videoName: input.videoName,
-			videoYear: input.videoYear,
-		})
-
-		return this.llmAdapter.generate({
-			profile: 'translatePhrase',
-			messages: [
-				{ role: 'system', content: systemPrompt },
-				{ role: 'user', content: input.text },
-			],
-			lowPriority: true,
-		})
+		throw new CustomError(errorMessage.unknownOpenAIError, ErrorStatusCode.InternalServerError_500)
 	}
 }

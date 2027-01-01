@@ -151,7 +151,7 @@ export class TranslateSentenceHandler implements ICommandHandler<TranslateSenten
 		return {
 			text,
 			contextText,
-			sourceLanguageCode: input.sourceLanguageCode ?? 'en',
+			sourceLanguageCode: access.sourceLanguageCode ?? input.sourceLanguageCode ?? 'en',
 			lowPriority: true,
 			userIdToCharge,
 		}

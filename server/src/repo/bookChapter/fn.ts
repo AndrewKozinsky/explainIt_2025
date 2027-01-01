@@ -1,3 +1,4 @@
+import { isUsablePhrase } from 'utils/phraseSpan'
 import {
 	SentencePhraseTranslationExampleOutModel,
 	SentencePhraseTranslationOutModel,
@@ -32,9 +33,9 @@ export function mapSentencePhraseTranslations(
 	targetLanguageCode?: string,
 	universalPhraseByText?: Map<string, UniversalPhraseOutModel>,
 ): SentencePhraseTranslationOutModel[] | null {
-	const filtered = targetLanguageCode
-		? phraseTranslations.filter((pt) => pt.target_language_code === targetLanguageCode)
-		: phraseTranslations
+	const filtered = phraseTranslations.filter(
+		(pt) => (!targetLanguageCode || pt.target_language_code === targetLanguageCode) && isUsablePhrase(pt),
+	)
 
 	if (filtered.length === 0) {
 		return null
