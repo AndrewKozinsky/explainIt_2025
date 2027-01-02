@@ -11,9 +11,19 @@ GREETINGS = {"luck", "morning", "afternoon", "evening", "night"}
 def _verb_parts(head, language):
     for child in head.children:
         if language == "de":
-            if child.dep_ == "svp" or (child.dep_ == "oc" and head.pos_ == "AUX"
-                                       and child.pos_ in {"VERB", "AUX"}):
+            if child.dep_ == "svp" or (child.dep_ == "pm" and child.lower_ == "zu"):
                 yield child
+            # A separate zu-infinitive begins its own unit, even after an auxiliary.
+            elif (child.dep_ == "oc" and head.pos_ == "AUX" and child.pos_ in {"VERB", "AUX"}
+                  and child.tag_ != "VVIZU"
+                  and not any(part.dep_ == "pm" for part in child.children)):
+                yield child
+        elif language == "fr" and child.dep_ == "expl:comp" and child.lower_ in {
+            "me", "m'", "m’", "te", "t'", "t’", "se", "s'", "s’", "nous", "vous"
+        }:
+            yield child
+        elif language == "it" and child.dep_ == "expl" and child.lower_ in {"mi", "ti", "si", "ci", "vi"}:
+            yield child
         elif child.dep_.split(":")[0] in {"aux", "auxpass", "prt"} or child.dep_ == "expl:pv":
             # Infinitival "to" is an auxiliary; "to" in "go to London" isn't.
             yield child
