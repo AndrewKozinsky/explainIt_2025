@@ -11,6 +11,8 @@ import {
 	translateControllerGetPhraseTranslationsBySentence,
 	translateControllerGetPhraseTranslation,
 	translateControllerTranslatePhrase,
+	translateControllerTranslatePhrases,
+	translateControllerPhraseExamples,
 } from '@/shared/api/generated/translate/translate'
 import { extractString, extractNumber } from '@/shared/utils/extractors'
 import { executeApiCall } from '@/shared/utils/fetchData/executeApiCall'
@@ -72,6 +74,15 @@ export class TranslateApi implements TranslateRepository {
 		)
 	}
 
+	async translatePhrases(input: GetPhraseTranslationsBySentenceInput) {
+		return executeApiCall(
+			() => translateControllerTranslatePhrases(input),
+			(data) => data.map(mapToPhraseTranslation),
+		)
+	}
+	async phraseExamples(input: GetPhraseTranslationInput) {
+		return executeApiCall(() => translateControllerPhraseExamples(input), mapToPhraseTranslation)
+	}
 	async translatePhrase(input: TranslatePhraseInput): Promise<ApiResult<PhraseTranslationModel>> {
 		const orvalInput: OrvalTranslatePhraseInput = {
 			sentenceId: input.sentenceId,

@@ -5,6 +5,7 @@ export function mapPhrase(
 	phrase: PhraseTranslationModel,
 	sentenceText: string,
 	languageCode: null | string,
+	words?: SegmentedWord[],
 ): SentencePhraseType {
 	return {
 		randomGeneratedPhraseId: makePhraseId(),
@@ -13,6 +14,7 @@ export function mapPhrase(
 			sentenceText,
 			locale: languageCode,
 			ranges: phrase.phraseRanges,
+			words,
 		}),
 		phrase: phrase.phrase,
 		loading: false,
@@ -30,8 +32,9 @@ export function wordIdsFromOffsets(input: {
 	sentenceText: string
 	locale?: null | string
 	ranges: PhraseTranslationModel['phraseRanges']
+	words?: SegmentedWord[]
 }): number[] {
-	return segmentSentence(input.sentenceText, input.locale)
+	return (input.words ?? segmentSentence(input.sentenceText, input.locale))
 		.filter((word) => input.ranges.some(({ start, end }) => word.startOffset >= start && word.endOffset <= end))
 		.map((word) => word.wordId)
 }

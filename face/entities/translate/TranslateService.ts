@@ -1,14 +1,15 @@
 import { TranslateApi } from '@/entities/translate/repository/TranslateApi'
 import type { ApiResult } from '@/shared/utils/fetchData/executeApiCall'
 import type {
+	GetPhraseTranslationInput,
+	GetPhraseTranslationsBySentenceInput,
+	PhraseTranslationModel,
+	TranslatePhraseInput,
 	TranslateRepository,
 	TranslateSentenceInput,
 	TranslateSentenceResultModel,
-	GetPhraseTranslationsBySentenceInput,
-	GetPhraseTranslationInput,
-	TranslatePhraseInput,
-	PhraseTranslationModel,
 } from './repository/TranslateRepository'
+
 export type {
 	TranslateRepository,
 	TranslateSentenceInput,
@@ -39,6 +40,14 @@ export class TranslateService {
 	/** Перевести предложение на целевой язык */
 	async translateSentence(input: TranslateSentenceInput): Promise<ApiResult<TranslateSentenceResultModel>> {
 		return this.translateRepository.translateSentence(input)
+	}
+
+	translatePhrases(input: GetPhraseTranslationsBySentenceInput) {
+		return this.translateRepository.translatePhrases(input)
+	}
+
+	phraseExamples(input: GetPhraseTranslationInput) {
+		return this.translateRepository.phraseExamples(input)
 	}
 
 	/** Получить все переводы фраз для предложения */

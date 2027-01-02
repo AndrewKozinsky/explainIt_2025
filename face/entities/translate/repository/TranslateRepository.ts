@@ -82,6 +82,8 @@ export type TranslatePhraseInput = {
  * в читаемый текст.
  */
 export type TranslateRepository = {
+	translatePhrases(input: GetPhraseTranslationsBySentenceInput): Promise<ApiResult<PhraseTranslationModel[]>>
+	phraseExamples(input: GetPhraseTranslationInput): Promise<ApiResult<PhraseTranslationModel>>
 	/** Перевести предложение на целевой язык */
 	translateSentence(input: TranslateSentenceInput): Promise<ApiResult<TranslateSentenceResultModel>>
 

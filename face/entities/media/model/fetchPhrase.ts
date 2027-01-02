@@ -1,55 +1,63 @@
 import { translateService } from '@/entities/translate/TranslateService'
 import type { LanguageCode } from '@/shared/utils/languages'
-import { MediaTranslationContext } from './mediaTranslationContext'
-import { mapPhrase } from './prepareData'
+import { mapPhrase, offsetsFromWordIds, segmentSentence } from './prepareData'
+import type { MediaTranslationContext } from './mediaTranslationContext'
 
-export async function fetchPhrase(
-	input: MediaTranslationContext & {
-		sentenceId: number
-		sentenceText: string
-		phraseId: string
-		wordStartOffset: number
-		wordEndOffset: number
-		targetLanguageCode: LanguageCode
-	},
-) {
+type Request = Pick<MediaTranslationContext, 'mediaStore' | 'languageCode'> & {
+	sentenceId: number
+	sentenceText: string
+	phraseId: string
+	targetLanguageCode: LanguageCode
+}
+
+export async function fetchPhrase(input: Request) {
+	const { sentenceId, targetLanguageCode, sentenceText, mediaStore, phraseId } = input
 	try {
-		const cached = await translateService.getPhraseTranslation({
-			sentenceId: input.sentenceId,
-			targetLanguageCode: input.targetLanguageCode,
-			selectedWordStartOffset: input.wordStartOffset,
-			selectedWordEndOffset: input.wordEndOffset,
-		})
-
-		let phrase = cached.data
-
-		if (!phrase?.translation) {
-			const generated = await translateService.translatePhrase({
-				sentenceId: input.sentenceId,
-				text: input.sentenceText,
-				selectedWord: input.sentenceText.slice(input.wordStartOffset, input.wordEndOffset),
-				targetLanguageCode: input.targetLanguageCode,
-				selectedWordStartOffset: input.wordStartOffset,
-				selectedWordEndOffset: input.wordEndOffset,
-				bookName: input.bookName,
-				bookAuthor: input.bookAuthor,
-				videoName: input.videoName,
-			})
-
-			if (generated.error || !generated.data.translation) throw new Error()
-			phrase = generated.data
-		}
-
-		input.mediaStore.getState().finalizePhraseTranslation({
-			sentenceId: input.sentenceId,
-			placeholderPhraseId: input.phraseId,
-			phrase: mapPhrase(phrase, input.sentenceText, input.languageCode ?? null),
-		})
+		const result = await translateService.translatePhrases({ sentenceId, targetLanguageCode })
+		if (result.error || !result.data?.length) throw new Error()
+		const words = segmentSentence(sentenceText, input.languageCode)
+		const phrases = result.data.map((p) => mapPhrase(p, sentenceText, input.languageCode ?? null, words))
+		const ids = phrases.flatMap((p) => p.wordIds)
+		if (phrases.some((p) => !p.wordIds.length) || ids.length !== words.length || new Set(ids).size !== words.length)
+			throw new Error()
+		mediaStore.getState().finalizePhraseTranslation({ sentenceId, placeholderPhraseId: phraseId, phrases })
 	} catch {
-		input.mediaStore.getState().patchPhraseTranslation({
-			sentenceId: input.sentenceId,
-			phraseId: input.phraseId,
+		mediaStore.getState().patchPhraseTranslation({
+			sentenceId,
+			phraseId,
 			patch: { loading: false, error: 'Не удалось получить перевод слова' },
 		})
+	}
+}
+
+export async function fetchPhraseExamples(input: Request) {
+	const { mediaStore, sentenceId, phraseId, sentenceText, targetLanguageCode } = input
+	const state = mediaStore.getState()
+	const entry = state.sentences.find((s) => s.sentenceId === sentenceId)
+	const phrase = entry?.data.phrases.find((p) => p.randomGeneratedPhraseId === phraseId)
+	if (!phrase?.sentencePhraseId || phrase.examples.length || phrase.examplesLoading || phrase.examplesError) return
+
+	// A single word anchors the phrase, even if the other words are separated by a gap.
+	const word = offsetsFromWordIds({ sentenceText, locale: state.languageCode, wordIds: [phrase.wordIds[0]] })
+	if (!word) return
+
+	state.patchPhraseTranslation({ sentenceId, phraseId, patch: { examplesLoading: true } })
+
+	try {
+		const result = await translateService.phraseExamples({
+			sentenceId,
+			targetLanguageCode,
+			selectedWordStartOffset: word.startOffset,
+			selectedWordEndOffset: word.endOffset,
+		})
+		if (result.error || result.data?.id !== phrase.sentencePhraseId || !result.data.examples.length)
+			throw new Error()
+		state.patchPhraseTranslation({
+			sentenceId,
+			phraseId,
+			patch: { examplesLoading: false, examples: result.data.examples },
+		})
+	} catch {
+		state.patchPhraseTranslation({ sentenceId, phraseId, patch: { examplesLoading: false, examplesError: true } })
 	}
 }

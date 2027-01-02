@@ -1,4 +1,3 @@
-jest.mock('features/translation/translatePhrase/PhraseUnits.service', () => ({ PhraseUnitsService: class {} }))
 jest.mock('@nestjs/common', () => ({ Injectable: () => (target: unknown) => target }))
 jest.mock('@nestjs/cqrs', () => ({ CommandHandler: () => (target: unknown) => target }))
 jest.mock('features/billing/UserBalance.service', () => ({ UserBalanceService: class {} }))
@@ -8,122 +7,107 @@ jest.mock('db/prisma.service', () => ({ PrismaService: class {} }))
 import { SentenceTranslationAccessService } from '../translateCommon/SentenceTranslationAccess.service'
 import { TranslatePhraseCommand, TranslatePhraseHandler } from './TranslatePhrase.command'
 
-const text = 'En resumen, se sumergió tanto en su lectura que pasaba las noches leyendo sin parar, y los días también.'
-const selectedWord = 'sumergió'
-const command = new TranslatePhraseCommand({
-	userId: null,
-	sentenceId: 1,
-	text,
-	selectedWord,
-	selectedWordStartOffset: text.indexOf(selectedWord),
-	selectedWordEndOffset: text.indexOf(selectedWord) + selectedWord.length,
-	targetLanguageCode: 'en',
-})
+import type { TranslatedUnit } from './parsePhraseTranslationResult'
+import type { SentencePhraseTranslationExampleServiceModel as Example } from 'models/sentenceTranslation/sentencePhraseTranslation.service.model'
 
-function setup(units: { start: number; end: number }[][] = []) {
-	const getSentenceDbById = jest
+const text = 'She turned it off.'
+const input = { sentenceId: 5, userId: 2, targetLanguageCode: 'ru' as const }
+const cmd = new TranslatePhraseCommand(input)
+function examplesAt(i: number) {
+	return new TranslatePhraseCommand({
+		...input,
+		examplesFor: { selectedWordStartOffset: i, selectedWordEndOffset: i + 1 },
+	})
+}
+function setup() {
+	const getSentenceDbById = jest.fn().mockResolvedValue({
+		bookChapter: {
+			book: { type: 'private', user_id: 2, source_language_code: 'en' },
+			processed_content: '--' + text,
+		},
+		start_offset: 2,
+		length: text.length,
+	})
+	let rows: (TranslatedUnit & { id: number; examples: Example[] })[] = []
+	const savePartition = jest.fn(async (_, units: TranslatedUnit[]) => {
+		rows = units.map((p, id) => ({ ...p, id, examples: [] }))
+		return { created: true, phrases: rows }
+	})
+	const saveExamples = jest.fn(async (id: number, examples: Example[]) => {
+		rows[id].examples = examples
+		return { created: true, phrase: rows[id] }
+	})
+	const read = jest.fn(async () => rows)
+	const generate = jest
 		.fn()
-		.mockResolvedValue({ bookChapter: { book: { type: 'public', source_language_code: 'es' } } })
-	const generate = jest.fn()
-	const updatePhraseById = jest.fn()
-	const getReadyPhrasesBySentenceIdAndTargetLanguageCode = jest.fn().mockResolvedValue([])
-	const createPendingPhrase = jest.fn().mockResolvedValue({ id: 2 })
+		.mockResolvedValueOnce({ content: '1|она\n2,4|выключила\n3|это' })
+		.mockResolvedValue({ content: 'She turned it off.|Она выключила это.\nHe turned it off.|Он выключил это.' })
+	const chargeLlm = jest.fn()
 	const handler = new TranslatePhraseHandler(
 		new SentenceTranslationAccessService({ getSentenceDbById } as never),
-		{ createPendingPhrase, updatePhraseById, getReadyPhrasesBySentenceIdAndTargetLanguageCode } as never,
+		{ getReadyPhrasesBySentenceIdAndTargetLanguageCode: read, savePartition, saveExamples } as never,
 		{ generate } as never,
-		{} as never,
-		{ forSentence: jest.fn().mockResolvedValue(units) } as never,
+		{ ensurePositiveBalanceOrThrow: jest.fn(), chargeLlm } as never,
 	)
-	return { handler, generate, updatePhraseById, getReadyPhrasesBySentenceIdAndTargetLanguageCode }
+	return { handler, generate, chargeLlm, savePartition, saveExamples, read }
 }
-
-it('uses the book language and only saves the translation of the accepted span', async () => {
-	const { handler, generate, updatePhraseById } = setup()
-	generate
-		.mockResolvedValueOnce({ content: text + '\nIn short, he immersed himself...' })
-		.mockResolvedValueOnce({ content: 'sumergió\nimmersed' })
-	await handler.execute(command)
-	expect(generate.mock.calls[0][0].messages[0].content).toContain('spanish language')
-	expect(updatePhraseById).toHaveBeenCalledTimes(1)
-	expect(updatePhraseById).toHaveBeenCalledWith(
-		2,
-		expect.objectContaining({
-			phrase: 'sumergió',
-			translate: 'immersed',
-			status: 'ready',
-		}),
-	)
-})
-
-it('stops after one retry and never associates an unrelated translation with the selected word', async () => {
-	const { handler, generate, updatePhraseById } = setup()
-	generate.mockResolvedValue({ content: 'su lectura\nhis reading' })
-	await expect(handler.execute(command)).rejects.toThrow()
+it('generates and bills one whole partition, then only examples of the selected unit', async () => {
+	const { handler, generate, chargeLlm, savePartition, saveExamples } = setup()
+	const [phrases] = await Promise.all([handler.execute(cmd), handler.execute(cmd)])
+	expect(phrases.map((p) => p.phrase)).toEqual(['She', 'turned off', 'it'])
+	expect(phrases.every((p) => !p.examples.length)).toBe(true)
+	expect(savePartition).toHaveBeenCalledTimes(1)
+	expect(saveExamples).not.toHaveBeenCalled()
+	expect(generate).toHaveBeenCalledTimes(1)
+	expect(chargeLlm).toHaveBeenCalledTimes(1)
+	expect(JSON.parse(generate.mock.calls[0][0].messages[1].content)).toEqual({
+		sentence: text,
+		words: ['1 She', '2 turned', '3 it', '4 off'],
+	})
+	await handler.execute(cmd)
+	const [a, b] = await Promise.all([handler.execute(examplesAt(4)), handler.execute(examplesAt(14))])
+	expect(a).toEqual(b)
+	expect(a[0].examples).toHaveLength(2)
+	expect(phrases[2].examples).toEqual([])
+	expect(JSON.parse(generate.mock.calls[1][0].messages[1].content)).toEqual({
+		sentence: text,
+		parts: ['turned', 'off'],
+		gloss: 'выключила',
+	})
+	await handler.execute(examplesAt(14))
+	expect(saveExamples).toHaveBeenCalledTimes(1)
 	expect(generate).toHaveBeenCalledTimes(2)
-	expect(updatePhraseById).toHaveBeenCalledTimes(1)
-	expect(updatePhraseById).toHaveBeenCalledWith(2, expect.objectContaining({ status: 'error' }))
+	expect(chargeLlm).toHaveBeenCalledTimes(2)
 })
-
-it('rejects a translation that absorbs an already recognized split verb around the clicked pronoun', async () => {
-	const { handler, generate, updatePhraseById, getReadyPhrasesBySentenceIdAndTargetLanguageCode } = setup()
-	getReadyPhrasesBySentenceIdAndTargetLanguageCode.mockResolvedValue([
-		{
-			phraseRanges: [
-				{ start: 4, end: 7 },
-				{ start: 12, end: 16 },
-			],
-		},
-	])
+it('prevents access to another reader before reading the cache', async () => {
+	const { handler, read, generate } = setup()
+	await expect(handler.execute(new TranslatePhraseCommand({ ...input, userId: 3 }))).rejects.toThrow()
+	expect(read).not.toHaveBeenCalled()
+	expect(generate).not.toHaveBeenCalled()
+})
+it('rejects missing phrases without generating examples', async () => {
+	const { handler, generate } = setup()
+	await expect(handler.execute(examplesAt(4))).rejects.toThrow()
+	expect(generate).not.toHaveBeenCalled()
+})
+it('never saves or bills an incomplete response and allows an explicit retry', async () => {
+	const { handler, generate, savePartition, chargeLlm } = setup()
 	generate
-		.mockResolvedValueOnce({ content: 'set him down\nопустила его' })
-		.mockResolvedValueOnce({ content: 'him\nего' })
-	await handler.execute(
-		new TranslatePhraseCommand({
-			...command.input,
-			text: 'She set him down.',
-			selectedWord: 'him',
-			selectedWordStartOffset: 8,
-			selectedWordEndOffset: 11,
-			targetLanguageCode: 'ru',
-		}),
-	)
-	expect(updatePhraseById).toHaveBeenCalledWith(
-		2,
-		expect.objectContaining({ phrase: 'him', phraseRanges: [{ start: 8, end: 11 }], translate: 'его' }),
-	)
+		.mockReset()
+		.mockResolvedValueOnce({ content: '1,2|она выключила' })
+		.mockResolvedValueOnce({ content: '1|она\n2,4|выключила\n3|это' })
+	await expect(handler.execute(cmd)).rejects.toThrow()
+	expect(savePartition).not.toHaveBeenCalled()
+	expect(chargeLlm).not.toHaveBeenCalled()
+	expect(await handler.execute(cmd)).toHaveLength(3)
 })
-
-it.each([
-	['Good luck with your trip.', 'Good luck', 'Удачи'],
-	['She is sitting near us.', 'is sitting', 'сидит'],
-	['How are you supposed to remember this?', 'to remember', 'запомнить'],
-	['It would be fun.', 'would be', 'было бы'],
-])('keeps the same grammatical unit on either click in "%s"', async (sentence, phrase, translation) => {
-	const start = sentence.indexOf(phrase)
-	const range = { start, end: start + phrase.length }
-	for (const word of phrase.split(' ')) {
-		const { handler, generate, updatePhraseById } = setup([[range]])
-		generate
-			.mockResolvedValueOnce({ content: word + '\nincorrect' })
-			.mockResolvedValueOnce({ content: phrase + '\n' + translation })
-		const offset = sentence.indexOf(word, start)
-		await handler.execute(
-			new TranslatePhraseCommand({
-				...command.input,
-				text: sentence,
-				selectedWord: word,
-				selectedWordStartOffset: offset,
-				selectedWordEndOffset: offset + word.length,
-				targetLanguageCode: 'ru',
-			}),
-		)
-		expect(generate.mock.calls[0][0].messages[0].content).toContain(
-			'Copy this exact text on line 1: "' + phrase + '"',
-		)
-		expect(updatePhraseById).toHaveBeenCalledWith(
-			2,
-			expect.objectContaining({ phrase, translate: translation, phraseRanges: [range] }),
-		)
-	}
+it('a failed examples request leaves the partition intact', async () => {
+	const { handler, generate, saveExamples, chargeLlm } = setup()
+	await handler.execute(cmd)
+	generate.mockResolvedValueOnce({ content: 'bad' })
+	await expect(handler.execute(examplesAt(14))).rejects.toThrow()
+	expect(saveExamples).not.toHaveBeenCalled()
+	expect(chargeLlm).toHaveBeenCalledTimes(1)
+	expect(await handler.execute(cmd)).toHaveLength(3)
+	expect((await handler.execute(examplesAt(14)))[0].examples).toHaveLength(2)
 })

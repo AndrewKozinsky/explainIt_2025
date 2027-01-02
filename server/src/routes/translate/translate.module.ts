@@ -7,14 +7,13 @@ import { SentenceTranslationRepository } from 'repo/sentenceTranslation.reposito
 import { UserRepository } from 'repo/user.repository'
 import { PrismaService } from 'db/prisma.service'
 import { SentenceTranslationAccessService } from 'features/translation/translateCommon/SentenceTranslationAccess.service'
-import { PhraseUnitsService } from 'features/translation/translatePhrase/PhraseUnits.service'
 import { TranslatePhraseHandler } from 'features/translation/translatePhrase/TranslatePhrase.command'
 import { TranslateSentenceHandler } from 'features/translation/translateSentence/TranslateSentence.command'
 import { OptionalSessionUserGuard } from 'infrastructure/guards/optionalSessionUser.guard'
 import { LlmProviderModule } from 'infrastructure/llmProviderAdapter/llmProvider.module'
 import { TranslateController } from './translate.controller'
 
-const services = [PrismaService, SentenceTranslationAccessService, PhraseUnitsService]
+const services = [PrismaService, SentenceTranslationAccessService]
 const commandHandlers = [TranslateSentenceHandler, TranslatePhraseHandler]
 const repositories = [
 	SentenceRepository,

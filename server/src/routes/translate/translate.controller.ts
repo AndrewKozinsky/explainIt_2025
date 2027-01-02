@@ -2,14 +2,13 @@ import { Body, Controller, HttpCode, HttpStatus, Post, Req, UseGuards } from '@n
 import { CommandBus } from '@nestjs/cqrs'
 import { ApiTags } from '@nestjs/swagger'
 import { Request } from 'express'
-import { PhraseUnitsService } from 'features/translation/translatePhrase/PhraseUnits.service'
 import { SentencePhraseTranslationRepository } from 'repo/sentencePhraseTranslation.repository'
 import { SentenceTranslationRepository } from 'repo/sentenceTranslation.repository'
 import {
 	SentenceTranslationAccessMode,
 	SentenceTranslationAccessService,
 } from 'features/translation/translateCommon/SentenceTranslationAccess.service'
-import { TranslatePhraseCommand } from 'features/translation/translatePhrase/TranslatePhrase.command'
+import { selectedPhrase, TranslatePhraseCommand } from 'features/translation/translatePhrase/TranslatePhrase.command'
 import { TranslateSentenceCommand } from 'features/translation/translateSentence/TranslateSentence.command'
 import { CustomError } from 'infrastructure/exceptions/customErrors'
 import { errorMessage } from 'infrastructure/exceptions/errorMessage'
@@ -26,7 +25,9 @@ import {
 	ApiGetPhraseTranslation,
 	ApiGetPhraseTranslationsBySentence,
 	ApiGetSentenceTranslation,
+	ApiPhraseExamples,
 	ApiTranslatePhrase,
+	ApiTranslatePhrases,
 	ApiTranslateSentence,
 } from './openAPI.decorators'
 
@@ -38,7 +39,6 @@ export class TranslateController {
 		private sentenceTranslationRepository: SentenceTranslationRepository,
 		private sentencePhraseTranslationRepository: SentencePhraseTranslationRepository,
 		private sentenceTranslationAccessService: SentenceTranslationAccessService,
-		private phraseUnits: PhraseUnitsService,
 	) {}
 
 	@ApiGetSentenceTranslation()
@@ -94,16 +94,15 @@ export class TranslateController {
 			actionType: 'read',
 		})
 
-		const phrase = await this.sentencePhraseTranslationRepository.getPhraseContainingOffset({
-			sourceLanguageCode: access.sourceLanguageCode,
-			units: await this.phraseUnits.forSentence(access),
-			sentenceId: input.sentenceId,
-			targetLanguageCode: input.targetLanguageCode,
-			selectedWordStartOffset: input.selectedWordStartOffset,
-			selectedWordEndOffset: input.selectedWordEndOffset,
-		})
+		const phrases = await this.sentencePhraseTranslationRepository.getReadyPhrasesBySentenceIdAndTargetLanguageCode(
+			{
+				...input,
+				sourceLanguageCode: access.sourceLanguageCode,
+				sentenceText: access.sentenceText,
+			},
+		)
 
-		return phrase
+		return selectedPhrase(phrases, input) ?? null
 	}
 
 	@ApiGetPhraseTranslationsBySentence()
@@ -128,7 +127,7 @@ export class TranslateController {
 		const phrases = await this.sentencePhraseTranslationRepository.getReadyPhrasesBySentenceIdAndTargetLanguageCode(
 			{
 				sourceLanguageCode: access.sourceLanguageCode,
-				units: await this.phraseUnits.forSentence(access),
+				sentenceText: access.sentenceText,
 				sentenceId: input.sentenceId,
 				targetLanguageCode: input.targetLanguageCode,
 			},
@@ -166,14 +165,46 @@ export class TranslateController {
 		@Body() input: TranslatePhraseInput,
 		@Req() request: Request,
 	): Promise<SentencePhraseTranslationServiceModel> {
-		const result: SentencePhraseTranslationServiceModel = await this.commandBus.execute(
+		const phrases = await this.translatePhrases(input, request)
+		const phrase = selectedPhrase(phrases, input)
+		if (!phrase) throw new CustomError(errorMessage.sentence.notFound, ErrorStatusCode.BadRequest_400)
+		return phrase
+	}
+
+	@ApiTranslatePhrases()
+	@UseGuards(OptionalSessionUserGuard)
+	@HttpCode(HttpStatus.OK)
+	@Post('translate-phrases')
+	async translatePhrases(
+		@Body() input: GetPhraseTranslationsBySentenceInput,
+		@Req() request: Request,
+	): Promise<SentencePhraseTranslationServiceModel[]> {
+		return this.commandBus.execute(
 			new TranslatePhraseCommand({
-				...input,
+				sentenceId: input.sentenceId,
+				targetLanguageCode: input.targetLanguageCode,
 				userId: request.user?.id ?? null,
 			}),
 		)
+	}
 
-		return result
+	@ApiPhraseExamples()
+	@UseGuards(OptionalSessionUserGuard)
+	@HttpCode(HttpStatus.OK)
+	@Post('phrase-examples')
+	async phraseExamples(
+		@Body() input: GetPhraseTranslationInput,
+		@Req() request: Request,
+	): Promise<SentencePhraseTranslationServiceModel> {
+		const [phrase] = await this.commandBus.execute(
+			new TranslatePhraseCommand({
+				sentenceId: input.sentenceId,
+				targetLanguageCode: input.targetLanguageCode,
+				userId: request.user?.id ?? null,
+				examplesFor: input,
+			}),
+		)
+		return phrase
 	}
 
 	private async ensureModeIsAllowedOrThrow(input: {

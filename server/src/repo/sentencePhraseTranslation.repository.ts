@@ -1,148 +1,107 @@
 import { Injectable } from '@nestjs/common'
-import { phraseGloss, type PhraseRange, readPhraseRanges, usablePhrases } from 'utils/phraseSpan'
+import { phraseGloss, readPhraseRanges } from 'utils/phraseSpan'
 import { PrismaService } from 'db/prisma.service'
+import {
+	isCompletePartition,
+	phraseWords,
+	type TranslatedUnit,
+} from 'features/translation/translatePhrase/parsePhraseTranslationResult'
 import CatchDbError from 'infrastructure/exceptions/CatchDBErrors'
 import {
 	SentencePhraseTranslationExampleServiceModel,
 	SentencePhraseTranslationServiceModel,
 } from 'models/sentenceTranslation/sentencePhraseTranslation.service.model'
-import { Prisma, SentencePhraseTranslation } from 'prisma/generated/client'
+import type { SentencePhraseTranslation } from 'prisma/generated/client'
 import { LanguageCode } from 'prisma/generated/enums'
+
+type Lookup = {
+	sentenceId: number
+	targetLanguageCode: LanguageCode
+	sourceLanguageCode?: LanguageCode
+	sentenceText?: string
+}
+
+function lookupKey(input: Lookup) {
+	return { sentence_id: input.sentenceId, target_language_code: input.targetLanguageCode }
+}
 
 @Injectable()
 export class SentencePhraseTranslationRepository {
 	constructor(private prisma: PrismaService) {}
 
 	@CatchDbError()
-	async getPhraseContainingOffset(input: {
-		sourceLanguageCode?: LanguageCode
-		units: PhraseRange[][]
-		sentenceId: number
-		targetLanguageCode: LanguageCode
-		selectedWordStartOffset: number
-		selectedWordEndOffset: number
-	}) {
-		const phrases = await this.getReadyPhrasesBySentenceIdAndTargetLanguageCode(input)
-		return (
-			phrases.find((phrase) =>
-				phrase.phraseRanges.some(
-					({ start, end }) => start <= input.selectedWordStartOffset && end >= input.selectedWordEndOffset,
-				),
-			) ?? null
-		)
-	}
-
-	@CatchDbError()
-	async getPhrasesBySentenceIdAndTargetLanguageCode(input: { sentenceId: number; targetLanguageCode: LanguageCode }) {
+	async getReadyPhrasesBySentenceIdAndTargetLanguageCode(input: Lookup) {
 		const rows = await this.prisma.sentencePhraseTranslation.findMany({
-			where: {
-				sentence_id: input.sentenceId,
-				target_language_code: input.targetLanguageCode,
-			},
+			where: { ...lookupKey(input), status: 'ready' },
 		})
-
-		return usablePhrases(rows).map(this.mapDbToService)
+		return this.complete(input, rows)
 	}
 
 	@CatchDbError()
-	async getReadyPhrasesBySentenceIdAndTargetLanguageCode(input: {
-		sourceLanguageCode?: LanguageCode
-		units: PhraseRange[][]
-		sentenceId: number
-		targetLanguageCode: LanguageCode
-	}) {
-		const rows = await this.prisma.sentencePhraseTranslation.findMany({
-			where: {
-				sentence_id: input.sentenceId,
-				target_language_code: input.targetLanguageCode,
-				status: 'ready',
-				translate: {
-					not: null,
-				},
-			},
-			orderBy: {
-				updated_at: 'desc',
-			},
+	async savePartition(input: Lookup, units: TranslatedUnit[]) {
+		const where = lookupKey(input)
+		return this.prisma.$transaction(async (tx) => {
+			// Recheck after locking so a concurrent process cannot replace a finished partition.
+			await tx.$queryRaw`SELECT id FROM "Sentence" WHERE id = ${input.sentenceId} FOR UPDATE`
+			const old = await tx.sentencePhraseTranslation.findMany({ where })
+			const existing = this.complete(
+				input,
+				old.filter((p) => p.status === 'ready'),
+			)
+			if (existing.length) return { phrases: existing, created: false }
+			const data = units.map((unit) => {
+				const same = old.find(
+					(row) =>
+						row.status === 'ready' &&
+						row.phrase === unit.phrase &&
+						row.translate === unit.translate &&
+						JSON.stringify(readPhraseRanges(row.phrase_ranges)) === JSON.stringify(unit.phraseRanges),
+				)
+				return {
+					...where,
+					phrase: unit.phrase,
+					phrase_ranges: unit.phraseRanges,
+					translate: unit.translate,
+					examples: same?.examples ?? [],
+					status: 'ready' as const,
+				}
+			})
+			if (old.length) await tx.sentencePhraseTranslation.deleteMany({ where })
+			const saved = await tx.sentencePhraseTranslation.createManyAndReturn({ data })
+			const phrases = this.complete(input, saved)
+			if (!phrases.length) throw new Error('Invalid saved phrase partition')
+			return { phrases, created: true }
 		})
-
-		// For overlapping phrases, prefer the shortest actual text, excluding gaps, then the newest.
-		return usablePhrases(rows, input.units)
-			.map((row) => ({
-				...this.mapDbToService(row),
-				translate: phraseGloss(input.sourceLanguageCode, input.targetLanguageCode, row.phrase, row.translate),
-			}))
-			.sort((a, b) => a.phrase.length - b.phrase.length)
 	}
 
 	@CatchDbError()
-	async createPendingPhrase(input: {
-		sentenceId: number
-		targetLanguageCode: LanguageCode
-		phrase: string
-		phraseRanges: PhraseRange[]
-	}) {
-		const db = await this.prisma.sentencePhraseTranslation.create({
-			data: {
-				sentence_id: input.sentenceId,
-				target_language_code: input.targetLanguageCode,
-				phrase: input.phrase,
-				phrase_ranges: input.phraseRanges,
-				translate: null,
-				examples: [],
-				status: 'pending',
-				error_code: null,
-			},
+	async saveExamples(id: number, examples: SentencePhraseTranslationExampleServiceModel[]) {
+		const result = await this.prisma.sentencePhraseTranslation.updateMany({
+			where: { id, status: 'ready', examples: { isEmpty: true } },
+			data: { examples: this.encodeExamples(examples), updated_at: new Date() },
 		})
+		const phrase = await this.prisma.sentencePhraseTranslation.findUniqueOrThrow({ where: { id } })
 
-		return this.mapDbToService(db)
+		return { phrase: this.mapDbToService(phrase), created: result.count === 1 }
 	}
 
-	@CatchDbError()
-	async updatePhraseById(
-		id: number,
-		dto: {
-			phrase?: string
-			phraseRanges?: PhraseRange[]
-			translate?: null | string
-			examples?: SentencePhraseTranslationExampleServiceModel[]
-			status?: 'pending' | 'ready' | 'error'
-			errorCode?: null | string
-		},
-	) {
-		const data: Prisma.SentencePhraseTranslationUpdateInput = {
-			updated_at: new Date(),
+	private complete(input: Lookup, rows: SentencePhraseTranslation[]) {
+		if (!input.sourceLanguageCode || !input.sentenceText || !rows.length) return []
+
+		const phrases = rows.map(this.mapDbToService)
+
+		if (
+			!isCompletePartition(input.sentenceText, phraseWords(input.sentenceText, input.sourceLanguageCode), phrases)
+		) {
+			return []
 		}
 
-		if (typeof dto.phrase === 'string') data.phrase = dto.phrase
-		if (dto.phraseRanges) data.phrase_ranges = dto.phraseRanges
-		if (dto.translate !== undefined) data.translate = dto.translate
-		if (dto.examples !== undefined) data.examples = this.encodeExamples(dto.examples)
-		if (dto.status !== undefined) data.status = dto.status
-		if (dto.errorCode !== undefined) data.error_code = dto.errorCode
-
-		const db = await this.prisma.sentencePhraseTranslation.update({
-			where: { id },
-			data,
-		})
-
-		return this.mapDbToService(db)
-	}
-
-	/*@CatchDbError()
-	async deletePhraseById(id: number) {
-		await this.prisma.sentencePhraseTranslation.delete({
-			where: { id },
-		})
-	}*/
-
-	@CatchDbError()
-	async getPhraseById(id: number) {
-		const db = await this.prisma.sentencePhraseTranslation.findUnique({
-			where: { id },
-		})
-		if (!db) return null
-
-		return this.mapDbToService(db)
+		return phrases
+			.map((p) => ({
+				...p,
+				translate: phraseGloss(input.sourceLanguageCode, input.targetLanguageCode, p.phrase, p.translate),
+			}))
+			.sort((a, b) => a.phraseRanges[0].start - b.phraseRanges[0].start)
 	}
 
 	private mapDbToService = (db: SentencePhraseTranslation): SentencePhraseTranslationServiceModel => {

@@ -5,7 +5,6 @@ import { useFetchPhraseTranslation } from '@/entities/media/model/useFetchPhrase
 import { useFetchSentenceTranslation } from '@/entities/media/model/useFetchSentence'
 import { fetchPhrase } from './fetchPhrase'
 import { MediaTranslationContext } from './mediaTranslationContext'
-import { offsetsFromWordIds } from './prepareData'
 
 /** Координирует загрузку переводов для всех потребителей текущего media-контекста. */
 export function useMediaTranslations(input: MediaTranslationContext): void {
@@ -48,25 +47,13 @@ export function useMediaTranslations(input: MediaTranslationContext): void {
 		if (!phraseRetries.length) return
 
 		mediaStore.setState({ retryFetchPhraseQueue: [] })
-		const state = mediaStore.getState()
-
-		for (const item of phraseRetries) {
-			const offsets = offsetsFromWordIds({
+		for (const item of phraseRetries)
+			void fetchPhrase({
+				...input,
+				sentenceId: item.sentenceId,
 				sentenceText: item.sentenceText,
-				locale: state.languageCode,
-				wordIds: item.wordIds,
+				phraseId: item.randomGeneratedPhraseId,
+				targetLanguageCode: locale,
 			})
-
-			if (offsets)
-				void fetchPhrase({
-					...input,
-					sentenceId: item.sentenceId,
-					sentenceText: item.sentenceText,
-					phraseId: item.randomGeneratedPhraseId,
-					wordStartOffset: offsets.startOffset,
-					wordEndOffset: offsets.endOffset,
-					targetLanguageCode: locale,
-				})
-		}
 	}, [mediaStore, phraseRetries, locale])
 }

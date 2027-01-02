@@ -13,7 +13,6 @@ export type BaseMediaStore = {
 	retryFetchPhraseQueue: {
 		sentenceId: number
 		randomGeneratedPhraseId: string
-		wordIds: number[]
 		sentenceText: string
 	}[]
 	selectWord: (input: { sentenceId: number; wordId: number }) => void
@@ -33,7 +32,7 @@ export type BaseMediaStore = {
 	finalizePhraseTranslation: (input: {
 		sentenceId: number
 		placeholderPhraseId: string
-		phrase: SentencePhraseType
+		phrases: SentencePhraseType[]
 	}) => void
 	setSelectedPhraseId: (input: { sentenceId: number; phraseId: string | null }) => void
 	retrySentenceTranslation: (sentenceId: number) => void
@@ -124,21 +123,18 @@ export function createBaseMediaStore() {
 					}
 				}),
 			),
-		finalizePhraseTranslation: ({ sentenceId, placeholderPhraseId, phrase }) =>
+		finalizePhraseTranslation: ({ sentenceId, placeholderPhraseId, phrases }) =>
 			set(
 				produce((state: BaseMediaStore) => {
 					const entry = state.sentences.find((item) => item.sentenceId === sentenceId)
-					if (!entry) return
-
-					const index = entry.data.phrases.findIndex(
-						(item) => item.randomGeneratedPhraseId === placeholderPhraseId,
+					const placeholder = entry?.data.phrases.find(
+						(p) => p.randomGeneratedPhraseId === placeholderPhraseId,
 					)
-
-					if (index >= 0) {
-						entry.data.phrases[index] = { ...phrase, randomGeneratedPhraseId: placeholderPhraseId }
-					} else {
-						entry.data.phrases.push({ ...phrase, randomGeneratedPhraseId: placeholderPhraseId })
-					}
+					if (!entry || !placeholder) return
+					const word = state.selectedSentenceId === sentenceId ? state.selectedWordId : placeholder.wordIds[0]
+					entry.data.phrases = phrases
+					entry.selectedPhraseId =
+						phrases.find((p) => word && p.wordIds.includes(word))?.randomGeneratedPhraseId ?? null
 				}),
 			),
 		setSelectedPhraseId: ({ sentenceId, phraseId }) =>
@@ -177,7 +173,6 @@ export function createBaseMediaStore() {
 					state.retryFetchPhraseQueue.push({
 						sentenceId,
 						randomGeneratedPhraseId,
-						wordIds: phrase.wordIds,
 						sentenceText: entry.sentenceText,
 					})
 				}),

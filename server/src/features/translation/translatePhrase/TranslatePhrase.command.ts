@@ -1,214 +1,135 @@
 import { CommandHandler, ICommand, ICommandHandler } from '@nestjs/cqrs'
 import { SentencePhraseTranslationRepository } from 'repo/sentencePhraseTranslation.repository'
-import { overlapsSplitPhrase, phraseGloss, type PhraseRange, resolvePhraseSpan } from 'utils/phraseSpan'
+import { LLM_TRANSLATION_TIMEOUT_MS } from 'utils/time'
 import { UserBalanceService } from 'features/billing/UserBalance.service'
-import { PhraseUnitsService } from 'features/translation/translatePhrase/PhraseUnits.service'
 import { CustomError } from 'infrastructure/exceptions/customErrors'
 import { errorMessage } from 'infrastructure/exceptions/errorMessage'
 import { ErrorStatusCode } from 'infrastructure/exceptions/errorStatusCode'
 import { LlmAdapterService } from 'infrastructure/llmProviderAdapter/LlmAdapter.service'
-import { SentencePhraseTranslationServiceModel } from 'models/sentenceTranslation/sentencePhraseTranslation.service.model'
-import { LanguageCode } from 'prisma/generated/enums'
+import type { SentencePhraseTranslationServiceModel as Phrase } from 'models/sentenceTranslation/sentencePhraseTranslation.service.model'
+import type { LanguageCode } from 'prisma/generated/enums'
 import { SentenceTranslationAccessService } from '../translateCommon/SentenceTranslationAccess.service'
 import { ensureModeIsAllowedOrThrow } from '../translateCommon/TranslationHandler.utils'
-import { buildPhraseTranslationPrompt } from './buildPhraseTranslationPrompt'
-import { parsePhraseTranslationResult } from './parsePhraseTranslationResult'
+import { buildExamplesPrompt, buildPhraseTranslationPrompt } from './buildPhraseTranslationPrompt'
+import { parseExamples, parsePhraseTranslationResult, phraseWords } from './parsePhraseTranslationResult'
 
-export type TranslatePhraseInput = {
-	userId: null | number
-	sentenceId: number
-	text: string
-	selectedWord: string
-	selectedWordStartOffset: number
-	selectedWordEndOffset: number
-	sourceLanguageCode?: null | LanguageCode
-	targetLanguageCode: LanguageCode
-	bookName?: string
-	bookAuthor?: string
-	videoName?: string
-	videoYear?: string | number
+type Selection = { selectedWordStartOffset: number; selectedWordEndOffset: number }
+export function selectedPhrase(phrases: Phrase[], selection: Selection) {
+	const { selectedWordStartOffset: start, selectedWordEndOffset: end } = selection
+	if (start < 0 || end <= start) return
+
+	return phrases.find((p) => p.phraseRanges.some((r) => r.start <= start && r.end >= end))
 }
 
-export type TranslatePhraseResult = SentencePhraseTranslationServiceModel
-
 export class TranslatePhraseCommand implements ICommand {
-	constructor(public input: TranslatePhraseInput) {}
+	constructor(
+		public input: {
+			userId: null | number
+			sentenceId: number
+			targetLanguageCode: LanguageCode
+			examplesFor?: Selection
+		},
+	) {}
 }
 
 @CommandHandler(TranslatePhraseCommand)
 export class TranslatePhraseHandler implements ICommandHandler<TranslatePhraseCommand> {
+	private readonly pending = new Map<string, Promise<Phrase[]>>()
 	constructor(
-		private sentenceTranslationAccessService: SentenceTranslationAccessService,
-		private sentencePhraseTranslationRepository: SentencePhraseTranslationRepository,
-		private llmAdapter: LlmAdapterService,
-		private userBalanceService: UserBalanceService,
-		private phraseUnits: PhraseUnitsService,
+		private accessService: SentenceTranslationAccessService,
+		private repo: SentencePhraseTranslationRepository,
+		private llm: LlmAdapterService,
+		private balance: UserBalanceService,
 	) {}
 
-	async execute(command: TranslatePhraseCommand): Promise<TranslatePhraseResult> {
-		this.validateSelectedOffsetsOrThrow(command.input)
+	async execute({ input }: TranslatePhraseCommand): Promise<Phrase[]> {
+		const { userId, sentenceId, targetLanguageCode, examplesFor } = input
+		const access = await this.accessService.resolveAccessOrThrow({ userId, sentenceId })
 
-		const access = await this.sentenceTranslationAccessService.resolveAccessOrThrow({
-			userId: command.input.userId,
-			sentenceId: command.input.sentenceId,
+		await ensureModeIsAllowedOrThrow({
+			mode: access.readMode,
+			deniedReason: access.readDeniedReason,
+			actionType: 'read',
 		})
+
+		const { sentenceText: text, sourceLanguageCode } = access
+		if (!text || !sourceLanguageCode)
+			throw new CustomError(errorMessage.sentence.notFound, ErrorStatusCode.NotFound_404)
+
+		const lookup = { sentenceId, targetLanguageCode, sourceLanguageCode, sentenceText: text }
+		const cached = await this.repo.getReadyPhrasesBySentenceIdAndTargetLanguageCode(lookup)
+		const phrase = examplesFor && selectedPhrase(cached, examplesFor)
+		if (examplesFor && !phrase) throw new CustomError(errorMessage.sentence.notFound, ErrorStatusCode.NotFound_404)
+		if (phrase?.examples.length) return [phrase]
+		if (!examplesFor && cached.length) return cached
 
 		await ensureModeIsAllowedOrThrow({
 			mode: access.createMode,
 			deniedReason: access.createDeniedReason,
 			actionType: 'create',
 		})
+		const payer = access.createMode === 'chargeBalance' ? userId : null
+		const context = { text, sourceLanguageCode, targetLanguageCode }
+		const key = sentenceId + ':' + targetLanguageCode + ':' + (phrase?.id ?? 'all')
 
-		// Личная книга или видео: перевод оплачивает владелец. Публичные материалы переводятся бесплатно.
-		const userIdToCharge = access.createMode === 'chargeBalance' ? command.input.userId : null
-		if (userIdToCharge !== null) {
-			await this.userBalanceService.ensurePositiveBalanceOrThrow(userIdToCharge, 'translation')
-		}
-
-		const pendingPhrase = await this.ensurePendingPhraseRow(command.input)
-
-		const sourceLanguageCode = access.sourceLanguageCode ?? command.input.sourceLanguageCode ?? 'en'
-
-		try {
-			const { generated, parsed, resolvedPhrase } = await this.generatePhraseTranslation({
-				...command.input,
-				sourceLanguageCode,
-				units: await this.phraseUnits.forSentence({ sourceLanguageCode, sentenceText: command.input.text }),
+		return this.shareRequest(key, async () => {
+			if (payer !== null) await this.balance.ensurePositiveBalanceOrThrow(payer, 'translation')
+			const words = phraseWords(text, sourceLanguageCode)
+			if (!words.length) throw new CustomError(errorMessage.sentence.notFound, ErrorStatusCode.BadRequest_400)
+			const system = phrase ? buildExamplesPrompt(context) : buildPhraseTranslationPrompt(context, words)
+			const data = phrase
+				? {
+						sentence: text,
+						parts: phrase.phraseRanges.map((r) => text.slice(r.start, r.end)),
+						gloss: phrase.translate,
+					}
+				: { sentence: text, words: words.map((w, i) => i + 1 + ' ' + w.text) }
+			const generated = await this.llm.generate({
+				profile: 'translatePhrase',
+				lowPriority: true,
+				timeoutMs: LLM_TRANSLATION_TIMEOUT_MS,
+				messages: [
+					{ role: 'system', content: system },
+					{ role: 'user', content: JSON.stringify(data) },
+				],
 			})
+			const invalid = () =>
+				new CustomError(errorMessage.unknownOpenAIError, ErrorStatusCode.InternalServerError_500)
+			let saved: { created: boolean; phrases: Phrase[] }
 
-			if (userIdToCharge !== null) {
-				await this.userBalanceService.chargeLlm({
-					userId: userIdToCharge,
+			if (phrase) {
+				const examples = parseExamples(generated.content)
+				if (!examples) throw invalid()
+				const result = await this.repo.saveExamples(phrase.id, examples)
+				saved = { created: result.created, phrases: [result.phrase] }
+			} else {
+				const units = parsePhraseTranslationResult(generated.content, context, words)
+				if (!units) throw invalid()
+				saved = await this.repo.savePartition(lookup, units)
+			}
+
+			if (saved.created && payer !== null) {
+				await this.balance.chargeLlm({
+					userId: payer,
 					feature: 'translation',
 					model: generated.model,
 					usage: generated,
 					lowPriority: true,
 				})
 			}
-
-			const savedPhrase = await this.sentencePhraseTranslationRepository.updatePhraseById(pendingPhrase.id, {
-				phrase: resolvedPhrase.phrase,
-				phraseRanges: resolvedPhrase.phraseRanges,
-				translate: phraseGloss(
-					sourceLanguageCode,
-					command.input.targetLanguageCode,
-					resolvedPhrase.phrase,
-					parsed.translate,
-				),
-				examples: parsed.examples,
-				status: 'ready',
-				errorCode: null,
-			})
-
-			return savedPhrase
-		} catch (error) {
-			const errorCode =
-				error instanceof CustomError
-					? error.errorMessage.code
-					: error instanceof Error
-						? error.message
-						: errorMessage.unknownError.code
-
-			await this.sentencePhraseTranslationRepository.updatePhraseById(pendingPhrase.id, {
-				status: 'error',
-				errorCode,
-			})
-
-			if (error instanceof CustomError) {
-				throw error
-			}
-
-			throw new CustomError(errorMessage.unknownError, ErrorStatusCode.InternalServerError_500)
-		}
-	}
-
-	private validateSelectedOffsetsOrThrow(input: TranslatePhraseInput) {
-		if (input.selectedWordStartOffset < 0 || input.selectedWordEndOffset <= input.selectedWordStartOffset) {
-			throw new CustomError(errorMessage.unknownError, ErrorStatusCode.BadRequest_400)
-		}
-
-		if (input.selectedWordEndOffset > input.text.length) {
-			throw new CustomError(errorMessage.unknownError, ErrorStatusCode.BadRequest_400)
-		}
-	}
-
-	private async ensurePendingPhraseRow(input: TranslatePhraseInput): Promise<SentencePhraseTranslationServiceModel> {
-		const selectedPhrase = input.text.slice(input.selectedWordStartOffset, input.selectedWordEndOffset).trim()
-		const phrase = selectedPhrase || input.selectedWord.trim() || '...'
-
-		return this.sentencePhraseTranslationRepository.createPendingPhrase({
-			sentenceId: input.sentenceId,
-			targetLanguageCode: input.targetLanguageCode,
-			phrase,
-			phraseRanges: [{ start: input.selectedWordStartOffset, end: input.selectedWordEndOffset }],
+			return saved.phrases
 		})
 	}
 
-	private async generatePhraseTranslation(
-		input: TranslatePhraseInput & { sourceLanguageCode: LanguageCode; units: PhraseRange[][] },
-	) {
-		const cached =
-			await this.sentencePhraseTranslationRepository.getReadyPhrasesBySentenceIdAndTargetLanguageCode(input)
-		const selectedUnit = input.units.find((unit) =>
-			unit.some((r) => r.start <= input.selectedWordStartOffset && r.end >= input.selectedWordEndOffset),
-		)
-		const parts = selectedUnit?.map((r) => input.text.slice(r.start, r.end))
-		const required = parts?.join(' | ')
-		const otherParts = [
-			...input.units,
-			...cached.filter((p) => p.phraseRanges.length > 1).map((p) => p.phraseRanges),
-		]
-			.filter(
-				(unit) =>
-					!unit.some((r) => r.start <= input.selectedWordStartOffset && r.end >= input.selectedWordEndOffset),
-			)
-			.flat()
-		const systemPrompt = buildPhraseTranslationPrompt({
-			...input,
-			sentenceText: input.text,
-			required,
-			excluded: otherParts,
-		})
-
-		// Never attach a translation of a rejected span to the clicked word. Regenerate the pair once.
-		for (let attempt = 0; attempt < 2; attempt++) {
-			const generated = await this.llmAdapter.generate({
-				profile: 'translatePhrase',
-				messages: [
-					{ role: 'system', content: systemPrompt },
-					{
-						role: 'user',
-						content:
-							attempt === 0
-								? input.text
-								: `Try again for "${input.selectedWord}" at offset ${input.selectedWordStartOffset}. Copy its complete translation unit exactly from the sentence. Check auxiliaries and fixed expressions. Separate non-adjacent parts with " | ".`,
-					},
-				],
-				lowPriority: true,
-			})
-			const parsed = parsePhraseTranslationResult(generated.content)
-			if (!parsed) continue
-			// The parser owns the offsets even if the model adds a redundant separator.
-			const unitText = parts?.join(' ')
-			if (unitText && parsed.phrase.replace(/\s*(?:\||…|\.{3})\s*/gu, ' ') !== unitText) continue
-
-			const resolvedPhrase =
-				selectedUnit && unitText
-					? {
-							phrase: unitText,
-							phraseRanges: selectedUnit,
-						}
-					: resolvePhraseSpan(
-							input.text,
-							input.selectedWordStartOffset,
-							input.selectedWordEndOffset,
-							parsed.phrase,
-						)
-			if (resolvedPhrase && !overlapsSplitPhrase(resolvedPhrase.phraseRanges, otherParts)) {
-				return { generated, parsed, resolvedPhrase }
-			}
+	private async shareRequest(key: string, generate: () => Promise<Phrase[]>) {
+		const existing = this.pending.get(key)
+		if (existing) return existing
+		const promise = generate()
+		this.pending.set(key, promise)
+		try {
+			return await promise
+		} finally {
+			this.pending.delete(key)
 		}
-
-		throw new CustomError(errorMessage.unknownOpenAIError, ErrorStatusCode.InternalServerError_500)
 	}
 }

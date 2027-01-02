@@ -1,7 +1,6 @@
 import { translateService } from '@/entities/translate/TranslateService'
 import type { LanguageCode } from '@/shared/utils/languages'
 import { MediaTranslationContext } from './mediaTranslationContext'
-import { mapPhrase } from './prepareData'
 
 export async function fetchSentence(
 	input: MediaTranslationContext & { sentenceId: number; sentenceText: string; targetLanguageCode: LanguageCode },
@@ -31,19 +30,6 @@ export async function fetchSentence(
 				error: null,
 			},
 		})
-
-		const cached = await translateService.getPhraseTranslationsBySentence({
-			sentenceId: input.sentenceId,
-			targetLanguageCode: input.targetLanguageCode,
-		})
-
-		if (!cached.error)
-			for (const phrase of cached.data) {
-				input.mediaStore.getState().upsertPhraseTranslation({
-					sentenceId: input.sentenceId,
-					phrase: mapPhrase(phrase, input.sentenceText, input.languageCode ?? null),
-				})
-			}
 	} catch {
 		input.mediaStore.getState().patchSentenceTranslation({
 			sentenceId: input.sentenceId,

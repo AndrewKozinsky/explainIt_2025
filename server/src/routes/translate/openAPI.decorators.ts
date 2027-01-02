@@ -1,6 +1,5 @@
 import { applyDecorators } from '@nestjs/common'
-import { ApiOperation, ApiBody, ApiResponse } from '@nestjs/swagger'
-import { errorMessage } from 'infrastructure/exceptions/errorMessage'
+import { ApiBody, ApiOperation, ApiResponse } from '@nestjs/swagger'
 import { SentencePhraseTranslationOutModel } from 'models/sentenceTranslation/sentencePhraseTranslation.out.model'
 import { TranslateSentenceResultOutModel } from 'models/sentenceTranslation/translateSentenceResult.out.model'
 import { GetPhraseTranslationInput } from './inputs/getPhraseTranslation.input'
@@ -66,5 +65,21 @@ export function ApiTranslatePhrase() {
 		}),
 		ApiBody({ type: TranslatePhraseInput }),
 		ApiResponse({ status: 200, description: 'OK', type: SentencePhraseTranslationOutModel }),
+	)
+}
+
+export function ApiTranslatePhrases() {
+	return applyDecorators(
+		ApiOperation({ summary: 'Get or create all phrase translations for a sentence' }),
+		ApiBody({ type: GetPhraseTranslationsBySentenceInput }),
+		ApiResponse({ status: 200, type: [SentencePhraseTranslationOutModel] }),
+	)
+}
+
+export function ApiPhraseExamples() {
+	return applyDecorators(
+		ApiOperation({ summary: 'Get or create examples only for the selected phrase' }),
+		ApiBody({ type: GetPhraseTranslationInput }),
+		ApiResponse({ status: 200, type: SentencePhraseTranslationOutModel }),
 	)
 }

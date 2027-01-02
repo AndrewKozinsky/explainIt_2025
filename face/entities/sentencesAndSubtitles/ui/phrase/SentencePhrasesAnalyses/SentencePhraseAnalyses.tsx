@@ -11,6 +11,9 @@ function SentencePhraseAnalyses(props: SentencePhraseAnalysesProps) {
 
 	const mediaStore = useMediaStoreContext()
 	const currentSentenceId = mediaStore((s) => s.selectedSentenceId)
+	const selected = mediaStore(
+		(s) => s.sentences.find((item) => item.sentenceId === currentSentenceId)?.selectedPhraseId,
+	)
 	const phrases = mediaStore(function (s) {
 		const entry = s.sentences.find((item) => item.sentenceId === currentSentenceId)
 
@@ -25,6 +28,22 @@ function SentencePhraseAnalyses(props: SentencePhraseAnalysesProps) {
 	return (
 		<div className='sentence-phrase-analyses'>
 			{sortedPhrases.map((analysis) => {
+				if (analysis.sentencePhraseId && analysis.randomGeneratedPhraseId !== selected) {
+					return (
+						<button
+							type='button'
+							className='sentence-phrase-analyses__select'
+							key={analysis.randomGeneratedPhraseId}
+							onClick={() =>
+								mediaStore
+									.getState()
+									.selectWord({ sentenceId: currentSentenceId, wordId: analysis.wordIds[0] })
+							}
+						>
+							<strong>{analysis.phrase}</strong> — {analysis.translation}
+						</button>
+					)
+				}
 				return (
 					<div key={analysis.randomGeneratedPhraseId}>
 						<SentencePhrase

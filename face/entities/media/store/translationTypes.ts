@@ -17,6 +17,8 @@ export type SentencePhraseType = {
 	error: null | string
 	translation: null | string
 	examples: PhraseExample[]
+	examplesLoading?: boolean
+	examplesError?: boolean
 }
 
 export type DetailsSentenceEntry = {
