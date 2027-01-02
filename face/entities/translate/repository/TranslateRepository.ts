@@ -1,3 +1,4 @@
+import type { PhraseRangeOutModel } from '@/shared/api/generated/models'
 import type { ApiResult } from '@/shared/utils/fetchData/executeApiCall'
 import type { LanguageCode } from '@/shared/utils/languages'
 
@@ -33,8 +34,7 @@ export type PhraseTranslationExampleModel = {
  */
 export type PhraseTranslationModel = {
 	id: number
-	phraseStartOffset: number
-	phraseEndOffset: number
+	phraseRanges: PhraseRangeOutModel[]
 	phrase: null | string
 	translation: null | string
 	examples: PhraseTranslationExampleModel[]

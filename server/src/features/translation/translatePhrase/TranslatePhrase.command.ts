@@ -1,7 +1,8 @@
 import { CommandHandler, ICommand, ICommandHandler } from '@nestjs/cqrs'
 import { SentencePhraseTranslationRepository } from 'repo/sentencePhraseTranslation.repository'
-import { resolvePhraseSpan } from 'utils/phraseSpan'
+import { overlapsSplitPhrase, phraseGloss, type PhraseRange, resolvePhraseSpan } from 'utils/phraseSpan'
 import { UserBalanceService } from 'features/billing/UserBalance.service'
+import { PhraseUnitsService } from 'features/translation/translatePhrase/PhraseUnits.service'
 import { CustomError } from 'infrastructure/exceptions/customErrors'
 import { errorMessage } from 'infrastructure/exceptions/errorMessage'
 import { ErrorStatusCode } from 'infrastructure/exceptions/errorStatusCode'
@@ -41,6 +42,7 @@ export class TranslatePhraseHandler implements ICommandHandler<TranslatePhraseCo
 		private sentencePhraseTranslationRepository: SentencePhraseTranslationRepository,
 		private llmAdapter: LlmAdapterService,
 		private userBalanceService: UserBalanceService,
+		private phraseUnits: PhraseUnitsService,
 	) {}
 
 	async execute(command: TranslatePhraseCommand): Promise<TranslatePhraseResult> {
@@ -71,6 +73,7 @@ export class TranslatePhraseHandler implements ICommandHandler<TranslatePhraseCo
 			const { generated, parsed, resolvedPhrase } = await this.generatePhraseTranslation({
 				...command.input,
 				sourceLanguageCode,
+				units: await this.phraseUnits.forSentence({ sourceLanguageCode, sentenceText: command.input.text }),
 			})
 
 			if (userIdToCharge !== null) {
@@ -85,9 +88,13 @@ export class TranslatePhraseHandler implements ICommandHandler<TranslatePhraseCo
 
 			const savedPhrase = await this.sentencePhraseTranslationRepository.updatePhraseById(pendingPhrase.id, {
 				phrase: resolvedPhrase.phrase,
-				phraseStartOffset: resolvedPhrase.phraseStartOffset,
-				phraseEndOffset: resolvedPhrase.phraseEndOffset,
-				translate: parsed.translate,
+				phraseRanges: resolvedPhrase.phraseRanges,
+				translate: phraseGloss(
+					sourceLanguageCode,
+					command.input.targetLanguageCode,
+					resolvedPhrase.phrase,
+					parsed.translate,
+				),
 				examples: parsed.examples,
 				status: 'ready',
 				errorCode: null,
@@ -133,13 +140,35 @@ export class TranslatePhraseHandler implements ICommandHandler<TranslatePhraseCo
 			sentenceId: input.sentenceId,
 			targetLanguageCode: input.targetLanguageCode,
 			phrase,
-			phraseStartOffset: input.selectedWordStartOffset,
-			phraseEndOffset: input.selectedWordEndOffset,
+			phraseRanges: [{ start: input.selectedWordStartOffset, end: input.selectedWordEndOffset }],
 		})
 	}
 
-	private async generatePhraseTranslation(input: TranslatePhraseInput & { sourceLanguageCode: LanguageCode }) {
-		const systemPrompt = buildPhraseTranslationPrompt({ ...input, sentenceText: input.text })
+	private async generatePhraseTranslation(
+		input: TranslatePhraseInput & { sourceLanguageCode: LanguageCode; units: PhraseRange[][] },
+	) {
+		const cached =
+			await this.sentencePhraseTranslationRepository.getReadyPhrasesBySentenceIdAndTargetLanguageCode(input)
+		const selectedUnit = input.units.find((unit) =>
+			unit.some((r) => r.start <= input.selectedWordStartOffset && r.end >= input.selectedWordEndOffset),
+		)
+		const parts = selectedUnit?.map((r) => input.text.slice(r.start, r.end))
+		const required = parts?.join(' | ')
+		const otherParts = [
+			...input.units,
+			...cached.filter((p) => p.phraseRanges.length > 1).map((p) => p.phraseRanges),
+		]
+			.filter(
+				(unit) =>
+					!unit.some((r) => r.start <= input.selectedWordStartOffset && r.end >= input.selectedWordEndOffset),
+			)
+			.flat()
+		const systemPrompt = buildPhraseTranslationPrompt({
+			...input,
+			sentenceText: input.text,
+			required,
+			excluded: otherParts,
+		})
 
 		// Never attach a translation of a rejected span to the clicked word. Regenerate the pair once.
 		for (let attempt = 0; attempt < 2; attempt++) {
@@ -152,21 +181,30 @@ export class TranslatePhraseHandler implements ICommandHandler<TranslatePhraseCo
 						content:
 							attempt === 0
 								? input.text
-								: `For this request, line 1 must be exactly "${input.selectedWord}". Translate only that word in context.`,
+								: `Try again for "${input.selectedWord}" at offset ${input.selectedWordStartOffset}. Copy its complete translation unit exactly from the sentence. Check auxiliaries and fixed expressions. Separate non-adjacent parts with " | ".`,
 					},
 				],
 				lowPriority: true,
 			})
 			const parsed = parsePhraseTranslationResult(generated.content)
 			if (!parsed) continue
+			// The parser owns the offsets even if the model adds a redundant separator.
+			const unitText = parts?.join(' ')
+			if (unitText && parsed.phrase.replace(/\s*(?:\||…|\.{3})\s*/gu, ' ') !== unitText) continue
 
-			const resolvedPhrase = resolvePhraseSpan(
-				input.text,
-				input.selectedWordStartOffset,
-				input.selectedWordEndOffset,
-				parsed.phrase,
-			)
-			if (resolvedPhrase) {
+			const resolvedPhrase =
+				selectedUnit && unitText
+					? {
+							phrase: unitText,
+							phraseRanges: selectedUnit,
+						}
+					: resolvePhraseSpan(
+							input.text,
+							input.selectedWordStartOffset,
+							input.selectedWordEndOffset,
+							parsed.phrase,
+						)
+			if (resolvedPhrase && !overlapsSplitPhrase(resolvedPhrase.phraseRanges, otherParts)) {
 				return { generated, parsed, resolvedPhrase }
 			}
 		}

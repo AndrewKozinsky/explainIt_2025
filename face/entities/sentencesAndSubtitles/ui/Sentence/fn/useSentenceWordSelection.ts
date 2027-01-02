@@ -1,7 +1,8 @@
 import { useMemo } from 'react'
+import { phraseForWord } from '@/entities/media/model/prepareData'
 import { useMediaStoreContext } from '@/entities/media/store/MediaStoreContext'
-import { segmentText } from '@/shared/ui/ClickableText/fn/textSegments'
 import type { TextSegment } from '@/shared/ui/ClickableText/fn/textSegments'
+import { segmentText } from '@/shared/ui/ClickableText/fn/textSegments'
 
 type UseSentenceWordSelectionInput = {
 	sentenceId: number
@@ -40,7 +41,7 @@ export function useSentenceWordSelection(input: UseSentenceWordSelectionInput) {
 	// То же правило, что при выборе фразы для нажатого слова (useFetchPhraseTranslation).
 	function getHighlightedStarts(segment: TextSegment) {
 		const wordId = getWordId(segment)
-		const phrase = phrases?.find((item) => item.wordIds.includes(wordId))
+		const phrase = phraseForWord(phrases ?? [], wordId)
 
 		return phrase
 			? getStartsByWordIds({ wordIds: phrase.wordIds, wordStarts, wordIdOffset })

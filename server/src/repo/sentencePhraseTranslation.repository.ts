@@ -1,12 +1,12 @@
-import { isUsablePhrase } from 'utils/phraseSpan'
 import { Injectable } from '@nestjs/common'
+import { phraseGloss, type PhraseRange, readPhraseRanges, usablePhrases } from 'utils/phraseSpan'
 import { PrismaService } from 'db/prisma.service'
 import CatchDbError from 'infrastructure/exceptions/CatchDBErrors'
 import {
 	SentencePhraseTranslationExampleServiceModel,
 	SentencePhraseTranslationServiceModel,
 } from 'models/sentenceTranslation/sentencePhraseTranslation.service.model'
-import { SentencePhraseTranslation, Prisma } from 'prisma/generated/client'
+import { Prisma, SentencePhraseTranslation } from 'prisma/generated/client'
 import { LanguageCode } from 'prisma/generated/enums'
 
 @Injectable()
@@ -15,35 +15,21 @@ export class SentencePhraseTranslationRepository {
 
 	@CatchDbError()
 	async getPhraseContainingOffset(input: {
+		sourceLanguageCode?: LanguageCode
+		units: PhraseRange[][]
 		sentenceId: number
 		targetLanguageCode: LanguageCode
 		selectedWordStartOffset: number
 		selectedWordEndOffset: number
 	}) {
-		const phrases = await this.prisma.sentencePhraseTranslation.findMany({
-			where: {
-				sentence_id: input.sentenceId,
-				target_language_code: input.targetLanguageCode,
-				phrase_start_offset: {
-					lte: input.selectedWordStartOffset,
-				},
-				phrase_end_offset: {
-					gte: input.selectedWordEndOffset,
-				},
-			},
-		})
-
-		const phrase = phrases
-			.filter(isUsablePhrase)
-			.map(this.mapDbToService)
-			.sort(
-				(a, b) =>
-					a.phraseEndOffset - a.phraseStartOffset - (b.phraseEndOffset - b.phraseStartOffset) ||
-					b.updatedAt.getTime() - a.updatedAt.getTime(),
-			)[0]
-
-		if (!phrase) return null
-		return phrase
+		const phrases = await this.getReadyPhrasesBySentenceIdAndTargetLanguageCode(input)
+		return (
+			phrases.find((phrase) =>
+				phrase.phraseRanges.some(
+					({ start, end }) => start <= input.selectedWordStartOffset && end >= input.selectedWordEndOffset,
+				),
+			) ?? null
+		)
 	}
 
 	@CatchDbError()
@@ -55,11 +41,13 @@ export class SentencePhraseTranslationRepository {
 			},
 		})
 
-		return rows.filter(isUsablePhrase).map(this.mapDbToService)
+		return usablePhrases(rows).map(this.mapDbToService)
 	}
 
 	@CatchDbError()
 	async getReadyPhrasesBySentenceIdAndTargetLanguageCode(input: {
+		sourceLanguageCode?: LanguageCode
+		units: PhraseRange[][]
 		sentenceId: number
 		targetLanguageCode: LanguageCode
 	}) {
@@ -77,7 +65,13 @@ export class SentencePhraseTranslationRepository {
 			},
 		})
 
-		return rows.filter(isUsablePhrase).map(this.mapDbToService)
+		// For overlapping phrases, prefer the shortest actual text, excluding gaps, then the newest.
+		return usablePhrases(rows, input.units)
+			.map((row) => ({
+				...this.mapDbToService(row),
+				translate: phraseGloss(input.sourceLanguageCode, input.targetLanguageCode, row.phrase, row.translate),
+			}))
+			.sort((a, b) => a.phrase.length - b.phrase.length)
 	}
 
 	@CatchDbError()
@@ -85,16 +79,14 @@ export class SentencePhraseTranslationRepository {
 		sentenceId: number
 		targetLanguageCode: LanguageCode
 		phrase: string
-		phraseStartOffset: number
-		phraseEndOffset: number
+		phraseRanges: PhraseRange[]
 	}) {
 		const db = await this.prisma.sentencePhraseTranslation.create({
 			data: {
 				sentence_id: input.sentenceId,
 				target_language_code: input.targetLanguageCode,
 				phrase: input.phrase,
-				phrase_start_offset: input.phraseStartOffset,
-				phrase_end_offset: input.phraseEndOffset,
+				phrase_ranges: input.phraseRanges,
 				translate: null,
 				examples: [],
 				status: 'pending',
@@ -110,8 +102,7 @@ export class SentencePhraseTranslationRepository {
 		id: number,
 		dto: {
 			phrase?: string
-			phraseStartOffset?: number
-			phraseEndOffset?: number
+			phraseRanges?: PhraseRange[]
 			translate?: null | string
 			examples?: SentencePhraseTranslationExampleServiceModel[]
 			status?: 'pending' | 'ready' | 'error'
@@ -123,8 +114,7 @@ export class SentencePhraseTranslationRepository {
 		}
 
 		if (typeof dto.phrase === 'string') data.phrase = dto.phrase
-		if (typeof dto.phraseStartOffset === 'number') data.phrase_start_offset = dto.phraseStartOffset
-		if (typeof dto.phraseEndOffset === 'number') data.phrase_end_offset = dto.phraseEndOffset
+		if (dto.phraseRanges) data.phrase_ranges = dto.phraseRanges
 		if (dto.translate !== undefined) data.translate = dto.translate
 		if (dto.examples !== undefined) data.examples = this.encodeExamples(dto.examples)
 		if (dto.status !== undefined) data.status = dto.status
@@ -163,8 +153,7 @@ export class SentencePhraseTranslationRepository {
 			sentenceId: db.sentence_id,
 			targetLanguageCode: db.target_language_code,
 			phrase: db.phrase,
-			phraseStartOffset: db.phrase_start_offset,
-			phraseEndOffset: db.phrase_end_offset,
+			phraseRanges: readPhraseRanges(db.phrase_ranges),
 			translate: db.translate,
 			examples,
 			status: db.status,

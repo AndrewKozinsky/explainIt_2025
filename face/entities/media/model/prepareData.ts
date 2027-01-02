@@ -12,8 +12,7 @@ export function mapPhrase(
 		wordIds: wordIdsFromOffsets({
 			sentenceText,
 			locale: languageCode,
-			startOffset: phrase.phraseStartOffset,
-			endOffset: phrase.phraseEndOffset,
+			ranges: phrase.phraseRanges,
 		}),
 		phrase: phrase.phrase,
 		loading: false,
@@ -30,11 +29,10 @@ export function makePhraseId(): string {
 export function wordIdsFromOffsets(input: {
 	sentenceText: string
 	locale?: null | string
-	startOffset: number
-	endOffset: number
+	ranges: PhraseTranslationModel['phraseRanges']
 }): number[] {
 	return segmentSentence(input.sentenceText, input.locale)
-		.filter((word) => word.startOffset < input.endOffset && word.endOffset > input.startOffset)
+		.filter((word) => input.ranges.some(({ start, end }) => word.startOffset >= start && word.endOffset <= end))
 		.map((word) => word.wordId)
 }
 
@@ -43,13 +41,17 @@ export function offsetsFromWordIds(input: {
 	locale?: null | string
 	wordIds: number[]
 }): null | { startOffset: number; endOffset: number; text: string } {
-	if (input.wordIds.length === 0) return null
+	if (input.wordIds.length === 0) {
+		return null
+	}
 
 	const wordIdSet = new Set(input.wordIds)
 
 	const selected = segmentSentence(input.sentenceText, input.locale).filter((word) => wordIdSet.has(word.wordId))
 
-	if (selected.length === 0) return null
+	if (selected.length === 0) {
+		return null
+	}
 
 	const startOffset = Math.min(...selected.map((word) => word.startOffset))
 	const endOffset = Math.max(...selected.map((word) => word.endOffset))
@@ -78,4 +80,20 @@ export function segmentSentence(sentenceText: string, locale?: null | string): S
 		startOffset: segment.index,
 		endOffset: segment.index + segment.segment.length,
 	}))
+}
+
+// Prefer a known separated expression over older, overlapping single-word or continuous lookups.
+export function phraseForWord(phrases: SentencePhraseType[], wordId: number) {
+	const split = phrases.filter(
+		({ wordIds }) => wordIds.length > 1 && wordIds.at(-1)! - wordIds[0] + 1 > wordIds.length,
+	)
+
+	return (
+		split.find((item) => item.wordIds.includes(wordId)) ??
+		phrases.find(
+			(item) =>
+				item.wordIds.includes(wordId) &&
+				!split.some((other) => other.wordIds.some((id) => item.wordIds.includes(id))),
+		)
+	)
 }

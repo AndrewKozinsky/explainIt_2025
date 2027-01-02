@@ -1,3 +1,4 @@
+jest.mock('features/translation/translatePhrase/PhraseUnits.service', () => ({ PhraseUnitsService: class {} }))
 jest.mock('@nestjs/common', () => ({ Injectable: () => (target: unknown) => target }))
 jest.mock('@nestjs/cqrs', () => ({ CommandHandler: () => (target: unknown) => target }))
 jest.mock('features/billing/UserBalance.service', () => ({ UserBalanceService: class {} }))
@@ -19,20 +20,22 @@ const command = new TranslatePhraseCommand({
 	targetLanguageCode: 'en',
 })
 
-function setup() {
+function setup(units: { start: number; end: number }[][] = []) {
 	const getSentenceDbById = jest
 		.fn()
 		.mockResolvedValue({ bookChapter: { book: { type: 'public', source_language_code: 'es' } } })
 	const generate = jest.fn()
 	const updatePhraseById = jest.fn()
+	const getReadyPhrasesBySentenceIdAndTargetLanguageCode = jest.fn().mockResolvedValue([])
 	const createPendingPhrase = jest.fn().mockResolvedValue({ id: 2 })
 	const handler = new TranslatePhraseHandler(
 		new SentenceTranslationAccessService({ getSentenceDbById } as never),
-		{ createPendingPhrase, updatePhraseById } as never,
+		{ createPendingPhrase, updatePhraseById, getReadyPhrasesBySentenceIdAndTargetLanguageCode } as never,
 		{ generate } as never,
 		{} as never,
+		{ forSentence: jest.fn().mockResolvedValue(units) } as never,
 	)
-	return { handler, generate, updatePhraseById }
+	return { handler, generate, updatePhraseById, getReadyPhrasesBySentenceIdAndTargetLanguageCode }
 }
 
 it('uses the book language and only saves the translation of the accepted span', async () => {
@@ -60,4 +63,67 @@ it('stops after one retry and never associates an unrelated translation with the
 	expect(generate).toHaveBeenCalledTimes(2)
 	expect(updatePhraseById).toHaveBeenCalledTimes(1)
 	expect(updatePhraseById).toHaveBeenCalledWith(2, expect.objectContaining({ status: 'error' }))
+})
+
+it('rejects a translation that absorbs an already recognized split verb around the clicked pronoun', async () => {
+	const { handler, generate, updatePhraseById, getReadyPhrasesBySentenceIdAndTargetLanguageCode } = setup()
+	getReadyPhrasesBySentenceIdAndTargetLanguageCode.mockResolvedValue([
+		{
+			phraseRanges: [
+				{ start: 4, end: 7 },
+				{ start: 12, end: 16 },
+			],
+		},
+	])
+	generate
+		.mockResolvedValueOnce({ content: 'set him down\nопустила его' })
+		.mockResolvedValueOnce({ content: 'him\nего' })
+	await handler.execute(
+		new TranslatePhraseCommand({
+			...command.input,
+			text: 'She set him down.',
+			selectedWord: 'him',
+			selectedWordStartOffset: 8,
+			selectedWordEndOffset: 11,
+			targetLanguageCode: 'ru',
+		}),
+	)
+	expect(updatePhraseById).toHaveBeenCalledWith(
+		2,
+		expect.objectContaining({ phrase: 'him', phraseRanges: [{ start: 8, end: 11 }], translate: 'его' }),
+	)
+})
+
+it.each([
+	['Good luck with your trip.', 'Good luck', 'Удачи'],
+	['She is sitting near us.', 'is sitting', 'сидит'],
+	['How are you supposed to remember this?', 'to remember', 'запомнить'],
+	['It would be fun.', 'would be', 'было бы'],
+])('keeps the same grammatical unit on either click in "%s"', async (sentence, phrase, translation) => {
+	const start = sentence.indexOf(phrase)
+	const range = { start, end: start + phrase.length }
+	for (const word of phrase.split(' ')) {
+		const { handler, generate, updatePhraseById } = setup([[range]])
+		generate
+			.mockResolvedValueOnce({ content: word + '\nincorrect' })
+			.mockResolvedValueOnce({ content: phrase + '\n' + translation })
+		const offset = sentence.indexOf(word, start)
+		await handler.execute(
+			new TranslatePhraseCommand({
+				...command.input,
+				text: sentence,
+				selectedWord: word,
+				selectedWordStartOffset: offset,
+				selectedWordEndOffset: offset + word.length,
+				targetLanguageCode: 'ru',
+			}),
+		)
+		expect(generate.mock.calls[0][0].messages[0].content).toContain(
+			'Copy this exact text on line 1: "' + phrase + '"',
+		)
+		expect(updatePhraseById).toHaveBeenCalledWith(
+			2,
+			expect.objectContaining({ phrase, translate: translation, phraseRanges: [range] }),
+		)
+	}
 })

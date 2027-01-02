@@ -2,6 +2,7 @@ import { Body, Controller, HttpCode, HttpStatus, Post, Req, UseGuards } from '@n
 import { CommandBus } from '@nestjs/cqrs'
 import { ApiTags } from '@nestjs/swagger'
 import { Request } from 'express'
+import { PhraseUnitsService } from 'features/translation/translatePhrase/PhraseUnits.service'
 import { SentencePhraseTranslationRepository } from 'repo/sentencePhraseTranslation.repository'
 import { SentenceTranslationRepository } from 'repo/sentenceTranslation.repository'
 import {
@@ -37,6 +38,7 @@ export class TranslateController {
 		private sentenceTranslationRepository: SentenceTranslationRepository,
 		private sentencePhraseTranslationRepository: SentencePhraseTranslationRepository,
 		private sentenceTranslationAccessService: SentenceTranslationAccessService,
+		private phraseUnits: PhraseUnitsService,
 	) {}
 
 	@ApiGetSentenceTranslation()
@@ -93,6 +95,8 @@ export class TranslateController {
 		})
 
 		const phrase = await this.sentencePhraseTranslationRepository.getPhraseContainingOffset({
+			sourceLanguageCode: access.sourceLanguageCode,
+			units: await this.phraseUnits.forSentence(access),
 			sentenceId: input.sentenceId,
 			targetLanguageCode: input.targetLanguageCode,
 			selectedWordStartOffset: input.selectedWordStartOffset,
@@ -123,6 +127,8 @@ export class TranslateController {
 
 		const phrases = await this.sentencePhraseTranslationRepository.getReadyPhrasesBySentenceIdAndTargetLanguageCode(
 			{
+				sourceLanguageCode: access.sourceLanguageCode,
+				units: await this.phraseUnits.forSentence(access),
 				sentenceId: input.sentenceId,
 				targetLanguageCode: input.targetLanguageCode,
 			},

@@ -1,9 +1,9 @@
-import type { LanguageCode } from 'prisma/generated/enums'
 import { Injectable } from '@nestjs/common'
 import { SentenceRepository } from 'repo/sentence.repository'
 import { CustomError } from 'infrastructure/exceptions/customErrors'
 import { errorMessage } from 'infrastructure/exceptions/errorMessage'
 import { ErrorStatusCode } from 'infrastructure/exceptions/errorStatusCode'
+import type { LanguageCode } from 'prisma/generated/enums'
 
 export type SentenceTranslationAccessMode = 'forbidden' | 'chargeBalance' | 'unlimited'
 
@@ -23,7 +23,7 @@ export class SentenceTranslationAccessService {
 	async resolveAccessOrThrow(input: {
 		userId: null | number
 		sentenceId: number
-	}): Promise<SentenceTranslationAccess & { sourceLanguageCode?: LanguageCode }> {
+	}): Promise<SentenceTranslationAccess & { sourceLanguageCode?: LanguageCode; sentenceText?: string }> {
 		const sentenceDb = await this.sentenceRepository.getSentenceDbById(input.sentenceId)
 		if (!sentenceDb) {
 			throw new CustomError(errorMessage.sentence.notFound, ErrorStatusCode.NotFound_404)
@@ -41,8 +41,11 @@ export class SentenceTranslationAccessService {
 					privateVideoOwnerId: sentenceDb.video?.user_id ?? null,
 				})
 
+		const content = sentenceDb.bookChapter?.processed_content ?? sentenceDb.video?.processed_content
+
 		return {
 			...access,
+			sentenceText: content?.slice(sentenceDb.start_offset, sentenceDb.start_offset + sentenceDb.length),
 			sourceLanguageCode:
 				sentenceDb.bookChapter?.book?.source_language_code ?? sentenceDb.video?.source_language_code,
 		}

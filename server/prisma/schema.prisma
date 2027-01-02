@@ -132,8 +132,7 @@ model SentencePhraseTranslation {
     sentence_id          Int
     target_language_code LanguageCode
     phrase               String
-    phrase_start_offset  Int
-    phrase_end_offset    Int
+    phrase_ranges        Json
     translate            String?
     examples             String[]
     status               SentencePhraseTranslationStatus
@@ -141,10 +140,7 @@ model SentencePhraseTranslation {
     created_at           DateTime                        @default(now())
     updated_at           DateTime                        @default(now())
 
-    @@index([sentence_id])
     @@index([sentence_id, target_language_code])
-    @@index([sentence_id, phrase_start_offset, phrase_end_offset])
-    @@index([sentence_id, target_language_code, phrase_start_offset, phrase_end_offset])
 }
 
 model Subtitle {

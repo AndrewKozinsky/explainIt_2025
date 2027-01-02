@@ -2,7 +2,7 @@ import { useEffect } from 'react'
 import { useLocale } from 'next-intl'
 import { fetchPhrase } from './fetchPhrase'
 import { MediaTranslationContext } from './mediaTranslationContext'
-import { makePhraseId, offsetsFromWordIds } from './prepareData'
+import { makePhraseId, offsetsFromWordIds, phraseForWord } from './prepareData'
 
 export function useFetchPhraseTranslation(input: MediaTranslationContext) {
 	const locale = useLocale()
@@ -16,7 +16,7 @@ export function useFetchPhraseTranslation(input: MediaTranslationContext) {
 		const entry = state.sentences.find((item) => item.sentenceId === selectedSentenceId)
 		if (!entry) return
 
-		const existing = entry.data.phrases.find((phrase) => phrase.wordIds.includes(selectedWordId))
+		const existing = phraseForWord(entry.data.phrases, selectedWordId)
 		if (existing)
 			return state.setSelectedPhraseId({
 				sentenceId: selectedSentenceId,

@@ -1,4 +1,5 @@
 import { LanguageCode } from 'prisma/generated/enums'
+import type { PhraseRange } from 'utils/phraseSpan'
 
 export type SentencePhraseTranslationExampleServiceModel = {
 	text: string
@@ -10,8 +11,7 @@ export type SentencePhraseTranslationServiceModel = {
 	sentenceId: number
 	targetLanguageCode: LanguageCode
 	phrase: string
-	phraseStartOffset: number
-	phraseEndOffset: number
+	phraseRanges: PhraseRange[]
 	translate: null | string
 	examples: SentencePhraseTranslationExampleServiceModel[]
 	status: 'pending' | 'ready' | 'error'

@@ -1,10 +1,5 @@
-import type { VideoSentenceOutModel } from '@/shared/api/generated/models'
-import type {
-	SentenceModel,
-	SentenceTranslationModel,
-	SentencePhraseTranslationModel,
-	SentencePhraseTranslationExampleModel,
-} from './SentenceTypes'
+import type { VideoSentenceOutModel, SentencePhraseTranslationOutModel } from '@/shared/api/generated/models'
+import type { SentenceModel, SentenceTranslationModel, SentencePhraseTranslationModel } from './SentenceTypes'
 
 /**
  * Маппит сырые предложения с сервера в унифицированные {@link SentenceModel}.
@@ -31,7 +26,9 @@ export function mapRawSentencesToModels(
 				? mapToSentenceTranslation(raw.sentenceTranslation as Record<string, unknown>)
 				: null,
 			sentencePhraseTranslations: raw.sentencePhraseTranslations
-				? (raw.sentencePhraseTranslations as Record<string, unknown>[]).map(mapToSentencePhraseTranslation)
+				? (raw.sentencePhraseTranslations as SentencePhraseTranslationOutModel[]).map(
+						mapToSentencePhraseTranslation,
+					)
 				: null,
 		}
 	})
@@ -67,23 +64,15 @@ export function mapToSentenceTranslation(raw: Record<string, unknown>): Sentence
 	}
 }
 
-export function mapToSentencePhraseTranslation(raw: Record<string, unknown>): SentencePhraseTranslationModel {
+export function mapToSentencePhraseTranslation(raw: SentencePhraseTranslationOutModel): SentencePhraseTranslationModel {
 	return {
-		id: raw.id as number,
-		sentenceId: raw.sentenceId as number,
-		phrase: raw.phrase as string,
-		phraseStartOffset: raw.phraseStartOffset as number,
-		phraseEndOffset: raw.phraseEndOffset as number,
-		translate: (raw.translate as string) ?? null,
-		examples: raw.examples ? (raw.examples as Record<string, unknown>[]).map(mapToExample) : [],
-		status: (raw.status as SentencePhraseTranslationModel['status']) ?? 'pending',
-		errorMessage: (raw.errorMessage as string) ?? null,
-	}
-}
-
-export function mapToExample(raw: Record<string, unknown>): SentencePhraseTranslationExampleModel {
-	return {
-		text: raw.text as string,
-		translate: raw.translate as string,
+		id: raw.id,
+		sentenceId: raw.sentenceId,
+		phrase: raw.phrase,
+		phraseRanges: raw.phraseRanges,
+		translate: raw.translate,
+		examples: raw.examples,
+		status: raw.status,
+		errorMessage: raw.errorCode,
 	}
 }

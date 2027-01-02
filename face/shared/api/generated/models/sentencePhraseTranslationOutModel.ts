@@ -5,5 +5,23 @@
  * REST API for ExplainIt — language learning platform
  * OpenAPI spec version: 1.0
  */
+import type { PhraseRangeOutModel } from './phraseRangeOutModel';
+import type { SentencePhraseTranslationExampleOutModel } from './sentencePhraseTranslationExampleOutModel';
+import type { SentencePhraseTranslationOutModelStatus } from './sentencePhraseTranslationOutModelStatus';
+import type { UniversalPhraseOutModel } from './universalPhraseOutModel';
 
-export interface SentencePhraseTranslationOutModel { [key: string]: unknown }
+export interface SentencePhraseTranslationOutModel {
+  id: number;
+  sentenceId: number;
+  phrase: string;
+  phraseRanges: PhraseRangeOutModel[];
+  /** @nullable */
+  translate: string | null;
+  examples: SentencePhraseTranslationExampleOutModel[];
+  status: SentencePhraseTranslationOutModelStatus;
+  /** @nullable */
+  errorCode: string | null;
+  createdAt: string;
+  updatedAt: string;
+  universalPhrase?: UniversalPhraseOutModel | null;
+}

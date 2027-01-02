@@ -1,5 +1,5 @@
 import { produce } from 'immer'
-import { mapPhrase } from '@/entities/media/model/prepareData'
+import { mapPhrase, phraseForWord } from '@/entities/media/model/prepareData'
 import type {
 	SentencePhraseTranslationModel,
 	SentenceTranslationModel,
@@ -43,7 +43,7 @@ export function createPreparedChapterStore(chapter: PreparedChapterData) {
 					const sentence = state.sentences.find((entry) => entry.sentenceId === sentenceId)
 					if (!sentence) return
 
-					const phrase = sentence.data.phrases.find((item) => item.wordIds.includes(wordId))
+					const phrase = phraseForWord(sentence.data.phrases, wordId)
 					state.selectedSentenceId = sentenceId
 					state.selectedWordId = wordId
 					sentence.data.translation.visible = true

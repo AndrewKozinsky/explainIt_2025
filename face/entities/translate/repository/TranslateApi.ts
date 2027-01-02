@@ -107,22 +107,11 @@ function mapToTranslateSentenceResult(raw: TranslateSentenceResultOutModel): Tra
 }
 
 function mapToPhraseTranslation(raw: SentencePhraseTranslationOutModel): PhraseTranslationModel {
-	const r = raw as Record<string, unknown>
-
 	return {
-		id: extractNumber(r.id) ?? 0,
-		phraseStartOffset: extractNumber(r.phraseStartOffset) ?? 0,
-		phraseEndOffset: extractNumber(r.phraseEndOffset) ?? 0,
-		phrase: extractString(r.phrase),
-		translation: extractString(r.translate),
-		examples: mapToExamples(r.examples),
+		id: raw.id,
+		phraseRanges: raw.phraseRanges,
+		phrase: raw.phrase,
+		translation: raw.translate,
+		examples: raw.examples,
 	}
-}
-
-function mapToExamples(raw: unknown): PhraseTranslationModel['examples'] {
-	if (!Array.isArray(raw)) return []
-	return raw.map((item: Record<string, unknown>) => ({
-		text: extractString(item.text) ?? '',
-		translate: extractString(item.translate) ?? '',
-	}))
 }

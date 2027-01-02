@@ -745,6 +745,8 @@ export const bdConfig = {
 	},
 	SentencePhraseTranslation: {
 		dtoProps: {
+			selectedWordStartOffset: { type: 'number', required: true },
+			selectedWordEndOffset: { type: 'number', required: true },
 			phrase: {
 				type: 'string',
 				description: 'Phrase in source language',
@@ -758,12 +760,7 @@ export const bdConfig = {
 				required: false,
 			},
 		},
-		indexes: [
-			{ fields: ['sentence_id'] },
-			{ fields: ['sentence_id', 'target_language_code'] },
-			{ fields: ['sentence_id', 'phrase_start_offset', 'phrase_end_offset'] },
-			{ fields: ['sentence_id', 'target_language_code', 'phrase_start_offset', 'phrase_end_offset'] },
-		],
+		indexes: [{ fields: ['sentence_id', 'target_language_code'] }],
 		dbFields: {
 			id: {
 				type: 'index',
@@ -788,14 +785,7 @@ export const bdConfig = {
 				required: true,
 				maxLength: 500,
 			},
-			phrase_start_offset: {
-				type: 'number',
-				required: true,
-			},
-			phrase_end_offset: {
-				type: 'number',
-				required: true,
-			},
+			phrase_ranges: { type: 'json', required: true },
 			translate: {
 				type: 'string',
 				required: false,

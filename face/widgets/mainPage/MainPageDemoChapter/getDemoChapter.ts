@@ -25,8 +25,7 @@ export function getDemoChapter(targetLanguageCode: LanguageCode, languageCode: L
 							id: phraseIndex + 1,
 							sentenceId,
 							phrase,
-							phraseStartOffset: start,
-							phraseEndOffset: start + phrase.length,
+							phraseRanges: [{ start, end: start + phrase.length }],
 							translate: text[targetLanguageCode],
 							examples: examples.map((example) => ({
 								text: example[languageCode],
@@ -36,7 +35,7 @@ export function getDemoChapter(targetLanguageCode: LanguageCode, languageCode: L
 							errorMessage: null,
 						}
 					})
-					.sort((a, b) => a.phraseStartOffset - b.phraseStartOffset),
+					.sort((a, b) => a.phraseRanges[0].start - b.phraseRanges[0].start),
 			}
 		}),
 	}

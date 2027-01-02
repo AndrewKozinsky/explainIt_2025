@@ -29,15 +29,11 @@ export type AggregateSentencePhraseTranslation = {
 export type SentencePhraseTranslationAvgAggregateOutputType = {
   id: number | null
   sentence_id: number | null
-  phrase_start_offset: number | null
-  phrase_end_offset: number | null
 }
 
 export type SentencePhraseTranslationSumAggregateOutputType = {
   id: number | null
   sentence_id: number | null
-  phrase_start_offset: number | null
-  phrase_end_offset: number | null
 }
 
 export type SentencePhraseTranslationMinAggregateOutputType = {
@@ -45,8 +41,6 @@ export type SentencePhraseTranslationMinAggregateOutputType = {
   sentence_id: number | null
   target_language_code: $Enums.LanguageCode | null
   phrase: string | null
-  phrase_start_offset: number | null
-  phrase_end_offset: number | null
   translate: string | null
   status: $Enums.SentencePhraseTranslationStatus | null
   error_code: string | null
@@ -59,8 +53,6 @@ export type SentencePhraseTranslationMaxAggregateOutputType = {
   sentence_id: number | null
   target_language_code: $Enums.LanguageCode | null
   phrase: string | null
-  phrase_start_offset: number | null
-  phrase_end_offset: number | null
   translate: string | null
   status: $Enums.SentencePhraseTranslationStatus | null
   error_code: string | null
@@ -73,8 +65,7 @@ export type SentencePhraseTranslationCountAggregateOutputType = {
   sentence_id: number
   target_language_code: number
   phrase: number
-  phrase_start_offset: number
-  phrase_end_offset: number
+  phrase_ranges: number
   translate: number
   examples: number
   status: number
@@ -88,15 +79,11 @@ export type SentencePhraseTranslationCountAggregateOutputType = {
 export type SentencePhraseTranslationAvgAggregateInputType = {
   id?: true
   sentence_id?: true
-  phrase_start_offset?: true
-  phrase_end_offset?: true
 }
 
 export type SentencePhraseTranslationSumAggregateInputType = {
   id?: true
   sentence_id?: true
-  phrase_start_offset?: true
-  phrase_end_offset?: true
 }
 
 export type SentencePhraseTranslationMinAggregateInputType = {
@@ -104,8 +91,6 @@ export type SentencePhraseTranslationMinAggregateInputType = {
   sentence_id?: true
   target_language_code?: true
   phrase?: true
-  phrase_start_offset?: true
-  phrase_end_offset?: true
   translate?: true
   status?: true
   error_code?: true
@@ -118,8 +103,6 @@ export type SentencePhraseTranslationMaxAggregateInputType = {
   sentence_id?: true
   target_language_code?: true
   phrase?: true
-  phrase_start_offset?: true
-  phrase_end_offset?: true
   translate?: true
   status?: true
   error_code?: true
@@ -132,8 +115,7 @@ export type SentencePhraseTranslationCountAggregateInputType = {
   sentence_id?: true
   target_language_code?: true
   phrase?: true
-  phrase_start_offset?: true
-  phrase_end_offset?: true
+  phrase_ranges?: true
   translate?: true
   examples?: true
   status?: true
@@ -234,8 +216,7 @@ export type SentencePhraseTranslationGroupByOutputType = {
   sentence_id: number
   target_language_code: $Enums.LanguageCode
   phrase: string
-  phrase_start_offset: number
-  phrase_end_offset: number
+  phrase_ranges: runtime.JsonValue
   translate: string | null
   examples: string[]
   status: $Enums.SentencePhraseTranslationStatus
@@ -272,8 +253,7 @@ export type SentencePhraseTranslationWhereInput = {
   sentence_id?: Prisma.IntFilter<"SentencePhraseTranslation"> | number
   target_language_code?: Prisma.EnumLanguageCodeFilter<"SentencePhraseTranslation"> | $Enums.LanguageCode
   phrase?: Prisma.StringFilter<"SentencePhraseTranslation"> | string
-  phrase_start_offset?: Prisma.IntFilter<"SentencePhraseTranslation"> | number
-  phrase_end_offset?: Prisma.IntFilter<"SentencePhraseTranslation"> | number
+  phrase_ranges?: Prisma.JsonFilter<"SentencePhraseTranslation">
   translate?: Prisma.StringNullableFilter<"SentencePhraseTranslation"> | string | null
   examples?: Prisma.StringNullableListFilter<"SentencePhraseTranslation">
   status?: Prisma.EnumSentencePhraseTranslationStatusFilter<"SentencePhraseTranslation"> | $Enums.SentencePhraseTranslationStatus
@@ -288,8 +268,7 @@ export type SentencePhraseTranslationOrderByWithRelationInput = {
   sentence_id?: Prisma.SortOrder
   target_language_code?: Prisma.SortOrder
   phrase?: Prisma.SortOrder
-  phrase_start_offset?: Prisma.SortOrder
-  phrase_end_offset?: Prisma.SortOrder
+  phrase_ranges?: Prisma.SortOrder
   translate?: Prisma.SortOrderInput | Prisma.SortOrder
   examples?: Prisma.SortOrder
   status?: Prisma.SortOrder
@@ -307,8 +286,7 @@ export type SentencePhraseTranslationWhereUniqueInput = Prisma.AtLeast<{
   sentence_id?: Prisma.IntFilter<"SentencePhraseTranslation"> | number
   target_language_code?: Prisma.EnumLanguageCodeFilter<"SentencePhraseTranslation"> | $Enums.LanguageCode
   phrase?: Prisma.StringFilter<"SentencePhraseTranslation"> | string
-  phrase_start_offset?: Prisma.IntFilter<"SentencePhraseTranslation"> | number
-  phrase_end_offset?: Prisma.IntFilter<"SentencePhraseTranslation"> | number
+  phrase_ranges?: Prisma.JsonFilter<"SentencePhraseTranslation">
   translate?: Prisma.StringNullableFilter<"SentencePhraseTranslation"> | string | null
   examples?: Prisma.StringNullableListFilter<"SentencePhraseTranslation">
   status?: Prisma.EnumSentencePhraseTranslationStatusFilter<"SentencePhraseTranslation"> | $Enums.SentencePhraseTranslationStatus
@@ -323,8 +301,7 @@ export type SentencePhraseTranslationOrderByWithAggregationInput = {
   sentence_id?: Prisma.SortOrder
   target_language_code?: Prisma.SortOrder
   phrase?: Prisma.SortOrder
-  phrase_start_offset?: Prisma.SortOrder
-  phrase_end_offset?: Prisma.SortOrder
+  phrase_ranges?: Prisma.SortOrder
   translate?: Prisma.SortOrderInput | Prisma.SortOrder
   examples?: Prisma.SortOrder
   status?: Prisma.SortOrder
@@ -346,8 +323,7 @@ export type SentencePhraseTranslationScalarWhereWithAggregatesInput = {
   sentence_id?: Prisma.IntWithAggregatesFilter<"SentencePhraseTranslation"> | number
   target_language_code?: Prisma.EnumLanguageCodeWithAggregatesFilter<"SentencePhraseTranslation"> | $Enums.LanguageCode
   phrase?: Prisma.StringWithAggregatesFilter<"SentencePhraseTranslation"> | string
-  phrase_start_offset?: Prisma.IntWithAggregatesFilter<"SentencePhraseTranslation"> | number
-  phrase_end_offset?: Prisma.IntWithAggregatesFilter<"SentencePhraseTranslation"> | number
+  phrase_ranges?: Prisma.JsonWithAggregatesFilter<"SentencePhraseTranslation">
   translate?: Prisma.StringNullableWithAggregatesFilter<"SentencePhraseTranslation"> | string | null
   examples?: Prisma.StringNullableListFilter<"SentencePhraseTranslation">
   status?: Prisma.EnumSentencePhraseTranslationStatusWithAggregatesFilter<"SentencePhraseTranslation"> | $Enums.SentencePhraseTranslationStatus
@@ -359,8 +335,7 @@ export type SentencePhraseTranslationScalarWhereWithAggregatesInput = {
 export type SentencePhraseTranslationCreateInput = {
   target_language_code: $Enums.LanguageCode
   phrase: string
-  phrase_start_offset: number
-  phrase_end_offset: number
+  phrase_ranges: Prisma.JsonNullValueInput | runtime.InputJsonValue
   translate?: string | null
   examples?: Prisma.SentencePhraseTranslationCreateexamplesInput | string[]
   status: $Enums.SentencePhraseTranslationStatus
@@ -375,8 +350,7 @@ export type SentencePhraseTranslationUncheckedCreateInput = {
   sentence_id: number
   target_language_code: $Enums.LanguageCode
   phrase: string
-  phrase_start_offset: number
-  phrase_end_offset: number
+  phrase_ranges: Prisma.JsonNullValueInput | runtime.InputJsonValue
   translate?: string | null
   examples?: Prisma.SentencePhraseTranslationCreateexamplesInput | string[]
   status: $Enums.SentencePhraseTranslationStatus
@@ -388,8 +362,7 @@ export type SentencePhraseTranslationUncheckedCreateInput = {
 export type SentencePhraseTranslationUpdateInput = {
   target_language_code?: Prisma.EnumLanguageCodeFieldUpdateOperationsInput | $Enums.LanguageCode
   phrase?: Prisma.StringFieldUpdateOperationsInput | string
-  phrase_start_offset?: Prisma.IntFieldUpdateOperationsInput | number
-  phrase_end_offset?: Prisma.IntFieldUpdateOperationsInput | number
+  phrase_ranges?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   translate?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   examples?: Prisma.SentencePhraseTranslationUpdateexamplesInput | string[]
   status?: Prisma.EnumSentencePhraseTranslationStatusFieldUpdateOperationsInput | $Enums.SentencePhraseTranslationStatus
@@ -404,8 +377,7 @@ export type SentencePhraseTranslationUncheckedUpdateInput = {
   sentence_id?: Prisma.IntFieldUpdateOperationsInput | number
   target_language_code?: Prisma.EnumLanguageCodeFieldUpdateOperationsInput | $Enums.LanguageCode
   phrase?: Prisma.StringFieldUpdateOperationsInput | string
-  phrase_start_offset?: Prisma.IntFieldUpdateOperationsInput | number
-  phrase_end_offset?: Prisma.IntFieldUpdateOperationsInput | number
+  phrase_ranges?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   translate?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   examples?: Prisma.SentencePhraseTranslationUpdateexamplesInput | string[]
   status?: Prisma.EnumSentencePhraseTranslationStatusFieldUpdateOperationsInput | $Enums.SentencePhraseTranslationStatus
@@ -419,8 +391,7 @@ export type SentencePhraseTranslationCreateManyInput = {
   sentence_id: number
   target_language_code: $Enums.LanguageCode
   phrase: string
-  phrase_start_offset: number
-  phrase_end_offset: number
+  phrase_ranges: Prisma.JsonNullValueInput | runtime.InputJsonValue
   translate?: string | null
   examples?: Prisma.SentencePhraseTranslationCreateexamplesInput | string[]
   status: $Enums.SentencePhraseTranslationStatus
@@ -432,8 +403,7 @@ export type SentencePhraseTranslationCreateManyInput = {
 export type SentencePhraseTranslationUpdateManyMutationInput = {
   target_language_code?: Prisma.EnumLanguageCodeFieldUpdateOperationsInput | $Enums.LanguageCode
   phrase?: Prisma.StringFieldUpdateOperationsInput | string
-  phrase_start_offset?: Prisma.IntFieldUpdateOperationsInput | number
-  phrase_end_offset?: Prisma.IntFieldUpdateOperationsInput | number
+  phrase_ranges?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   translate?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   examples?: Prisma.SentencePhraseTranslationUpdateexamplesInput | string[]
   status?: Prisma.EnumSentencePhraseTranslationStatusFieldUpdateOperationsInput | $Enums.SentencePhraseTranslationStatus
@@ -447,8 +417,7 @@ export type SentencePhraseTranslationUncheckedUpdateManyInput = {
   sentence_id?: Prisma.IntFieldUpdateOperationsInput | number
   target_language_code?: Prisma.EnumLanguageCodeFieldUpdateOperationsInput | $Enums.LanguageCode
   phrase?: Prisma.StringFieldUpdateOperationsInput | string
-  phrase_start_offset?: Prisma.IntFieldUpdateOperationsInput | number
-  phrase_end_offset?: Prisma.IntFieldUpdateOperationsInput | number
+  phrase_ranges?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   translate?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   examples?: Prisma.SentencePhraseTranslationUpdateexamplesInput | string[]
   status?: Prisma.EnumSentencePhraseTranslationStatusFieldUpdateOperationsInput | $Enums.SentencePhraseTranslationStatus
@@ -480,8 +449,7 @@ export type SentencePhraseTranslationCountOrderByAggregateInput = {
   sentence_id?: Prisma.SortOrder
   target_language_code?: Prisma.SortOrder
   phrase?: Prisma.SortOrder
-  phrase_start_offset?: Prisma.SortOrder
-  phrase_end_offset?: Prisma.SortOrder
+  phrase_ranges?: Prisma.SortOrder
   translate?: Prisma.SortOrder
   examples?: Prisma.SortOrder
   status?: Prisma.SortOrder
@@ -493,8 +461,6 @@ export type SentencePhraseTranslationCountOrderByAggregateInput = {
 export type SentencePhraseTranslationAvgOrderByAggregateInput = {
   id?: Prisma.SortOrder
   sentence_id?: Prisma.SortOrder
-  phrase_start_offset?: Prisma.SortOrder
-  phrase_end_offset?: Prisma.SortOrder
 }
 
 export type SentencePhraseTranslationMaxOrderByAggregateInput = {
@@ -502,8 +468,6 @@ export type SentencePhraseTranslationMaxOrderByAggregateInput = {
   sentence_id?: Prisma.SortOrder
   target_language_code?: Prisma.SortOrder
   phrase?: Prisma.SortOrder
-  phrase_start_offset?: Prisma.SortOrder
-  phrase_end_offset?: Prisma.SortOrder
   translate?: Prisma.SortOrder
   status?: Prisma.SortOrder
   error_code?: Prisma.SortOrder
@@ -516,8 +480,6 @@ export type SentencePhraseTranslationMinOrderByAggregateInput = {
   sentence_id?: Prisma.SortOrder
   target_language_code?: Prisma.SortOrder
   phrase?: Prisma.SortOrder
-  phrase_start_offset?: Prisma.SortOrder
-  phrase_end_offset?: Prisma.SortOrder
   translate?: Prisma.SortOrder
   status?: Prisma.SortOrder
   error_code?: Prisma.SortOrder
@@ -528,8 +490,6 @@ export type SentencePhraseTranslationMinOrderByAggregateInput = {
 export type SentencePhraseTranslationSumOrderByAggregateInput = {
   id?: Prisma.SortOrder
   sentence_id?: Prisma.SortOrder
-  phrase_start_offset?: Prisma.SortOrder
-  phrase_end_offset?: Prisma.SortOrder
 }
 
 export type SentencePhraseTranslationCreateNestedManyWithoutSentenceInput = {
@@ -590,8 +550,7 @@ export type EnumSentencePhraseTranslationStatusFieldUpdateOperationsInput = {
 export type SentencePhraseTranslationCreateWithoutSentenceInput = {
   target_language_code: $Enums.LanguageCode
   phrase: string
-  phrase_start_offset: number
-  phrase_end_offset: number
+  phrase_ranges: Prisma.JsonNullValueInput | runtime.InputJsonValue
   translate?: string | null
   examples?: Prisma.SentencePhraseTranslationCreateexamplesInput | string[]
   status: $Enums.SentencePhraseTranslationStatus
@@ -604,8 +563,7 @@ export type SentencePhraseTranslationUncheckedCreateWithoutSentenceInput = {
   id?: number
   target_language_code: $Enums.LanguageCode
   phrase: string
-  phrase_start_offset: number
-  phrase_end_offset: number
+  phrase_ranges: Prisma.JsonNullValueInput | runtime.InputJsonValue
   translate?: string | null
   examples?: Prisma.SentencePhraseTranslationCreateexamplesInput | string[]
   status: $Enums.SentencePhraseTranslationStatus
@@ -648,8 +606,7 @@ export type SentencePhraseTranslationScalarWhereInput = {
   sentence_id?: Prisma.IntFilter<"SentencePhraseTranslation"> | number
   target_language_code?: Prisma.EnumLanguageCodeFilter<"SentencePhraseTranslation"> | $Enums.LanguageCode
   phrase?: Prisma.StringFilter<"SentencePhraseTranslation"> | string
-  phrase_start_offset?: Prisma.IntFilter<"SentencePhraseTranslation"> | number
-  phrase_end_offset?: Prisma.IntFilter<"SentencePhraseTranslation"> | number
+  phrase_ranges?: Prisma.JsonFilter<"SentencePhraseTranslation">
   translate?: Prisma.StringNullableFilter<"SentencePhraseTranslation"> | string | null
   examples?: Prisma.StringNullableListFilter<"SentencePhraseTranslation">
   status?: Prisma.EnumSentencePhraseTranslationStatusFilter<"SentencePhraseTranslation"> | $Enums.SentencePhraseTranslationStatus
@@ -662,8 +619,7 @@ export type SentencePhraseTranslationCreateManySentenceInput = {
   id?: number
   target_language_code: $Enums.LanguageCode
   phrase: string
-  phrase_start_offset: number
-  phrase_end_offset: number
+  phrase_ranges: Prisma.JsonNullValueInput | runtime.InputJsonValue
   translate?: string | null
   examples?: Prisma.SentencePhraseTranslationCreateexamplesInput | string[]
   status: $Enums.SentencePhraseTranslationStatus
@@ -675,8 +631,7 @@ export type SentencePhraseTranslationCreateManySentenceInput = {
 export type SentencePhraseTranslationUpdateWithoutSentenceInput = {
   target_language_code?: Prisma.EnumLanguageCodeFieldUpdateOperationsInput | $Enums.LanguageCode
   phrase?: Prisma.StringFieldUpdateOperationsInput | string
-  phrase_start_offset?: Prisma.IntFieldUpdateOperationsInput | number
-  phrase_end_offset?: Prisma.IntFieldUpdateOperationsInput | number
+  phrase_ranges?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   translate?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   examples?: Prisma.SentencePhraseTranslationUpdateexamplesInput | string[]
   status?: Prisma.EnumSentencePhraseTranslationStatusFieldUpdateOperationsInput | $Enums.SentencePhraseTranslationStatus
@@ -689,8 +644,7 @@ export type SentencePhraseTranslationUncheckedUpdateWithoutSentenceInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   target_language_code?: Prisma.EnumLanguageCodeFieldUpdateOperationsInput | $Enums.LanguageCode
   phrase?: Prisma.StringFieldUpdateOperationsInput | string
-  phrase_start_offset?: Prisma.IntFieldUpdateOperationsInput | number
-  phrase_end_offset?: Prisma.IntFieldUpdateOperationsInput | number
+  phrase_ranges?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   translate?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   examples?: Prisma.SentencePhraseTranslationUpdateexamplesInput | string[]
   status?: Prisma.EnumSentencePhraseTranslationStatusFieldUpdateOperationsInput | $Enums.SentencePhraseTranslationStatus
@@ -703,8 +657,7 @@ export type SentencePhraseTranslationUncheckedUpdateManyWithoutSentenceInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   target_language_code?: Prisma.EnumLanguageCodeFieldUpdateOperationsInput | $Enums.LanguageCode
   phrase?: Prisma.StringFieldUpdateOperationsInput | string
-  phrase_start_offset?: Prisma.IntFieldUpdateOperationsInput | number
-  phrase_end_offset?: Prisma.IntFieldUpdateOperationsInput | number
+  phrase_ranges?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   translate?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   examples?: Prisma.SentencePhraseTranslationUpdateexamplesInput | string[]
   status?: Prisma.EnumSentencePhraseTranslationStatusFieldUpdateOperationsInput | $Enums.SentencePhraseTranslationStatus
@@ -720,8 +673,7 @@ export type SentencePhraseTranslationSelect<ExtArgs extends runtime.Types.Extens
   sentence_id?: boolean
   target_language_code?: boolean
   phrase?: boolean
-  phrase_start_offset?: boolean
-  phrase_end_offset?: boolean
+  phrase_ranges?: boolean
   translate?: boolean
   examples?: boolean
   status?: boolean
@@ -736,8 +688,7 @@ export type SentencePhraseTranslationSelectCreateManyAndReturn<ExtArgs extends r
   sentence_id?: boolean
   target_language_code?: boolean
   phrase?: boolean
-  phrase_start_offset?: boolean
-  phrase_end_offset?: boolean
+  phrase_ranges?: boolean
   translate?: boolean
   examples?: boolean
   status?: boolean
@@ -752,8 +703,7 @@ export type SentencePhraseTranslationSelectUpdateManyAndReturn<ExtArgs extends r
   sentence_id?: boolean
   target_language_code?: boolean
   phrase?: boolean
-  phrase_start_offset?: boolean
-  phrase_end_offset?: boolean
+  phrase_ranges?: boolean
   translate?: boolean
   examples?: boolean
   status?: boolean
@@ -768,8 +718,7 @@ export type SentencePhraseTranslationSelectScalar = {
   sentence_id?: boolean
   target_language_code?: boolean
   phrase?: boolean
-  phrase_start_offset?: boolean
-  phrase_end_offset?: boolean
+  phrase_ranges?: boolean
   translate?: boolean
   examples?: boolean
   status?: boolean
@@ -778,7 +727,7 @@ export type SentencePhraseTranslationSelectScalar = {
   updated_at?: boolean
 }
 
-export type SentencePhraseTranslationOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "sentence_id" | "target_language_code" | "phrase" | "phrase_start_offset" | "phrase_end_offset" | "translate" | "examples" | "status" | "error_code" | "created_at" | "updated_at", ExtArgs["result"]["sentencePhraseTranslation"]>
+export type SentencePhraseTranslationOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "sentence_id" | "target_language_code" | "phrase" | "phrase_ranges" | "translate" | "examples" | "status" | "error_code" | "created_at" | "updated_at", ExtArgs["result"]["sentencePhraseTranslation"]>
 export type SentencePhraseTranslationInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   sentence?: boolean | Prisma.SentenceDefaultArgs<ExtArgs>
 }
@@ -799,8 +748,7 @@ export type $SentencePhraseTranslationPayload<ExtArgs extends runtime.Types.Exte
     sentence_id: number
     target_language_code: $Enums.LanguageCode
     phrase: string
-    phrase_start_offset: number
-    phrase_end_offset: number
+    phrase_ranges: runtime.JsonValue
     translate: string | null
     examples: string[]
     status: $Enums.SentencePhraseTranslationStatus
@@ -1235,8 +1183,7 @@ export interface SentencePhraseTranslationFieldRefs {
   readonly sentence_id: Prisma.FieldRef<"SentencePhraseTranslation", 'Int'>
   readonly target_language_code: Prisma.FieldRef<"SentencePhraseTranslation", 'LanguageCode'>
   readonly phrase: Prisma.FieldRef<"SentencePhraseTranslation", 'String'>
-  readonly phrase_start_offset: Prisma.FieldRef<"SentencePhraseTranslation", 'Int'>
-  readonly phrase_end_offset: Prisma.FieldRef<"SentencePhraseTranslation", 'Int'>
+  readonly phrase_ranges: Prisma.FieldRef<"SentencePhraseTranslation", 'Json'>
   readonly translate: Prisma.FieldRef<"SentencePhraseTranslation", 'String'>
   readonly examples: Prisma.FieldRef<"SentencePhraseTranslation", 'String[]'>
   readonly status: Prisma.FieldRef<"SentencePhraseTranslation", 'SentencePhraseTranslationStatus'>

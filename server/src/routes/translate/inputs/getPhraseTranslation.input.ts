@@ -9,9 +9,9 @@ export class GetPhraseTranslationInput {
 	@DtoFieldDecorators('targetLanguageCode', bdConfig.SentencePhraseTranslation.dbFields.target_language_code)
 	targetLanguageCode: LanguageCode
 
-	@DtoFieldDecorators('selectedWordStartOffset', bdConfig.SentencePhraseTranslation.dbFields.phrase_start_offset)
+	@DtoFieldDecorators('selectedWordStartOffset', bdConfig.SentencePhraseTranslation.dtoProps.selectedWordStartOffset)
 	selectedWordStartOffset: number
 
-	@DtoFieldDecorators('selectedWordEndOffset', bdConfig.SentencePhraseTranslation.dbFields.phrase_end_offset)
+	@DtoFieldDecorators('selectedWordEndOffset', bdConfig.SentencePhraseTranslation.dtoProps.selectedWordEndOffset)
 	selectedWordEndOffset: number
 }

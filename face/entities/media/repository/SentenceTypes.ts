@@ -1,3 +1,4 @@
+import type { PhraseRangeOutModel } from '@/shared/api/generated/models'
 import type { LanguageCode } from '@/shared/utils/languages'
 
 /** Перевод всего предложения. */
@@ -18,8 +19,7 @@ export type SentencePhraseTranslationModel = {
 	id: number
 	sentenceId: number
 	phrase: string
-	phraseStartOffset: number
-	phraseEndOffset: number
+	phraseRanges: PhraseRangeOutModel[]
 	translate: null | string
 	examples: SentencePhraseTranslationExampleModel[]
 	status: 'pending' | 'ready' | 'error'
